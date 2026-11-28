@@ -1,0 +1,546 @@
+{
+  "rule": {
+    "min_rows": 50,
+    "min_agreement": 0.98,
+    "derived_from": "this extract only; no external ZIP table (the assignment restricts sources)",
+    "zips_mapped": 197,
+    "ambiguous_zips": {
+      "10463": {
+        "rows": 28119,
+        "modal_borough": "BRONX",
+        "agreement": 0.9437,
+        "counts": {
+          "BRONX": 26535,
+          "MANHATTAN": 1584
+        }
+      },
+      "11251": {
+        "rows": 38,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 38
+        }
+      },
+      "10118": {
+        "rows": 49,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 49
+        }
+      },
+      "11241": {
+        "rows": 37,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 37
+        }
+      },
+      "10041": {
+        "rows": 35,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 35
+        }
+      },
+      "10045": {
+        "rows": 29,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 29
+        }
+      },
+      "10170": {
+        "rows": 22,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 22
+        }
+      },
+      "10154": {
+        "rows": 27,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 27
+        }
+      },
+      "10162": {
+        "rows": 43,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 43
+        }
+      },
+      "10171": {
+        "rows": 20,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 20
+        }
+      },
+      "10158": {
+        "rows": 18,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 18
+        }
+      },
+      "10111": {
+        "rows": 13,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 13
+        }
+      },
+      "10048": {
+        "rows": 21,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 21
+        }
+      },
+      "10167": {
+        "rows": 5,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 5
+        }
+      },
+      "10110": {
+        "rows": 29,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 29
+        }
+      },
+      "10165": {
+        "rows": 28,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 28
+        }
+      },
+      "10115": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10152": {
+        "rows": 13,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 13
+        }
+      },
+      "10177": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10173": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10803": {
+        "rows": 4,
+        "modal_borough": "BRONX",
+        "agreement": 1.0,
+        "counts": {
+          "BRONX": 4
+        }
+      },
+      "10112": {
+        "rows": 32,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 32
+        }
+      },
+      "12345": {
+        "rows": 46,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 46
+        }
+      },
+      "10106": {
+        "rows": 19,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 19
+        }
+      },
+      "11371": {
+        "rows": 30,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 30
+        }
+      },
+      "11762": {
+        "rows": 1,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 1
+        }
+      },
+      "11005": {
+        "rows": 48,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 48
+        }
+      },
+      "10155": {
+        "rows": 4,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 4
+        }
+      },
+      "10178": {
+        "rows": 21,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 21
+        }
+      },
+      "11695": {
+        "rows": 16,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 16
+        }
+      },
+      "10176": {
+        "rows": 10,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 10
+        }
+      },
+      "10122": {
+        "rows": 2,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 2
+        }
+      },
+      "10123": {
+        "rows": 20,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 20
+        }
+      },
+      "10279": {
+        "rows": 16,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 16
+        }
+      },
+      "10055": {
+        "rows": 4,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 4
+        }
+      },
+      "10166": {
+        "rows": 5,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 5
+        }
+      },
+      "10080": {
+        "rows": 2,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 2
+        }
+      },
+      "11242": {
+        "rows": 27,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 27
+        }
+      },
+      "10179": {
+        "rows": 17,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 17
+        }
+      },
+      "10174": {
+        "rows": 11,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 11
+        }
+      },
+      "00083": {
+        "rows": 3,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 3
+        }
+      },
+      "10175": {
+        "rows": 1,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 1
+        }
+      }
+    }
+  },
+  "mapping": {
+    "10000": "MANHATTAN",
+    "10001": "MANHATTAN",
+    "10002": "MANHATTAN",
+    "10003": "MANHATTAN",
+    "10004": "MANHATTAN",
+    "10005": "MANHATTAN",
+    "10006": "MANHATTAN",
+    "10007": "MANHATTAN",
+    "10009": "MANHATTAN",
+    "10010": "MANHATTAN",
+    "10011": "MANHATTAN",
+    "10012": "MANHATTAN",
+    "10013": "MANHATTAN",
+    "10014": "MANHATTAN",
+    "10016": "MANHATTAN",
+    "10017": "MANHATTAN",
+    "10018": "MANHATTAN",
+    "10019": "MANHATTAN",
+    "10020": "MANHATTAN",
+    "10021": "MANHATTAN",
+    "10022": "MANHATTAN",
+    "10023": "MANHATTAN",
+    "10024": "MANHATTAN",
+    "10025": "MANHATTAN",
+    "10026": "MANHATTAN",
+    "10027": "MANHATTAN",
+    "10028": "MANHATTAN",
+    "10029": "MANHATTAN",
+    "10030": "MANHATTAN",
+    "10031": "MANHATTAN",
+    "10032": "MANHATTAN",
+    "10033": "MANHATTAN",
+    "10034": "MANHATTAN",
+    "10035": "MANHATTAN",
+    "10036": "MANHATTAN",
+    "10037": "MANHATTAN",
+    "10038": "MANHATTAN",
+    "10039": "MANHATTAN",
+    "10040": "MANHATTAN",
+    "10044": "MANHATTAN",
+    "10065": "MANHATTAN",
+    "10069": "MANHATTAN",
+    "10075": "MANHATTAN",
+    "10103": "MANHATTAN",
+    "10105": "MANHATTAN",
+    "10107": "MANHATTAN",
+    "10119": "MANHATTAN",
+    "10120": "MANHATTAN",
+    "10121": "MANHATTAN",
+    "10128": "MANHATTAN",
+    "10151": "MANHATTAN",
+    "10153": "MANHATTAN",
+    "10168": "MANHATTAN",
+    "10169": "MANHATTAN",
+    "10172": "MANHATTAN",
+    "10271": "MANHATTAN",
+    "10278": "MANHATTAN",
+    "10280": "MANHATTAN",
+    "10281": "MANHATTAN",
+    "10282": "MANHATTAN",
+    "10301": "STATEN ISLAND",
+    "10302": "STATEN ISLAND",
+    "10303": "STATEN ISLAND",
+    "10304": "STATEN ISLAND",
+    "10305": "STATEN ISLAND",
+    "10306": "STATEN ISLAND",
+    "10307": "STATEN ISLAND",
+    "10308": "STATEN ISLAND",
+    "10309": "STATEN ISLAND",
+    "10310": "STATEN ISLAND",
+    "10312": "STATEN ISLAND",
+    "10314": "STATEN ISLAND",
+    "10451": "BRONX",
+    "10452": "BRONX",
+    "10453": "BRONX",
+    "10454": "BRONX",
+    "10455": "BRONX",
+    "10456": "BRONX",
+    "10457": "BRONX",
+    "10458": "BRONX",
+    "10459": "BRONX",
+    "10460": "BRONX",
+    "10461": "BRONX",
+    "10462": "BRONX",
+    "10464": "BRONX",
+    "10465": "BRONX",
+    "10466": "BRONX",
+    "10467": "BRONX",
+    "10468": "BRONX",
+    "10469": "BRONX",
+    "10470": "BRONX",
+    "10471": "BRONX",
+    "10472": "BRONX",
+    "10473": "BRONX",
+    "10474": "BRONX",
+    "10475": "BRONX",
+    "11001": "QUEENS",
+    "11004": "QUEENS",
+    "11040": "QUEENS",
+    "11101": "QUEENS",
+    "11102": "QUEENS",
+    "11103": "QUEENS",
+    "11104": "QUEENS",
+    "11105": "QUEENS",
+    "11106": "QUEENS",
+    "11109": "QUEENS",
+    "11201": "BROOKLYN",
+    "11203": "BROOKLYN",
+    "11204": "BROOKLYN",
+    "11205": "BROOKLYN",
+    "11206": "BROOKLYN",
+    "11207": "BROOKLYN",
+    "11208": "BROOKLYN",
+    "11209": "BROOKLYN",
+    "11210": "BROOKLYN",
+    "11211": "BROOKLYN",
+    "11212": "BROOKLYN",
+    "11213": "BROOKLYN",
+    "11214": "BROOKLYN",
+    "11215": "BROOKLYN",
+    "11216": "BROOKLYN",
+    "11217": "BROOKLYN",
+    "11218": "BROOKLYN",
+    "11219": "BROOKLYN",
+    "11220": "BROOKLYN",
+    "11221": "BROOKLYN",
+    "11222": "BROOKLYN",
+    "11223": "BROOKLYN",
+    "11224": "BROOKLYN",
+    "11225": "BROOKLYN",
+    "11226": "BROOKLYN",
+    "11228": "BROOKLYN",
+    "11229": "BROOKLYN",
+    "11230": "BROOKLYN",
+    "11231": "BROOKLYN",
+    "11232": "BROOKLYN",
+    "11233": "BROOKLYN",
+    "11234": "BROOKLYN",
+    "11235": "BROOKLYN",
+    "11236": "BROOKLYN",
+    "11237": "BROOKLYN",
+    "11238": "BROOKLYN",
+    "11239": "BROOKLYN",
+    "11249": "BROOKLYN",
+    "11354": "QUEENS",
+    "11355": "QUEENS",
+    "11356": "QUEENS",
+    "11357": "QUEENS",
+    "11358": "QUEENS",
+    "11359": "QUEENS",
+    "11360": "QUEENS",
+    "11361": "QUEENS",
+    "11362": "QUEENS",
+    "11363": "QUEENS",
+    "11364": "QUEENS",
+    "11365": "QUEENS",
+    "11366": "QUEENS",
+    "11367": "QUEENS",
+    "11368": "QUEENS",
+    "11369": "QUEENS",
+    "11370": "QUEENS",
+    "11372": "QUEENS",
+    "11373": "QUEENS",
+    "11374": "QUEENS",
+    "11375": "QUEENS",
+    "11377": "QUEENS",
+    "11378": "QUEENS",
+    "11379": "QUEENS",
+    "11385": "QUEENS",
+    "11411": "QUEENS",
+    "11412": "QUEENS",
+    "11413": "QUEENS",
+    "11414": "QUEENS",
+    "11415": "QUEENS",
+    "11416": "QUEENS",
+    "11417": "QUEENS",
+    "11418": "QUEENS",
+    "11419": "QUEENS",
+    "11420": "QUEENS",
+    "11421": "QUEENS",
+    "11422": "QUEENS",
+    "11423": "QUEENS",
+    "11426": "QUEENS",
+    "11427": "QUEENS",
+    "11428": "QUEENS",
+    "11429": "QUEENS",
+    "11430": "QUEENS",
+    "11432": "QUEENS",
+    "11433": "QUEENS",
+    "11434": "QUEENS",
+    "11435": "QUEENS",
+    "11436": "QUEENS",
+    "11691": "QUEENS",
+    "11692": "QUEENS",
+    "11693": "QUEENS",
+    "11694": "QUEENS",
+    "11697": "QUEENS"
+  }
+}

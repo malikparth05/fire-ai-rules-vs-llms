@@ -1,0 +1,579 @@
+{
+  "generated_at_utc": "2026-11-28T17:21:09.081937+00:00",
+  "finished_at_utc": "2026-11-28T17:23:00.064971+00:00",
+  "source": {
+    "raw_dir": "/Users/parthmalik/Desktop/fire ai assignment/project_b/data/raw",
+    "parts_used": 53,
+    "rows_reported_by_socrata": 3224723,
+    "is_full_extract": true
+  },
+  "rows_in": 3224723,
+  "rows_excluded": 849275,
+  "rows_out": 2375448,
+  "retention_pct": 73.6636,
+  "rows_whitespace_normalised": 206,
+  "splits": {
+    "reference": {
+      "rows": 950744,
+      "share_pct": 40.024
+    },
+    "benchmark": {
+      "rows": 1424704,
+      "share_pct": 59.976
+    }
+  },
+  "split_rule": "blake2b(unique_key) % 100 < 40 -> reference, else benchmark; stable across runs and machines",
+  "checks": {
+    "unique_key_missing_or_not_numeric": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "unique_key_repeated": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "created_date_not_canonical": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "created_date_outside_2023": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "closed_date_not_canonical": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "closed_date_before_created_date": {
+      "rows_failing": 4313,
+      "pct_of_input": 0.1337,
+      "rows_where_this_was_the_first_failure": 4313
+    },
+    "resolution_updated_not_canonical": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "status_unknown": {
+      "rows_failing": 1414,
+      "pct_of_input": 0.0438,
+      "rows_where_this_was_the_first_failure": 1414
+    },
+    "status_disagrees_with_closed_date": {
+      "rows_failing": 25745,
+      "pct_of_input": 0.7984,
+      "rows_where_this_was_the_first_failure": 21926
+    },
+    "resolution_description_empty": {
+      "rows_failing": 46058,
+      "pct_of_input": 1.4283,
+      "rows_where_this_was_the_first_failure": 45561
+    },
+    "resolution_text_contradicts_status": {
+      "rows_failing": 77028,
+      "pct_of_input": 2.3887,
+      "rows_where_this_was_the_first_failure": 71580
+    },
+    "agency_empty": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "complaint_type_empty": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "descriptor_empty": {
+      "rows_failing": 39318,
+      "pct_of_input": 1.2193,
+      "rows_where_this_was_the_first_failure": 19181
+    },
+    "borough_not_a_named_borough": {
+      "rows_failing": 5994,
+      "pct_of_input": 0.1859,
+      "rows_where_this_was_the_first_failure": 5724
+    },
+    "incident_zip_not_five_digits": {
+      "rows_failing": 38523,
+      "pct_of_input": 1.1946,
+      "rows_where_this_was_the_first_failure": 20050
+    },
+    "incident_zip_ambiguous_borough": {
+      "rows_failing": 28933,
+      "pct_of_input": 0.8972,
+      "rows_where_this_was_the_first_failure": 27543
+    },
+    "incident_zip_disagrees_with_borough": {
+      "rows_failing": 247,
+      "pct_of_input": 0.0077,
+      "rows_where_this_was_the_first_failure": 30
+    },
+    "incident_address_empty": {
+      "rows_failing": 123347,
+      "pct_of_input": 3.825,
+      "rows_where_this_was_the_first_failure": 83422
+    },
+    "coordinates_missing": {
+      "rows_failing": 48579,
+      "pct_of_input": 1.5065,
+      "rows_where_this_was_the_first_failure": 29521
+    },
+    "coordinates_not_numeric": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "coordinates_zeroed": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "coordinates_outside_nyc_box": {
+      "rows_failing": 0,
+      "pct_of_input": 0.0,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "state_plane_missing_or_not_numeric": {
+      "rows_failing": 48579,
+      "pct_of_input": 1.5065,
+      "rows_where_this_was_the_first_failure": 0
+    },
+    "exact_duplicate_row": {
+      "rows_failing": 38588,
+      "pct_of_input": 1.1966,
+      "rows_where_this_was_the_first_failure": 35599
+    },
+    "near_duplicate_row": {
+      "rows_failing": 477730,
+      "pct_of_input": 14.8146,
+      "rows_where_this_was_the_first_failure": 392458
+    },
+    "personal_data_in_free_text": {
+      "rows_failing": 109223,
+      "pct_of_input": 3.3871,
+      "rows_where_this_was_the_first_failure": 90953
+    }
+  },
+  "checks_note": "rows_failing counts overlap \u2014 a row can fail several checks. rows_where_this_was_the_first_failure partitions the excluded rows in CHECK_ORDER and therefore sums to rows_excluded.",
+  "global_scan": {
+    "repeated_unique_keys": 0,
+    "repeated_content_hashes": 18477,
+    "rows_in_near_duplicate_pairs": 477730,
+    "near_duplicate_pairs": 301866,
+    "zips_mapped": 197,
+    "zips_ambiguous": 42
+  },
+  "verification_of_written_output": {
+    "reference": {
+      "rows_checked": 15821,
+      "violations": {}
+    },
+    "benchmark": {
+      "rows_checked": 23880,
+      "violations": {}
+    }
+  },
+  "schema_contract": {
+    "columns": [
+      "unique_key",
+      "created_date",
+      "closed_date",
+      "resolution_action_updated_date",
+      "agency",
+      "agency_name",
+      "complaint_type",
+      "descriptor",
+      "location_type",
+      "incident_zip",
+      "incident_address",
+      "street_name",
+      "city",
+      "status",
+      "resolution_description",
+      "borough",
+      "community_board",
+      "latitude",
+      "longitude",
+      "x_coordinate_state_plane",
+      "y_coordinate_state_plane",
+      "open_data_channel_type"
+    ],
+    "dtypes": {
+      "unique_key": "int64",
+      "created_date": "datetime64[ns]",
+      "closed_date": "datetime64[ns]",
+      "resolution_action_updated_date": "datetime64[ns]",
+      "agency": "string",
+      "agency_name": "string",
+      "complaint_type": "string",
+      "descriptor": "string",
+      "location_type": "string",
+      "incident_zip": "string",
+      "incident_address": "string",
+      "street_name": "string",
+      "city": "string",
+      "status": "string",
+      "resolution_description": "string",
+      "borough": "string",
+      "community_board": "string",
+      "latitude": "float64",
+      "longitude": "float64",
+      "x_coordinate_state_plane": "int64",
+      "y_coordinate_state_plane": "int64",
+      "open_data_channel_type": "string"
+    },
+    "rows_per_batch": 10000,
+    "note": "Derived from the clean baseline (project_b/clean.py). This is the contract problem types (a) and (b) are judged against: a column that is missing, renamed or arrives with a different dtype is a breach of it. Without a contract those two problems are undetectable by any detector family, which is itself a finding."
+  },
+  "zip_borough_rule": {
+    "min_rows": 50,
+    "min_agreement": 0.98,
+    "derived_from": "this extract only; no external ZIP table (the assignment restricts sources)",
+    "zips_mapped": 197,
+    "ambiguous_zips": {
+      "10463": {
+        "rows": 28119,
+        "modal_borough": "BRONX",
+        "agreement": 0.9437,
+        "counts": {
+          "BRONX": 26535,
+          "MANHATTAN": 1584
+        }
+      },
+      "11251": {
+        "rows": 38,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 38
+        }
+      },
+      "10118": {
+        "rows": 49,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 49
+        }
+      },
+      "11241": {
+        "rows": 37,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 37
+        }
+      },
+      "10041": {
+        "rows": 35,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 35
+        }
+      },
+      "10045": {
+        "rows": 29,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 29
+        }
+      },
+      "10170": {
+        "rows": 22,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 22
+        }
+      },
+      "10154": {
+        "rows": 27,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 27
+        }
+      },
+      "10162": {
+        "rows": 43,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 43
+        }
+      },
+      "10171": {
+        "rows": 20,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 20
+        }
+      },
+      "10158": {
+        "rows": 18,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 18
+        }
+      },
+      "10111": {
+        "rows": 13,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 13
+        }
+      },
+      "10048": {
+        "rows": 21,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 21
+        }
+      },
+      "10167": {
+        "rows": 5,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 5
+        }
+      },
+      "10110": {
+        "rows": 29,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 29
+        }
+      },
+      "10165": {
+        "rows": 28,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 28
+        }
+      },
+      "10115": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10152": {
+        "rows": 13,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 13
+        }
+      },
+      "10177": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10173": {
+        "rows": 12,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 12
+        }
+      },
+      "10803": {
+        "rows": 4,
+        "modal_borough": "BRONX",
+        "agreement": 1.0,
+        "counts": {
+          "BRONX": 4
+        }
+      },
+      "10112": {
+        "rows": 32,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 32
+        }
+      },
+      "12345": {
+        "rows": 46,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 46
+        }
+      },
+      "10106": {
+        "rows": 19,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 19
+        }
+      },
+      "11371": {
+        "rows": 30,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 30
+        }
+      },
+      "11762": {
+        "rows": 1,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 1
+        }
+      },
+      "11005": {
+        "rows": 48,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 48
+        }
+      },
+      "10155": {
+        "rows": 4,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 4
+        }
+      },
+      "10178": {
+        "rows": 21,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 21
+        }
+      },
+      "11695": {
+        "rows": 16,
+        "modal_borough": "QUEENS",
+        "agreement": 1.0,
+        "counts": {
+          "QUEENS": 16
+        }
+      },
+      "10176": {
+        "rows": 10,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 10
+        }
+      },
+      "10122": {
+        "rows": 2,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 2
+        }
+      },
+      "10123": {
+        "rows": 20,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 20
+        }
+      },
+      "10279": {
+        "rows": 16,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 16
+        }
+      },
+      "10055": {
+        "rows": 4,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 4
+        }
+      },
+      "10166": {
+        "rows": 5,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 5
+        }
+      },
+      "10080": {
+        "rows": 2,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 2
+        }
+      },
+      "11242": {
+        "rows": 27,
+        "modal_borough": "BROOKLYN",
+        "agreement": 1.0,
+        "counts": {
+          "BROOKLYN": 27
+        }
+      },
+      "10179": {
+        "rows": 17,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 17
+        }
+      },
+      "10174": {
+        "rows": 11,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 11
+        }
+      },
+      "00083": {
+        "rows": 3,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 3
+        }
+      },
+      "10175": {
+        "rows": 1,
+        "modal_borough": "MANHATTAN",
+        "agreement": 1.0,
+        "counts": {
+          "MANHATTAN": 1
+        }
+      }
+    }
+  }
+}

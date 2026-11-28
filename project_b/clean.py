@@ -441,6 +441,7 @@ def build(
     # rate several stages later.
     verification = {}
     scan_zip = scan.zip_to_borough
+    contract = None
     for split in SPLITS:
         parts = clean_part_paths(split, clean_dir)
         if parts:
@@ -449,6 +450,13 @@ def build(
                 "rows_checked": len(sample),
                 "violations": verify_clean(sample, scan_zip),
             }
+            if split == "benchmark":
+                # The schema contract: what a clean batch looks like. Problem
+                # types (a) and (b) are breaches of it, and without it they
+                # are undetectable by any detector family.
+                from project_b.detectors.base import write_contract
+
+                contract = write_contract(sample, DEFAULT_BATCH_SIZE)
 
     meta = load_metadata(raw_dir)
     report = {
@@ -491,6 +499,7 @@ def build(
         ),
         "global_scan": scan.to_summary(),
         "verification_of_written_output": verification,
+        "schema_contract": contract,
         "zip_borough_rule": {
             "min_rows": ZIP_BOROUGH_MIN_ROWS,
             "min_agreement": ZIP_BOROUGH_MIN_AGREEMENT,

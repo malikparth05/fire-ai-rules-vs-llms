@@ -332,10 +332,17 @@ def inject_date_format_switch(
     column = str(rng.choice([c for c in schema.DATE_COLUMNS if c in df.columns]))
     new_format = str(rng.choice(ALTERNATE_DATE_FORMATS))
     share = rate if rate > 0 else 0.0
-    switch_index = int(round((1.0 - share) * len(df)))
-    switch_index = min(max(switch_index, 0), len(df))
-    if switch_index >= len(df):
-        return df.copy(), []
+
+    # The switch point is placed by counting *non-null* values, not rows. A
+    # column whose tail is empty (closed_date on still-open requests) would
+    # otherwise let the switch land entirely in the nulls: a label would be
+    # written, nothing in the frame would change, and the detector would be
+    # scored as having missed a corruption that was never made.
+    filled = np.flatnonzero(df[column].notna().to_numpy())
+    if filled.size == 0:
+        return df.copy(), [], None
+    take = min(max(int(round(share * filled.size)), 1), filled.size)
+    switch_index = int(filled[filled.size - take])
 
     out = df.copy()
     values = out[column]
@@ -348,6 +355,8 @@ def inject_date_format_switch(
         rebuilt.iat[pos] = pd.Timestamp(v).strftime(new_format)
         affected += 1
     out[column] = rebuilt
+    if affected == 0:  # nothing was rewritten, so nothing is claimed
+        return df.copy(), [], None
     return out, [
         _label(
             batch_id,
@@ -360,9 +369,13 @@ def inject_date_format_switch(
             switch_index=switch_index,
             rows_after_switch=len(out) - switch_index,
             rows_rewritten=affected,
-            note="rows at index >= switch_index carry the new format",
+            non_null_values_in_column=int(filled.size),
+            note=(
+                "every non-null value at index >= switch_index carries the new "
+                "format; null values are left as they are"
+            ),
         )
-    ]
+    ], None
 
 
 def inject_latlon_swap(

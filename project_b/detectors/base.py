@@ -63,6 +63,10 @@ RULE_PHRASES = (
     "not in",
     "changed from",
     "baseline",
+    "below",
+    "above",
+    "threshold",
+    "disagree",
 )
 
 

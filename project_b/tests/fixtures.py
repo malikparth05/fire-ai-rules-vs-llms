@@ -64,6 +64,12 @@ def clean_batch(n_rows: int = 400, seed: int = 11) -> pd.DataFrame:
     zips = list(FIXTURE_ZIP_TO_BOROUGH)
     complaints = list(FIXTURE_PAIRS)
 
+    # The last 10% of rows are open requests. Real 311 data is mostly Closed
+    # and so is the clean baseline, but a fixture with a single status class
+    # cannot exercise the (k) text classifier at all — and "the model could
+    # not be fitted" is a finding that belongs in the results, not a gap in
+    # the tests.
+    open_from = int(0.9 * n_rows)
     rows = []
     for i in range(n_rows):
         zip_code = zips[int(rng.integers(len(zips)))]
@@ -72,7 +78,10 @@ def clean_batch(n_rows: int = 400, seed: int = 11) -> pd.DataFrame:
         descriptor = FIXTURE_PAIRS[complaint][int(rng.integers(len(FIXTURE_PAIRS[complaint])))]
         agency = FIXTURE_AGENCIES[int(rng.integers(len(FIXTURE_AGENCIES)))]
         created = pd.Timestamp("2023-03-01") + pd.Timedelta(minutes=int(7 * i + rng.integers(0, 5)))
-        closed = created + pd.Timedelta(hours=int(rng.integers(1, 72)))
+        is_open = i >= open_from
+        closed = (
+            pd.NaT if is_open else created + pd.Timedelta(hours=int(rng.integers(1, 72)))
+        )
         rows.append(
             {
                 "unique_key": 70_000_000 + i,
@@ -89,8 +98,12 @@ def clean_batch(n_rows: int = 400, seed: int = 11) -> pd.DataFrame:
                 "incident_address": f"{100 + i} FIXTURE STREET",
                 "street_name": "FIXTURE STREET",
                 "city": "NEW YORK",
-                "status": "Closed",
-                "resolution_description": TERMINAL_TEMPLATES[i % len(TERMINAL_TEMPLATES)],
+                "status": "Open" if is_open else "Closed",
+                "resolution_description": (
+                    OPEN_TEMPLATES[i % len(OPEN_TEMPLATES)]
+                    if is_open
+                    else TERMINAL_TEMPLATES[i % len(TERMINAL_TEMPLATES)]
+                ),
                 "borough": borough,
                 "community_board": f"0{1 + (i % 9)} {borough}",
                 "latitude": 40.70 + float(rng.random()) * 0.2,
@@ -172,20 +185,25 @@ def raw_frame() -> tuple[pd.DataFrame, dict[str, list[str]]]:
     that stops matching, or starts matching too much, gets caught.
     """
     base = clean_batch(n_rows=40, seed=5)
+
+    def stamp(value) -> str:
+        """A timestamp as the download renders it; NaT becomes an empty field."""
+        return (
+            ""
+            if pd.isna(value)
+            else pd.Timestamp(value).strftime("%Y-%m-%dT%H:%M:%S.000")
+        )
+
     rows: list[dict] = []
     for _, row in base.iterrows():
         rows.append(
             {
                 "unique_key": str(int(row["unique_key"])),
-                "created_date": pd.Timestamp(row["created_date"]).strftime(
-                    "%Y-%m-%dT%H:%M:%S.000"
-                ),
-                "closed_date": pd.Timestamp(row["closed_date"]).strftime(
-                    "%Y-%m-%dT%H:%M:%S.000"
-                ),
-                "resolution_action_updated_date": pd.Timestamp(
+                "created_date": stamp(row["created_date"]),
+                "closed_date": stamp(row["closed_date"]),
+                "resolution_action_updated_date": stamp(
                     row["resolution_action_updated_date"]
-                ).strftime("%Y-%m-%dT%H:%M:%S.000"),
+                ),
                 "agency": str(row["agency"]),
                 "agency_name": str(row["agency_name"]),
                 "complaint_type": str(row["complaint_type"]),

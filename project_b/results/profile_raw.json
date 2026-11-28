@@ -1,0 +1,1587 @@
+{
+  "generated_at_utc": "2026-11-28T17:19:04.696143+00:00",
+  "extract": {
+    "rows": 3224723,
+    "parts": 53,
+    "columns": [
+      "unique_key",
+      "created_date",
+      "closed_date",
+      "resolution_action_updated_date",
+      "agency",
+      "agency_name",
+      "complaint_type",
+      "descriptor",
+      "location_type",
+      "incident_zip",
+      "incident_address",
+      "street_name",
+      "city",
+      "status",
+      "resolution_description",
+      "borough",
+      "community_board",
+      "latitude",
+      "longitude",
+      "x_coordinate_state_plane",
+      "y_coordinate_state_plane",
+      "open_data_channel_type"
+    ],
+    "rows_reported_by_socrata": 3224723,
+    "is_full_extract": true,
+    "retrieved_at_utc": "2026-11-28T17:11:59.973221+00:00",
+    "dataset_rows_updated_at": "2026-11-28T02:39:11+00:00"
+  },
+  "findings": [
+    {
+      "id": "P01",
+      "title": "Empty values by column",
+      "kind": "shape",
+      "scope": "column",
+      "count": 1196071,
+      "denominator": 70943906,
+      "rate": 0.01685939029068966,
+      "rate_pct": 1.685939,
+      "method": "count of values that are empty or whitespace-only, per column, over every row",
+      "note": "Emptiness is the baseline a null-spike detector has to beat. The per-agency breakdown in P16 is the part that matters: a global rate hides the fact that agencies differ by an order of magnitude.",
+      "examples": [],
+      "detail": {
+        "location_type": {
+          "empty": 383525,
+          "rate_pct": 11.8933
+        },
+        "city": {
+          "empty": 163864,
+          "rate_pct": 5.0815
+        },
+        "street_name": {
+          "empty": 123423,
+          "rate_pct": 3.8274
+        },
+        "incident_address": {
+          "empty": 123347,
+          "rate_pct": 3.825
+        },
+        "closed_date": {
+          "empty": 61852,
+          "rate_pct": 1.9181
+        },
+        "latitude": {
+          "empty": 48579,
+          "rate_pct": 1.5065
+        },
+        "longitude": {
+          "empty": 48579,
+          "rate_pct": 1.5065
+        },
+        "x_coordinate_state_plane": {
+          "empty": 48493,
+          "rate_pct": 1.5038
+        },
+        "y_coordinate_state_plane": {
+          "empty": 47839,
+          "rate_pct": 1.4835
+        },
+        "resolution_description": {
+          "empty": 46058,
+          "rate_pct": 1.4283
+        },
+        "descriptor": {
+          "empty": 39318,
+          "rate_pct": 1.2193
+        },
+        "incident_zip": {
+          "empty": 38520,
+          "rate_pct": 1.1945
+        },
+        "resolution_action_updated_date": {
+          "empty": 22674,
+          "rate_pct": 0.7031
+        },
+        "unique_key": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "created_date": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "agency": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "agency_name": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "complaint_type": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "status": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "borough": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "community_board": {
+          "empty": 0,
+          "rate_pct": 0.0
+        },
+        "open_data_channel_type": {
+          "empty": 0,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "P02.1",
+      "title": "Date-format shapes in created_date",
+      "kind": "shape",
+      "scope": "column",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "regex shape classification without parsing; see classify_date_format()",
+      "note": "All non-empty values share one shape, so a format switch in this extract would be visible as a second shape appearing.",
+      "examples": [],
+      "detail": {
+        "canonical ISO .mmm": 3224723
+      }
+    },
+    {
+      "id": "P02.2",
+      "title": "Date-format shapes in closed_date",
+      "kind": "shape",
+      "scope": "column",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "regex shape classification without parsing; see classify_date_format()",
+      "note": "All non-empty values share one shape, so a format switch in this extract would be visible as a second shape appearing.",
+      "examples": [],
+      "detail": {
+        "canonical ISO .mmm": 3162871,
+        "empty": 61852
+      }
+    },
+    {
+      "id": "P02.3",
+      "title": "Date-format shapes in resolution_action_updated_date",
+      "kind": "shape",
+      "scope": "column",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "regex shape classification without parsing; see classify_date_format()",
+      "note": "All non-empty values share one shape, so a format switch in this extract would be visible as a second shape appearing.",
+      "examples": [],
+      "detail": {
+        "canonical ISO .mmm": 3202049,
+        "empty": 22674
+      }
+    },
+    {
+      "id": "P03",
+      "title": "created_date outside calendar 2023",
+      "kind": "defect",
+      "scope": "row",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "parsed with the canonical format, compared against the 2023 boundaries",
+      "note": "The extract was filtered server-side on created_date, so a non-zero count would mean the filter and the stored value disagree.",
+      "examples": [],
+      "detail": {}
+    },
+    {
+      "id": "P04",
+      "title": "closed_date earlier than created_date",
+      "kind": "defect",
+      "scope": "row",
+      "count": 4313,
+      "denominator": 3224723,
+      "rate": 0.0013374792191453344,
+      "rate_pct": 0.133748,
+      "method": "both parsed with the canonical format; counted where closed < created",
+      "note": "Problem type (h) occurs naturally in this data, which is why the (h) false-alarm rate is reported on the raw data as well as on the clean baseline.",
+      "examples": [
+        {
+          "unique_key": "56426495",
+          "created_date": "2023-01-03T09:34:00.000",
+          "closed_date": "2022-12-30T09:34:00.000",
+          "status": "Pending",
+          "minutes_backwards": 5760.0
+        },
+        {
+          "unique_key": "56426498",
+          "created_date": "2023-01-03T09:37:00.000",
+          "closed_date": "2022-12-30T09:37:00.000",
+          "status": "Pending",
+          "minutes_backwards": 5760.0
+        },
+        {
+          "unique_key": "56426894",
+          "created_date": "2023-01-03T09:42:00.000",
+          "closed_date": "2022-12-30T09:42:00.000",
+          "status": "Pending",
+          "minutes_backwards": 5760.0
+        },
+        {
+          "unique_key": "56426901",
+          "created_date": "2023-01-03T09:40:00.000",
+          "closed_date": "2022-12-30T09:39:00.000",
+          "status": "Pending",
+          "minutes_backwards": 5761.0
+        },
+        {
+          "unique_key": "56427332",
+          "created_date": "2023-01-03T09:58:00.000",
+          "closed_date": "2022-12-30T09:58:00.000",
+          "status": "Pending",
+          "minutes_backwards": 5760.0
+        }
+      ],
+      "detail": {}
+    },
+    {
+      "id": "P05",
+      "title": "status disagrees with whether closed_date is set",
+      "kind": "defect",
+      "scope": "row",
+      "count": 25745,
+      "denominator": 3224723,
+      "rate": 0.007983631462299242,
+      "rate_pct": 0.798363,
+      "method": "crosstab of status against closed_date being non-empty",
+      "note": "A non-terminal status with a closed_date, or Closed with none. Counted separately from P06, which reads the resolution text.",
+      "examples": [],
+      "detail": {
+        "Assigned": {
+          "closed_date_present": 905,
+          "closed_date_empty": 541
+        },
+        "Closed": {
+          "closed_date_present": 3155996,
+          "closed_date_empty": 20251
+        },
+        "In Progress": {
+          "closed_date_present": 9,
+          "closed_date_empty": 38290
+        },
+        "Open": {
+          "closed_date_present": 738,
+          "closed_date_empty": 1330
+        },
+        "Pending": {
+          "closed_date_present": 3826,
+          "closed_date_empty": 977
+        },
+        "Started": {
+          "closed_date_present": 16,
+          "closed_date_empty": 430
+        },
+        "Unspecified": {
+          "closed_date_present": 1381,
+          "closed_date_empty": 33
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "title": "resolution_description contradicts status",
+      "kind": "defect",
+      "scope": "row",
+      "count": 77028,
+      "denominator": 3224723,
+      "rate": 0.023886702826878464,
+      "rate_pct": 2.38867,
+      "method": "phrase lists: an open status whose resolution text asserts closure, or a Closed status whose text asserts the work is still to come",
+      "note": "A keyword rule, so its own precision is the question problem type (k) exists to answer; this count is the rule's view of the raw data, not a verified ground truth.",
+      "examples": [
+        {
+          "unique_key": "56412505",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify t"
+        },
+        {
+          "unique_key": "56412515",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify t"
+        },
+        {
+          "unique_key": "56412525",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify t"
+        },
+        {
+          "unique_key": "56412555",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify t"
+        },
+        {
+          "unique_key": "56412615",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify t"
+        }
+      ],
+      "detail": {}
+    },
+    {
+      "id": "P07",
+      "title": "Repeated unique_key",
+      "kind": "defect",
+      "scope": "row",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "exact integer comparison of every unique_key in the extract",
+      "note": "unique_key is the dataset's primary key; a repeat would break every join downstream.",
+      "examples": [],
+      "detail": {
+        "distinct_keys_repeated": 0,
+        "rows_involved": 0
+      }
+    },
+    {
+      "id": "P08",
+      "title": "Exact duplicate rows (identical in all 21 non-key columns)",
+      "kind": "defect",
+      "scope": "row",
+      "count": 38588,
+      "denominator": 3224723,
+      "rate": 0.011966299120885732,
+      "rate_pct": 1.19663,
+      "method": "64-bit content hash over the 21 non-key columns in pass 1; a second pass re-reads a bounded sample of the repeated-hash groups and compares every field, so the hash-based count can be checked against verified duplicates rather than assumed",
+      "note": "Same report filed twice with two different unique_keys: the data already contains problem type (e).",
+      "examples": [
+        {
+          "unique_keys": [
+            "56413341",
+            "56416372",
+            "56416818"
+          ],
+          "created_date": "2023-01-01T16:01:18.000",
+          "agency": "HPD",
+          "complaint_type": "UNSANITARY CONDITION",
+          "descriptor": "PESTS",
+          "incident_address": "30 RICHMAN PLAZA"
+        },
+        {
+          "unique_keys": [
+            "56419778",
+            "56425393"
+          ],
+          "created_date": "2023-01-02T11:03:39.000",
+          "agency": "HPD",
+          "complaint_type": "PLUMBING",
+          "descriptor": "TOILET",
+          "incident_address": "655 MORRIS AVENUE"
+        },
+        {
+          "unique_keys": [
+            "56419789",
+            "56419965"
+          ],
+          "created_date": "2023-01-02T09:30:57.000",
+          "agency": "HPD",
+          "complaint_type": "ELECTRIC",
+          "descriptor": "LIGHTING",
+          "incident_address": "769 ST MARKS AVENUE"
+        },
+        {
+          "unique_keys": [
+            "56420642",
+            "56422278"
+          ],
+          "created_date": "2023-01-02T16:14:54.000",
+          "agency": "HPD",
+          "complaint_type": "UNSANITARY CONDITION",
+          "descriptor": "PESTS",
+          "incident_address": "3612 BARNES AVENUE"
+        },
+        {
+          "unique_keys": [
+            "56421040",
+            "56422672"
+          ],
+          "created_date": "2023-01-02T08:01:54.000",
+          "agency": "HPD",
+          "complaint_type": "UNSANITARY CONDITION",
+          "descriptor": "GARBAGE/RECYCLING STORAGE",
+          "incident_address": "430 61 STREET"
+        }
+      ],
+      "detail": {
+        "distinct_duplicate_groups": 18477,
+        "groups_verified_field_by_field": 2000,
+        "groups_confirmed": 2000,
+        "hash_collisions_rejected": 0,
+        "rows_seen_in_verified_groups": 4153
+      }
+    },
+    {
+      "id": "P09",
+      "title": "Near-duplicate candidate pairs",
+      "kind": "defect",
+      "scope": "row",
+      "count": 301866,
+      "denominator": 3224723,
+      "rate": 0.09360990075736737,
+      "rate_pct": 9.36099,
+      "method": "same (agency, complaint_type, descriptor, address, borough) and created_date within 3600s; rows with an empty address are excluded from grouping (project_b/keys.py)",
+      "note": "Candidates, not confirmed defects: two genuine complaints about the same address within an hour are indistinguishable from one filed twice without reading the text. That ambiguity is the reason an LLM is worth measuring on type (f).",
+      "examples": [
+        {
+          "unique_keys": [
+            59029813,
+            59023215
+          ],
+          "seconds_apart": 275,
+          "differing_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "resolution_action_updated_date",
+            "open_data_channel_type"
+          ],
+          "complaint_type": "Illegal Dumping",
+          "descriptor_pair": [
+            "Removal Request",
+            "Removal Request"
+          ],
+          "incident_address": "500 EAST   13 STREET"
+        },
+        {
+          "unique_keys": [
+            58014652,
+            58016059
+          ],
+          "seconds_apart": 324,
+          "differing_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "resolution_action_updated_date"
+          ],
+          "complaint_type": "Noise - Residential",
+          "descriptor_pair": [
+            "Loud Music/Party",
+            "Loud Music/Party"
+          ],
+          "incident_address": "640 PUTNAM AVENUE"
+        },
+        {
+          "unique_keys": [
+            58016059,
+            58018536
+          ],
+          "seconds_apart": 864,
+          "differing_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "resolution_action_updated_date"
+          ],
+          "complaint_type": "Noise - Residential",
+          "descriptor_pair": [
+            "Loud Music/Party",
+            "Loud Music/Party"
+          ],
+          "incident_address": "640 PUTNAM AVENUE"
+        },
+        {
+          "unique_keys": [
+            58408447,
+            58412191
+          ],
+          "seconds_apart": 382,
+          "differing_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "resolution_action_updated_date"
+          ],
+          "complaint_type": "Noise - Residential",
+          "descriptor_pair": [
+            "Loud Music/Party",
+            "Loud Music/Party"
+          ],
+          "incident_address": "640 PUTNAM AVENUE"
+        },
+        {
+          "unique_keys": [
+            59284240,
+            59284239
+          ],
+          "seconds_apart": 147,
+          "differing_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "resolution_action_updated_date"
+          ],
+          "complaint_type": "Illegal Parking",
+          "descriptor_pair": [
+            "Blocked Bike Lane",
+            "Blocked Bike Lane"
+          ],
+          "incident_address": "374 7 AVENUE"
+        }
+      ],
+      "detail": {
+        "pairs_sampled_for_verification": 301866,
+        "confirmed_in_sample": 182
+      }
+    },
+    {
+      "id": "P10",
+      "title": "Coordinate problems",
+      "kind": "defect",
+      "scope": "row",
+      "count": 0,
+      "denominator": 3224723,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "parsed as float; box = lat [40.45, 40.95], lon [-74.3, -73.65]",
+      "note": "`swap_shaped` counts rows where latitude falls in the longitude range and vice versa \u2014 the signature of problem type (d). A count of zero means a rule can flag a swap with no false alarms on this data, which is exactly the kind of finding that decides rules over an LLM.",
+      "examples": [],
+      "detail": {
+        "missing_either": 48579,
+        "zeroed": 0,
+        "outside_nyc_box": 0,
+        "swap_shaped": 0,
+        "latlon_missing_but_state_plane_present": 0,
+        "latlon_present_but_state_plane_missing": 0,
+        "observed_lat_range": [
+          40.4988067008969,
+          40.912868795316655
+        ],
+        "observed_lon_range": [
+          -74.25495171973925,
+          -73.70037631858673
+        ]
+      }
+    },
+    {
+      "id": "P11",
+      "title": "ZIP code and borough disagree",
+      "kind": "defect",
+      "scope": "row",
+      "count": 1614,
+      "denominator": 3186200,
+      "rate": 0.000506559538007658,
+      "rate_pct": 0.050656,
+      "method": "for each 5-digit ZIP, rows whose borough is not that ZIP's modal borough among the five named boroughs; derived from this extract only, with no external ZIP table",
+      "note": "Circular by construction \u2014 the reference is the data. A real ZIP that genuinely straddles a borough line will appear here, so this is a disagreement count, not an error count. It is still the right baseline for type (i), because it is exactly what a detector with no external table can know.",
+      "examples": [
+        {
+          "incident_zip": "10463",
+          "modal_borough": "BRONX",
+          "modal_rows": 26535,
+          "other": {
+            "MANHATTAN": 1584
+          }
+        },
+        {
+          "incident_zip": "11370",
+          "modal_borough": "QUEENS",
+          "modal_rows": 7696,
+          "other": {
+            "BRONX": 12
+          }
+        },
+        {
+          "incident_zip": "11416",
+          "modal_borough": "QUEENS",
+          "modal_rows": 8724,
+          "other": {
+            "BROOKLYN": 7
+          }
+        },
+        {
+          "incident_zip": "11208",
+          "modal_borough": "BROOKLYN",
+          "modal_rows": 37755,
+          "other": {
+            "QUEENS": 4
+          }
+        },
+        {
+          "incident_zip": "11237",
+          "modal_borough": "BROOKLYN",
+          "modal_rows": 23895,
+          "other": {
+            "QUEENS": 4
+          }
+        }
+      ],
+      "detail": {
+        "zips_with_disagreement": 7,
+        "distinct_zips": 392
+      }
+    },
+    {
+      "id": "P12",
+      "title": "incident_zip is not five digits",
+      "kind": "defect",
+      "scope": "row",
+      "count": 3,
+      "denominator": 3224723,
+      "rate": 9.303124640472996e-07,
+      "rate_pct": 9.3e-05,
+      "method": "non-empty values failing ^[0-9]{5}$",
+      "note": "",
+      "examples": [
+        {
+          "unique_key": "56867722",
+          "incident_zip": "N/A",
+          "borough": "Unspecified"
+        },
+        {
+          "unique_key": "57046995",
+          "incident_zip": "na",
+          "borough": "Unspecified"
+        },
+        {
+          "unique_key": "58960408",
+          "incident_zip": "NA",
+          "borough": "Unspecified"
+        }
+      ],
+      "detail": {}
+    },
+    {
+      "id": "P13",
+      "title": "borough is 'Unspecified'",
+      "kind": "known_unknown",
+      "scope": "row",
+      "count": 5994,
+      "denominator": 3224723,
+      "rate": 0.0018587643031665044,
+      "rate_pct": 0.185876,
+      "method": "exact match on the literal the dataset uses for an unknown borough",
+      "note": "Declared missingness, not corruption. Counted separately so it never inflates a detection rate.",
+      "examples": [],
+      "detail": {
+        "BROOKLYN": 1000859,
+        "QUEENS": 776644,
+        "MANHATTAN": 685350,
+        "BRONX": 627784,
+        "STATEN ISLAND": 128092,
+        "Unspecified": 5994
+      }
+    },
+    {
+      "id": "P14",
+      "title": "complaint_type / descriptor pairs seen exactly once",
+      "kind": "shape",
+      "scope": "group",
+      "count": 84,
+      "denominator": 1226,
+      "rate": 0.06851549755301795,
+      "rate_pct": 6.85155,
+      "method": "full crosstab of the two columns over the extract",
+      "note": "The long tail is why type (j) is hard: a detector that flags any unseen pair will flag genuine rare-but-valid pairs too. The frequency threshold used to build the allowed-pair table is in project_b/reference.py, and the benchmark reports what it costs.",
+      "examples": [
+        {
+          "complaint_type": "For Hire Vehicle Report",
+          "descriptor": "Car Service Company Complaint"
+        },
+        {
+          "complaint_type": "Internal Code",
+          "descriptor": "Noise: Other Noise Sources (Use Comments) - For Dep Internal Use Only (YNZZ)"
+        },
+        {
+          "complaint_type": "Indoor Air Quality",
+          "descriptor": "N/A"
+        },
+        {
+          "complaint_type": "Traffic Signal Condition",
+          "descriptor": "Supervisory"
+        },
+        {
+          "complaint_type": "Consumer Complaint",
+          "descriptor": "Rental Hall"
+        }
+      ],
+      "detail": {
+        "distinct_complaint_types": 216,
+        "distinct_descriptors": 1056,
+        "distinct_pairs": 1226
+      }
+    },
+    {
+      "id": "P15",
+      "title": "Leading/trailing or doubled whitespace in categorical fields",
+      "kind": "defect",
+      "scope": "row",
+      "count": 1084,
+      "denominator": 32247230,
+      "rate": 3.361529036757576e-05,
+      "rate_pct": 0.003362,
+      "method": "raw value differs from its stripped form, or contains two or more consecutive whitespace characters",
+      "note": "Harmless to a human, fatal to a GROUP BY. Cheap to normalise, so the clean baseline normalises it and records how many rows changed.",
+      "examples": [
+        {
+          "column": "descriptor",
+          "unique_key": "56437376",
+          "value": "'Noise:  lawn care equipment (NCL)'"
+        },
+        {
+          "column": "descriptor",
+          "unique_key": "56465095",
+          "value": "'Noise:  lawn care equipment (NCL)'"
+        }
+      ],
+      "detail": {
+        "descriptor": 1084
+      }
+    },
+    {
+      "id": "P16",
+      "title": "Empty-value rate per agency, per field (the null-spike baseline)",
+      "kind": "shape",
+      "scope": "group",
+      "count": 14,
+      "denominator": 14,
+      "rate": 1.0,
+      "rate_pct": 100.0,
+      "method": "emptiness by (agency, column) for agencies with at least 1,000 rows; the eight highest per column are shown",
+      "note": "Problem type (g) is a null spike *in one agency's records*, so the detector's threshold has to clear this natural spread. Agencies that legitimately never set a field are the reason a global null rate is the wrong baseline.",
+      "examples": [],
+      "detail": {
+        "descriptor": {
+          "DHS": {
+            "rows": 47627,
+            "empty": 39317,
+            "empty_pct": 82.552
+          },
+          "DEP": {
+            "rows": 170274,
+            "empty": 1,
+            "empty_pct": 0.001
+          },
+          "DOT": {
+            "rows": 193947,
+            "empty": 0,
+            "empty_pct": 0.0
+          },
+          "DSNY": {
+            "rows": 302029,
+            "empty": 0,
+            "empty_pct": 0.0
+          },
+          "NYPD": {
+            "rows": 1392519,
+            "empty": 0,
+            "empty_pct": 0.0
+          },
+          "HPD": {
+            "rows": 686947,
+            "empty": 0,
+            "empty_pct": 0.0
+          },
+          "DOB": {
+            "rows": 100958,
+            "empty": 0,
+            "empty_pct": 0.0
+          },
+          "DCWP": {
+            "rows": 20927,
+            "empty": 0,
+            "empty_pct": 0.0
+          }
+        },
+        "incident_zip": {
+          "DHS": {
+            "rows": 47627,
+            "empty": 12303,
+            "empty_pct": 25.832
+          },
+          "DOT": {
+            "rows": 193947,
+            "empty": 9472,
+            "empty_pct": 4.884
+          },
+          "DOE": {
+            "rows": 1399,
+            "empty": 46,
+            "empty_pct": 3.288
+          },
+          "TLC": {
+            "rows": 35814,
+            "empty": 668,
+            "empty_pct": 1.865
+          },
+          "DSNY": {
+            "rows": 302029,
+            "empty": 5567,
+            "empty_pct": 1.843
+          },
+          "NYPD": {
+            "rows": 1392519,
+            "empty": 9222,
+            "empty_pct": 0.662
+          },
+          "DOB": {
+            "rows": 100958,
+            "empty": 508,
+            "empty_pct": 0.503
+          },
+          "DOHMH": {
+            "rows": 85189,
+            "empty": 198,
+            "empty_pct": 0.232
+          }
+        },
+        "latitude": {
+          "DOT": {
+            "rows": 193947,
+            "empty": 26635,
+            "empty_pct": 13.733
+          },
+          "DSNY": {
+            "rows": 302029,
+            "empty": 7535,
+            "empty_pct": 2.495
+          },
+          "TLC": {
+            "rows": 35814,
+            "empty": 652,
+            "empty_pct": 1.821
+          },
+          "DOE": {
+            "rows": 1399,
+            "empty": 23,
+            "empty_pct": 1.644
+          },
+          "DCWP": {
+            "rows": 20927,
+            "empty": 280,
+            "empty_pct": 1.338
+          },
+          "DEP": {
+            "rows": 170274,
+            "empty": 1853,
+            "empty_pct": 1.088
+          },
+          "DHS": {
+            "rows": 47627,
+            "empty": 363,
+            "empty_pct": 0.762
+          },
+          "NYPD": {
+            "rows": 1392519,
+            "empty": 9614,
+            "empty_pct": 0.69
+          }
+        },
+        "resolution_description": {
+          "EDC": {
+            "rows": 59127,
+            "empty": 13600,
+            "empty_pct": 23.001
+          },
+          "TLC": {
+            "rows": 35814,
+            "empty": 1725,
+            "empty_pct": 4.817
+          },
+          "DOHMH": {
+            "rows": 85189,
+            "empty": 3539,
+            "empty_pct": 4.154
+          },
+          "DEP": {
+            "rows": 170274,
+            "empty": 4247,
+            "empty_pct": 2.494
+          },
+          "DSNY": {
+            "rows": 302029,
+            "empty": 6584,
+            "empty_pct": 2.18
+          },
+          "HPD": {
+            "rows": 686947,
+            "empty": 13612,
+            "empty_pct": 1.982
+          },
+          "DPR": {
+            "rows": 127794,
+            "empty": 1958,
+            "empty_pct": 1.532
+          },
+          "DOB": {
+            "rows": 100958,
+            "empty": 533,
+            "empty_pct": 0.528
+          }
+        },
+        "closed_date": {
+          "DHS": {
+            "rows": 47627,
+            "empty": 20137,
+            "empty_pct": 42.281
+          },
+          "EDC": {
+            "rows": 59127,
+            "empty": 13600,
+            "empty_pct": 23.001
+          },
+          "DCWP": {
+            "rows": 20927,
+            "empty": 2886,
+            "empty_pct": 13.791
+          },
+          "DPR": {
+            "rows": 127794,
+            "empty": 10377,
+            "empty_pct": 8.12
+          },
+          "TLC": {
+            "rows": 35814,
+            "empty": 2278,
+            "empty_pct": 6.361
+          },
+          "DOHMH": {
+            "rows": 85189,
+            "empty": 4449,
+            "empty_pct": 5.223
+          },
+          "DOT": {
+            "rows": 193947,
+            "empty": 1558,
+            "empty_pct": 0.803
+          },
+          "DEP": {
+            "rows": 170274,
+            "empty": 1188,
+            "empty_pct": 0.698
+          }
+        }
+      }
+    },
+    {
+      "id": "P17",
+      "title": "Personal data in free-text fields",
+      "kind": "defect",
+      "scope": "row",
+      "count": 113339,
+      "denominator": 3224723,
+      "rate": 0.03514689478755229,
+      "rate_pct": 3.514689,
+      "method": "tight regexes from project_b/pii.py over descriptor, resolution_description and incident_address",
+      "note": "Every example is redacted before it is written. Counts are hits, not rows, and the regexes are deliberately tight \u2014 a bare 10-digit run is not treated as a phone number because house numbers and unique_key would match. **The split in `detail` is the finding that matters:** most hits are the same agency boilerplate repeated thousands of times (a 311 or Health Department number printed in a resolution template), which is institutional contact detail and not personal data. A regex cannot tell the two apart; repetition can, and judging a one-off case still needs reading. That is the argument for measuring an LLM on type (l).",
+      "examples": [
+        {
+          "unique_key": "56414270",
+          "column": "resolution_description",
+          "kind": "email",
+          "redacted_value": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request ha"
+        },
+        {
+          "unique_key": "56418215",
+          "column": "resolution_description",
+          "kind": "email",
+          "redacted_value": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request ha"
+        },
+        {
+          "unique_key": "56420678",
+          "column": "resolution_description",
+          "kind": "email",
+          "redacted_value": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request ha"
+        },
+        {
+          "unique_key": "56421059",
+          "column": "resolution_description",
+          "kind": "email",
+          "redacted_value": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request ha"
+        },
+        {
+          "unique_key": "56423241",
+          "column": "resolution_description",
+          "kind": "email",
+          "redacted_value": "The Department of Sanitation (DSNY) will only remove abandoned motor vehicles (no boats) without license plates from private property.\u00c2\u00a0 If a motor vehicle is left abandoned on your property, you may "
+        }
+      ],
+      "detail": {
+        "hits_by_column_and_kind": {
+          "resolution_description": {
+            "email": 4621,
+            "phone": 108680,
+            "name": 38
+          }
+        },
+        "rows_in_recurring_templates": 112123,
+        "rows_with_one_off_text": 1216,
+        "template_threshold_rows": 100,
+        "distinct_hit_texts": 97,
+        "hit_text_counter_truncated": false,
+        "top_recurring_templates": [
+          {
+            "column": "resolution_description",
+            "rows": 31636,
+            "redacted_text": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, pleas"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 17321,
+            "redacted_text": "The Department of Buildings attempted to investigate this complaint twice but could not gain access to the location. If the problem still exists, please call 311 and file a new complaint with additional access information. If you are outside of New York City, please call (212) NEW-YORK (<phone redac"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 15041,
+            "redacted_text": "The Department of Environment Protection inspected your complaint but could not find the problem you reported. If the condition persists, please call 311 (or <phone redacted> if calling from a non-New York City area code) with more detailed information to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 10740,
+            "redacted_text": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 8136,
+            "redacted_text": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request has been closed."
+          }
+        ],
+        "one_off_examples": [
+          {
+            "column": "resolution_description",
+            "rows": 85,
+            "redacted_text": "Please call 311 for further information. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 71,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of State. Call <phone redacted> or visit dos.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 70,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Department of Motor Vehicles. Call <phone redacted> or <phone redacted>. You can also visit dmv.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 68,
+            "redacted_text": "HPD attempted to conduct an inspection in response to this complaint, but was unable to complete the inspection. Please submit a new service request with 311 if the condition still exists. For more information on the reason why HPD was unable to inspect, contact HPD at the <name redacted>"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 66,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You can pursue your complaint in the Court System. Call <phone redacted> or visit nycourts.gov."
+          }
+        ],
+        "all_distinct_hit_texts": [
+          {
+            "column": "resolution_description",
+            "rows": 31636,
+            "redacted_text": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, pleas"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 17321,
+            "redacted_text": "The Department of Buildings attempted to investigate this complaint twice but could not gain access to the location. If the problem still exists, please call 311 and file a new complaint with additional access information. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 15041,
+            "redacted_text": "The Department of Environment Protection inspected your complaint but could not find the problem you reported. If the condition persists, please call 311 (or <phone redacted> if calling from a non-New York City area code) with more detailed information to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 10740,
+            "redacted_text": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 8136,
+            "redacted_text": "The NYC Health Department has responded to your service request. For inspection results, please call <phone redacted> or email <email redacted> to request an inspection report. This service request has been closed."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 5821,
+            "redacted_text": "The Department of Sanitation has investigated the complaint and addressed the issue. If the problem persists, call 311 to enter a new complaint. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 3848,
+            "redacted_text": "The Department of Transportation inspected the location for the condition you reported and could not find the problem. It you would like to pursue the complaint, please call 311 or <phone redacted> with additional information."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2763,
+            "redacted_text": "The Department of Environmental Protection has determined that this issue was previously reported by another customer The original complaint is being addressed. If the condition persists, please call 311 (or <phone redacted> if calling from a non-New York City area code) to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2756,
+            "redacted_text": "The Department of Environmental Protection inspected your complaint and cleaned the catch basin or inlet. If the condition returns, please call 311 (or <phone redacted> if calling from a non-New York City area code) to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2514,
+            "redacted_text": "The status of this Service Request is currently not available online. Please call 311 for further assistance. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1950,
+            "redacted_text": "The Department of Buildings attempted to investigate this complaint but could not locate the premises. If the problem still exists, please call 311 and file a new complaint with additional information about how to locate the building. If you are outside of New York City, please call (212) NEW-YORK ("
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1443,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) provided information about your complaint. You can find it in the Notes to Customer section of your NYC311 Service Request.  If you didn't get the information, call DCWP Consumer Services at <phone redacted>. You must provide your NYC311 Service "
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1436,
+            "redacted_text": "The NYC Health Department has investigated your complaint. You can get the status by calling 311 or <phone redacted> on weekdays between 9 AM and 5 PM. This service request has been closed."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1192,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) sent you a complaint form.  To help you, DCWP must get the completed form and any requested documents within 30 days.  You can send requested information by email, fax, or mail. Contact information is on the complaint form.  You may also be abl"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1180,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) Enforcement Division is reviewing your NYC311 Service Request.   If the Enforcement Division needs to conduct an inspection, it may take 35 days to complete.  Please wait 35 days from the date of this update before calling DCWP for status.  You"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 592,
+            "redacted_text": "The Department of Environmental Protection inspected your complaint and referred it to the Department of Transportation for further action. If the problem persists, please call 311 (or <phone redacted> if calling from a non-New York City area code) to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 543,
+            "redacted_text": "The Department of Sanitation (DSNY) will only remove abandoned motor vehicles (no boats) without license plates from private property.\u00c2\u00a0 If a motor vehicle is left abandoned on your property, you may ask the DSNY to remove it. Vehicles owned by the property owner are not eligible for this service. T"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 509,
+            "redacted_text": "A representative from the Taxi and Limousine Commission (TLC) called and left a message for you and emailed you but has not been able to get in touch with you to confirm the details of your complaint. As a result, the TLC has closed your complaint. If you would like to have your complaint reopened, "
+          },
+          {
+            "column": "resolution_description",
+            "rows": 415,
+            "redacted_text": "The Department of Sanitation (DSNY) found an open Service Request already exists for the same location.   DSNY's system can't accept more than one complaint per address at a time. Your Service Request has been closed. DSNY will address the Service Request that was filed previously.  If you filed tha"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 332,
+            "redacted_text": "The Department of Environmental Protection inspected your complaint and determined that the catch basin is now functioning properly.  If the condition returns, please call 311 (or <phone redacted> if calling from a non-New York City area code) to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 311,
+            "redacted_text": "The Department of Transportation's inspectors could not find the address you reported. If you would like to pursue the complaint, please check the address and call 311 or <phone redacted> with updated location information."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 283,
+            "redacted_text": "The Department of Environmental Protection has determined that this issue was previously reported by another customer The original complaint is being addressed. If the condition persists, please call 311 (or <phone redacted> if calling from a non-New York City area code) with more detailed information t"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 241,
+            "redacted_text": "The Department of Environmental Protection attempted to contact the complainant by phone, but the phone number provided was incorrect. If the problem still exists, please call 311 and file a new complaint with the correct phone number. If you are outside of New York City, please call (212) NEW-YORK "
+          },
+          {
+            "column": "resolution_description",
+            "rows": 205,
+            "redacted_text": "The status of this Department of Environmental Protection (DEP) Service Request is not available online. Please call 311 and ask for further assistance with the status. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 187,
+            "redacted_text": "The Department of Housing Preservation and Development was not able to gain access to inspect the conditions. If the conditions still exist and an inspection is required, please contact the borough office with your complaint number at <phone redacted> (BRONX)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 160,
+            "redacted_text": "The Department of Environmental Protection inspected your complaint and repaired the problem. If the condition returns, please call 311 (or <phone redacted> if calling from a non-New York City area code) to submit a new complaint."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 125,
+            "redacted_text": "You were mailed a notice of complaint inactivation which detailed why this complaint was inactivated.  If you need more information, you may call <phone redacted>"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 114,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of Agriculture and Markets. Call <phone redacted> or visit agriculture.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 113,
+            "redacted_text": "Your NYC311 Service Request was closed because it's a duplicate of a complaint you already reported.  For information about the original complaint, contact the Department of Consumer and Worker Protection (DCWP).  You can check the status of your complaint at nyc.gov/dcwp or call DCWP Consumer Servi"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 111,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.   You should contact the New York State Education Department's Office of the Professions. Call <phone redacted> or visit op.nysed.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 105,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Office of the Attorney General. Call <phone redacted> or visit ag.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 85,
+            "redacted_text": "Please call 311 for further information. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 71,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of State. Call <phone redacted> or visit dos.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 70,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Department of Motor Vehicles. Call <phone redacted> or <phone redacted>. You can also visit dmv.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 68,
+            "redacted_text": "HPD attempted to conduct an inspection in response to this complaint, but was unable to complete the inspection. Please submit a new service request with 311 if the condition still exists. For more information on the reason why HPD was unable to inspect, contact HPD at the <name redacted>"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 66,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You can pursue your complaint in the Court System. Call <phone redacted> or visit nycourts.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 51,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue should be referred to the New York State Education Department's Office of the Professions. Customers can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 50,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue should be referred to the New York State Office of the Attorney General. Customers may call <phone redacted> for more information."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 50,
+            "redacted_text": "The Department of Environmental Protection investigated this complaint but could not gain access to the location. If the problem still exists, please call 311 and file a new complaint with additional access information. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 50,
+            "redacted_text": "The Department of Transportation found the lost item. If you have not been contacted, please contact the Staten Island Ferry Office at <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 48,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of Transportation. Call <phone redacted> or visit dot.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 43,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.   You should contact the New York State Education Department's Bureau of Proprietary School Supervision. Call <phone redacted> or visit acces.nysed.gov/bpss."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 37,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Department of Education (DOE). To learn more, contact DOE at <phone redacted> or schools.nyc.gov/connect-with-us."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 35,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the Department of Motor Vehicles. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 33,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the New York State Dept. of Agriculture & Markets. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 29,
+            "redacted_text": "The NYC Health Department (DOHMH) Office of Public Health Engineering received your complaint. To learn more, call them at <phone redacted>. This service request has been closed. No further updates will be available."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 27,
+            "redacted_text": "The Department of Buildings attempted to investigate this complaint but the address was invalid. If the problem still exists, please call 311 and file a new complaint with the correct address. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 27,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the U.S. Department of Transportation Office of Aviation Consumer Protection. Call <phone redacted> or visit transportation.gov and click \"Aviation\" to file an airline consu"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 24,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Better Business Bureau. Call <phone redacted> or visit newyork.bbb.org."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 24,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Gaming Commission. Call <phone redacted> or visit gaming.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 23,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of Financial Services. Call <phone redacted> or visit dfs.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 22,
+            "redacted_text": "The condition you reported was investigated.  The results are pending.   If you need more information, you may call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 20,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of Environmental Conservation. Call <phone redacted> or email <email redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 19,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) Enforcement Division inspected the business.  To get inspection results, visit nyc.gov/dcwp. If you have any questions, call DCWP Consumer Services at <phone redacted>. You must provide your NYC311 Service Request number."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 18,
+            "redacted_text": "The Department of Environmental Protection cannot take action on this complaint because it is incomplete. If the problem still exists, please call 311 and file a new complaint with complete information. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 17,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Federal Trade Commission. Call <phone redacted> or visit ftc.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 15,
+            "redacted_text": "The Department of Health and Mental Hygiene has investigated your complaint. You can get the status by calling <phone redacted> on weekdays between 9 AM and 5 PM. This service request has been closed."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 13,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the Federal Communications Commission. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 13,
+            "redacted_text": "The Department of Environmental Protection attempted to inspect this complaint but could not gain access to the location. If the problem still exists, please call 311 and file a new complaint with additional access information. If you are outside of New York City, please call (212) NEW-YORK (212-639"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 13,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Federal Communications Commission. Call <phone redacted> or visit fcc.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 12,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Port Authority of New York and New Jersey. To learn more, contact the Port Authority at <phone redacted> or panynj.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 11,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Liquor Authority. Call <phone redacted> or visit sla.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 10,
+            "redacted_text": "The Department of Health and Mental Hygiene has reviewed the complaint and has referred it to another Office/Bureau/Agency. If you would like more information, you may call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 10,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the U.S. Department of Labor Wage and Hour Division. Call <phone redacted> or visit dol.gov/whd."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 8,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the Better Business Bureau. Free assistance is available online at www.newyork.bbb.org or by writing BBB, 257 Park Avenue South, New York, NY 10010. You can also call (212) 533-"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 7,
+            "redacted_text": "The Department of Environmental Protection attempted to investigate this complaint but the address was incorrect. If the problem still exists, please call 311 and file a new complaint with the correct address. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 7,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Nassau County Department of Consumer Affairs. Call <phone redacted> or visit nassaucountyny.gov/consumers."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 6,
+            "redacted_text": "The condition you reported was investigated and violations were observed. A Health Commissioner's Order to eliminate the condtition was issued to the responsible party. If you need more information, you may call <phone redacted>"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 6,
+            "redacted_text": "The Department of Health and Mental Hygiene has tried to investigate the complaint but there was No Access to the establishment. Additional information for access is needed. Please call the Department of Health at <phone redacted> between the hours of 9-5 to provide access information."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 6,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the Lottery Department. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 6,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Internal Revenue Service. Call <phone redacted> or visit irs.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 6,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to National Grid. To learn more, <name redacted> at <phone redacted> or nationalgridus.com."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 5,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the New York State Department of Transportation. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 5,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue should be referred to the New York State Banking Department. Customers can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 5,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue is not within its jurisdiction and should be referred to the New York State Liquor Authority. You can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 5,
+            "redacted_text": "This complaint was closed.  For more information  call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 4,
+            "redacted_text": "The NYC Health Department (DOHMH) Healthy Homes Program received your complaint. To learn more, call them at <phone redacted>. This service request has been closed. No further updates will be available."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 4,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the New York State Department of Public Service. Call <phone redacted> or visit dps.ny.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 3,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Department of Sanitation (DSNY). To learn more, contact DSNY at <phone redacted> or nyc.gov/dsny."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 3,
+            "redacted_text": "The Department of Health and Mental Hygiene has tried to investigate the Service Request but could not gain access to the establishment. The Department of Health and Mental Hygiene requests that the customer call <phone redacted> between the hours of 9:00 A"
+          },
+          {
+            "column": "resolution_description",
+            "rows": 3,
+            "redacted_text": "The NYC Health Department (DOHMH) Bureau of Child Care received your complaint. To learn more, call them at <phone redacted>. This service request has been closed. No further updates will be available."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 3,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Suffolk County Department of Labor, Licensing and Consumer Affairs. Call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue should be referred to the Internal Revenue Service. Customers can call toll-free <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2,
+            "redacted_text": "The NYC Health Department (DOHMH) Office of Veterinary Public Health Services received your complaint. To learn more, call them at <phone redacted>. This service request has been closed. No further updates will be available."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2,
+            "redacted_text": "The Department of Consumer Affairs has determined that this issue should be referred to the Federal Trade Commission. Customers can call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Office of the Comptroller of the Currency. Call <phone redacted> or visit occ.gov."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 2,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to Con Edison. To learn more, <name redacted> at <phone redacted> or coned.com/contact-us."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The NYC Health Department (DOHMH) Bureau of Communicable Disease received your complaint. To learn more, call them at <phone redacted>. This service request has been closed. No further updates will be available."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Department of Transportation (DOT). To learn more, contact DOT at <phone redacted> or nyc.gov/dot."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the NYS Department of Environmental Conservation (DEC). To learn more, contact DEC at <phone redacted> or dec.ny.gov/about/contact-us."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The condition you reported was investigated and suspect products/materials were embargoed or seized.   Additional actions are pending. If you need more information, you may call <phone redacted>."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The Department of Sanitation (DSNY) investigated and addressed the issue. If the problem still exists, please call 311 to file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (<phone redacted>)."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The Department of Consumer and Worker Protection (DCWP) determined this issue isn't within its jurisdiction.  You should contact the Westchester County Department of Consumer Protection. Call <phone redacted> or visit consumer.westchestergov.com."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The Department of Health and Mental Hygiene has tried to investigate the complaint but could not access the establishment. Additional information for access is needed. Please call the Department of Health at <phone redacted> between the hours of 9-5 to provide access information."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Department of Buildings (DOB). To learn more, contact DOB at <phone redacted> or nyc.gov/dob."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The NYC Health Department (DOHMH) closed your service request. They referred your complaint to the Nassau County Department of Health. To learn more, contact them at <phone redacted> or nassaucountyny.gov/health."
+          },
+          {
+            "column": "resolution_description",
+            "rows": 1,
+            "redacted_text": "The Department of Health and Mental Hygiene (DOHMH) tried to investigate the complaint but could not access the site. Please call DOHMH at <phone redacted> from 9 AM to 5 PM to provide information about accessing the location."
+          }
+        ]
+      }
+    },
+    {
+      "id": "P18",
+      "title": "Numeric columns holding values that are not numbers",
+      "kind": "defect",
+      "scope": "column",
+      "count": 0,
+      "denominator": 16123615,
+      "rate": 0.0,
+      "rate_pct": 0.0,
+      "method": "non-empty values in the five numeric columns that fail pandas numeric parsing",
+      "note": "Everything was read as text on purpose (see download.py), so this is a statement about the data and not about a parser's defaults.",
+      "examples": [],
+      "detail": {}
+    }
+  ]
+}

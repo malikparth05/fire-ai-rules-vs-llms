@@ -1,0 +1,337 @@
+{
+  "generated_at_utc": "2026-11-28T17:23:21.112509+00:00",
+  "batch_id": "benchmark:2023-01-01:000",
+  "batch_rows": 10000,
+  "rate": 0.02,
+  "seed": 20231231,
+  "types": [
+    {
+      "problem_type": "a",
+      "slug": "renamed_or_dropped_column",
+      "scope": "column",
+      "rate_meaning": "ignored \u2014 the whole column is affected",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 1,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": false,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "a",
+          "slug": "renamed_or_dropped_column",
+          "scope": "column",
+          "row_index": null,
+          "row_key": null,
+          "column": "incident_zip",
+          "original_value": "incident_zip",
+          "injected_value": null,
+          "detail": "{\"action\": \"dropped\", \"expected_columns\": [\"unique_key\", \"created_date\", \"closed_date\", \"resolution_action_updated_date\", \"agency\", \"agency_name\", \"complaint_type\", \"descriptor\", \"location_type\", \"incident_zip\", \"incident_address\", \"street_name\", \"city\", \"status\", \"resolution_description\", \"borough\", \"community_board\", \"latitude\", \"longitude\", \"x_coordinate_state_plane\", \"y_coordinate_state_plane\", \"open_data_channel_type\"]}"
+        }
+      ]
+    },
+    {
+      "problem_type": "b",
+      "slug": "column_type_change",
+      "scope": "column",
+      "rate_meaning": "ignored \u2014 the whole column is affected",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 1,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "b",
+          "slug": "column_type_change",
+          "scope": "column",
+          "row_index": null,
+          "row_key": null,
+          "column": "x_coordinate_state_plane",
+          "original_value": "int64",
+          "injected_value": "object (str)",
+          "detail": "{\"style\": \"thousands_separator\", \"values_preserved\": true}"
+        }
+      ]
+    },
+    {
+      "problem_type": "c",
+      "slug": "date_format_switch",
+      "scope": "segment",
+      "rate_meaning": "share of the batch arriving in the new format",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 1,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "c",
+          "slug": "date_format_switch",
+          "scope": "segment",
+          "row_index": null,
+          "row_key": null,
+          "column": "resolution_action_updated_date",
+          "original_value": "%Y-%m-%dT%H:%M:%S.%f",
+          "injected_value": "%m/%d/%Y %I:%M:%S %p",
+          "detail": "{\"switch_index\": 9800, \"rows_after_switch\": 200, \"rows_rewritten\": 200, \"non_null_values_in_column\": 9999, \"note\": \"every non-null value at index >= switch_index carries the new format; null values are left as they are\"}"
+        }
+      ]
+    },
+    {
+      "problem_type": "d",
+      "slug": "latlon_swap",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "d",
+          "slug": "latlon_swap",
+          "scope": "row",
+          "row_index": 204,
+          "row_key": "56412640",
+          "column": "latitude,longitude",
+          "original_value": "40.82346502175327,-73.9015707263354",
+          "injected_value": "-73.9015707263354,40.82346502175327",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "problem_type": "e",
+      "slug": "exact_duplicates",
+      "scope": "row",
+      "rate_meaning": "share of rows duplicated (the batch grows)",
+      "rows_in": 10000,
+      "rows_out": 10200,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "e",
+          "slug": "exact_duplicates",
+          "scope": "row",
+          "row_index": 27,
+          "row_key": "56417089",
+          "column": null,
+          "original_value": null,
+          "injected_value": null,
+          "detail": "{\"duplicate_of_unique_key\": \"56417089\", \"source_index_in_clean_batch\": 76}"
+        }
+      ]
+    },
+    {
+      "problem_type": "f",
+      "slug": "near_duplicates",
+      "scope": "row",
+      "rate_meaning": "share of rows near-duplicated (the batch grows)",
+      "rows_in": 10000,
+      "rows_out": 10200,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "f",
+          "slug": "near_duplicates",
+          "scope": "row",
+          "row_index": 21,
+          "row_key": "56556030",
+          "column": "unique_key,created_date,descriptor",
+          "original_value": "56414264 / Blocked Hydrant",
+          "injected_value": "56556030 / blocked hydrant",
+          "detail": "{\"near_duplicate_of_unique_key\": \"56414264\", \"shift_minutes\": 24, \"text_change\": \"lowercase\"}"
+        }
+      ]
+    },
+    {
+      "problem_type": "g",
+      "slug": "null_spike",
+      "scope": "group",
+      "rate_meaning": "ignored \u2014 80% of the chosen agency's rows",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 1,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "g",
+          "slug": "null_spike",
+          "scope": "group",
+          "row_index": null,
+          "row_key": null,
+          "column": "incident_zip",
+          "original_value": "308 non-null rows for DPR",
+          "injected_value": "246 nulled",
+          "detail": "{\"agency\": \"DPR\", \"agency_rows_in_batch\": 308, \"rows_nulled\": 246, \"spike_fraction\": 0.8, \"nulled_row_keys\": [\"56417700\", \"56413119\", \"56416659\", \"56414194\", \"56433727\", \"56418655\", \"56414943\", \"56417803\", \"56417658\", \"56418686\", \"56416871\", \"56417711\", \"56419285\", \"56417710\", \"56418371\", \"56414249\", \"56412811\", \"56415073\", \"56416307\", \"56414585\", \"56415461\", \"56414599\", \"56417755\", \"56416584\", \"56419331\", \"56418521\", \"56417805\", \"56417154\", \"56413660\", \"56416892\", \"56416144\", \"56412993\", \"56417810\", \"56413350\", \"56414272\", \"56419290\", \"56416878\", \"56419172\", \"56416011\", \"56414649\", \"56418374\", \"56423039\", \"56422219\", \"56424927\", \"56423308\", \"56423562\", \"56420854\", \"56423351\", \"56421624\", \"56422499\"]}"
+        }
+      ]
+    },
+    {
+      "problem_type": "h",
+      "slug": "closed_before_created",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "h",
+          "slug": "closed_before_created",
+          "scope": "row",
+          "row_index": 35,
+          "row_key": "56417894",
+          "column": "closed_date",
+          "original_value": "2023-01-01 00:26:15",
+          "injected_value": "2022-12-30 10:18:55",
+          "detail": "{\"minutes_before_created\": 2273}"
+        }
+      ]
+    },
+    {
+      "problem_type": "i",
+      "slug": "zip_borough_mismatch",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "i",
+          "slug": "zip_borough_mismatch",
+          "scope": "row",
+          "row_index": 57,
+          "row_key": "56418127",
+          "column": "incident_zip",
+          "original_value": "11212",
+          "injected_value": "11434",
+          "detail": "{\"borough\": \"BROOKLYN\", \"zip_belongs_to\": \"QUEENS\"}"
+        }
+      ]
+    },
+    {
+      "problem_type": "j",
+      "slug": "complaint_descriptor_mismatch",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "j",
+          "slug": "complaint_descriptor_mismatch",
+          "scope": "row",
+          "row_index": 14,
+          "row_key": "56416225",
+          "column": "descriptor",
+          "original_value": "Banging/Pounding",
+          "injected_value": "Demolition - No Permit",
+          "detail": "{\"complaint_type\": \"Noise - Residential\", \"descriptor_belongs_to\": \"General Construction/Plumbing\"}"
+        }
+      ]
+    },
+    {
+      "problem_type": "k",
+      "slug": "resolution_contradicts_status",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "k",
+          "slug": "resolution_contradicts_status",
+          "scope": "row",
+          "row_index": 105,
+          "row_key": "56417969",
+          "column": "status,resolution_description",
+          "original_value": "Closed / The Police Department responded to the complaint and took action to fix the condition.",
+          "injected_value": "Closed / NYC Parks reviewed this request and will visit the location to investigate the condition.  Under NYC Parks\u00e2\u0080\u0099 Tree Risk ",
+          "detail": "{\"direction\": \"closed_status_pending_text\"}"
+        }
+      ]
+    },
+    {
+      "problem_type": "l",
+      "slug": "personal_data_in_free_text",
+      "scope": "row",
+      "rate_meaning": "share of rows corrupted",
+      "rows_in": 10000,
+      "rows_out": 10000,
+      "labels": 200,
+      "deterministic_same_seed": true,
+      "differs_with_other_seed": true,
+      "input_unchanged": true,
+      "columns_unchanged": true,
+      "example_label": [
+        {
+          "batch_id": "benchmark:2023-01-01:000",
+          "problem_type": "l",
+          "slug": "personal_data_in_free_text",
+          "scope": "row",
+          "row_index": 45,
+          "row_key": "56418691",
+          "column": "descriptor",
+          "original_value": "Loud Music/Party",
+          "injected_value": "Contact Elena Moretti at elena.moretti@example.net for access.",
+          "detail": "{\"kinds\": [\"name\", \"email\"], \"synthetic\": true}"
+        }
+      ]
+    }
+  ],
+  "all_deterministic": true,
+  "all_seed_sensitive": true,
+  "all_inputs_unchanged": true,
+  "types_producing_no_labels": []
+}

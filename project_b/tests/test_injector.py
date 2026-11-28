@@ -192,24 +192,33 @@ def test_c_format_switches_at_the_labelled_index(clean, ref):
 
     # Before the switch: untouched, still real timestamps.
     assert all(isinstance(v, pd.Timestamp) or pd.isna(v) for v in before)
-    # After it: strings in the new format, and not in the canonical one.
+    # After it: strings in the new format wherever there was a value.
     assert all(isinstance(v, str) for v in after if pd.notna(v))
     # The values are the clean timestamps re-rendered in the new format, so
-    # the corruption is a format change and not a value change.
+    # the corruption is a format change and not a value change. Null values
+    # are left alone, so they are compared separately.
     new_format = label["injected_value"]
-    expected = clean[column].iloc[switch:].dt.strftime(new_format)
-    assert list(after.astype(str)) == list(expected)
-    assert pd.to_datetime(after.astype(str), format=new_format).notna().all()
+    source = clean[column].iloc[switch:]
+    for original, rewritten in zip(source, after):
+        if pd.isna(original):
+            assert pd.isna(rewritten)
+        else:
+            assert rewritten == pd.Timestamp(original).strftime(new_format)
+    rewritten_only = [v for v in after if isinstance(v, str)]
+    assert rewritten_only
+    assert pd.to_datetime(pd.Series(rewritten_only), format=new_format).notna().all()
     assert all(
-        classify_date_format(str(v)) != "canonical ISO .mmm" for v in after if pd.notna(v)
+        classify_date_format(v) != "canonical ISO .mmm" for v in rewritten_only
     )
 
 
-def test_c_share_controls_the_switch_point(clean, ref):
+def test_c_share_controls_how_many_values_are_rewritten(clean, ref):
+    """`rate` is a share of the column's non-null values, not of its rows."""
     for rate in (0.1, 0.5, 0.9):
         label = run(clean, ref, "date_format_switch", rate=rate).labels.iloc[0]
-        switch = detail(label)["switch_index"]
-        assert switch == pytest.approx(round((1 - rate) * len(clean)), abs=1)
+        info = detail(label)
+        expected = round(rate * info["non_null_values_in_column"])
+        assert info["rows_rewritten"] == pytest.approx(expected, abs=1)
 
 
 # ---------------------------------------------------------------------------

@@ -69,15 +69,34 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         + ("**Implemented and self-checked** — sections 5–6" if selfcheck else "Not completed")
         + " |"
     )
-    w("| 3 | Three detector families × 12 problem types | Not completed |")
-    w("| 4 | Detection rate, false-alarm rate, cost/million, throughput, explanation clarity | Not completed |")
+    try:
+        from project_b.detectors import rules as _rules, stats_ml as _stats
+
+        families = {
+            "rules": len(_rules.DETECTORS),
+            "statistical/ML": len(_stats.build_detectors(_stats.StatsModels())),
+            "LLM": 0,
+        }
+        built = sum(families.values())
+        w(
+            f"| 3 | Three detector families × 12 problem types | "
+            f"**{built} of 36 implemented**, none measured — "
+            + ", ".join(f"{name} {n}/12" for name, n in families.items())
+            + " |"
+        )
+    except Exception:  # pragma: no cover - the report must still render
+        w("| 3 | Three detector families × 12 problem types | Not completed |")
+    w(
+        "| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
+        "explanation clarity | Not completed — no benchmark has been run |"
+    )
     w("| 5 | Hybrid pipeline, end to end | Not completed |")
     w("| 6 | Scale design for 50 M rows/day across 120 customers | Not completed |")
     w("")
     w(
-        "Tasks 3–6 are deliberately absent rather than estimated. "
-        "Nothing in this document reports a detector result, because no "
-        "detector has been measured yet."
+        "Two of the three detector families are written and tested but **no "
+        "detector result appears anywhere in this document**, because none has "
+        "been benchmarked yet. Tasks 4–6 are absent rather than estimated."
     )
     w("")
 
@@ -152,7 +171,7 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         )
         w("")
         by_id = {f["id"]: f for f in profile["findings"]}
-        w("### The five findings that shaped the design")
+        w("### The findings that shaped the design")
         w("")
         p08, p09 = by_id.get("P08"), by_id.get("P09")
         if p08:
@@ -161,10 +180,11 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
                 f"1. **Exact duplicates already exist: {_n(p08['count'])} rows "
                 f"({_pct(p08['rate_pct'])}) share all 21 non-key columns with "
                 f"another row**, across {_n(d['distinct_duplicate_groups'])} groups. "
-                f"{_n(d['groups_verified_field_by_field'])} groups were re-read and "
-                f"compared field by field; {_n(d['groups_confirmed'])} were "
-                f"confirmed and {_n(d['hash_collisions_rejected'])} were hash "
-                "collisions and were rejected. This is why the clean baseline has "
+                f"{_n(d['groups_verified_field_by_field'])} of those groups were "
+                f"re-read and compared field by field: "
+                f"{_n(d['groups_confirmed'])} were confirmed identical and "
+                f"{_n(d['hash_collisions_rejected'])} turned out to be hash "
+                "collisions. This is why the clean baseline has "
                 "to exclude them: a detector finding one of these in an "
                 "\"uncorrupted\" batch would be scored as a false alarm while being "
                 "right."
@@ -207,9 +227,22 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
                 "being resolved by fiat."
             )
         p16 = by_id.get("P16")
+        p10 = by_id.get("P10")
+        if p10 and p10["count"] == 0:
+            w(
+                f"5. **Not every problem is in the data, and that is a result "
+                f"too.** Across {_n(profile['extract']['rows'])} rows, "
+                f"{_n(p10['detail']['outside_nyc_box'])} coordinates fall outside "
+                f"the NYC box, {_n(p10['detail']['zeroed'])} are zeroed and "
+                f"{_n(p10['detail']['swap_shaped'])} have the signature of a "
+                "latitude/longitude swap. So a bounding-box rule for problem type "
+                "(d) has a measured false-alarm rate of zero on the real year — "
+                "which is the strongest possible argument for using a rule rather "
+                "than a model there, and it could only be made by checking."
+            )
         if p16:
             w(
-                "5. **A global null rate is the wrong baseline for problem type "
+                "6. **A global null rate is the wrong baseline for problem type "
                 "(g).** Emptiness varies by orders of magnitude between agencies "
                 "for the same field — some agencies never populate "
                 "`location_type` at all. A null-spike detector thresholded on the "
