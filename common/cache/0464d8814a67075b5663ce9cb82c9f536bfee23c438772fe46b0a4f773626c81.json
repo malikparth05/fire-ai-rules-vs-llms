@@ -1,0 +1,43 @@
+{
+  "key": "0464d8814a67075b5663ce9cb82c9f536bfee23c438772fe46b0a4f773626c81",
+  "written_at": "2026-11-28T23:13:05+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Below are the column names a 311 feed is contracted to deliver, and the column names that actually arrived. Say whether a column is missing or has been renamed, and which.\n\nContracted columns:\nunique_key, created_date, closed_date, resolution_action_updated_date, agency, agency_name, complaint_type, descriptor, location_type, incident_zip, incident_address, street_name, city, status, resolution_description, borough, community_board, latitude, longitude, x_coordinate_state_plane, y_coordinate_state_plane, open_data_channel_type\n\nColumns that arrived:\nunique_key, created_date, closed_date, resolution_action_updated_date, agency, agency_name, complaint_type, descriptor, location_type, incident_address, street_name, city, status, resolution_description, borough, community_board, latitude, longitude, x_coordinate_state_plane, y_coordinate_state_plane, open_data_channel_type",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "problem_found",
+        "reason"
+      ],
+      "properties": {
+        "problem_found": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"problem_found\": true,\n  \"reason\": \"The column 'incident_zip' is missing from the arrived data.\",\n  \"column\": \"incident_zip\"\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "pxILa9K-IYyAz7sP0ZqF8A4",
+    "usage": {
+      "input_tokens": 295,
+      "output_tokens": 42,
+      "total_tokens": 337
+    }
+  },
+  "checksum": "2fd89c8337684b1b3a70bda1b6b22ae83c1e9940a4b72795d56877fd4e2e6245"
+}

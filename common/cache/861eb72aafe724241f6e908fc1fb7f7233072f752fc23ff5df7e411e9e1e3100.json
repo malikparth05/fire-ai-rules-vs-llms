@@ -1,0 +1,54 @@
+{
+  "key": "861eb72aafe724241f6e908fc1fb7f7233072f752fc23ff5df7e411e9e1e3100",
+  "written_at": "2026-11-28T23:21:02+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-04 10:44:21\nrow 1: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-04 11:57:50\nrow 2: status=Closed | resolution_description=The Department of Buildings investigated this complaint and issued an Office of Administrative Trials and Hearings (OATH) summons. | closed_date=2023-01-10 00:00:00\nrow 3: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-04 14:23:21\nrow 4: status=Closed | resolution_description=The Police Department visited the location and no Encampment was found. | closed_date=2023-01-04 16:29:32\nrow 5: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-06 20:14:01\nrow 6: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-04 19:40:25\nrow 7: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-09-25 12:13:55\nrow 8: status=Closed | resolution_description=The Police Department responded to the complaint but officers were unable to gain entry into the premises. | closed_date=2023-01-05 01:02:46\nrow 9: status=Closed | resolution_description=The Department of Buildings investigated this complaint and determined that no further action was necessary. | closed_date=2023-01-05 13:14:29\nrow 10: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-05 16:40:36\nrow 11: status=Pending | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-02-03 08:41:40\nrow 12: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 12:15:43\nrow 13: status=Closed | resolution_description=The Department of Housing Preservation and Development responded to a complaint of no heat or hot water and was advised by a tenant in the building that heat and hot water had been restored. If the condition still exists, please file a new complaint. | closed_date=2023-01-06 10:39:18\nrow 14: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-06 00:30:03\nrow 15: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. Contact Grace Lindqvist at grace.lindqvist@example.com for access. | closed_date=2023-01-06 00:44:26\nrow 16: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-09 11:25:54\nrow 17: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-06 09:52:46\nrow 18: status=Closed | resolution_description=The Department of Sanitation collected the requested items. | closed_date=2023-01-13 12:19:37\nrow 19: status=Open | resolution_description=This service request was closed because the Department of Health and Mental Hygiene received an earlier complaint about the same location.  You can find inspection results for this address by going to the online Rat Portal at www.nyc.gov/rats. | closed_date=2023-01-06 10:56:50\nrow 20: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-02-02 17:01:44\nrow 21: status=Closed | resolution_description=The Department of Sanitation collected the requested items. | closed_date=2023-01-11 13:04:38\nrow 22: status=Closed | resolution_description=The Department of Sanitation removed the items. | closed_date=2023-01-07 12:47:49\nrow 23: status=Closed | resolution_description=The owner claimed the vehicle.Â Your request is now closed and no further action will be taken. | closed_date=2023-01-07 11:23:00\nrow 24: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-10 13:41:06",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 11,\n      \"reason\": \"Status is Pending but resolution description states the investigation is complete and no violation was found.\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"Status is Open but resolution description states the service request was closed.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "ghQLa43-C8jl3LUPw_2vGQ",
+    "usage": {
+      "input_tokens": 1645,
+      "output_tokens": 85,
+      "total_tokens": 1730
+    }
+  },
+  "checksum": "873cab21d138d9cad07b0f780b300b2d4cb41cf80b6585f10cc3ab11cf0b428c"
+}

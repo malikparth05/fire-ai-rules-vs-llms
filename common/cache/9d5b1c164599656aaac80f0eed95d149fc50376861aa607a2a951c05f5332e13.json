@@ -1,0 +1,54 @@
+{
+  "key": "9d5b1c164599656aaac80f0eed95d149fc50376861aa607a2a951c05f5332e13",
+  "written_at": "2026-11-28T23:11:08+0530",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `complaint_type` and a `descriptor` that is supposed to describe that complaint in more detail. List the rows where the descriptor does not belong to the complaint type at all — for example a drainage descriptor attached to a noise complaint. A descriptor that is merely unusual for the complaint type is not a defect.\n\nrow 0: complaint_type=New Tree Request | descriptor=For One Address | agency=DPR | location_type=Street\nrow 1: complaint_type=Illegal Parking | descriptor=Blocked Crosswalk | agency=NYPD | location_type=Street/Sidewalk\nrow 2: complaint_type=Derelict Vehicles | descriptor=Bird | agency=DSNY | location_type=Street\nrow 3: complaint_type=Blocked Driveway | descriptor=Partial Access | agency=NYPD | location_type=Street/Sidewalk\nrow 4: complaint_type=Abandoned Vehicle | descriptor=Structure - Outdoors | agency=NYPD | location_type=Street/Sidewalk\nrow 5: complaint_type=WATER LEAK | descriptor=DAMP SPOT | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 6: complaint_type=Litter Basket Request | descriptor=New Basket | agency=DSNY | location_type=Sidewalk\nrow 7: complaint_type=Noise - Residential | descriptor=Banging/Pounding | agency=NYPD | location_type=Residential Building/House\nrow 8: complaint_type=PAINT/PLASTER | descriptor=WALL | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 9: complaint_type=Noise - Residential | descriptor=Banging/Pounding | agency=NYPD | location_type=Residential Building/House\nrow 10: complaint_type=Noise - Street/Sidewalk | descriptor=Loud Talking | agency=NYPD | location_type=Street/Sidewalk\nrow 11: complaint_type=Illegal Parking | descriptor=Blocked Hydrant | agency=NYPD | location_type=Street/Sidewalk\nrow 12: complaint_type=Elevator | descriptor=Elevator - Single Device On Property/No Alternate Service | agency=DOB | location_type=\nrow 13: complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 14: complaint_type=Rodent | descriptor=Rat Sighting | agency=DOHMH | location_type=Commercial Building\nrow 15: complaint_type=Dirty Condition | descriptor=Trash | agency=DSNY | location_type=Sidewalk\nrow 16: complaint_type=Derelict Vehicles | descriptor=Derelict Vehicles | agency=DSNY | location_type=Street\nrow 17: complaint_type=WATER LEAK | descriptor=HEAVY FLOW | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 18: complaint_type=Illegal Parking | descriptor=Blocked Sidewalk | agency=NYPD | location_type=Street/Sidewalk\nrow 19: complaint_type=APPLIANCE | descriptor=New Basket | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 20: complaint_type=Noise - Residential | descriptor=Loud Music/Party | agency=NYPD | location_type=Residential Building/House\nrow 21: complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 22: complaint_type=HEAT/HOT WATER | descriptor=Congestion/Gridlock | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 23: complaint_type=Street Condition | descriptor=Cave-in | agency=DOT | location_type=Street\nrow 24: complaint_type=Illegal Parking | descriptor=Blocked Hydrant | agency=NYPD | location_type=Street/Sidewalk\nrow 25: complaint_type=Encampment | descriptor=N/A | agency=NYPD | location_type=Street/Sidewalk\nrow 26: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 27: complaint_type=Blocked Driveway | descriptor=No Access | agency=NYPD | location_type=Street/Sidewalk\nrow 28: complaint_type=Noise - Commercial | descriptor=Loud Music/Party | agency=NYPD | location_type=Club/Bar/Restaurant\nrow 29: complaint_type=Encampment | descriptor=Ferret | agency=DHS | location_type=Street/Sidewalk\nrow 30: complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 31: complaint_type=PLUMBING | descriptor=Defective Manhole Cover | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 32: complaint_type=Illegal Parking | descriptor=Veh Sgnl Mult Lamps | agency=NYPD | location_type=Street/Sidewalk\nrow 33: complaint_type=Noise - Residential | descriptor=Loud Music/Party | agency=NYPD | location_type=Residential Building/House\nrow 34: complaint_type=Illegal Parking | descriptor=Posted Parking Sign Violation | agency=NYPD | location_type=Street/Sidewalk\nrow 35: complaint_type=Noise - Vehicle | descriptor=Safety Netting/Guard Rails - Damaged/Inadequate/None (6 Stories/75 Feet Or Less) | agency=NYPD | location_type=Street/Sidewalk\nrow 36: complaint_type=Illegal Parking | descriptor=Auction House or Auctioneer | agency=NYPD | location_type=Street/Sidewalk\nrow 37: complaint_type=Illegal Dumping | descriptor=Removal Request | agency=DSNY | location_type=Sidewalk\nrow 38: complaint_type=Illegal Parking | descriptor=Commercial Overnight Parking | agency=NYPD | location_type=Street/Sidewalk\nrow 39: complaint_type=Illegal Parking | descriptor=Jewelry | agency=NYPD | location_type=Street/Sidewalk\nrow 40: complaint_type=Illegal Parking | descriptor=Posted Parking Sign Violation | agency=NYPD | location_type=Street/Sidewalk\nrow 41: complaint_type=Noise - Residential | descriptor=Loud Music/Party | agency=NYPD | location_type=Residential Building/House\nrow 42: complaint_type=Illegal Parking | descriptor=Double Parked Blocking Traffic | agency=NYPD | location_type=Street/Sidewalk\nrow 43: complaint_type=New Tree Request | descriptor=For One Address | agency=DPR | location_type=Street\nrow 44: complaint_type=Illegal Parking | descriptor=Double Parked Blocking Vehicle | agency=NYPD | location_type=Street/Sidewalk\nrow 45: complaint_type=Illegal Parking | descriptor=Blocked Hydrant | agency=NYPD | location_type=Street/Sidewalk\nrow 46: complaint_type=Dead Animal | descriptor=Cat | agency=DSNY | location_type=Street\nrow 47: complaint_type=Graffiti | descriptor=Police Report Not Requested | agency=NYPD | location_type=Store/Commercial\nrow 48: complaint_type=Encampment | descriptor=N/A | agency=NYPD | location_type=Park/Playground\nrow 49: complaint_type=Illegal Parking | descriptor=Blocked Hydrant | agency=NYPD | location_type=Street/Sidewalk",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 2,\n      \"reason\": \"Bird descriptor is not relevant to Derelict Vehicles complaint type\"\n    },\n    {\n      \"row\": 4,\n      \"reason\": \"Structure - Outdoors descriptor does not belong to Abandoned Vehicle\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"New Basket descriptor does not belong to APPLIANCE complaint type\"\n    },\n    {\n      \"row\": 22,\n      \"reason\": \"Congestion/Gridlock descriptor does not belong to HEAT/HOT WATER complaint type\"\n    },\n    {\n      \"row\": 29,\n      \"reason\": \"Ferret descriptor does not belong to Encampment complaint type\"\n    },\n    {\n      \"row\": 31,\n      \"reason\": \"Defective Manhole Cover descriptor does not belong to PLUMBING complaint type\"\n    },\n    {\n      \"row\": 32,\n      \"reason\": \"Veh Sgnl Mult Lamps descriptor does not belong to Illegal Parking\"\n    },\n    {\n      \"row\": 35,\n      \"reason\": \"Safety Netting/Guard Rails descriptor does not belong to Noise - Vehicle\"\n    },\n    {\n      \"row\": 36,\n      \"reason\": \"Auction House or Auctioneer descriptor does not belong to Illegal Parking\"\n    },\n    {\n      \"row\": 39,\n      \"reason\": \"Jewelry descriptor does not belong to Illegal Parking\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.5-flash-lite",
+    "request_id": "MxILa8XlEv-j694P1aiVmAM",
+    "usage": {
+      "input_tokens": 1774,
+      "output_tokens": 358,
+      "total_tokens": 2132
+    }
+  },
+  "checksum": "11d5a8e0c4bd17ecbeacb89f6a4601e1c02a68b78fa1d78eebc9dc9059046a8f"
+}

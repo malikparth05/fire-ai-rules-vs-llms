@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-11-28T17:53:34.002190+00:00",
+  "question": "Can the LLM tell personal data from an agency's own contact details? The regexes cannot: they are the same shape.",
+  "live": true,
+  "sample": {
+    "rows": 50,
+    "rows_with_injected_personal_data": 10,
+    "rows_with_institutional_contact_details": 40,
+    "institutional_source": "raw 2023 extract, recurring resolution templates",
+    "injected_source": "synthetic, reserved values only (555-01xx, RFC 2606 domains)",
+    "sample_seed": 31415
+  },
+  "calls": 1,
+  "single_call_caveat": "One call. These are indications on one 50-row sample, not rates.",
+  "rules_baseline": {
+    "recall_on_injected": 1.0,
+    "false_alarms_on_institutional": 40,
+    "institutional_rows": 40,
+    "false_alarm_rate_on_institutional": 1.0
+  },
+  "llm": {
+    "status": "measured",
+    "model": "gemini-3.1-flash-lite",
+    "calls": 1,
+    "recall_on_injected": 1.0,
+    "false_alarms_on_institutional": 0,
+    "institutional_rows": 40,
+    "false_alarm_rate_on_institutional": 0.0,
+    "usage": {
+      "model": "gemini-3.1-flash-lite",
+      "input_tokens": 4600,
+      "output_tokens": 298,
+      "latency_ms": 2367.8992909990484,
+      "cache_status": "live",
+      "estimated_paid_cost_usd": 0.001597
+    },
+    "examples": [
+      {
+        "row": 0,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and email address.",
+        "redacted_text": "The Police Department responded to the complaint and took action to fix the condition."
+      },
+      {
+        "row": 2,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and email address.",
+        "redacted_text": "The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd <name redacted>"
+      },
+      {
+        "row": 4,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name, phone number, and email address.",
+        "redacted_text": "The Police Department responded to the complaint and took action to fix the condition. <name redacted>, phone <phone redacted>, email <email redacted>."
+      },
+      {
+        "row": 16,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and phone number.",
+        "redacted_text": "The Department of Buildings reviewed this complaint and referred it to the Department of Housing Preservation and Development for further action."
+      },
+      {
+        "row": 18,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and email address.",
+        "redacted_text": "The Police Department responded to the complaint and took action to fix the condition."
+      },
+      {
+        "row": 22,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and phone number.",
+        "redacted_text": "The Police Department responded to the complaint and took action to fix the condition."
+      },
+      {
+        "row": 30,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name, phone number, and email address.",
+        "redacted_text": "The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. <name redacted>, phone <phone redacted>, email <email redacted>."
+      },
+      {
+        "row": 32,
+        "was_injected": true,
+        "reason": "descriptor,resolution_description,incident_address: Contains personal name and email address.",
+        "redacted_text": "The Police Department responded and upon arrival those responsible for the condition were gone."
+      }
+    ]
+  }
+}

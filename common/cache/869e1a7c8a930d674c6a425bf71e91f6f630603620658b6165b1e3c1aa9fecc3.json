@@ -1,0 +1,43 @@
+{
+  "key": "869e1a7c8a930d674c6a425bf71e91f6f630603620658b6165b1e3c1aa9fecc3",
+  "written_at": "2026-11-28T23:13:25+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Below are date values from one batch, in the order they arrived, with their row numbers. Say whether the date format changes partway through the batch, and if so roughly where.\n\n--- created_date ---\nrow 0: Timestamp('2023-01-01 00:00:42')\nrow 400: Timestamp('2023-01-01 02:09:50')\nrow 800: Timestamp('2023-01-01 06:27:43')\nrow 1200: Timestamp('2023-01-01 11:33:34')\nrow 1600: Timestamp('2023-01-01 14:58:32')\nrow 2000: Timestamp('2023-01-01 18:06:52')\nrow 2400: Timestamp('2023-01-01 21:10:29')\nrow 2800: Timestamp('2023-01-02 00:14:34')\nrow 3200: Timestamp('2023-01-02 07:11:15')\nrow 3600: Timestamp('2023-01-02 10:32:19')\nrow 4000: Timestamp('2023-01-02 12:33:22')\nrow 4400: Timestamp('2023-01-02 14:29:11')\nrow 4800: Timestamp('2023-01-02 16:44:39')\nrow 5200: Timestamp('2023-01-02 19:43:17')\nrow 5600: Timestamp('2023-01-02 22:57:01')\nrow 6000: Timestamp('2023-01-03 05:21:36')\nrow 6400: Timestamp('2023-01-03 08:41:50')\nrow 6800: Timestamp('2023-01-03 10:23:35')\nrow 7200: Timestamp('2023-01-03 12:10:24')\nrow 7600: Timestamp('2023-01-03 13:59:48')\nrow 8000: Timestamp('2023-01-03 15:55:17')\nrow 8400: Timestamp('2023-01-03 18:03:36')\nrow 8800: Timestamp('2023-01-03 20:38:59')\nrow 9200: Timestamp('2023-01-03 23:27:21')\nrow 9600: Timestamp('2023-01-04 06:40:16')\n\n--- closed_date ---\nrow 0: Timestamp('2023-01-01 17:34:15')\nrow 400: Timestamp('2023-01-01 02:30:04')\nrow 800: Timestamp('2023-01-01 09:20:30')\nrow 1200: Timestamp('2023-01-01 12:23:13')\nrow 1600: Timestamp('2023-02-23 08:46:13')\nrow 2000: Timestamp('2023-01-05 11:14:42')\nrow 2400: Timestamp('2023-01-02 01:41:49')\nrow 2800: Timestamp('2023-01-02 00:53:22')\nrow 3200: Timestamp('2023-01-02 08:20:11')\nrow 3600: Timestamp('2023-06-12 08:55:34')\nrow 4000: Timestamp('2023-02-03 13:03:19')\nrow 4400: Timestamp('2023-01-03 11:34:07')\nrow 4800: Timestamp('2023-01-03 14:03:49')\nrow 5200: Timestamp('2023-01-03 02:20:11')\nrow 5600: Timestamp('2023-01-02 23:03:35')\nrow 6000: Timestamp('2023-01-03 06:19:16')\nrow 6400: Timestamp('2023-01-03 09:02:26')\nrow 6800: Timestamp('2023-01-13 13:46:34')\nrow 7200: Timestamp('2023-01-03 15:17:48')\nrow 7600: Timestamp('2023-01-04 20:21:55')\nrow 8000: Timestamp('2023-01-05 11:02:38')\nrow 8400: Timestamp('2023-01-03 18:37:22')\nrow 8800: Timestamp('2023-01-03 22:04:40')\nrow 9200: Timestamp('2023-01-04 00:35:30')\nrow 9600: Timestamp('2023-01-19 07:34:48')",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "problem_found",
+        "reason"
+      ],
+      "properties": {
+        "problem_found": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"problem_found\": false,\n  \"reason\": \"The date format remains consistent throughout the batch for both columns; while there are outliers in the closed_date values, the format itself does not change.\"\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "qxILa6ySGZulqfkP4NO40Ac",
+    "usage": {
+      "input_tokens": 1610,
+      "output_tokens": 48,
+      "total_tokens": 1658
+    }
+  },
+  "checksum": "cd996475ba221aa87d642fbc5ae2ee8382bbe2156d5e2f8a185cbcea03fef2f1"
+}

@@ -1,0 +1,54 @@
+{
+  "key": "98bc8450d24e64ef90b813f176e50f44183e3f763c970264e2ca4e7f0b194906",
+  "written_at": "2026-11-28T23:16:48+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Department of Health and Mental Hygiene inspected the property you reported and did not find any violations at the time of the inspection. The property passed inspection. | closed_date=2023-01-04 09:22:42\nrow 1: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-10 09:55:39\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-04 19:12:14\nrow 3: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-10 12:41:21\nrow 4: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were previously issued for these conditions. Information about specific violations is available at www.nyc.gov/hpd. | closed_date=2023-01-14 17:37:13\nrow 5: status=Closed | resolution_description=The Department of Transportation inspected the location more than six months ago and has notified the property owner of any defective sidewalk conditions. The property owner is responsible for maintaining, repairing and installing sidewalks adjoining their property, according to Section 19-152 of th… | closed_date=2023-01-26 14:45:04\nrow 6: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-12 13:42:14\nrow 7: status=Closed | resolution_description=The location does not meet the criteria for Litter Basket placement. | closed_date=2023-01-09 12:05:47\nrow 8: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-01-09 13:16:06\nrow 9: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-05 08:35:19\nrow 10: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-02-06 08:46:56\nrow 11: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-08 10:52:51\nrow 12: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-11 20:48:35\nrow 13: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-09 17:38:59\nrow 14: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-05 17:49:52\nrow 15: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-11 14:38:44\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 00:26:28\nrow 17: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 09:55:10\nrow 18: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-06 09:30:39\nrow 19: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 18:33:39\nrow 20: status=Closed | resolution_description=The Department of Housing Preservation and Development responded to a complaint of no heat or hot water and was advised by a tenant in the building that heat and hot water had been restored. If the condition still exists, please file a new complaint. | closed_date=2023-01-07 16:32:12\nrow 21: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. Caller Priya Raghunathan can be reached on (406) 555-0150. | closed_date=2023-01-06 14:24:06\nrow 22: status=In Progress | resolution_description=The Department of Environmental Protection (DEP) mailed you the free lead test kit you requested. The kit includes instructions for collecting a water sample and contact information for DEP's Lead Program Unit if you have any questions. Please use the included pre-paid label to mail the sample to th… | closed_date=2023-01-17 00:00:00\nrow 23: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-07 06:55:14\nrow 24: status=Closed | resolution_description=The Department of Transportation inspected the condition and issued a Corrective Action Repair (CAR) to the contractor or utility company. The responsible party has a maximum of 30 days to correct the condition. If the condition still exists, a summons will be issued. In some cases, the Department o… | closed_date=2023-01-06 21:54:01",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 22,\n      \"reason\": \"The status is 'In Progress' but the resolution description indicates the action (mailing the kit) has already been completed.\"\n    },\n    {\n      \"row\": 24,\n      \"reason\": \"The status is 'Closed' but the resolution description states that the responsible party has 30 days to correct the condition, implying the work is not yet finished.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "hxMLa4fvD7rl3LUPmqy_uQE",
+    "usage": {
+      "input_tokens": 1793,
+      "output_tokens": 112,
+      "total_tokens": 1905
+    }
+  },
+  "checksum": "a3edbea5789b57b70e18b366b86610d572d674ebed59175a899cc3a92988b918"
+}

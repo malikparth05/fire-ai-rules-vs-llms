@@ -1,0 +1,54 @@
+{
+  "key": "01b1b0b4014f6f2f7ca1706ccf9e01f719c3243dcb51465a61abf671e2d5df83",
+  "written_at": "2026-11-28T23:14:40+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `complaint_type` and a `descriptor` that is supposed to describe that complaint in more detail. List the rows where the descriptor does not belong to the complaint type at all — for example a drainage descriptor attached to a noise complaint. A descriptor that is merely unusual for the complaint type is not a defect.\n\nrow 0: complaint_type=Noise - Street/Sidewalk | descriptor=Auction House/Auctioneer | agency=NYPD | location_type=Street/Sidewalk\nrow 1: complaint_type=Illegal Parking | descriptor=Blocked Hydrant. | agency=NYPD | location_type=Street/Sidewalk\nrow 2: complaint_type=Noise - Residential | descriptor=Hotel or Motel | agency=NYPD | location_type=Residential Building/House\nrow 3: complaint_type=Blocked Driveway | descriptor=Chained | agency=NYPD | location_type=Street/Sidewalk\nrow 4: complaint_type=Blocked Driveway | descriptor=Air: Dust, Construction/Demolition (AE4) | agency=NYPD | location_type=Street/Sidewalk\nrow 5: complaint_type=Blocked Driveway | descriptor=Flyer or Handbill | agency=NYPD | location_type=Street/Sidewalk\nrow 6: complaint_type=Blocked Driveway | descriptor=No Access. | agency=NYPD | location_type=Street/Sidewalk\nrow 7: complaint_type=Taxi Complaint | descriptor=Driver Complaint - Passenger Follow up with Marcus Oyelaran ((447) 555-0194). | agency=TLC | location_type=Street\nrow 8: complaint_type=Taxi Complaint | descriptor=Driver Complaint - Passenger Tenant Thomas Beaumont, phone (840) 555-0175, email thomas.beaumont@example.com. | agency=TLC | location_type=\nrow 9: complaint_type=Noise - Residential | descriptor=Loud  Music/Party | agency=NYPD | location_type=Residential Building/House\nrow 10: complaint_type=HEAT/HOT WATER | descriptor=apartment only | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 11: complaint_type=Illegal Parking | descriptor=Non-Chronic | agency=NYPD | location_type=Street/Sidewalk\nrow 12: complaint_type=Blocked Driveway | descriptor=partial access | agency=NYPD | location_type=Street/Sidewalk\nrow 13: complaint_type=Noise - Residential | descriptor=loud music/party | agency=NYPD | location_type=Residential Building/House\nrow 14: complaint_type=Noise - Street/Sidewalk | descriptor=ROOF DOOR/HATCH | agency=NYPD | location_type=Street/Sidewalk\nrow 15: complaint_type=Non-Emergency Police Matter | descriptor=Unauthorized Climbing | agency=NYPD | location_type=Residential Building/House\nrow 16: complaint_type=Noise - Street/Sidewalk | descriptor=Contamination Risk | agency=NYPD | location_type=Street/Sidewalk\nrow 17: complaint_type=Noise - Residential | descriptor=Blocking Sidewalk or Street | agency=NYPD | location_type=Residential Building/House\nrow 18: complaint_type=Noise - Residential | descriptor=Loud Music/Party. | agency=NYPD | location_type=Residential Building/House\nrow 19: complaint_type=Noise - Residential | descriptor=Hitting Phone/Cable Lines | agency=NYPD | location_type=Residential Building/House\nrow 20: complaint_type=Noise - Residential | descriptor=Waterway-Color (IHD) | agency=NYPD | location_type=Residential Building/House\nrow 21: complaint_type=Noise - Street/Sidewalk | descriptor=Loud Music/Party Caller Dana Whitfield can be reached on (900) 555-0119. | agency=NYPD | location_type=Street/Sidewalk\nrow 22: complaint_type=PLUMBING | descriptor=Food Temperature | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 23: complaint_type=Noise - Residential | descriptor=loud music/party | agency=NYPD | location_type=Residential Building/House\nrow 24: complaint_type=Blocked Driveway | descriptor=Home Appliance Store | agency=NYPD | location_type=Street/Sidewalk\nrow 25: complaint_type=Noise - Street/Sidewalk | descriptor=Booting Company | agency=NYPD | location_type=Street/Sidewalk\nrow 26: complaint_type=Noise - Residential | descriptor=Local Law 188/17 Compliance Inspections - Active | agency=NYPD | location_type=Residential Building/House\nrow 27: complaint_type=Noise - Street/Sidewalk | descriptor=Facility Unregistered | agency=NYPD | location_type=Street/Sidewalk\nrow 28: complaint_type=Water System | descriptor=DOOR TO DUMBWAITER | agency=DEP | location_type=\nrow 29: complaint_type=Blocked Driveway | descriptor=Use Outside | agency=NYPD | location_type=Street/Sidewalk\nrow 30: complaint_type=Blocked Driveway | descriptor=No Access. | agency=NYPD | location_type=Street/Sidewalk\nrow 31: complaint_type=GENERAL | descriptor=Pool/Billiard Hall | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 32: complaint_type=HEAT/HOT WATER | descriptor=entire building | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 33: complaint_type=Noise - Residential | descriptor=Printing Services | agency=NYPD | location_type=Residential Building/House\nrow 34: complaint_type=Water System | descriptor=Possible Water Main Break (Use Comments) (WA1). | agency=DEP | location_type=\nrow 35: complaint_type=Noise - Residential | descriptor=loud music/party | agency=NYPD | location_type=Residential Building/House\nrow 36: complaint_type=Indoor Air Quality | descriptor=Blocked - ATM Tenant Nadia Petrova, phone (531) 555-0103, email nadia.petrova@example.net. | agency=DOHMH | location_type=3+ Family Apartment Building\nrow 37: complaint_type=ELECTRIC | descriptor=Noise: Jack Hammering (NC2) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 38: complaint_type=Noise - Residential | descriptor=Loud Music/Party Tenant Dana Whitfield, phone (309) 555-0140, email dana.whitfield@example.com. | agency=NYPD | location_type=Residential Building/House\nrow 39: complaint_type=Illegal Parking | descriptor=BASIN/SINK | agency=NYPD | location_type=Street/Sidewalk",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 4,\n      \"reason\": \"Air quality descriptor attached to Blocked Driveway complaint\"\n    },\n    {\n      \"row\": 5,\n      \"reason\": \"Flyer/Handbill descriptor attached to Blocked Driveway complaint\"\n    },\n    {\n      \"row\": 14,\n      \"reason\": \"Roof door/hatch descriptor attached to Street/Sidewalk noise complaint\"\n    },\n    {\n      \"row\": 16,\n      \"reason\": \"Contamination risk descriptor attached to Noise complaint\"\n    },\n    {\n      \"row\": 17,\n      \"reason\": \"Blocking sidewalk/street descriptor attached to Residential Noise complaint\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"Hitting phone/cable lines descriptor attached to Residential Noise complaint\"\n    },\n    {\n      \"row\": 20,\n      \"reason\": \"Waterway-Color descriptor attached to Residential Noise complaint\"\n    },\n    {\n      \"row\": 22,\n      \"reason\": \"Food temperature descriptor attached to Plumbing complaint\"\n    },\n    {\n      \"row\": 24,\n      \"reason\": \"Home appliance store descriptor attached to Blocked Driveway complaint\"\n    },\n    {\n      \"row\": 25,\n      \"reason\": \"Booting company descriptor attached to Noise complaint\"\n    },\n    {\n      \"row\": 26,\n      \"reason\": \"Local Law compliance descriptor attached to Residential Noise complaint\"\n    },\n    {\n      \"row\": 27,\n      \"reason\": \"Facility unregistered descriptor attached to Noise complaint\"\n    },\n    {\n      \"row\": 28,\n      \"reason\": \"Door to dumbwaiter descriptor attached to Water System complaint\"\n    },\n    {\n      \"row\": 29,\n      \"reason\": \"Use outside descriptor attached to Blocked Driveway complaint\"\n    },\n    {\n      \"row\": 31,\n      \"reason\": \"Pool/Billiard hall descriptor attached to General complaint\"\n    },\n    {\n      \"row\": 33,\n      \"reason\": \"Printing services descriptor attached to Residential Noise complaint\"\n    },\n    {\n      \"row\": 36,\n      \"reason\": \"Blocked ATM descriptor attached to Indoor Air Quality complaint\"\n    },\n    {\n      \"row\": 37,\n      \"reason\": \"Jack hammering noise descriptor attached to Electric complaint\"\n    },\n    {\n      \"row\": 39,\n      \"reason\": \"Basin/sink descriptor attached to Illegal Parking complaint\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "BhMLa_7EML_84-EPrc-FuAU",
+    "usage": {
+      "input_tokens": 1645,
+      "output_tokens": 613,
+      "total_tokens": 2258
+    }
+  },
+  "checksum": "8aa284b7b9d0f4bf3d04c32d70587ba2c479b8a50a5e6de305bff8ba8e95410d"
+}

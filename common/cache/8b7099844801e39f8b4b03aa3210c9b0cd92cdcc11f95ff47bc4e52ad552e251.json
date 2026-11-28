@@ -1,0 +1,54 @@
+{
+  "key": "8b7099844801e39f8b4b03aa3210c9b0cd92cdcc11f95ff47bc4e52ad552e251",
+  "written_at": "2026-11-28T23:20:47+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Department of Environmental Protection has investigated this complaint. Upon investigation, there was no indication of a city sewer issue and there is a suspected sewer backup due to an internal plumbing issue. | closed_date=2023-01-01 16:15:00\nrow 1: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-02 01:06:59\nrow 2: status=Closed | resolution_description=The location does not meet the criteria for Litter Basket placement. | closed_date=2023-01-03 15:04:24\nrow 3: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-02 03:12:52\nrow 4: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-02 14:35:46\nrow 5: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-02 00:22:36\nrow 6: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-02 02:30:29\nrow 7: status=Closed | resolution_description=The Department of Housing Preservation and Development responded to a complaint of no heat or hot water and was advised by a tenant in the building that heat and hot water had been restored. If the condition still exists, please file a new complaint. | closed_date=2023-01-04 20:21:54\nrow 8: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-06 20:16:20\nrow 9: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-03 16:40:35\nrow 10: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted a tenant in the building and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-02 06:10:33\nrow 11: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-01-04 13:33:51\nrow 12: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-03 11:21:44\nrow 13: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-03 12:23:08\nrow 14: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-05 15:22:01\nrow 15: status=Closed | resolution_description=NYC Parks visited the site and inspected the condition. No work is necessary at this time. | closed_date=2023-01-31 15:54:28\nrow 16: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-04 20:56:06\nrow 17: status=Closed | resolution_description=The Department of Environmental Protection (DEP) mailed you the free lead test kit you requested. The kit includes instructions for collecting a water sample and contact information for DEP's Lead Program Unit if you have any questions. Please use the included pre-paid label to mail the sample to th… | closed_date=2023-01-04 10:26:00\nrow 18: status=Closed | resolution_description=The Department of Transportation inspected the condition and issued a Corrective Action Repair (CAR) to the contractor or utility company. The responsible party has a maximum of 30 days to correct the condition. If the condition still exists, a summons will be issued. In some cases, the Department o… | closed_date=2023-01-10 14:48:23\nrow 19: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-02 04:33:02\nrow 20: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-03 23:24:25\nrow 21: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-04 06:41:03\nrow 22: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-04 05:18:09\nrow 23: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-04 08:36:55\nrow 24: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-06-13 20:53:44",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 18,\n      \"reason\": \"The status is Closed, but the resolution description states that the responsible party has 30 days to correct the condition, implying the work is not yet complete.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "dhQLa6LmAryR694P0ZLm8QE",
+    "usage": {
+      "input_tokens": 1677,
+      "output_tokens": 66,
+      "total_tokens": 1743
+    }
+  },
+  "checksum": "a849bca39c0b2bbf91d33a25b47e3970d625261c578648c07ca89a9a3b450929"
+}

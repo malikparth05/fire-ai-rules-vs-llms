@@ -1,0 +1,54 @@
+{
+  "key": "adbc4162d12ef6587d3a3ce54d79fc43da10b8fae0319cf4933c97927dc92bb6",
+  "written_at": "2026-11-28T23:10:28+0530",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Some rows in this list are the same service request submitted more than once: the same complaint about the same place, filed again, sometimes with a slightly different timestamp or slightly reworded text. Two separate complaints about the same address are NOT duplicates if they describe different problems. List the rows that are a resubmission of an earlier row, and for each give `duplicate_of` as the row number it repeats.\n\nrow 0: created_date=2023-01-15 02:01:40 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=98-23 HORACE HARDING EXPRESSWAY | borough=QUEENS\nrow 1: created_date=2023-01-15 04:07:37 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=2002 CATON AVENUE | borough=BROOKLYN\nrow 2: created_date=2023-01-15 08:12:35 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Parking Permit Improper Use | incident_address=8210 19 AVENUE | borough=BROOKLYN\nrow 3: created_date=2023-01-15 09:22:10 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Blocked Hydrant | incident_address=111 BOWERY | borough=MANHATTAN\nrow 4: created_date=2023-01-15 09:34:49 | agency=DSNY | complaint_type=Missed Collection | descriptor=Trash | incident_address=71-43 DOUGLASTON PARKWAY | borough=QUEENS\nrow 5: created_date=2023-01-15 10:21:06 | agency=TLC | complaint_type=For Hire Vehicle Complaint | descriptor=Driver Complaint - Passenger | incident_address=602 OCEAN PARKWAY | borough=BROOKLYN\nrow 6: created_date=2023-01-15 10:35:15 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Loud Talking | incident_address=65 COLUMBIA STREET | borough=MANHATTAN\nrow 7: created_date=2023-01-15 11:13:34 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=1430 EAST   85 STREET | borough=BROOKLYN\nrow 8: created_date=2023-01-15 12:26:27 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Loud Music/Party | incident_address=625 WEST  140 STREET | borough=MANHATTAN\nrow 9: created_date=2023-01-15 15:15:19 | agency=EDC | complaint_type=Noise - Helicopter | descriptor=Other | incident_address=305 COLUMBUS AVENUE | borough=MANHATTAN\nrow 10: created_date=2023-01-15 15:50:29 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Blocked Crosswalk | incident_address=613 ONDERDONK AVENUE | borough=QUEENS\nrow 11: created_date=2023-01-15 17:28:04 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Posted Parking Sign Violation | incident_address=1247 86 STREET | borough=BROOKLYN\nrow 12: created_date=2023-01-15 18:07:20 | agency=DSNY | complaint_type=Dead Animal | descriptor=Squirrel | incident_address=438 67 STREET | borough=BROOKLYN\nrow 13: created_date=2023-01-15 19:13:00 | agency=DSNY | complaint_type=Dead Animal | descriptor=Cat | incident_address=1416 DITMAS AVENUE | borough=BROOKLYN\nrow 14: created_date=2023-01-15 19:31:47 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Loud Music/Party | incident_address=23-47 CORPORAL KENNEDY STREET | borough=QUEENS\nrow 15: created_date=2023-01-15 22:42:27 | agency=DOT | complaint_type=Curb Condition | descriptor=Broken Curb | incident_address=162 INDIA STREET | borough=BROOKLYN\nrow 16: created_date=2023-01-15 22:47:01 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Blocked Hydrant | incident_address=42 BAY   38 STREET | borough=BROOKLYN\nrow 17: created_date=2023-01-15 23:09:05 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Blocked Hydrant | incident_address=204 DUBOIS AVENUE | borough=STATEN ISLAND\nrow 18: created_date=2023-01-15 23:59:30 | agency=NYPD | complaint_type=Blocked Driveway | descriptor=No Access | incident_address=4600 BRONX BOULEVARD | borough=BRONX\nrow 19: created_date=2023-01-16 00:21:23 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=267 OVINGTON AVENUE | borough=BROOKLYN\nrow 20: created_date=2023-01-16 00:42:30 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=103-28 135 STREET | borough=QUEENS\nrow 21: created_date=2023-01-16 01:56:02 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Loud Television | incident_address=175 5 AVENUE | borough=BROOKLYN\nrow 22: created_date=2023-01-16 06:43:55 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=ENTIRE BUILDING | incident_address=424 EAST   11 STREET | borough=MANHATTAN\nrow 23: created_date=2023-01-16 12:26:47 | agency=NYPD | complaint_type=Abandoned Vehicle | descriptor=With License Plate | incident_address=88-21 87 STREET | borough=QUEENS\nrow 24: created_date=2023-01-16 15:00:12 | agency=EDC | complaint_type=Noise - Helicopter | descriptor=Other | incident_address=71-58 WEST DRIVE | borough=MANHATTAN\nrow 25: created_date=2023-01-16 15:10:27 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Paper License Plates | incident_address=592 VAN SICLEN AVENUE | borough=BROOKLYN\nrow 26: created_date=2023-01-16 15:38:07 | agency=HPD | complaint_type=UNSANITARY CONDITION | descriptor=PESTS | incident_address=380 COZINE AVENUE | borough=BROOKLYN\nrow 27: created_date=2023-01-16 16:34:00 | agency=DSNY | complaint_type=Derelict Vehicles | descriptor=Derelict Vehicles | incident_address=4305 CARPENTER AVENUE | borough=BRONX\nrow 28: created_date=2023-01-16 22:08:00 | agency=DEP | complaint_type=Water System | descriptor=Dirty Water (WE) | incident_address=26 WEST   27 STREET | borough=MANHATTAN\nrow 29: created_date=2023-01-17 01:12:36 | agency=NYPD | complaint_type=Non-Emergency Police Matter | descriptor=Other (complaint details) | incident_address=99-02 67 AVENUE | borough=QUEENS\nrow 30: created_date=2023-01-17 03:05:11 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Banging/Pounding | incident_address=239 OCEAN AVENUE | borough=BROOKLYN\nrow 31: created_date=2023-01-17 07:39:04 | agency=DOHMH | complaint_type=Food Establishment | descriptor=No Permit or License | incident_address=58-19 KISSENA BOULEVARD | borough=QUEENS\nrow 32: created_date=2023-01-17 08:00:38 | agency=DSNY | complaint_type=Street Sweeping Complaint | descriptor=Street Not Swept | incident_address=32-61 92 STREET | borough=QUEENS\nrow 33: created_date=2023-01-17 08:33:09 | agency=DPR | complaint_type=Root/Sewer/Sidewalk Condition | descriptor=Trees and Sidewalks Program | incident_address=159 PALMER AVENUE | borough=STATEN ISLAND\nrow 34: created_date=2023-01-17 10:22:51 | agency=HPD | complaint_type=OUTSIDE BUILDING | descriptor=ROOFING | incident_address=582 ST NICHOLAS AVENUE | borough=MANHATTAN\nrow 35: created_date=2023-01-17 11:11:00 | agency=DEP | complaint_type=Water System | descriptor=No Water (WNW) | incident_address=118-39 FRANCIS LEWIS BOULEVARD | borough=QUEENS\nrow 36: created_date=2023-01-17 12:33:25 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Posted Parking Sign Violation | incident_address=126 LA SALLE STREET | borough=MANHATTAN\nrow 37: created_date=2023-01-17 12:56:00 | agency=DEP | complaint_type=Sewer | descriptor=Catch Basin Clogged/Flooding (Use Comments) (SC) | incident_address=1638 CORNELIA STREET | borough=QUEENS\nrow 38: created_date=2023-01-17 13:47:03 | agency=NYPD | complaint_type=Illegal Parking | descriptor=Blocked Sidewalk | incident_address=315 EAST   73 STREET | borough=MANHATTAN\nrow 39: created_date=2023-01-17 14:26:06 | agency=DOT | complaint_type=Street Condition | descriptor=Pothole | incident_address=1 FRONT STREET | borough=BROOKLYN\nrow 40: created_date=2023-01-17 15:19:34 | agency=DSNY | complaint_type=Illegal Dumping | descriptor=Chronic Dumping | incident_address=30-02 14 STREET | borough=QUEENS\nrow 41: created_date=2023-01-17 15:31:42 | agency=HPD | complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY | incident_address=220 FRANKLIN STREET | borough=BROOKLYN\nrow 42: created_date=2023-01-17 15:44:25 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Loud Music/Party | incident_address=705 FLATBUSH AVENUE | borough=BROOKLYN\nrow 43: created_date=2023-01-17 15:47:29 | agency=HPD | complaint_type=UNSANITARY CONDITION | descriptor=MOLD | incident_address=2331 GLEASON AVENUE | borough=BRONX\nrow 44: created_date=2023-01-17 16:27:14 | agency=DPR | complaint_type=Animal in a Park | descriptor=Dead Animal | incident_address=RIVERSIDE PARK | borough=MANHATTAN\nrow 45: created_date=2023-01-17 17:06:37 | agency=HPD | complaint_type=GENERAL | descriptor=SIGNAGE MISSING | incident_address=816 62 STREET | borough=BROOKLYN\nrow 46: created_date=2023-01-17 18:36:45 | agency=DSNY | complaint_type=Residential Disposal Complaint | descriptor=Trash or Recycling Not Secure | incident_address=97-14 METROPOLITAN AVENUE | borough=QUEENS\nrow 47: created_date=2023-01-17 18:48:54 | agency=DSNY | complaint_type=Graffiti | descriptor=Graffiti | incident_address=140 LEONARD STREET | borough=BROOKLYN\nrow 48: created_date=2023-01-17 18:58:21 | agency=DOHMH | complaint_type=Rodent | descriptor=Rat Sighting | incident_address=327 EASTERN PARKWAY | borough=BROOKLYN\nrow 49: created_date=2023-01-17 21:22:46 | agency=NYPD | complaint_type=Noise - Residential | descriptor=Banging/Pounding | incident_address=88-36 85 STREET | borough=QUEENS",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": []\n}",
+    "model_version": "gemini-3.5-flash-lite",
+    "request_id": "DBILa7XJCc2L694Pxr2uuAs",
+    "usage": {
+      "input_tokens": 3498,
+      "output_tokens": 10,
+      "total_tokens": 3508
+    }
+  },
+  "checksum": "deba5710ffa533502f41b41caf5cb8bcf7e1fc1aac2c4872ad65f1f617f4c0d4"
+}

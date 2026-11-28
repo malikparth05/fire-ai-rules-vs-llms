@@ -1,0 +1,54 @@
+{
+  "key": "0a5bc9bb158d0a10ea3e5f2e8347805288f9fd0340a75caa9e64ccbce0397f50",
+  "written_at": "2026-11-28T23:14:03+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a latitude and a longitude that should fall inside New York City. List the rows whose coordinates cannot be right — for example a latitude and longitude that have been swapped with each other.\n\nrow 0: latitude=-73.7901084574824 | longitude=40.76511660107942 | borough=QUEENS | incident_address=34-66 192 STREET\nrow 1: latitude=40.85165243145201 | longitude=-73.88863907541652 | borough=BRONX | incident_address=2247 HUGHES AVENUE\nrow 2: latitude=-73.88391168675162 | longitude=40.853374190828546 | borough=BRONX | incident_address=2357 CROTONA AVENUE\nrow 3: latitude=-74.17216216322079 | longitude=40.5243624569331 | borough=STATEN ISLAND | incident_address=25 DISCALA LANE\nrow 4: latitude=40.69798995304184 | longitude=-73.9289261788516 | borough=BROOKLYN | incident_address=96 SUYDAM STREET\nrow 5: latitude=-73.96417609586966 | longitude=40.80256198626038 | borough=MANHATTAN | incident_address=998 AMSTERDAM AVENUE\nrow 6: latitude=40.63395244247053 | longitude=-73.93042832855774 | borough=BROOKLYN | incident_address=1113 EAST   48 STREET\nrow 7: latitude=40.88171298996684 | longitude=-73.88101255029233 | borough=BRONX | incident_address=3467 DEKALB AVENUE\nrow 8: latitude=40.7488064004533 | longitude=-73.89333319509673 | borough=QUEENS | incident_address=72-23 37 AVENUE\nrow 9: latitude=40.815446846340535 | longitude=-73.86541934492855 | borough=BRONX | incident_address=550 ROSEDALE AVENUE\nrow 10: latitude=40.86600810878767 | longitude=-73.9194006525354 | borough=MANHATTAN | incident_address=241 SHERMAN AVENUE\nrow 11: latitude=40.74336661119588 | longitude=-73.85149061174155 | borough=QUEENS | incident_address=53-04 111 STREET\nrow 12: latitude=40.822892299365904 | longitude=-73.92465214640484 | borough=BRONX | incident_address=750 GRAND CONCOURSE\nrow 13: latitude=40.69940866601283 | longitude=-73.76271169796894 | borough=QUEENS | incident_address=191-08 113 AVENUE\nrow 14: latitude=40.69195305452065 | longitude=-73.91143621335416 | borough=BROOKLYN | incident_address=1226 HANCOCK STREET\nrow 15: latitude=-73.94340668898113 | longitude=40.815722844169144 | borough=MANHATTAN | incident_address=2312 ADAM C POWELL BOULEVARD\nrow 16: latitude=-73.89626184102237 | longitude=40.86361820622092 | borough=BRONX | incident_address=2555 GRAND CONCOURSE\nrow 17: latitude=40.628084283593616 | longitude=-73.9806109903127 | borough=BROOKLYN | incident_address=1805 49 STREET\nrow 18: latitude=40.83088772932436 | longitude=-73.8904950583833 | borough=BRONX | incident_address=1290 HOE AVENUE\nrow 19: latitude=40.80561709866251 | longitude=-73.91678270964402 | borough=BRONX | incident_address=600 EAST  137 STREET\nrow 20: latitude=40.76317642659525 | longitude=-73.98175209258584 | borough=MANHATTAN | incident_address=828 SEVENTH AVENUE\nrow 21: latitude=40.72376590849307 | longitude=-73.89031390955559 | borough=QUEENS | incident_address=59-49 70 STREET\nrow 22: latitude=40.778914508157946 | longitude=-73.9802168318201 | borough=MANHATTAN | incident_address=175 WEST   73 STREET\nrow 23: latitude=40.67532905343268 | longitude=-74.00364477420754 | borough=BROOKLYN | incident_address=752 HENRY STREET\nrow 24: latitude=40.69173700627507 | longitude=-73.8620377948848 | borough=QUEENS | incident_address=86-83 80 STREET\nrow 25: latitude=-73.77264542619999 | longitude=40.763444846839825 | borough=QUEENS | incident_address=212-15 41 AVENUE\nrow 26: latitude=40.72505436463813 | longitude=-73.90390241050481 | borough=QUEENS | incident_address=61-15 56 AVENUE\nrow 27: latitude=-73.95388504227779 | longitude=40.68327971356163 | borough=BROOKLYN | incident_address=1173 BEDFORD AVENUE\nrow 28: latitude=40.679730990805304 | longitude=-73.84864347968686 | borough=QUEENS | incident_address=105-19 90 STREET\nrow 29: latitude=40.77741599314146 | longitude=-73.98087441438393 | borough=MANHATTAN | incident_address=145 WEST   71 STREET\nrow 30: latitude=40.73882957845691 | longitude=-73.799057507476 | borough=QUEENS | incident_address=60-09 170 STREET\nrow 31: latitude=40.69385947735545 | longitude=-73.93421715524124 | borough=BROOKLYN | incident_address=63 STUYVESANT AVENUE\nrow 32: latitude=40.86742986555101 | longitude=-73.88956353970688 | borough=BRONX | incident_address=2771 BAINBRIDGE AVENUE\nrow 33: latitude=40.70027670317986 | longitude=-73.95058779328627 | borough=BROOKLYN | incident_address=434 MARCY AVENUE\nrow 34: latitude=40.78166940695444 | longitude=-73.81192379748016 | borough=QUEENS | incident_address=19-11 MURRAY STREET\nrow 35: latitude=40.64106845487151 | longitude=-73.9915719587502 | borough=BROOKLYN | incident_address=1142 42 STREET\nrow 36: latitude=40.65388292872775 | longitude=-73.9606844099776 | borough=BROOKLYN | incident_address=18 EAST   21 STREET\nrow 37: latitude=40.74116727436853 | longitude=-73.92384961712713 | borough=QUEENS | incident_address=47-22 41 STREET\nrow 38: latitude=-73.93268272757545 | longitude=40.663523343151105 | borough=BROOKLYN | incident_address=897 EMPIRE BOULEVARD\nrow 39: latitude=40.682752894195545 | longitude=-73.85280100159486 | borough=QUEENS | incident_address=87-13 ROCKAWAY BOULEVARD\nrow 40: latitude=40.630228959790294 | longitude=-73.94253001828896 | borough=BROOKLYN | incident_address=1007 EAST   35 STREET\nrow 41: latitude=40.74855468287405 | longitude=-73.97891214217252 | borough=MANHATTAN | incident_address=121 EAST   37 STREET\nrow 42: latitude=40.85619734367914 | longitude=-73.88830973735892 | borough=BRONX | incident_address=2403 HOFFMAN STREET\nrow 43: latitude=40.51215701533457 | longitude=-74.23380058026315 | borough=STATEN ISLAND | incident_address=124 GIEGERICH AVENUE\nrow 44: latitude=40.69109238147018 | longitude=-73.78674992307083 | borough=QUEENS | incident_address=163-17 MATHIAS AVENUE\nrow 45: latitude=40.66377294569659 | longitude=-73.88694863937155 | borough=BROOKLYN | incident_address=713 HENDRIX STREET\nrow 46: latitude=-73.92718804765623 | longitude=40.856373900319454 | borough=MANHATTAN | incident_address=513 WEST  193 STREET\nrow 47: latitude=40.69168427083479 | longitude=-73.9853163588885 | borough=BROOKLYN | incident_address=384 BRIDGE STREET\nrow 48: latitude=40.776664133629474 | longitude=-73.98210945693162 | borough=MANHATTAN | incident_address=2028 BROADWAY\nrow 49: latitude=40.62677938320762 | longitude=-74.03557824591716 | borough=BROOKLYN | incident_address=8317 COLONIAL ROAD",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 0,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 2,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 3,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 5,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 15,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 16,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 25,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 27,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 38,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    },\n    {\n      \"row\": 46,\n      \"reason\": \"Latitude and longitude appear to be swapped.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "vhILa4CID4Xi3LUPyfuA2Aw",
+    "usage": {
+      "input_tokens": 3295,
+      "output_tokens": 299,
+      "total_tokens": 3594
+    }
+  },
+  "checksum": "7ae8ca3ff41dcb5231b6babc3e1de0e1648c448d7c1cc3abcd5f201b48048cd9"
+}

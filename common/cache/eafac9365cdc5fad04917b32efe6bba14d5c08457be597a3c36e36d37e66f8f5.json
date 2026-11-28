@@ -1,0 +1,54 @@
+{
+  "key": "eafac9365cdc5fad04917b32efe6bba14d5c08457be597a3c36e36d37e66f8f5",
+  "written_at": "2026-11-28T23:18:56+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-08 02:29:26\nrow 1: status=Closed | resolution_description=The Department of Health and Mental Hygiene inspected the property you reported and did not find any violations at the time of the inspection. The property passed inspection. | closed_date=2023-01-08 08:23:34\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-08 13:22:10\nrow 3: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted a tenant in the building and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-09 11:15:13\nrow 4: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-08 16:24:13\nrow 5: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-08 20:58:00\nrow 6: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-02-21 16:59:09\nrow 7: status=Open | resolution_description=Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below. | closed_date=2023-01-09 01:44:35\nrow 8: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-09 04:10:37\nrow 9: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-09 06:35:42\nrow 10: status=Closed | resolution_description=The Department of Transportation inspected this complaint and repaired the problem. | closed_date=2023-01-09 08:42:15\nrow 11: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-09 14:56:01\nrow 12: status=Closed | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-09 17:38:06\nrow 13: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-09 20:50:48\nrow 14: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-09 20:13:55\nrow 15: status=Closed | resolution_description=The vehicle you reported exceeds the monetary value eligible for collection as junk. The Department of Sanitation has forwarded the request to the NYPD for further action. | closed_date=2023-01-10 04:28:00\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-09 23:19:01\nrow 17: status=Closed | resolution_description=The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field. | closed_date=2023-01-23 10:58:45\nrow 18: status=Closed | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-10 13:47:10\nrow 19: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-10 13:50:42\nrow 20: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-10 10:59:34\nrow 21: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-20 14:27:12\nrow 22: status=Closed | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-10 17:28:17\nrow 23: status=Closed | resolution_description=The Department of Housing Preservation and Development conducted an inspection for the following conditions and identified potential lead-based paint conditions. HPD will attempt to contact you to schedule a follow-up inspection to test the paint for lead. | closed_date=2023-01-20 15:15:50\nrow 24: status=Closed | resolution_description=In an effort to more fully and efficiently service each city block, NYC Parks is shifting their street tree planting program to a neighborhood approach.  If the site that you requested meets the criteria for planting, NYC Parks will plant a tree through their new Neighborhood Tree Planting Program. … | closed_date=2025-05-13 16:22:06",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 23,\n      \"reason\": \"The status is Closed, but the resolution description states that a follow-up inspection is still required.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "BhQLa_aIL8K1z7sPwv7pmQI",
+    "usage": {
+      "input_tokens": 1797,
+      "output_tokens": 54,
+      "total_tokens": 1851
+    }
+  },
+  "checksum": "5d4631cacc2c4b30156a1380298599e876940f4a92a72e3bb96b51fe4ea823b6"
+}

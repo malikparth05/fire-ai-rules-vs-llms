@@ -1,0 +1,43 @@
+{
+  "key": "9baf8530321de9a83c495916765f63b6e8837e3aabfedc68d517a0b342ce7d8d",
+  "written_at": "2026-11-28T23:14:07+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Below is, for one batch of 311 rows, the share of rows with an empty value in each field, broken down by the agency that owns the row, next to that agency's usual share. Say whether one agency has lost a field in this batch.\n\nNYPD (5113 rows): city empty 4.5% (usually 5.3%)\nDSNY (922 rows): city empty 6.1% (usually 5.4%)\nDOT (361 rows): location_type empty 33.8% (usually 20.6%); city empty 8.3% (usually 12.8%)\nDEP (331 rows): location_type empty 100.0% (usually 100.0%)\nDPR (308 rows): closed_date empty 3.6% (usually unknown); incident_zip empty 79.9% (usually unknown); city empty 3.6% (usually 4.0%)",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "problem_found",
+        "reason"
+      ],
+      "properties": {
+        "problem_found": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "column": {
+          "type": "string"
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"problem_found\": true,\n  \"reason\": \"The DOT agency shows a significant increase in empty values for the location_type field (33.8%) compared to its usual rate (20.6%), suggesting a potential data collection or reporting issue.\",\n  \"column\": \"location_type\"\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "5hILa4ngOMv7jNAP2u6SeQ",
+    "usage": {
+      "input_tokens": 293,
+      "output_tokens": 70,
+      "total_tokens": 363
+    }
+  },
+  "checksum": "211a16bf6b7f06bf3a78de580a2bc5dcf6a4cd6776b5628f9f9481f25908833c"
+}

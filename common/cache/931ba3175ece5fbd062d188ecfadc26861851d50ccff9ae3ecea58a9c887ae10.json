@@ -1,0 +1,36 @@
+{
+  "key": "931ba3175ece5fbd062d188ecfadc26861851d50ccff9ae3ecea58a9c887ae10",
+  "written_at": "2026-11-28T23:09:05+0530",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system_instruction": "Answer only JSON.",
+    "prompt": "Reply with {\"ok\": true}.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 256
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "ok"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\"ok\": true}",
+    "model_version": "gemini-3.5-flash-lite",
+    "request_id": "uRELa4L-Ca2B3LUPuc-gwQE",
+    "usage": {
+      "input_tokens": 13,
+      "output_tokens": 5,
+      "total_tokens": 18
+    }
+  },
+  "checksum": "0cc95d169b20f6ee44d635c3d9b10cc8bad792222e1159ce437e063ea06aba08"
+}

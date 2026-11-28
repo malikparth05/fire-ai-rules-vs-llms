@@ -1,0 +1,54 @@
+{
+  "key": "a3637e077d794d6e177afb39f73659b7ad6a7bcf5ad3d02488358eae2d9dccee",
+  "written_at": "2026-11-28T23:14:12+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a New York City ZIP code and the borough it is supposed to be in. List the rows where the ZIP code does not belong to the borough named.\n\nrow 0: incident_zip=11207 | borough=BROOKLYN | city=BROOKLYN | incident_address=660 HEGEMAN AVENUE\nrow 1: incident_zip=11218 | borough=BROOKLYN | city=BROOKLYN | incident_address=258 EAST    4 STREET\nrow 2: incident_zip=10306 | borough=STATEN ISLAND | city=STATEN ISLAND | incident_address=287 HUNTER AVENUE\nrow 3: incident_zip=11206 | borough=BROOKLYN | city=BROOKLYN | incident_address=213 JOHNSON AVENUE\nrow 4: incident_zip=11214 | borough=BROOKLYN | city=BROOKLYN | incident_address=1943 76 STREET\nrow 5: incident_zip=10023 | borough=MANHATTAN | city=NEW YORK | incident_address=9 WEST   64 STREET\nrow 6: incident_zip=10028 | borough=MANHATTAN | city=NEW YORK | incident_address=305 EAST   86 STREET\nrow 7: incident_zip=11236 | borough=BROOKLYN | city=BROOKLYN | incident_address=10608 AVENUE J\nrow 8: incident_zip=11372 | borough=QUEENS | city=JACKSON HEIGHTS | incident_address=71-26 ROOSEVELT AVENUE\nrow 9: incident_zip=11228 | borough=BROOKLYN | city=BROOKLYN | incident_address=8411 15 AVENUE\nrow 10: incident_zip=10309 | borough=BROOKLYN | city=BROOKLYN | incident_address=2044 BERGEN STREET\nrow 11: incident_zip=10457 | borough=BRONX | city=BRONX | incident_address=2180 WEBSTER AVENUE\nrow 12: incident_zip=10314 | borough=STATEN ISLAND | city=STATEN ISLAND | incident_address=65 CARMEL AVENUE\nrow 13: incident_zip=11103 | borough=QUEENS | city=ASTORIA | incident_address=34-05 30 AVENUE\nrow 14: incident_zip=11208 | borough=BROOKLYN | city=BROOKLYN | incident_address=31 HILL STREET\nrow 15: incident_zip=10309 | borough=STATEN ISLAND | city=STATEN ISLAND | incident_address=29 WHITE OAK LANE\nrow 16: incident_zip=10460 | borough=BRONX | city=BRONX | incident_address=1932 BRYANT AVENUE\nrow 17: incident_zip=10451 | borough=BRONX | city=BRONX | incident_address=MACOMBS DAM PARK\nrow 18: incident_zip=10460 | borough=BRONX | city=BRONX | incident_address=819 EAST  173 STREET\nrow 19: incident_zip=11412 | borough=QUEENS | city=SAINT ALBANS | incident_address=120-11 196 STREET\nrow 20: incident_zip=10307 | borough=BROOKLYN | city=BROOKLYN | incident_address=2204 FULTON STREET\nrow 21: incident_zip=10003 | borough=MANHATTAN | city=NEW YORK | incident_address=143 EAST   13 STREET\nrow 22: incident_zip=11209 | borough=BROOKLYN | city=BROOKLYN | incident_address=217 BAY RIDGE PARKWAY\nrow 23: incident_zip=10303 | borough=BRONX | city=BRONX | incident_address=809A FREEMAN STREET\nrow 24: incident_zip=11691 | borough=QUEENS | city=FAR ROCKAWAY | incident_address=44-19 ROCKAWAY BEACH BOULEVARD\nrow 25: incident_zip=10025 | borough=BROOKLYN | city=BROOKLYN | incident_address=1618 WEST   13 STREET\nrow 26: incident_zip=11209 | borough=BROOKLYN | city=BROOKLYN | incident_address=543 78 STREET\nrow 27: incident_zip=10467 | borough=BROOKLYN | city=BROOKLYN | incident_address=419 AVENUE P\nrow 28: incident_zip=10471 | borough=BRONX | city=BRONX | incident_address=6425 BROADWAY\nrow 29: incident_zip=10457 | borough=QUEENS | city= | incident_address=69 STREET\nrow 30: incident_zip=11101 | borough=QUEENS | city=LONG ISLAND CITY | incident_address=42-25B VERNON BOULEVARD\nrow 31: incident_zip=11233 | borough=BROOKLYN | city=BROOKLYN | incident_address=855 HERKIMER STREET\nrow 32: incident_zip=10306 | borough=STATEN ISLAND | city=STATEN ISLAND | incident_address=11 ANDREWS AVENUE\nrow 33: incident_zip=10473 | borough=BRONX | city=BRONX | incident_address=1782 RANDALL AVENUE\nrow 34: incident_zip=11691 | borough=QUEENS | city=FAR ROCKAWAY | incident_address=412 BEACH   22 STREET\nrow 35: incident_zip=10010 | borough=MANHATTAN | city=NEW YORK | incident_address=345 1 AVENUE\nrow 36: incident_zip=10037 | borough=QUEENS | city=FRESH MEADOWS | incident_address=69-11 183 STREET\nrow 37: incident_zip=10453 | borough=BRONX | city=BRONX | incident_address=2075 GRAND CONCOURSE\nrow 38: incident_zip=11423 | borough=QUEENS | city=HOLLIS | incident_address=199-09 JAMAICA AVENUE\nrow 39: incident_zip=10002 | borough=MANHATTAN | city=NEW YORK | incident_address=133 PITT STREET\nrow 40: incident_zip=11422 | borough=QUEENS | city=ROSEDALE | incident_address=145-05 243 STREET\nrow 41: incident_zip=11377 | borough=QUEENS | city=WOODSIDE | incident_address=67-02 ROOSEVELT AVENUE\nrow 42: incident_zip=11210 | borough=BRONX | city= | incident_address=EAST TREMONT AVENUE\nrow 43: incident_zip=11414 | borough=BROOKLYN | city=BROOKLYN | incident_address=589 EAST   55 STREET\nrow 44: incident_zip=10013 | borough=MANHATTAN | city=NEW YORK | incident_address=89 WALKER STREET\nrow 45: incident_zip=10031 | borough=MANHATTAN | city=NEW YORK | incident_address=22 ST NICHOLAS PLACE\nrow 46: incident_zip=11385 | borough=QUEENS | city=RIDGEWOOD | incident_address=475 GRAND VIEW AVENUE\nrow 47: incident_zip=11229 | borough=BROOKLYN | city=BROOKLYN | incident_address=1402 GRAVESEND NECK ROAD\nrow 48: incident_zip=11106 | borough=MANHATTAN | city=NEW YORK | incident_address=122 WEST    3 STREET\nrow 49: incident_zip=10456 | borough=BRONX | city=BRONX | incident_address=1070 WASHINGTON AVENUE",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 10,\n      \"reason\": \"ZIP code 10309 is in Staten Island, not Brooklyn.\"\n    },\n    {\n      \"row\": 20,\n      \"reason\": \"ZIP code 10307 is in Staten Island, not Brooklyn.\"\n    },\n    {\n      \"row\": 23,\n      \"reason\": \"ZIP code 10303 is in Staten Island, not Bronx.\"\n    },\n    {\n      \"row\": 25,\n      \"reason\": \"ZIP code 10025 is in Manhattan, not Brooklyn.\"\n    },\n    {\n      \"row\": 27,\n      \"reason\": \"ZIP code 10467 is in Bronx, not Brooklyn.\"\n    },\n    {\n      \"row\": 29,\n      \"reason\": \"ZIP code 10457 is in Bronx, not Queens.\"\n    },\n    {\n      \"row\": 36,\n      \"reason\": \"ZIP code 10037 is in Manhattan, not Queens.\"\n    },\n    {\n      \"row\": 42,\n      \"reason\": \"ZIP code 11210 is in Brooklyn, not Bronx.\"\n    },\n    {\n      \"row\": 43,\n      \"reason\": \"ZIP code 11414 is in Queens, not Brooklyn.\"\n    },\n    {\n      \"row\": 48,\n      \"reason\": \"ZIP code 11106 is in Queens, not Manhattan.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "6hILa5b8J9_nqfkPgYC6iQg",
+    "usage": {
+      "input_tokens": 2050,
+      "output_tokens": 376,
+      "total_tokens": 2426
+    }
+  },
+  "checksum": "e93e89b510f652176b5e309176228e90f27ee01ff7af5020c436ece01006b426"
+}

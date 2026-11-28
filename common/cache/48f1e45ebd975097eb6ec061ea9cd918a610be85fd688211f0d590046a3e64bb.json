@@ -1,0 +1,54 @@
+{
+  "key": "48f1e45ebd975097eb6ec061ea9cd918a610be85fd688211f0d590046a3e64bb",
+  "written_at": "2026-11-28T23:22:03+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-08 02:37:04\nrow 1: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-20 12:38:54\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-08 13:40:31\nrow 3: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-08 15:53:11\nrow 4: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-07-11 17:21:23\nrow 5: status=Closed | resolution_description=The New York City Economic Development Corporation determined that this issue is not within its jurisdiction because the helicopter did not belong to a tour company departing from a NYC heliport.Â  Instead, it was most likely a law enforcement or news gathering helicopter not subject to the routing … | closed_date=2023-02-03 13:13:44\nrow 6: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-10 13:19:18\nrow 7: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-08 22:20:08\nrow 8: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-09 01:25:21\nrow 9: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-11 13:22:53\nrow 10: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-09 10:57:34\nrow 11: status=In Progress | resolution_description=The Department of Housing Preservation and Development contacted a tenant in the building and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-11 09:23:30\nrow 12: status=Closed | resolution_description=The Department of Sanitation (DSNY) couldn't find the condition. Please file a new Service Request with more details about the location. | closed_date=2023-01-09 20:03:00\nrow 13: status=Closed | resolution_description=The Department of Transportation inspected the condition you reported and found that the condition meets its standards and/or there is a valid permit to conduct work. | closed_date=2023-01-10 11:06:37\nrow 14: status=Closed | resolution_description=The Department of Housing Preservation and Development responded to a complaint of no heat or hot water and was advised by a tenant in the building that heat and hot water had been restored. If the condition still exists, please file a new complaint. | closed_date=2023-01-11 19:58:31\nrow 15: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-09 21:12:20\nrow 16: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-10 02:29:26\nrow 17: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-10 08:42:32\nrow 18: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-10 09:58:39\nrow 19: status=Closed | resolution_description=NYC Parks performed the work necessary to correct the condition. | closed_date=2023-01-17 14:36:19\nrow 20: status=Closed | resolution_description=This complaint does not fall under the Police Department's jurisdiction. | closed_date=2023-01-10 13:13:55\nrow 21: status=Closed | resolution_description=The vehicle you reported exceeds the monetary value eligible for collection as junk. The Department of Sanitation has forwarded the request to the NYPD for further action. | closed_date=2023-01-11 22:04:00\nrow 22: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-10 17:15:02\nrow 23: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-14 10:26:12\nrow 24: status=In Progress | resolution_description=NYC Parks created a work order for the tree condition and expects to address the issue within 120 days from the date of the tree assessment, barring any weather-related requests.   NYC Parks work priority categories range from Category A through D, with A being the most critical and time-sensitive. … | closed_date=(empty)",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 11,\n      \"reason\": \"The status is In Progress, but the resolution description states the complaint has been closed.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "jhQLa7OyMtLN3LUPkqPQ2Qs",
+    "usage": {
+      "input_tokens": 1692,
+      "output_tokens": 51,
+      "total_tokens": 1743
+    }
+  },
+  "checksum": "f251cb4affdb1aca7069905018069fb0791c7381c4a074f6e25be38b8482d143"
+}

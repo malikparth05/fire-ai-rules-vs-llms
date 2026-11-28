@@ -140,6 +140,12 @@ class LLMConfig:
     # 12.5 s between calls keeps us just inside it. The docs no longer publish
     # this; the figure came from the 429 body.
     min_interval_s: float = 12.5
+    # The server's retryDelay for an exhausted DAILY quota is the time until
+    # midnight Pacific - 51,765 s was observed on 2026-11-28. Obeying that
+    # literally means a run that appears to hang for fourteen hours. Past this
+    # ceiling the wait is not a retry, it is tomorrow, so the call fails now
+    # and the caller decides (switch model, or come back).
+    max_retry_wait_s: float = 180.0
     thinking_budget: int | None = None
 
     def generation_config(self) -> dict:
@@ -407,6 +413,17 @@ class GeminiClient:
                     # Obey the API. Our own curve would retry inside the same
                     # blocked minute and burn every attempt for nothing.
                     sleep_s = server_wait + 1.0
+                    if sleep_s > self.config.max_retry_wait_s:
+                        log.warning(
+                            "case %s: server asked for %.0fs, past the %.0fs "
+                            "ceiling - failing now rather than waiting",
+                            case_id or "?", sleep_s,
+                            self.config.max_retry_wait_s)
+                        self._log(case_id, key, "error", None, 0.0,
+                                  error=f"{type(exc).__name__}: wait {sleep_s:.0f}s "
+                                        f"exceeds max_retry_wait_s",
+                                  attempt=attempt)
+                        raise
                 else:
                     backoff = self.config.backoff_base_s ** attempt
                     sleep_s = backoff * random.uniform(1.0, 1.25)   # jitter

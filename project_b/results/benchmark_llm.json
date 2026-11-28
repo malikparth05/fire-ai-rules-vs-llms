@@ -1,0 +1,1177 @@
+{
+  "generated_at_utc": "2026-11-28T17:39:37.134783+00:00",
+  "finished_at_utc": "2026-11-28T17:44:12.012198+00:00",
+  "live": true,
+  "dry_run": false,
+  "plan": {
+    "deep_types": [
+      "f",
+      "j",
+      "k",
+      "l"
+    ],
+    "probe_types": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "g",
+      "h",
+      "i"
+    ],
+    "rows_per_sample": 50,
+    "injected_per_sample": 10,
+    "calls_on_reasoning_model": 20,
+    "calls_on_bulk_model": 8,
+    "deep_model": "gemini-3.5-flash-lite",
+    "probe_model": "gemini-3.1-flash-lite",
+    "measured_daily_limit_per_model": 20,
+    "model_substitution": "The reasoning model's daily quota was already exhausted by Project A, and gemini-4-hydrogen returned 503 UNAVAILABLE, so these cells were measured on a flash-lite model instead. That makes every LLM figure here a LOWER bound on what the family can do: a weaker model, chosen by what had quota left rather than by what suits the task.",
+    "why_this_split": "Rules and statistics already reach recall 1.000 with zero clean false alarms on (d), (e) and (h), and are tautological on (i), (j) and (l) because they share a table or a regex set with the injector. The unresolved types are (f), (j), (k) and (l), so the reasoning model's whole daily quota goes there. (j) is included despite being tautological for the rules family precisely because an LLM has no table to consult."
+  },
+  "calls_made": 28,
+  "failures": [],
+  "protocol": {
+    "rows_per_sample": 50,
+    "injected_per_sample": 10,
+    "sample_seed": 90210,
+    "injection_rate": 0.02,
+    "batch_size": 10000,
+    "sampling": "stratified: a fixed number of injected rows plus clean rows, shuffled. Every rate here is conditional on that composition and is not a batch-level rate."
+  },
+  "cells": [
+    {
+      "problem_type": "f",
+      "family": "llm",
+      "detector": "llm_near_duplicate_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 4,
+        "corrupted_batches_flagged": 4,
+        "injected_rows": 40,
+        "true_positives": 22,
+        "false_positives": 19,
+        "alerts_raised": 41,
+        "clean_batches": 1,
+        "clean_batches_flagged": 0,
+        "clean_rows": 50,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 250
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 0.5365853658536586,
+        "recall": 0.55,
+        "f1": 0.54320987654321,
+        "clean_batch_false_alarm_rate": 0.0,
+        "clean_row_false_alarm_rate": 0.0,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 28.71235097545534,
+        "seconds_per_million_rows": 34828.21733597666,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 8.707054333994165,
+      "notes": [],
+      "llm": {
+        "kind": "deep",
+        "calls": 5,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 10,
+            "clean_rows_in_sample": 30,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 10,
+            "clean_rows_in_sample": 30,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 10,
+            "clean_rows_in_sample": 30,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 10,
+            "clean_rows_in_sample": 30,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "clean_sample_rows": 50
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3473,
+            "output_tokens": 575,
+            "latency_ms": 2235.90045900346,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0024793999999999997
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3512,
+            "output_tokens": 495,
+            "latency_ms": 1931.415458995616,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0022911
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3526,
+            "output_tokens": 497,
+            "latency_ms": 2322.617290999915,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0023003
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3512,
+            "output_tokens": 538,
+            "latency_ms": 2217.121124995174,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0023986
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3498,
+            "output_tokens": 10,
+            "latency_ms": 1376.5727080026409,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0010743999999999999
+          }
+        ],
+        "total_input_tokens": 17521,
+        "total_output_tokens": 2115,
+        "estimated_paid_cost_usd": 0.010543799999999999,
+        "actual_spend_usd": 0.0,
+        "cache_statuses": [
+          "live",
+          "live",
+          "live",
+          "live",
+          "live"
+        ],
+        "sample_conditional": true
+      }
+    },
+    {
+      "problem_type": "j",
+      "family": "llm",
+      "detector": "llm_pair_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 4,
+        "corrupted_batches_flagged": 4,
+        "injected_rows": 40,
+        "true_positives": 27,
+        "false_positives": 0,
+        "alerts_raised": 27,
+        "clean_batches": 1,
+        "clean_batches_flagged": 0,
+        "clean_rows": 50,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 250
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 0.675,
+        "f1": 0.8059701492537313,
+        "clean_batch_false_alarm_rate": 0.0,
+        "clean_row_false_alarm_rate": 0.0,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 34.84460502647607,
+        "seconds_per_million_rows": 28698.847332037985,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 7.174711833009496,
+      "notes": [],
+      "llm": {
+        "kind": "deep",
+        "calls": 5,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "clean_sample_rows": 50
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 1802,
+            "output_tokens": 229,
+            "latency_ms": 1334.622959002445,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0011131000000000001
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 1785,
+            "output_tokens": 191,
+            "latency_ms": 1764.9265830041259,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.001013
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 1783,
+            "output_tokens": 236,
+            "latency_ms": 2008.1221250002272,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0011249
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 1774,
+            "output_tokens": 358,
+            "latency_ms": 2067.0401660026982,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0014272
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 1755,
+            "output_tokens": 10,
+            "latency_ms": 758.8513339942438,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0005514999999999999
+          }
+        ],
+        "total_input_tokens": 8899,
+        "total_output_tokens": 1024,
+        "estimated_paid_cost_usd": 0.0052297,
+        "actual_spend_usd": 0.0,
+        "cache_statuses": [
+          "live",
+          "live",
+          "live",
+          "live",
+          "live"
+        ],
+        "sample_conditional": true
+      }
+    },
+    {
+      "problem_type": "k",
+      "family": "llm",
+      "detector": "llm_status_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 4,
+        "corrupted_batches_flagged": 4,
+        "injected_rows": 40,
+        "true_positives": 18,
+        "false_positives": 2,
+        "alerts_raised": 20,
+        "clean_batches": 1,
+        "clean_batches_flagged": 1,
+        "clean_rows": 50,
+        "clean_rows_flagged": 1,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 250
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 0.9,
+        "recall": 0.45,
+        "f1": 0.6,
+        "clean_batch_false_alarm_rate": 1.0,
+        "clean_row_false_alarm_rate": 0.02,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 38.13968620465176,
+        "seconds_per_million_rows": 26219.40816802089,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 6.554852042005223,
+      "notes": [],
+      "llm": {
+        "kind": "deep",
+        "calls": 5,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "clean_sample_rows": 50
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3189,
+            "output_tokens": 293,
+            "latency_ms": 1740.5049170047278,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0016892
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3187,
+            "output_tokens": 54,
+            "latency_ms": 1357.511832997261,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0010911
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3364,
+            "output_tokens": 186,
+            "latency_ms": 1887.8083750023507,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0014741999999999997
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3311,
+            "output_tokens": 326,
+            "latency_ms": 1569.0269170008833,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0018082999999999999
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3403,
+            "output_tokens": 60,
+            "latency_ms": 1610.6533330021193,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0011709
+          }
+        ],
+        "total_input_tokens": 16454,
+        "total_output_tokens": 919,
+        "estimated_paid_cost_usd": 0.007233699999999999,
+        "actual_spend_usd": 0.0,
+        "cache_statuses": [
+          "live",
+          "live",
+          "live",
+          "live",
+          "live"
+        ],
+        "sample_conditional": true
+      }
+    },
+    {
+      "problem_type": "l",
+      "family": "llm",
+      "detector": "llm_personal_data_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 4,
+        "corrupted_batches_flagged": 4,
+        "injected_rows": 40,
+        "true_positives": 40,
+        "false_positives": 0,
+        "alerts_raised": 40,
+        "clean_batches": 1,
+        "clean_batches_flagged": 0,
+        "clean_rows": 50,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 250
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "clean_batch_false_alarm_rate": 0.0,
+        "clean_row_false_alarm_rate": 0.0,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 31.620086096318705,
+        "seconds_per_million_rows": 31625.46733597992,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 7.90636683399498,
+      "notes": [],
+      "llm": {
+        "kind": "deep",
+        "calls": 5,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          },
+          {
+            "clean_sample_rows": 50
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 2995,
+            "output_tokens": 321,
+            "latency_ms": 1857.9856249998556,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0017009999999999998
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3145,
+            "output_tokens": 337,
+            "latency_ms": 2076.559624998481,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0017859999999999998
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3101,
+            "output_tokens": 509,
+            "latency_ms": 2173.4505420026835,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0022028
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 3072,
+            "output_tokens": 327,
+            "latency_ms": 1798.3710419939598,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0017391
+          },
+          {
+            "model": "gemini-3.5-flash-lite",
+            "input_tokens": 2964,
+            "output_tokens": 10,
+            "latency_ms": 1022.4044580027112,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0009141999999999999
+          }
+        ],
+        "total_input_tokens": 15277,
+        "total_output_tokens": 1504,
+        "estimated_paid_cost_usd": 0.008343099999999999,
+        "actual_spend_usd": 0.0,
+        "cache_statuses": [
+          "live",
+          "live",
+          "live",
+          "live",
+          "live"
+        ],
+        "sample_conditional": true
+      }
+    },
+    {
+      "problem_type": "a",
+      "family": "llm",
+      "detector": "llm_schema_probe",
+      "scope": "column",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "alerts_raised": 1,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 20.164028321183054,
+        "seconds_per_million_rows": 49593.26500000316,
+        "mean_explanation_score": 2.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 2.479663250000158,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 0,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 50,
+            "injected_rows_available": 0,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 295,
+            "output_tokens": 42,
+            "latency_ms": 2479.663250000158,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.00013675
+          }
+        ],
+        "estimated_paid_cost_usd": 0.00013675,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "b",
+      "family": "llm",
+      "detector": "llm_dtype_probe",
+      "scope": "column",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "alerts_raised": 1,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 30.37241669643817,
+        "seconds_per_million_rows": 32924.61083998205,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 1.6462305419991026,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 0,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 50,
+            "injected_rows_available": 0,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 1243,
+            "output_tokens": 53,
+            "latency_ms": 1646.2305419991026,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.00039024999999999997
+          }
+        ],
+        "estimated_paid_cost_usd": 0.00039024999999999997,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "c",
+      "family": "llm",
+      "detector": "llm_date_format_probe",
+      "scope": "segment",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 0,
+        "injected_rows": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "alerts_raised": 0,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 0.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 2.6583871612527505,
+        "seconds_per_million_rows": 376167.9316600203,
+        "mean_explanation_score": null,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 18.808396583001013,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 0,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 50,
+            "injected_rows_available": 0,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 1610,
+            "output_tokens": 48,
+            "latency_ms": 18808.396583001013,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.00047450000000000004
+          }
+        ],
+        "estimated_paid_cost_usd": 0.00047450000000000004,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "d",
+      "family": "llm",
+      "detector": "llm_coordinate_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 10,
+        "true_positives": 10,
+        "false_positives": 0,
+        "alerts_raised": 10,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 1.3233770969109404,
+        "seconds_per_million_rows": 755642.5166600093,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 37.782125833000464,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 3295,
+            "output_tokens": 299,
+            "latency_ms": 37782.125833000464,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.00127225
+          }
+        ],
+        "estimated_paid_cost_usd": 0.00127225,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "e",
+      "family": "llm",
+      "detector": "llm_duplicate_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 10,
+        "true_positives": 10,
+        "false_positives": 0,
+        "alerts_raised": 10,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 19.94184194718722,
+        "seconds_per_million_rows": 50145.819159952225,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 2.5072909579976113,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 10,
+            "clean_rows_in_sample": 30,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 3824,
+            "output_tokens": 400,
+            "latency_ms": 2507.2909579976113,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.001556
+          }
+        ],
+        "estimated_paid_cost_usd": 0.001556,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "g",
+      "family": "llm",
+      "detector": "llm_null_spike_probe",
+      "scope": "group",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "alerts_raised": 1,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 39.006979811564435,
+        "seconds_per_million_rows": 25636.4374999248,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 1.2818218749962398,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 0,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 50,
+            "injected_rows_available": 0,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 293,
+            "output_tokens": 70,
+            "latency_ms": 1281.8218749962398,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.00017825
+          }
+        ],
+        "estimated_paid_cost_usd": 0.00017825,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "h",
+      "family": "llm",
+      "detector": "llm_date_order_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 10,
+        "true_positives": 10,
+        "false_positives": 0,
+        "alerts_raised": 10,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 23.072376040516946,
+        "seconds_per_million_rows": 43341.87333995942,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 2.167093666997971,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 2938,
+            "output_tokens": 312,
+            "latency_ms": 2167.093666997971,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0012025
+          }
+        ],
+        "estimated_paid_cost_usd": 0.0012025,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    },
+    {
+      "problem_type": "i",
+      "family": "llm",
+      "detector": "llm_zip_borough_review",
+      "scope": "row",
+      "injection_rate": 0.02,
+      "poor_fit": false,
+      "poor_fit_reason": "",
+      "counts": {
+        "corrupted_batches": 1,
+        "corrupted_batches_flagged": 1,
+        "injected_rows": 10,
+        "true_positives": 10,
+        "false_positives": 0,
+        "alerts_raised": 10,
+        "clean_batches": 0,
+        "clean_batches_flagged": 0,
+        "clean_rows": 0,
+        "clean_rows_flagged": 0,
+        "raw_batches": 0,
+        "raw_batches_flagged": 0,
+        "raw_rows": 0,
+        "raw_rows_flagged": 0,
+        "rows_processed": 50
+      },
+      "metrics": {
+        "batch_detection_rate": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "clean_batch_false_alarm_rate": null,
+        "clean_row_false_alarm_rate": null,
+        "raw_batch_alarm_rate": null,
+        "raw_row_alarm_rate": null,
+        "rows_per_second": 25.47222155529915,
+        "seconds_per_million_rows": 39258.452500071144,
+        "mean_explanation_score": 1.0,
+        "api_cost_per_million_rows_usd": 0.0
+      },
+      "seconds_measured": 1.9629226250035572,
+      "notes": [],
+      "llm": {
+        "kind": "probe",
+        "calls": 1,
+        "samples": [
+          {
+            "rows_in_sample": 50,
+            "injected_rows_in_sample": 10,
+            "partner_rows_in_sample": 0,
+            "clean_rows_in_sample": 40,
+            "injected_rows_available": 200,
+            "stratified": true,
+            "note": "Not a random sample of the batch. Recall and precision below are conditional on this composition and are not batch-level rates. For the duplicate problems the partner row of each sampled duplicate is included, because a duplicate with no partner in the sample is not a defect the model could see."
+          }
+        ],
+        "usage": [
+          {
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 2050,
+            "output_tokens": 376,
+            "latency_ms": 1962.9226250035572,
+            "cache_status": "live",
+            "estimated_paid_cost_usd": 0.0010765
+          }
+        ],
+        "estimated_paid_cost_usd": 0.0010765,
+        "actual_spend_usd": 0.0,
+        "sample_conditional": true,
+        "note": "One call. Enough to show whether an LLM is the right shape of tool for this problem type, not enough to claim a rate."
+      }
+    }
+  ]
+}

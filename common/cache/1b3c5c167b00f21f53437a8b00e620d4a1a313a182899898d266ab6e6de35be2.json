@@ -1,0 +1,54 @@
+{
+  "key": "1b3c5c167b00f21f53437a8b00e620d4a1a313a182899898d266ab6e6de35be2",
+  "written_at": "2026-11-28T23:16:46+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `complaint_type` and a `descriptor` that is supposed to describe that complaint in more detail. List the rows where the descriptor does not belong to the complaint type at all — for example a drainage descriptor attached to a noise complaint. A descriptor that is merely unusual for the complaint type is not a defect.\n\nrow 0: complaint_type=PAINT/PLASTER | descriptor=WIRING | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 1: complaint_type=Blocked Driveway | descriptor=Boiler - Defective/Inoperative/No Permit | agency=NYPD | location_type=Street/Sidewalk\nrow 2: complaint_type=Illegal Parking | descriptor=Gift, Novelty, or Souvenir Store | agency=NYPD | location_type=Street/Sidewalk\nrow 3: complaint_type=Illegal Parking | descriptor=Posted  Parking Sign Violation | agency=NYPD | location_type=Street/Sidewalk\nrow 4: complaint_type=Illegal Parking | descriptor=Blocked  Sidewalk | agency=NYPD | location_type=Street/Sidewalk\nrow 5: complaint_type=WATER LEAK | descriptor=Sports Equipment Follow up with Dana Whitfield ((888) 555-0114). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 6: complaint_type=Urinating in Public | descriptor=Electronics or Appliance Repair | agency=NYPD | location_type=Residential Building/House\nrow 7: complaint_type=Noise - Vehicle | descriptor=Car/Truck Music. Follow up with Elena Moretti ((678) 555-0166). | agency=NYPD | location_type=Street/Sidewalk\nrow 8: complaint_type=OUTSIDE BUILDING | descriptor=DAMP SPOT | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 9: complaint_type=Illegal Parking | descriptor=Unsafe Driving | agency=NYPD | location_type=Street/Sidewalk\nrow 10: complaint_type=New Tree Request | descriptor=For One Address Follow up with Thomas Beaumont ((913) 555-0121). | agency=DPR | location_type=Street\nrow 11: complaint_type=Blocked Driveway | descriptor=Wasting Faucets,Sinks,Flushometer,Urinal,Etc. - Private Residence (CWR) | agency=NYPD | location_type=Street/Sidewalk\nrow 12: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 13: complaint_type=WATER LEAK | descriptor=HEAVY FLOW Contact Nadia Petrova at nadia.petrova@example.org for access. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 14: complaint_type=Noise - Helicopter | descriptor=Pet/Animal | agency=EDC | location_type=Above Address\nrow 15: complaint_type=Blocked Driveway | descriptor=No Access. | agency=NYPD | location_type=Street/Sidewalk\nrow 16: complaint_type=For Hire Vehicle Complaint | descriptor=Driver Complaint - Passenger Caller Thomas Beaumont can be reached on (222) 555-0120. | agency=TLC | location_type=Street\nrow 17: complaint_type=UNSANITARY CONDITION | descriptor=Odor In Sewer/Catch Basin (ICB) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 18: complaint_type=PLUMBING | descriptor=Newspaper Box Complaint | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 19: complaint_type=WATER LEAK | descriptor=Plants- Noise Related Problems (PN1) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 20: complaint_type=Noise - Residential | descriptor=banging/pounding | agency=NYPD | location_type=Residential Building/House\nrow 21: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 22: complaint_type=UNSANITARY CONDITION | descriptor=MOLD Caller Marcus Oyelaran can be reached on (582) 555-0127. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 23: complaint_type=Missed Collection | descriptor=Trash Tenant Dana Whitfield, phone (840) 555-0100, email dana.whitfield@example.net. | agency=DSNY | location_type=Street\nrow 24: complaint_type=Food Establishment | descriptor=Domestic Worker Employment Agency | agency=DOHMH | location_type=Restaurant/Bar/Deli/Bakery\nrow 25: complaint_type=WATER LEAK | descriptor=Vehicle Complaint | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 26: complaint_type=Noise - Residential | descriptor=Other Store (Non-Food) | agency=NYPD | location_type=Residential Building/House\nrow 27: complaint_type=Illegal Dumping | descriptor=Lamppost Leaning | agency=DSNY | location_type=Street\nrow 28: complaint_type=APPLIANCE | descriptor=ELECTRIC/GAS RANGE Caller Priya Raghunathan can be reached on (895) 555-0172. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 29: complaint_type=Residential Disposal Complaint | descriptor=Waste  Left in Front of Other Residence | agency=DSNY | location_type=Street\nrow 30: complaint_type=Water System | descriptor=Sidewalk Display | agency=DEP | location_type=\nrow 31: complaint_type=UNSANITARY CONDITION | descriptor=GARBAGE/RECYCLING STORAGE Follow up with Samuel Okonkwo ((320) 555-0112). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 32: complaint_type=Noise - Helicopter | descriptor=Air: Smoke, Chimney or vent (AS1) | agency=EDC | location_type=Above Address\nrow 33: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY Follow up with Dana Whitfield ((457) 555-0181). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 34: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT  ONLY | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 35: complaint_type=APPLIANCE | descriptor=REFRIGERATOR Contact Priya Raghunathan at priya.raghunathan@example.com for access. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 36: complaint_type=Illegal Parking | descriptor=Blocked Hydrant Contact Priya Raghunathan at priya.raghunathan@example.com for access. | agency=NYPD | location_type=Street/Sidewalk\nrow 37: complaint_type=Street Sign - Damaged | descriptor=Bodega, Deli, or Convenience Store | agency=DOT | location_type=Street\nrow 38: complaint_type=PLUMBING | descriptor=Planted Less Than 2 Years Ago | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 39: complaint_type=Noise - Street/Sidewalk | descriptor=Compost | agency=NYPD | location_type=Street/Sidewalk",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 0,\n      \"reason\": \"WIRING is not a valid descriptor for PAINT/PLASTER complaint type.\"\n    },\n    {\n      \"row\": 1,\n      \"reason\": \"Boiler - Defective/Inoperative/No Permit is not a valid descriptor for Blocked Driveway complaint type.\"\n    },\n    {\n      \"row\": 2,\n      \"reason\": \"Gift, Novelty, or Souvenir Store is not a valid descriptor for Illegal Parking complaint type.\"\n    },\n    {\n      \"row\": 5,\n      \"reason\": \"Sports Equipment is not a valid descriptor for WATER LEAK complaint type.\"\n    },\n    {\n      \"row\": 6,\n      \"reason\": \"Electronics or Appliance Repair is not a valid descriptor for Urinating in Public complaint type.\"\n    },\n    {\n      \"row\": 11,\n      \"reason\": \"Wasting Faucets,Sinks,Flushometer,Urinal,Etc. is not a valid descriptor for Blocked Driveway complaint type.\"\n    },\n    {\n      \"row\": 14,\n      \"reason\": \"Pet/Animal is not a valid descriptor for Noise - Helicopter complaint type.\"\n    },\n    {\n      \"row\": 18,\n      \"reason\": \"Newspaper Box Complaint is not a valid descriptor for PLUMBING complaint type.\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"Plants- Noise Related Problems is not a valid descriptor for WATER LEAK complaint type.\"\n    },\n    {\n      \"row\": 24,\n      \"reason\": \"Domestic Worker Employment Agency is not a valid descriptor for Food Establishment complaint type.\"\n    },\n    {\n      \"row\": 25,\n      \"reason\": \"Vehicle Complaint is not a valid descriptor for WATER LEAK complaint type.\"\n    },\n    {\n      \"row\": 26,\n      \"reason\": \"Other Store (Non-Food) is not a valid descriptor for Noise - Residential complaint type.\"\n    },\n    {\n      \"row\": 27,\n      \"reason\": \"Lamppost Leaning is not a valid descriptor for Illegal Dumping complaint type.\"\n    },\n    {\n      \"row\": 30,\n      \"reason\": \"Sidewalk Display is not a valid descriptor for Water System complaint type.\"\n    },\n    {\n      \"row\": 37,\n      \"reason\": \"Bodega, Deli, or Convenience Store is not a valid descriptor for Street Sign - Damaged complaint type.\"\n    },\n    {\n      \"row\": 38,\n      \"reason\": \"Planted Less Than 2 Years Ago is not a valid descriptor for PLUMBING complaint type.\"\n    },\n    {\n      \"row\": 39,\n      \"reason\": \"Compost is not a valid descriptor for Noise - Street/Sidewalk complaint type.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "OxMLa4KzB8mP694PpNiD0As",
+    "usage": {
+      "input_tokens": 1783,
+      "output_tokens": 672,
+      "total_tokens": 2455
+    }
+  },
+  "checksum": "8b56c1446b5bee9f7fded9b54a30bbe5e11a2505b3a177aaf45d84d1e6a18ae9"
+}

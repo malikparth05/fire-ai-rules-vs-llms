@@ -1,0 +1,54 @@
+{
+  "key": "0fd5658574d1c3e99ebc7c50b1087b3afd2be5b7fe8b878233c21830456a225c",
+  "written_at": "2026-11-28T23:15:25+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-01 00:20:37\nrow 1: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-01 04:03:43\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-01 16:21:18\nrow 3: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2022-12-31 21:30:27\nrow 4: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-01 19:57:43\nrow 5: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-02 00:27:53\nrow 6: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 02:53:48\nrow 7: status=Closed | resolution_description=The Police Department visited the location and no Encampment was found. | closed_date=2023-01-02 12:42:07\nrow 8: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 16:27:58\nrow 9: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-15 18:32:58\nrow 10: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-08 12:58:50\nrow 11: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-02 15:30:43\nrow 12: status=Closed | resolution_description=The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days. | closed_date=2023-01-03 11:07:38\nrow 13: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-02-01 12:22:12\nrow 14: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-02-21 16:09:42\nrow 15: status=Closed | resolution_description=The Department of Environmental Protection has investigated this complaint. Upon investigation, there was no indication of a city sewer issue and there is a suspected sewer backup due to an internal plumbing issue. | closed_date=2023-01-03 11:45:00\nrow 16: status=Closed | resolution_description=The location does not meet the criteria for Litter Basket placement. | closed_date=2023-01-02 06:04:49\nrow 17: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-04-17 05:03:03\nrow 18: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-03 15:15:57\nrow 19: status=Closed | resolution_description=The Department of Transportation is unable to schedule a sidewalk dismissal inspection because there is no record of a permit to make a sidewalk repair. Owner must obtain a permit of record. Once a permit is obtained, the owner must call 3-1-1 to make another request for sidewalk dismissal - work do… | closed_date=2023-01-10 09:48:35\nrow 20: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-03 17:06:24\nrow 21: status=Closed | resolution_description=This SR was administratively closed. The issue you reported was addressed. | closed_date=2024-06-04 00:55:08\nrow 22: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-05 11:25:28\nrow 23: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-04 00:16:32\nrow 24: status=Closed | resolution_description=The Department of Health and Mental Hygiene closed this complaint and referred it to another agency because it was not within its jurisdiction. | closed_date=2023-01-04 07:06:20",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 12,\n      \"reason\": \"Status is Closed but the resolution description states the condition will be re-inspected in 60 days.\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"Status is Closed but the resolution description states the owner must obtain a permit and call 3-1-1 to make another request.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "CBMLa4PzO5bs694PxLTmyQs",
+    "usage": {
+      "input_tokens": 1657,
+      "output_tokens": 104,
+      "total_tokens": 1761
+    }
+  },
+  "checksum": "c94afb00a8b08159b3e05a61f3f2475de71ae36c1c67bf8b0e5f3fbc7c143a69"
+}

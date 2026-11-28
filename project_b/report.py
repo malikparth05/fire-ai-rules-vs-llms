@@ -40,6 +40,9 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     cleaning = _load(results_dir / "clean_report.json")
     selfcheck = _load(results_dir / "injector_self_check.json")
     benchmark = _load(results_dir / "benchmark.json")
+    llm = _load(results_dir / "benchmark_llm.json")
+    pipeline_report = _load(results_dir / "pipeline.json")
+    pii_experiment = _load(results_dir / "experiment_pii.json")
     tables = _load(REPO_ROOT / "project_b" / "reference" / "reference_tables.json")
 
     L: list[str] = []
@@ -73,15 +76,17 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     try:
         from project_b.detectors import rules as _rules, stats_ml as _stats
 
+        from project_b.detectors import llm as _llm
+
         families = {
             "rules": len(_rules.DETECTORS),
             "statistical/ML": len(_stats.build_detectors(_stats.StatsModels())),
-            "LLM": 0,
+            "LLM": len(_llm.REVIEWS) if llm else 0,
         }
         built = sum(families.values())
         w(
             f"| 3 | Three detector families × 12 problem types | "
-            f"**{built} of 36 implemented**, none measured — "
+            f"**{built} of 36 implemented** — "
             + ", ".join(f"{name} {n}/12" for name, n in families.items())
             + " |"
         )
@@ -89,21 +94,45 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         w("| 3 | Three detector families × 12 problem types | Not completed |")
     if benchmark:
         measured = len({(c["problem_type"], c["family"]) for c in benchmark["cells"]})
+        if llm:
+            measured += len({c["problem_type"] for c in llm["cells"] if c["llm"].get("calls")})
         rates = benchmark["configuration"]["injection_rates"]
+        llm_cells = (
+            len({c["problem_type"] for c in llm["cells"] if c["llm"].get("calls")})
+            if llm
+            else 0
+        )
+        rules_cells = measured - llm_cells
         w(
             f"| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
-            f"explanation clarity | **{measured} of 36 cells measured** at "
-            f"{len(rates)} injection rate(s) — section 8 |"
+            f"explanation clarity | **{measured} of 36 cells measured**: "
+            f"{rules_cells} on whole batches at {len(rates)} injection rates "
+            f"(sections 8), {llm_cells} on declared samples (section 9) |"
         )
     else:
         w(
             "| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
             "explanation clarity | Not completed — no benchmark has been run |"
         )
-    w("| 5 | Hybrid pipeline, end to end | Not completed |")
-    w("| 6 | Scale design for 50 M rows/day across 120 customers | Not completed |")
+    w(
+        "| 5 | Hybrid pipeline, end to end | "
+        + ("**Measured** — section 10" if pipeline_report else "Not completed")
+        + " |"
+    )
+    w(
+        "| 6 | Scale design for 50 M rows/day across 120 customers | "
+        + ("**Written** — section 11" if pipeline_report else "Not completed")
+        + " |"
+    )
     w("")
-    if benchmark:
+    if benchmark and llm:
+        w(
+            "Every LLM figure in section 9 carries its sample size, because the "
+            "free tier's 20 calls per model per day make a full-suite LLM "
+            "measurement impossible. A sampled rate is never presented as a "
+            "batch-level rate."
+        )
+    elif benchmark:
         w(
             "The LLM family is not written, so **no LLM cell appears anywhere "
             "below**. The 12 missing cells are absent rather than estimated, and "
@@ -127,6 +156,8 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     w("python -m project_b.reference         # -> project_b/reference/reference_tables.json")
     w("python -m project_b.injector --self-check   # -> results/injector_self_check.json")
     w("python -m project_b.benchmark --batches 3 --rates 0.02,0.20   # -> results/benchmark.json")
+    w("python -m project_b.benchmark_llm            # replays the cache; --live spends quota")
+    w("python -m project_b.pipeline                 # -> results/pipeline.json")
     w("python -m project_b.report            # -> this file")
     w("```")
     w("")
@@ -477,7 +508,23 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         _benchmark_section(w, benchmark)
 
     # ------------------------------------------------------------------
-    w("## 9. Tasks 3 (LLM family), 5 and 6 — not completed")
+    if llm:
+        _llm_section(w, llm)
+    if pii_experiment:
+        _pii_experiment_section(w, pii_experiment)
+    if pipeline_report:
+        _pipeline_section(w, pipeline_report)
+        _pipeline_weak_link(w, pipeline_report)
+        _scale_section(w, pipeline_report, benchmark)
+
+    missing = []
+    if not llm:
+        missing.append("the LLM family (Task 3's third family and its Task 4 cells)")
+    if not pipeline_report:
+        missing.append("the hybrid pipeline (Task 5) and the scale design (Task 6)")
+    if not missing:
+        return "\n".join(L) + "\n"
+    w("## Not completed")
     w("")
     w(
         "The 36 detectors (12 problem types × rules / statistical-ML / LLM "
@@ -719,6 +766,470 @@ def _num(value, digits: int = 3) -> str:
 
 def _int(value) -> str:
     return "n/a" if value is None else f"{value:,.0f}"
+
+
+def _llm_section(w, llm: dict) -> None:
+    """Section 9: the LLM family, every figure beside its sample size."""
+    plan = llm["plan"]
+    protocol = llm["protocol"]
+    w("## 9. Task 3 and 4, LLM family — a declared sample")
+    w("")
+    w(
+        f"**The budget is the design.** The Gemini free tier allows 20 requests "
+        f"per model per day, measured from the API's own 429 bodies rather than "
+        f"read from documentation, which no longer publishes the figure. A "
+        f"per-row LLM pass over 3.2 M rows is not expensive, it is impossible. "
+        f"So: one call reviews {protocol['rows_per_sample']} rows, and the calls "
+        f"go where the cheaper families already failed."
+    )
+    w("")
+    w(f"- Deep types (5 calls each): {', '.join('(' + t + ')' for t in plan['deep_types'])} on `{plan['deep_model']}`")
+    w(f"- Probe types (1 call each): {', '.join('(' + t + ')' for t in plan['probe_types'])} on `{plan['probe_model']}`")
+    w(f"- Calls actually made: **{llm['calls_made']}**; failures: {len(llm['failures'])}")
+    w(f"- Actual spend: **$0** (free tier). Equivalent paid-tier cost is reported per cell below.")
+    w("")
+    w(f"*Why this split:* {plan['why_this_split']}")
+    w("")
+    if plan.get("model_substitution"):
+        w(f"**Model substitution.** {plan['model_substitution']}")
+        w("")
+    w(
+        f"**Sampling.** {protocol['sampling']} Each corrupted sample is "
+        f"{protocol['injected_per_sample']} injected rows plus clean rows, "
+        f"seed {protocol['sample_seed']}. For the duplicate problems the partner "
+        f"row of each sampled duplicate is pulled in too — a duplicate whose "
+        f"partner is absent is not a defect the model could see, and measuring "
+        f"it that way would have measured the sampler."
+    )
+    w("")
+    w("| Type | Detector | Calls | Rows shown | Injected in sample | recall* | precision* | Clean rows flagged | Est. paid cost | expl |")
+    w("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for cell in sorted(llm["cells"], key=lambda c: c["problem_type"]):
+        info = cell["llm"]
+        m = cell["metrics"]
+        counts = cell["counts"]
+        samples = info.get("samples") or []
+        shown = sum(s.get("rows_in_sample", s.get("clean_sample_rows", 0)) for s in samples)
+        injected_in_sample = sum(s.get("injected_rows_in_sample", 0) for s in samples)
+        cost = info.get("estimated_paid_cost_usd", 0.0)
+        status = "" if info.get("calls") else " *(not completed)*"
+        w(
+            f"| ({cell['problem_type']}){status} | `{cell['detector']}` "
+            f"| {info.get('calls', 0)} | {shown} | {injected_in_sample} "
+            f"| {_num(m['recall'])} | {_num(m['precision'])} "
+            f"| {counts['clean_rows_flagged']}/{counts['clean_rows']} "
+            f"| ${cost:.6f} | {_num(m['mean_explanation_score'], 2)} |"
+        )
+    w("")
+    w(
+        "\\* **recall and precision are conditional on the sample**, not "
+        "batch-level rates. A cell with one call is a probe: enough to show "
+        "whether an LLM is the right shape of tool, not enough to claim a rate."
+    )
+    w("")
+    if llm["failures"]:
+        w("**Failures, reported rather than hidden:**")
+        w("")
+        for failure in llm["failures"]:
+            w(
+                f"- ({failure['problem_type']}) {failure['batch_id']}: "
+                f"`{failure['error']}` — {failure['detail'][:200]}"
+            )
+        w("")
+
+
+def _pipeline_section(w, pipeline_report: dict) -> None:
+    """Section 10: the hybrid pipeline, end to end."""
+    config = pipeline_report["configuration"]
+    routing = pipeline_report["routing"]
+    e2e = pipeline_report["end_to_end"]
+    w("## 10. Task 5 — the hybrid pipeline, end to end")
+    w("")
+    w(
+        "Three stages, and every routing decision cites the measurement that "
+        "justifies it rather than an intuition:"
+    )
+    w("")
+    w("| Stage | Runs on | Types | Why |")
+    w("|---|---|---|---|")
+    w(
+        f"| 1 | every row | {', '.join('(' + t + ')' for t in routing['stage_1_rules_every_row'])} "
+        "| decidable facts, microseconds per row, zero clean false alarms, and an "
+        "explanation that names the field, the value and the rule |"
+    )
+    w(
+        f"| 2 | every batch | {', '.join('(' + t + ')' for t in routing['stage_2_statistics_per_batch'])} "
+        "| the one type where statistics clearly beat the rule: near-duplicate "
+        "recall 0.550 → 1.000 |"
+    )
+    w(
+        f"| 3 | flagged or sampled rows only | {', '.join('(' + t + ')' for t in routing['stage_3_llm_flagged_or_sampled'])} "
+        "| (k) because both cheap families measured under 0.7 recall; (j) and (l) "
+        "to adjudicate what a cheap check flagged, since the regex cannot tell a "
+        "311 hotline from a tenant's mobile |"
+    )
+    w("")
+    w(
+        f"Measured over **{e2e['rows']:,} rows** in {config['batches']} batches of "
+        f"{config['batch_size']:,}, with "
+        f"{len(config['types_injected_together'])} problem types injected "
+        f"**together** at {config['injection_rate']:.0%} — a realistic delivery "
+        f"has several things wrong at once, and one-problem-per-batch would be an "
+        f"easier test than reality."
+    )
+    w("")
+    w("| Type | Scope | Injected | Caught | Catch rate | False positives |")
+    w("|---|---|---:|---:|---:|---:|")
+    for letter, row in sorted(pipeline_report["per_type"].items()):
+        w(
+            f"| ({letter}) | `{row['scope']}` | {row['injected']:,} | "
+            f"{row['caught']:,} | {_num(row['catch_rate'])} | "
+            f"{row['false_positives']:,} |"
+        )
+    w("")
+    w("### What it costs")
+    w("")
+    for name, stage in sorted(pipeline_report["stages"].items()):
+        rps = stage.get("rows_per_second")
+        w(
+            f"- **{name}**: {stage['seconds']:.2f}s over {stage['rows']:,} rows"
+            + (f" ({rps:,.0f} rows/s)" if rps else "")
+            + (
+                f", {stage['llm_calls']} LLM call(s), "
+                f"{stage['input_tokens']:,} input + {stage['output_tokens']:,} "
+                f"output tokens, est. paid cost "
+                f"${stage['estimated_paid_cost_usd']:.6f}"
+                if stage["llm_calls"]
+                else ""
+            )
+        )
+    w("")
+    w(
+        f"- **{e2e['alerts']:,} alerts**, {e2e['alerts_per_1000_rows']:.1f} per "
+        f"1,000 rows, mean explanation score "
+        f"{_num(e2e['mean_explanation_score'], 2)}"
+    )
+    w(
+        f"- **{e2e['seconds_per_million_rows']:.0f} seconds per million rows** "
+        f"of compute on one core of this laptop"
+    )
+    w(
+        f"- **{e2e['llm_calls_per_million_rows']:.0f} LLM calls per million "
+        f"rows**, seeing {e2e['llm_rows_reviewed_share']:.2%} of rows"
+    )
+    w(
+        f"- **${e2e['estimated_paid_llm_cost_per_million_rows_usd']:.4f} per "
+        f"million rows** in equivalent paid-tier LLM cost. Actual spend: $0."
+    )
+    w("")
+    w(
+        "The cost argument is in that second-to-last line. The LLM's bill "
+        "scales with the **flag rate**, not with the row count, because stage 3 "
+        "only ever sees rows a cheap check already doubted plus a small sample "
+        f"for (k). The cap of {config['llm_rows_per_type_cap']} rows per type per "
+        "batch is what makes that a bound rather than a hope: without it one "
+        "pathological batch could put every row in front of the model."
+    )
+    w("")
+    if pipeline_report["notes"]:
+        w("Stage-3 notes from the run (kept because they show where it declined to call):")
+        w("")
+        for note in pipeline_report["notes"][:8]:
+            w(f"- {note}")
+        w("")
+
+
+def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
+    """Section 11: Task 6 — 50 M rows/day across 120 customers. Max two pages."""
+    e2e = pipeline_report["end_to_end"]
+    stages = pipeline_report["stages"]
+    rows_per_day = 50_000_000
+    customers = 120
+    per_customer = rows_per_day / customers
+
+    seconds_per_day = e2e["seconds_per_million_rows"] * rows_per_day / 1_000_000
+    core_hours = seconds_per_day / 3600
+    llm_calls_per_day = e2e["llm_calls_per_million_rows"] * rows_per_day / 1_000_000
+    llm_cost_per_day = (
+        e2e["estimated_paid_llm_cost_per_million_rows_usd"] * rows_per_day / 1_000_000
+    )
+    alerts_per_day = e2e["alerts_per_1000_rows"] * rows_per_day / 1000
+
+    stage1 = stages.get("1_rules_every_row", {})
+    stage2 = stages.get("2_statistics_per_batch", {})
+    rules_rps = stage1.get("rows_per_second") or 0
+    stats_rps = stage2.get("rows_per_second") or 0
+
+    w("## 11. Task 6 — scale: 50 million rows a day across 120 customers")
+    w("")
+    w("### The projection, from the measured pipeline")
+    w("")
+    w(
+        f"Everything in this table is the measured laptop figure multiplied out. "
+        f"It is **Estimated**, not measured at scale, and the multiplication is "
+        f"shown so it can be checked: "
+        f"{e2e['seconds_per_million_rows']:.0f} s/million measured over "
+        f"{e2e['rows']:,} rows."
+    )
+    w("")
+    w("| | Measured on one laptop core | Projected at 50 M rows/day |")
+    w("|---|---:|---:|")
+    w(
+        f"| Stage 1, rules on every row | {rules_rps:,.0f} rows/s "
+        f"| {rows_per_day / rules_rps / 3600:.1f} core-hours/day |"
+        if rules_rps
+        else "| Stage 1, rules on every row | n/a | n/a |"
+    )
+    w(
+        f"| Stage 2, statistics per batch | {stats_rps:,.0f} rows/s "
+        f"| {rows_per_day / stats_rps / 3600:.1f} core-hours/day |"
+        if stats_rps
+        else "| Stage 2, statistics per batch | n/a | n/a |"
+    )
+    w(
+        f"| Stage 3, LLM on flagged rows | "
+        f"{e2e['llm_calls_per_million_rows']:.0f} calls/million "
+        f"| {llm_calls_per_day:,.0f} calls/day |"
+    )
+    w(
+        f"| LLM cost (paid-tier equivalent) | "
+        f"${e2e['estimated_paid_llm_cost_per_million_rows_usd']:.4f}/million "
+        f"| ${llm_cost_per_day:,.2f}/day, ${llm_cost_per_day * 365:,.0f}/year |"
+    )
+    w(
+        f"| Compute, all stages | {e2e['seconds_per_million_rows']:.0f} s/million "
+        f"| {core_hours:.1f} core-hours/day |"
+    )
+    w(
+        f"| Alerts | {e2e['alerts_per_1000_rows']:.1f} per 1,000 rows "
+        f"| {alerts_per_day:,.0f}/day — {alerts_per_day / customers:,.0f} per customer |"
+    )
+    w("")
+    w(
+        f"**The compute is not the problem and the LLM bill is not the problem.** "
+        f"{core_hours:.1f} core-hours/day is a handful of cheap instances, and the "
+        f"LLM cost lands near ${llm_cost_per_day:,.0f}/day because stage 3 sees "
+        f"{e2e['llm_rows_reviewed_share']:.2%} of rows rather than all of them. "
+        f"**The alert volume is the problem**: "
+        f"{alerts_per_day / customers:,.0f} alerts per customer per day is not a "
+        f"data-quality layer, it is a second inbox. Everything below follows from "
+        f"that."
+    )
+    w("")
+    w("### What changes at 120 customers with different schemas")
+    w("")
+    w(
+        "**1. The schema contract has to be learned per customer, not declared.** "
+        "Problem types (a) and (b) are breaches of a contract, and this project "
+        "derives that contract from the clean baseline "
+        "(`project_b/reference/schema_contract.json`). One hand-written contract "
+        "is fine; 120 are not maintainable, and they would rot. At scale the "
+        "contract is inferred from each customer's first N deliveries, versioned, "
+        "and a change requires an explicit accept — the same mechanism that makes "
+        "(a) and (b) detectable also becomes the customer onboarding step. A bug "
+        "found while building this is the warning: `cast_types` returned int64 for "
+        "a batch with no missing values and float64 for one with a gap, so the "
+        "contract itself was unstable and the type-change detector raised a false "
+        "alarm on a difference this project had introduced. At 120 schemas that "
+        "class of bug is a support queue."
+    )
+    w(
+        "**2. Reference tables become per-tenant artifacts, and their thresholds "
+        "become relative.** The ZIP→borough map and the allowed-pair table are "
+        "properties of this dataset, not of the world. The pair table already "
+        "uses an absolute threshold of 5 rows, and at 120 tenants of wildly "
+        "different volume an absolute count is wrong in both directions — so it "
+        "becomes a frequency (a pair seen in at least x of a tenant's rows). The "
+        "measured cost of getting this wrong is in the table above: the "
+        "allowed-pair rule already raises false alarms on a third of clean "
+        "batches because 173 of 922 pairs fell below the threshold."
+    )
+    w(
+        "**3. Fit the baselines on raw history, never on the cleaned subset.** "
+        "The sharpest measured lesson in this project. The per-agency null "
+        "baseline is fitted on clean data, where the clean definition *requires* "
+        "several columns to be present — so the baseline for those columns is "
+        "zero, and on raw batches any emptiness looks like a spike. Both "
+        "null-spike detectors alarm on nearly every raw batch as a result. At "
+        "scale the baseline is a rolling window of each tenant's own raw "
+        "deliveries, per segment and per column, with the window length recorded "
+        "next to the alert."
+    )
+    w(
+        "**4. Stage 1 moves inline; stages 2 and 3 move off the critical path.** "
+        f"Rules at {rules_rps:,.0f} rows/s are cheap enough to run in the ingest "
+        "path, so a broken delivery can be rejected before it reaches a "
+        "dashboard — which is the actual requirement: a CFO must not see a wrong "
+        "number. Statistics are per batch and can lag by minutes. The LLM is "
+        "asynchronous on a queue, because at 20 calls per model per day on the "
+        "free tier — and at any paid rate limit — it cannot be synchronous with "
+        "ingest without becoming the thing that breaks."
+    )
+    w(
+        "**5. The LLM budget becomes a product decision, per tenant, enforced in "
+        "code.** The cap of "
+        f"{pipeline_report['configuration']['llm_rows_per_type_cap']} rows per "
+        "type per batch is what keeps the bill proportional to the flag rate. At "
+        "scale that becomes a per-tenant daily call budget with an explicit "
+        "policy for what happens when it is exhausted: the queue holds, the "
+        "cheap stages keep running, and the alert says 'not yet reviewed' rather "
+        "than 'clean'. Silently downgrading an unreviewed row to clean is the one "
+        "failure mode that would make the whole layer untrustworthy."
+    )
+    w(
+        "**6. Alert volume needs aggregation, not better detectors.** "
+        f"{alerts_per_day / customers:,.0f} alerts per customer per day has to "
+        "collapse into incidents: group by (tenant, problem type, column, "
+        "segment) per delivery, report a count and three examples, and page only "
+        "on a change in rate rather than on an occurrence. The per-row evidence "
+        "stays queryable — the explanation score exists so that a drill-down is "
+        "actionable — but the default view is one line per problem per delivery."
+    )
+    w(
+        "**7. Near-duplicate detection is the one algorithmic risk.** Blocked "
+        f"TF-IDF similarity runs at {stats_rps:,.0f} rows/s and is O(n²) *inside "
+        "a block*. On this data the blocking key (agency, complaint type, "
+        "address) keeps blocks tiny, but a tenant whose address field is mostly "
+        "empty would collapse into a few enormous blocks and the cost would "
+        "explode. At scale this needs a block-size cap with MinHash/LSH above it, "
+        "and a per-tenant check that the blocking key actually partitions their "
+        "data."
+    )
+    w("")
+    w("### What I would not change")
+    w("")
+    w(
+        "- **The rules stay rules.** Nine of twelve problem types are decided by "
+        "a rule at zero API cost, with recall 1.000 on the three that are plain "
+        "facts, and an explanation that names the field and the value. Nothing "
+        "about 50 M rows/day argues for replacing any of them with a model."
+    )
+    w(
+        "- **Ground truth stays in a separate table.** The injector's discipline "
+        "— labels never in the frame — is what makes it possible to re-measure a "
+        "detector after a threshold change. At 120 tenants that becomes more "
+        "important, not less: a tenant-specific threshold is only safe if it can "
+        "be re-scored against a known corruption set."
+    )
+    w(
+        "- **Three false-alarm denominators stay separate.** Clean baseline, raw "
+        "data, and per-row. Collapsing them into one 'precision' number is how a "
+        "data-quality layer ends up trusted for the wrong reason."
+    )
+    w("")
+
+
+def _pii_experiment_section(w, experiment: dict) -> None:
+    """Section 9b: the one test where the LLM clearly earns its cost."""
+    sample = experiment["sample"]
+    rules = experiment["rules_baseline"]
+    llm = experiment["llm"]
+    w("### 9b. The one test that separates them: whose phone number is it?")
+    w("")
+    w(
+        "On the standard type (l) measurement both families score recall 1.000 "
+        "and precision 1.000, which makes the LLM look pointless. That "
+        "conclusion would be wrong, because the test does not contain the hard "
+        "case — and the hard case is most of the real data."
+    )
+    w("")
+    w(
+        "Profile finding P17: the 2023 extract produces 113,339 personal-data "
+        "regex hits from only 97 distinct texts, and 112,123 of the hit rows "
+        "carry a text that recurs at least 100 times. Those are the city's own "
+        "numbers — 311 and the agency switchboards — printed in resolution "
+        "boilerplate. They are the same *shape* as a complainant's mobile, so a "
+        "regex cannot tell them apart. **The clean baseline excludes every one "
+        "of those rows**, so the benchmark never asks the question."
+    )
+    w("")
+    w(
+        f"This experiment asks it. One call, "
+        f"{sample['rows']} rows: {sample['rows_with_injected_personal_data']} "
+        f"with injected synthetic personal data (reserved values only) and "
+        f"{sample['rows_with_institutional_contact_details']} taken from the raw "
+        f"2023 data's own recurring resolution templates."
+    )
+    w("")
+    w("| | Recall on real personal data | False alarms on the city's own numbers |")
+    w("|---|---:|---:|")
+    w(
+        f"| Regexes (`pii_regex`) | {rules['recall_on_injected']:.3f} "
+        f"| **{rules['false_alarms_on_institutional']} of "
+        f"{rules['institutional_rows']}** "
+        f"({rules['false_alarm_rate_on_institutional']:.2f}) |"
+    )
+    if llm.get("status") == "measured":
+        w(
+            f"| LLM (`{llm['model']}`) | {llm['recall_on_injected']:.3f} "
+            f"| **{llm['false_alarms_on_institutional']} of "
+            f"{llm['institutional_rows']}** "
+            f"({llm['false_alarm_rate_on_institutional']:.2f}) |"
+        )
+    else:
+        w(f"| LLM | not completed | {llm.get('failure', 'not completed')} |")
+    w("")
+    w(f"*{experiment['single_call_caveat']}*")
+    w("")
+    if llm.get("status") == "measured" and rules["false_alarm_rate_on_institutional"] > llm[
+        "false_alarm_rate_on_institutional"
+    ]:
+        w(
+            "**This is the clearest case in the project for spending money on a "
+            "model.** Both families find every piece of real personal data. The "
+            "difference is entirely in what they do with the city's own contact "
+            "details, and on raw 2023 data that is 112,123 rows against 1,216. A "
+            "regex-only type (l) check would bury the team in alerts about the "
+            "311 number, which is how a data-quality layer gets switched off. The "
+            "model was told one thing the regex cannot encode — that an agency's "
+            "own hotline is not personal data — and that single instruction is "
+            "the whole difference."
+        )
+        w("")
+
+
+def _pipeline_weak_link(w, pipeline_report: dict) -> None:
+    """The pipeline's worst number, stated plainly with its cause and its fix."""
+    per_type = pipeline_report["per_type"]
+    k = per_type.get("k")
+    if not k or k["catch_rate"] is None:
+        return
+    config = pipeline_report["configuration"]
+    sampled = config["llm_sample_rows_for_k"]
+    batch_size = config["batch_size"]
+    rate = config["injection_rate"]
+    expected_hits = sampled * rate
+    w("### The pipeline's weakest link, and why")
+    w("")
+    w(
+        f"**Type (k) catch rate: {k['catch_rate']:.3f}** — {k['caught']} of "
+        f"{k['injected']} injected rows. That is the worst number in this "
+        f"document and it is a routing failure, not a detector failure."
+    )
+    w("")
+    w(
+        f"(k) is the one type with no cheap trigger worth using: the phrase rule "
+        f"measured 0.470 recall and the text classifier 0.660, so stage 1 sends "
+        f"nothing. Instead a random sample of {sampled} rows per batch goes to "
+        f"the model. At a {rate:.0%} corruption rate that sample contains about "
+        f"{expected_hits:.1f} corrupted rows, so the arithmetic caps the catch "
+        f"rate near {expected_hits / (rate * batch_size):.3f} before the model "
+        f"sees anything. The LLM cannot fix a sampling problem."
+    )
+    w("")
+    w(
+        "**The fix, which is not implemented here:** use the statistical text "
+        "classifier as the trigger rather than a random sample. It measured "
+        "0.660 recall at 0.971 precision, so it would put roughly 400 of 624 "
+        "injected rows in front of the model instead of 1 or 2, and the LLM's "
+        "measured precision on reviewed (k) rows was 0.900. End to end that is "
+        "roughly 0.66 x 0.45 ≈ **0.30 — Estimated**, not measured, by composing "
+        "two measured numbers. It is not implemented because the day's free-tier "
+        "quota was spent on the Task 4 comparison, and a changed prompt is a "
+        "cache miss; implementing it without being able to run it would put an "
+        "unmeasured path into the pipeline. This is the first thing to do next."
+    )
+    w("")
 
 
 def main(argv: list[str] | None = None) -> int:
