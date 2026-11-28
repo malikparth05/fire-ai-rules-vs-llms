@@ -225,8 +225,16 @@ def validate_against_schema(value: Any, schema: dict, path: str = "$") -> list[s
 # ---------------------------------------------------------------------------
 def cache_key(*, model: str, system_instruction: str, prompt: str,
               source_hashes: dict[str, str], temperature: float,
-              generation_config: dict, output_schema: dict | None) -> str:
-    """Deterministic key over everything that could change the answer."""
+              generation_config: dict, output_schema: dict | None,
+              variant: int = 0) -> str:
+    """Deterministic key over everything that could change the answer.
+
+    `variant` is the one component that is NOT part of the request: it exists
+    so a determinism experiment can make N genuinely separate calls with
+    identical inputs. Without it the cache would serve run 2 from run 1 and the
+    measurement would report 100% determinism by construction, which would be
+    a lie. Variant 0 is the ordinary path.
+    """
     payload = json.dumps({
         "model": model,
         "system_instruction": system_instruction,
@@ -235,6 +243,7 @@ def cache_key(*, model: str, system_instruction: str, prompt: str,
         "temperature": temperature,
         "generation_config": dict(sorted(generation_config.items())),
         "output_schema": output_schema,
+        "variant": variant,
     }, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -328,7 +337,7 @@ class GeminiClient:
     def generate_json(self, *, prompt: str, system_instruction: str = "",
                       output_schema: dict | None = None,
                       source_hashes: dict[str, str] | None = None,
-                      case_id: str = "") -> LLMResponse:
+                      case_id: str = "", variant: int = 0) -> LLMResponse:
         """Return validated JSON, or raise. Never returns a partial answer."""
         source_hashes = source_hashes or {}
         gen_cfg = self.config.generation_config()
@@ -336,7 +345,8 @@ class GeminiClient:
                         system_instruction=system_instruction, prompt=prompt,
                         source_hashes=source_hashes,
                         temperature=self.config.temperature,
-                        generation_config=gen_cfg, output_schema=output_schema)
+                        generation_config=gen_cfg, output_schema=output_schema,
+                        variant=variant)
 
         # --- replay -------------------------------------------------------
         try:

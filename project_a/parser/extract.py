@@ -158,7 +158,8 @@ BASIS_QUESTIONS = {
 
 
 def parse(text: str, client: GeminiClient | None = None, *,
-          case_id: str = "", fy: str = "2024-25") -> ParseResult:
+          case_id: str = "", fy: str = "2024-25",
+          variant: int = 0) -> ParseResult:
     client = client if client is not None else GeminiClient(
         LLMConfig(model=DEFAULT_MODEL_REASONING))
 
@@ -168,7 +169,7 @@ def parse(text: str, client: GeminiClient | None = None, *,
             system_instruction=system_instruction(),
             output_schema=PARSER_SCHEMA,
             source_hashes={},
-            case_id=case_id)
+            case_id=case_id, variant=variant)
     except LLMError as exc:
         log.warning("case %s parse failed: %s: %s", case_id,
                     type(exc).__name__, exc)

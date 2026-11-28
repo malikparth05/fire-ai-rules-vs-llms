@@ -86,7 +86,9 @@ def determinism_subset(cases: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------------------
 def score(name: str, runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
           registry: dict, *, determinism_cases: list[dict],
-          cost_model: str | None) -> dict:
+          cost_model: str | None,
+          variant_runner: Callable[[TaxInput, int], TaxOutput] | None = None
+          ) -> dict:
     """Run one implementation over every case and measure it."""
     results: list[TaxOutput] = []
     latencies_live: list[float] = []
@@ -168,7 +170,8 @@ def score(name: str, runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
         report["cached_replay_note"] = (
             "a cache replay is not a measurement of API latency")
 
-    report["determinism"] = _determinism(runner, determinism_cases)
+    report["determinism"] = _determinism(runner, determinism_cases,
+                                         variant_runner)
     report["auditability"] = audit(answered, registry)
     report["cost"] = _cost(name, cost_model, tokens_in, tokens_out, len(answered))
     return report
@@ -184,15 +187,27 @@ def _latency(samples: list[float]) -> dict:
             "p95": round(p95, 3)}
 
 
-def _determinism(runner: Callable[[TaxInput], TaxOutput],
-                 cases: list[dict]) -> dict:
+def _determinism(runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
+                 variant_runner: Callable[[TaxInput, int], TaxOutput] | None
+                 = None) -> dict:
+    """Ten runs on identical input.
+
+    For an LLM path this MUST use `variant_runner`, which varies the cache key
+    so each run is a separate call. Re-running through the ordinary cached path
+    would serve run 2 from run 1 and report 100% determinism by construction.
+    """
+    if not cases:
+        # Not run is not the same as 0%. Say so rather than printing a figure.
+        return {"measured": False, "status": "not_run",
+                "reason": "determinism phase not selected"}
     identical = 0
     failures: list[str] = []
     for row in cases:
         inp = row_to_input(row)
         shots = set()
-        for _ in range(DETERMINISM_RUNS):
-            out = runner(inp)
+        for run in range(DETERMINISM_RUNS):
+            out = (variant_runner(inp, run) if variant_runner is not None
+                   else runner(inp))
             payload = out.as_dict()
             payload.pop("meta", None)       # latency and request id always differ
             shots.add(json.dumps(payload, sort_keys=True))
@@ -201,12 +216,17 @@ def _determinism(runner: Callable[[TaxInput], TaxOutput],
         else:
             failures.append(row["case_id"])
     return {
+        "measured": True,
         "runs_per_case": DETERMINISM_RUNS,
         "cases": len(cases),
         "identical_output_pct": round(100 * identical / len(cases), 2) if cases else 0,
         "non_deterministic_cases": failures[:20],
-        "note": f"meta (latency, request id) excluded from the comparison; "
-                f"subset of {len(cases)} cases chosen with seed {SUBSET_SEED}",
+        "separate_calls": variant_runner is not None,
+        "note": (f"meta (latency, request id) excluded from the comparison; "
+                 f"subset of {len(cases)} cases chosen with seed {SUBSET_SEED}"
+                 + ("; each run is a separate API call (cache key varied)"
+                    if variant_runner is not None
+                    else "; no API involved")),
     }
 
 
@@ -314,6 +334,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--skip-llm", action="store_true",
                         help="rules engine only")
+    parser.add_argument("--phases", default="accuracy,parser,determinism",
+                        help="comma-separated: accuracy, parser, determinism. "
+                             "Ordered so that if a daily quota runs out, the "
+                             "most valuable measurement is already done.")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -324,8 +348,10 @@ def main(argv: list[str] | None = None) -> int:
     log.info("%d computable cases; determinism subset of %d",
              len(cases), len(subset))
 
+    phases = {p.strip() for p in args.phases.split(",") if p.strip()}
     reports = [score("A_rules", lambda i: rules_compute(i, cfg), cases, registry,
-                     determinism_cases=cases, cost_model=None)]
+                     determinism_cases=cases if "determinism" in phases else [],
+                     cost_model=None)]
 
     if not args.skip_llm:
         from llm_compiled import compute as compiled_compute
@@ -333,11 +359,15 @@ def main(argv: list[str] | None = None) -> int:
 
         client = GeminiClient(LLMConfig(model=DEFAULT_MODEL_REASONING),
                               live=args.live)
-        reports.append(score("B_llm_query", lambda i: query_compute(i, client),
-                             cases, registry, determinism_cases=subset,
-                             cost_model=DEFAULT_MODEL_REASONING))
-        reports.append(score("C_llm_compiled", compiled_compute, cases, registry,
-                             determinism_cases=subset, cost_model=None))
+        reports.append(score(
+            "B_llm_query", lambda i: query_compute(i, client), cases, registry,
+            determinism_cases=subset if "determinism" in phases else [],
+            cost_model=DEFAULT_MODEL_REASONING,
+            variant_runner=lambda i, v: query_compute(i, client, variant=v)))
+        reports.append(score(
+            "C_llm_compiled", compiled_compute, cases, registry,
+            determinism_cases=subset if "determinism" in phases else [],
+            cost_model=None))
 
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -345,9 +375,12 @@ def main(argv: list[str] | None = None) -> int:
         "fy": "2024-25",
         "config": cfg.path.name,
         "cases": len(cases),
-        "determinism_subset_case_ids": [c["case_id"] for c in subset],
+        "determinism_subset_case_ids": ([c["case_id"] for c in subset]
+                                        if "determinism" in phases else []),
+        "phases_run": sorted(phases),
         "implementations": reports,
-        "parser": ({"measured": False, "status": "skipped"} if args.skip_llm
+        "parser": ({"measured": False, "status": "skipped"}
+                   if args.skip_llm or "parser" not in phases
                    else parser_metrics(args.live)),
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -364,7 +397,8 @@ def main(argv: list[str] | None = None) -> int:
         cost = r["cost"].get("equivalent_paid_cost_per_1000_requests_usd")
         log.info("%-16s %-9d %-10s %-9s %-11s %s", r["implementation"],
                  r["cases_answered"], f"{r['rupee_exact_accuracy_pct']}%",
-                 f"{r['determinism']['identical_output_pct']}%",
+                 (f"{r['determinism']['identical_output_pct']}%"
+                  if r["determinism"].get("measured") else "not run"),
                  f"{r['auditability']['clause_supports_pct']}%",
                  "$0.00 (no LLM)" if cost is None else f"${cost} (est.)")
     p = payload["parser"]

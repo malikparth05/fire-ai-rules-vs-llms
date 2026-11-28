@@ -349,3 +349,25 @@ def test_default_pacing_stays_inside_the_measured_free_tier_limit():
     """Measured 2026-11-28: 5 requests per minute per model on the free tier."""
     from common.llm_client import LLMConfig
     assert 60.0 / LLMConfig().min_interval_s <= 5.0
+
+
+# --- determinism repeats must be real calls, not cache hits ---------------
+def test_variant_changes_the_cache_key():
+    base = cache_key(**BASE_KEY_ARGS)
+    assert cache_key(**BASE_KEY_ARGS, variant=1) != base
+    assert cache_key(**BASE_KEY_ARGS, variant=0) == base
+
+
+def test_ten_variants_make_ten_calls_not_one(tmp_path):
+    """Without this, a determinism experiment reports 100% by construction."""
+    calls = {"n": 0}
+
+    def transport(**_r):
+        calls["n"] += 1
+        return {"text": json.dumps(GOOD_BODY), "usage": {}}
+
+    c = client(tmp_path, transport)
+    for run in range(10):
+        c.generate_json(prompt="p", output_schema=SCHEMA, variant=run)
+    assert calls["n"] == 10, calls
+    assert c.cache_hits == 0

@@ -101,7 +101,8 @@ def _to_regime_result(regime: str, payload: dict) -> RegimeResult:
 
 
 def compute(inp: TaxInput, client: GeminiClient | None = None,
-            supported_years: tuple[str, ...] = ("2024-25",)) -> TaxOutput:
+            supported_years: tuple[str, ...] = ("2024-25",),
+            variant: int = 0) -> TaxOutput:
     """Validate deterministically, then ask the model. Failure yields no figure."""
     issues = validate(inp, supported_years=supported_years)
     if has_errors(issues):
@@ -120,6 +121,7 @@ def compute(inp: TaxInput, client: GeminiClient | None = None,
             output_schema=TAX_OUTPUT_SCHEMA,
             source_hashes=source_hashes,
             case_id=inp.case_id,
+            variant=variant,
         )
     except LLMError as exc:
         log.warning("case %s: %s: %s", inp.case_id, type(exc).__name__, exc)

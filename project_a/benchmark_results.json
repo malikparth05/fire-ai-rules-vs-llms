@@ -1,30 +1,12 @@
 {
-  "generated_at": "2026-11-28T11:46:28+0530",
+  "generated_at": "2026-11-28T11:48:44+0530",
   "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
-  "determinism_subset_case_ids": [
-    "ST-003",
-    "IS-020",
-    "RC-013",
-    "ST-023",
-    "HLC-001",
-    "OSB-016",
-    "OSB-006",
-    "CW-003",
-    "RT-010",
-    "IS-008",
-    "RC-008",
-    "ST-002",
-    "DC-010",
-    "RT-020",
-    "RC-018",
-    "HC-002",
-    "NSB-004",
-    "RC-020",
-    "HC-008",
-    "OSB-017"
+  "determinism_subset_case_ids": [],
+  "phases_run": [
+    "accuracy"
   ],
   "implementations": [
     {
@@ -42,16 +24,14 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.072,
-        "median": 0.063,
-        "p95": 0.091
+        "mean": 0.07,
+        "median": 0.06,
+        "p95": 0.093
       },
       "determinism": {
-        "runs_per_case": 10,
-        "cases": 207,
-        "identical_output_pct": 100.0,
-        "non_deterministic_cases": [],
-        "note": "meta (latency, request id) excluded from the comparison; subset of 207 cases chosen with seed 20241129"
+        "measured": false,
+        "status": "not_run",
+        "reason": "determinism phase not selected"
       },
       "auditability": {
         "lines": 2831,
