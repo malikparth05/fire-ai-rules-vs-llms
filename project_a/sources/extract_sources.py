@@ -160,6 +160,10 @@ EXTRACTS_WANTED = [
     Extract("ita_s10_13a_hra", "income_tax_act_1961_consolidated.pdf", (38,),
             "Income-tax Act 1961, s.10(13A)",
             "HRA exemption, 'to such extent as may be prescribed' -> Rule 2A."),
+    Extract("ita_s15_salaries_chargeable", "income_tax_act_1961_consolidated.pdf", (85,),
+            "Income-tax Act 1961, s.15",
+            "Charging section for the head 'Salaries'. Cited on the gross-salary "
+            "line so that line is traceable like every other."),
     Extract("ita_s16_deductions_from_salaries", "income_tax_act_1961_consolidated.pdf", (86, 87),
             "Income-tax Act 1961, s.16", "Standard deduction under s.16(ia)."),
     Extract("ita_s24_house_property", "income_tax_act_1961_consolidated.pdf", (92, 93),

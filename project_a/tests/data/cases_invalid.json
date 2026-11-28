@@ -127,11 +127,12 @@
       "fy": "2024-25",
       "inputs": {
         "gross_salary": 800000,
-        "age": 45,
-        "premium_80d_self": 50000
+        "age": 35,
+        "basic_salary": 500000,
+        "hra_received": 400000
       },
-      "expected_error_code": "contradiction_senior_premium",
-      "expected_message_contains": "A Rs 50,000 self premium implies a senior citizen, but age is 45. Confirm the age or the premium.",
+      "expected_error_code": "components_exceed_gross",
+      "expected_message_contains": "Basic plus HRA exceeds gross salary.",
       "category": "invalid_input",
       "verification_status": "hand_worked_ai"
     },
@@ -139,12 +140,10 @@
       "case_id": "INV-012",
       "fy": "2024-25",
       "inputs": {
-        "gross_salary": 800000,
-        "age": 50,
-        "medical_80d_self": 40000
+        "gross_salary": 800000
       },
-      "expected_error_code": "contradiction_non_senior_medical",
-      "expected_message_contains": "Medical expenditure under s.80D(2)(c) is available only to a senior citizen; age is 50.",
+      "expected_error_code": "age_missing",
+      "expected_message_contains": "Age is required and was not supplied.",
       "category": "invalid_input",
       "verification_status": "hand_worked_ai"
     },
@@ -153,6 +152,10 @@
       "fy": "2024-25",
       "inputs": {
         "gross_salary": 800000,
+        "age": 35,
+        "basic_salary": 400000,
+        "hra_received": 200000,
+        "rent_paid": 240000,
         "city": ""
       },
       "expected_error_code": "city_missing_for_hra",

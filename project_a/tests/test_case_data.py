@@ -109,13 +109,21 @@ REQUIRED_CATEGORIES = {
     "old_slab_boundary", "new_slab_boundary", "rebate_threshold",
     "surcharge_threshold", "deduction_cap", "hra_condition", "home_loan_cap",
     "age_band", "income_spread", "rounding_edge", "invalid_input",
-    "regime_crossover",
+    "regime_crossover", "contradiction_warning",
 }
 
 
 def test_all_coverage_categories_present(rows):
     found = {r["category"] for r in rows}
     assert REQUIRED_CATEGORIES <= found, REQUIRED_CATEGORIES - found
+
+
+def test_warning_cases_are_computable_and_name_their_codes(rows):
+    warned = [r for r in rows if r["expected_warning_codes"]]
+    assert warned, "no cases exercise the warning path"
+    for r in warned:
+        assert r["category"] != "invalid_input", r["case_id"]
+        assert r["expected_tax_old"] != "", r["case_id"]
 
 
 def test_all_three_age_bands_appear(rows):
@@ -137,7 +145,6 @@ def test_every_surcharge_threshold_is_tested_both_sides(rows):
 # --- clause traceability ---------------------------------------------------
 def test_every_cited_clause_exists_in_the_config_registry(detail, config):
     registry = set(config["clause_registry"])
-    registry.add("ITA-15")        # charging section for salary; cited as context
     cited = {c for case in detail["cases"] for c in case["clauses_cited"]}
     unknown = cited - registry
     assert not unknown, f"clauses cited but not in clause_registry: {sorted(unknown)}"

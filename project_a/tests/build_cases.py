@@ -38,16 +38,19 @@ DETAIL_CATEGORIES = {
     "home_loan_cap", "rounding_edge", "age_band",
 }
 
-cases: list[tuple[Taxpayer, str, str]] = []   # (taxpayer, category, note)
+cases: list[tuple[Taxpayer, str, str, list[str]]] = []
 invalid: list[dict] = []
 _seq = {}
 
 
-def add(category: str, note: str, **kw) -> None:
+def add(category: str, note: str, warnings: list[str] | None = None, **kw) -> None:
+    """Register a case. `warnings` lists validation codes the engine should
+    report while still computing a figure (a statutory cap, not a refusal)."""
     n = _seq.get(category, 0) + 1
     _seq[category] = n
     prefix = "".join(w[0] for w in category.split("_")).upper()
-    cases.append((Taxpayer(case_id=f"{prefix}-{n:03d}", fy=FY, **kw), category, note))
+    cases.append((Taxpayer(case_id=f"{prefix}-{n:03d}", fy=FY, **kw), category,
+                  note, warnings or []))
 
 
 def gross_for_total_income(ti: int, regime: str = "old") -> int:
@@ -226,6 +229,25 @@ for g in (1_234_567, 987_654, 2_345_679):
         gross_salary=g, deduction_80c=123_456, premium_80d_self=7_777)
 
 # ---------------------------------------------------------------------------
+# 10b. Inputs that look contradictory but which the statute resolves by capping
+#      or by allowing nothing. These must COMPUTE and warn, not refuse - the
+#      clarifying question for the same situation belongs in the parser, where
+#      free text is genuinely ambiguous. See schema.ValidationIssue.
+# ---------------------------------------------------------------------------
+add("contradiction_warning",
+    "age 45 with a Rs 50,000 self premium: capped at 25,000, warn",
+    warnings=["contradiction_senior_premium"],
+    age=45, gross_salary=800_000, premium_80d_self=50_000)
+add("contradiction_warning",
+    "age 50 claiming medical expenditure: limb unavailable, warn",
+    warnings=["contradiction_non_senior_medical"],
+    age=50, gross_salary=800_000, medical_80d_self=40_000)
+add("contradiction_warning",
+    "non-senior parents claiming medical expenditure: limb unavailable, warn",
+    warnings=["contradiction_non_senior_parent_medical"],
+    gross_salary=800_000, medical_80d_parents=40_000, parents_are_senior=False)
+
+# ---------------------------------------------------------------------------
 # 11. Regime crossover. The recommended regime is a graded output, so test the
 #     region where it actually flips rather than only lopsided cases.
 # ---------------------------------------------------------------------------
@@ -290,16 +312,15 @@ INVALID = [
      "deduction_negative", "s.80C amount cannot be negative."),
     ("INV-010", {"gross_salary": 800_000, "home_loan_interest": -1},
      "interest_negative", "Home-loan interest cannot be negative."),
-    ("INV-011", {"gross_salary": 800_000, "age": 45,
-                 "premium_80d_self": 50_000},
-     "contradiction_senior_premium",
-     "A Rs 50,000 self premium implies a senior citizen, but age is 45. "
-     "Confirm the age or the premium."),
-    ("INV-012", {"gross_salary": 800_000, "age": 50, "medical_80d_self": 40_000},
-     "contradiction_non_senior_medical",
-     "Medical expenditure under s.80D(2)(c) is available only to a senior "
-     "citizen; age is 50."),
-    ("INV-013", {"gross_salary": 800_000, "city": ""},
+    ("INV-011", {"gross_salary": 800_000, "age": 35, "basic_salary": 500_000,
+                 "hra_received": 400_000},
+     "components_exceed_gross",
+     "Basic plus HRA exceeds gross salary."),
+    ("INV-012", {"gross_salary": 800_000},
+     "age_missing",
+     "Age is required and was not supplied."),
+    ("INV-013", {"gross_salary": 800_000, "age": 35, "basic_salary": 400_000,
+                 "hra_received": 200_000, "rent_paid": 240_000, "city": ""},
      "city_missing_for_hra",
      "City is required to decide the Rule 2A metro fraction."),
     ("INV-014", {"gross_salary": 800_000, "fy": "2019-20"},
@@ -343,7 +364,7 @@ def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
 
     rows, details = [], []
-    for tp, category, note in cases:
+    for tp, category, note, warnings in cases:
         old = compute(tp, "old")
         new = compute(tp, "new")
         rec = recommend(old, new)
@@ -357,6 +378,7 @@ def main() -> None:
             "expected_tax_new": new.tax_payable,
             "expected_recommended_regime": rec,
             "expected_error_code": "",
+            "expected_warning_codes": ";".join(warnings),
             "verification_status": "hand_worked_ai",
         })
         rows.append(row)
@@ -390,6 +412,7 @@ def main() -> None:
                     "expected_tax_old": "", "expected_tax_new": "",
                     "expected_recommended_regime": "",
                     "expected_error_code": inv["expected_error_code"],
+                    "expected_warning_codes": "",
                     "verification_status": "hand_worked_ai"})
         rows.append(row)
 
@@ -397,7 +420,7 @@ def main() -> None:
               + ["expected_total_income_old", "expected_total_income_new",
                  "expected_tax_old", "expected_tax_new",
                  "expected_recommended_regime", "expected_error_code",
-                 "verification_status"])
+                 "expected_warning_codes", "verification_status"])
     with (DATA / "cases.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=header)
         w.writeheader()

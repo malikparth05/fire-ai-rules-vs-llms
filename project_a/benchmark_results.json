@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-11-28T11:04:35+0530",
+  "mode": "replay",
+  "fy": "2024-25",
+  "config": "fy_2024_25.yaml",
+  "cases": 207,
+  "determinism_subset_case_ids": [
+    "ST-003",
+    "IS-020",
+    "RC-013",
+    "ST-023",
+    "HLC-001",
+    "OSB-016",
+    "OSB-006",
+    "CW-003",
+    "RT-010",
+    "IS-008",
+    "RC-008",
+    "ST-002",
+    "DC-010",
+    "RT-020",
+    "RC-018",
+    "HC-002",
+    "NSB-004",
+    "RC-020",
+    "HC-008",
+    "OSB-017"
+  ],
+  "implementations": [
+    {
+      "implementation": "A_rules",
+      "measured": true,
+      "cases_attempted": 207,
+      "cases_answered": 207,
+      "status_counts": {
+        "ok": 207
+      },
+      "rupee_exact_accuracy_pct": 100.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 100.0,
+      "wrong_cases": [],
+      "wrong_case_count": 0,
+      "wall_latency_ms": {
+        "n": 207,
+        "mean": 0.04,
+        "median": 0.036,
+        "p95": 0.06
+      },
+      "determinism": {
+        "runs_per_case": 10,
+        "cases": 207,
+        "identical_output_pct": 100.0,
+        "non_deterministic_cases": [],
+        "note": "meta (latency, request id) excluded from the comparison; subset of 207 cases chosen with seed 20241129"
+      },
+      "auditability": {
+        "lines": 2831,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 100.0,
+        "supported_by_figure_pct": 20.45,
+        "supported_by_operation_pct": 79.55,
+        "unsupported_lines": 0,
+        "worst_offenders": [],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED",
+        "llm_calls": 0,
+        "note": "no LLM call on this path, so no API cost at all. CPU time is in wall_latency_ms."
+      }
+    },
+    {
+      "implementation": "B_llm_query",
+      "measured": false,
+      "status": "not_completed",
+      "reason": "no case produced a tax figure",
+      "status_counts": {
+        "llm_failure": 207
+      },
+      "failure_codes": {
+        "CacheMiss": 207
+      },
+      "cases_attempted": 207
+    },
+    {
+      "implementation": "C_llm_compiled",
+      "measured": false,
+      "status": "not_completed",
+      "reason": "no case produced a tax figure",
+      "status_counts": {
+        "config_error": 207
+      },
+      "failure_codes": {
+        "not_approved": 207
+      },
+      "cases_attempted": 207
+    }
+  ],
+  "parser": {
+    "measured": false,
+    "status": "not_completed",
+    "reason": "every parse failed",
+    "failed_cases": 50,
+    "cases": 50,
+    "per_case": [
+      {
+        "case_id": "NL-001",
+        "expected": "extract",
+        "got": "failed",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-002",
+        "expected": "extract",
+        "got": "failed",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-003",
+        "expected": "extract",
+        "got": "failed",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-004",
+        "expected": "extract",
+        "got": "failed",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-005",
+        "expected": "extract",
+        "got": "failed",
+        "questions": 0
+      }
+    ]
+  }
+}

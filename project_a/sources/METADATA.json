@@ -184,6 +184,17 @@
       "sha256": "9ed6a1b381f7d757846bf7cc109abb308ed4b4f0e18f7ef20ae05ac3851a0d67"
     },
     {
+      "slug": "ita_s15_salaries_chargeable",
+      "file": "extracts/ita_s15_salaries_chargeable.txt",
+      "cite_as": "Income-tax Act 1961, s.15",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        85
+      ],
+      "note": "Charging section for the head 'Salaries'. Cited on the gross-salary line so that line is traceable like every other.",
+      "sha256": "87ea8d1756b989060034b146abbae14f1dc0b7d4ad71cc3fbe4b3001a9810e31"
+    },
+    {
       "slug": "ita_s16_deductions_from_salaries",
       "file": "extracts/ita_s16_deductions_from_salaries.txt",
       "cite_as": "Income-tax Act 1961, s.16",

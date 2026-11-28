@@ -1,0 +1,379 @@
+"""Benchmark the three implementations on identical inputs, plus the parser.
+
+Reports exactly what PDF Task 4 asks for: rupee-exact accuracy, whether the
+answer repeats over ten runs, latency, cost per 1,000 requests, and whether
+every rupee traces to a clause.
+
+Two honesty rules are built in rather than left to the write-up:
+
+* An implementation that cannot run is reported as `not_completed` with the
+  reason. It never scores 0% accuracy, because "could not be measured" and
+  "measured and wrong" are different findings.
+* Latency from a cache replay is reported in its own field and never mixed with
+  live latency. A replay is not a benchmark of the API.
+
+Run:  python project_a/benchmark.py            # replay; no key needed
+      python project_a/benchmark.py --live     # real calls, updates the cache
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import logging
+import statistics
+import sys
+import time
+from pathlib import Path
+from typing import Callable
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+
+from auditability import audit                                    # noqa: E402
+from common.llm_client import (DEFAULT_MODEL_REASONING, GeminiClient,  # noqa: E402
+                               LLMConfig, estimated_paid_cost_usd)
+from rules_engine import compute as rules_compute, load_config    # noqa: E402
+from schema import Status, TaxInput, TaxOutput                    # noqa: E402
+
+log = logging.getLogger(__name__)
+DATA = HERE / "tests" / "data"
+OUT_JSON = HERE / "benchmark_results.json"
+
+DETERMINISM_RUNS = 10
+# A fixed, seeded subset for the LLM determinism repeats, so the quota cost is
+# 10 x 20 rather than 10 x 207. The ids are listed in the output so nobody can
+# mistake this for a full-suite figure.
+DETERMINISM_SUBSET_SIZE = 20
+SUBSET_SEED = 20241129
+
+INT_FIELDS = {
+    "age", "gross_salary", "basic_salary", "da_forming_part", "hra_received",
+    "rent_paid", "deduction_80c", "deduction_80ccd_1b", "premium_80d_self",
+    "premium_80d_parents", "medical_80d_self", "medical_80d_parents",
+    "preventive_80d", "home_loan_interest",
+}
+BOOL_FIELDS = {"parents_are_senior", "home_loan_qualifying"}
+
+
+def row_to_input(row: dict) -> TaxInput:
+    kw: dict = {"case_id": row["case_id"], "fy": row["fy"]}
+    for key, raw in row.items():
+        if key in INT_FIELDS:
+            if raw in ("", None):
+                kw[key] = None if key in ("gross_salary", "age") else 0
+            else:
+                kw[key] = int(raw)
+        elif key in BOOL_FIELDS:
+            kw[key] = raw == "True"
+        elif key == "city":
+            kw[key] = raw
+    return TaxInput(**kw)
+
+
+def load_cases() -> list[dict]:
+    with (DATA / "cases.csv").open(encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if r["category"] != "invalid_input"]
+
+
+def determinism_subset(cases: list[dict]) -> list[dict]:
+    import random
+    rng = random.Random(SUBSET_SEED)
+    return rng.sample(cases, min(DETERMINISM_SUBSET_SIZE, len(cases)))
+
+
+# ---------------------------------------------------------------------------
+def score(name: str, runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
+          registry: dict, *, determinism_cases: list[dict],
+          cost_model: str | None) -> dict:
+    """Run one implementation over every case and measure it."""
+    results: list[TaxOutput] = []
+    latencies_live: list[float] = []
+    latencies_cached: list[float] = []
+    wall_ms: list[float] = []
+    tokens_in = tokens_out = 0
+    status_counts: dict[str, int] = {}
+    wrong: list[dict] = []
+
+    for row in cases:
+        inp = row_to_input(row)
+        started = time.perf_counter()
+        out = runner(inp)
+        wall_ms.append((time.perf_counter() - started) * 1000)
+        results.append(out)
+        status_counts[out.status.value] = status_counts.get(out.status.value, 0) + 1
+
+        meta = out.meta or {}
+        tokens_in += meta.get("input_tokens", 0) or 0
+        tokens_out += meta.get("output_tokens", 0) or 0
+        if meta.get("cache_status") == "live":
+            latencies_live.append(meta.get("latency_ms", 0.0))
+        elif meta.get("cache_status") == "hit":
+            latencies_cached.append(meta.get("latency_ms", 0.0))
+
+        if out.has_tax_figure:
+            expected_old = int(row["expected_tax_old"])
+            expected_new = int(row["expected_tax_new"])
+            if (out.old.tax_payable != expected_old
+                    or out.new.tax_payable != expected_new
+                    or out.recommended_regime != row["expected_recommended_regime"]):
+                wrong.append({
+                    "case_id": row["case_id"], "note": row["note"],
+                    "expected_old": expected_old, "got_old": out.old.tax_payable,
+                    "expected_new": expected_new, "got_new": out.new.tax_payable,
+                    "expected_regime": row["expected_recommended_regime"],
+                    "got_regime": out.recommended_regime,
+                })
+
+    answered = [r for r in results if r.has_tax_figure]
+    if not answered:
+        reasons: dict[str, int] = {}
+        for r in results:
+            # Only blocking issues explain a missing answer; warnings ride along
+            # on a refusal and would otherwise look like causes.
+            for issue in r.issues:
+                if issue.severity == "error":
+                    reasons[issue.code] = reasons.get(issue.code, 0) + 1
+        return {
+            "implementation": name,
+            "measured": False,
+            "status": "not_completed",
+            "reason": "no case produced a tax figure",
+            "status_counts": status_counts,
+            "failure_codes": reasons,
+            "cases_attempted": len(cases),
+        }
+
+    exact = len(answered) - len(wrong)
+    report: dict = {
+        "implementation": name,
+        "measured": True,
+        "cases_attempted": len(cases),
+        "cases_answered": len(answered),
+        "status_counts": status_counts,
+        # Denominator stated explicitly: accuracy is over cases that produced an
+        # answer. `answer_rate` carries the cases that did not.
+        "rupee_exact_accuracy_pct": round(100 * exact / len(answered), 2),
+        "accuracy_denominator": "cases that produced a tax figure",
+        "answer_rate_pct": round(100 * len(answered) / len(cases), 2),
+        "wrong_cases": wrong[:25],
+        "wrong_case_count": len(wrong),
+        "wall_latency_ms": _latency(wall_ms),
+    }
+    if latencies_live:
+        report["api_latency_ms_live"] = _latency(latencies_live)
+    if latencies_cached:
+        report["api_latency_ms_cached_replay"] = _latency(latencies_cached)
+        report["cached_replay_note"] = (
+            "a cache replay is not a measurement of API latency")
+
+    report["determinism"] = _determinism(runner, determinism_cases)
+    report["auditability"] = audit(answered, registry)
+    report["cost"] = _cost(name, cost_model, tokens_in, tokens_out, len(answered))
+    return report
+
+
+def _latency(samples: list[float]) -> dict:
+    if not samples:
+        return {}
+    ordered = sorted(samples)
+    p95 = ordered[min(len(ordered) - 1, int(round(0.95 * (len(ordered) - 1))))]
+    return {"n": len(samples), "mean": round(statistics.fmean(samples), 3),
+            "median": round(statistics.median(samples), 3),
+            "p95": round(p95, 3)}
+
+
+def _determinism(runner: Callable[[TaxInput], TaxOutput],
+                 cases: list[dict]) -> dict:
+    identical = 0
+    failures: list[str] = []
+    for row in cases:
+        inp = row_to_input(row)
+        shots = set()
+        for _ in range(DETERMINISM_RUNS):
+            out = runner(inp)
+            payload = out.as_dict()
+            payload.pop("meta", None)       # latency and request id always differ
+            shots.add(json.dumps(payload, sort_keys=True))
+        if len(shots) == 1:
+            identical += 1
+        else:
+            failures.append(row["case_id"])
+    return {
+        "runs_per_case": DETERMINISM_RUNS,
+        "cases": len(cases),
+        "identical_output_pct": round(100 * identical / len(cases), 2) if cases else 0,
+        "non_deterministic_cases": failures[:20],
+        "note": f"meta (latency, request id) excluded from the comparison; "
+                f"subset of {len(cases)} cases chosen with seed {SUBSET_SEED}",
+    }
+
+
+def _cost(name: str, model: str | None, tokens_in: int, tokens_out: int,
+          requests: int) -> dict:
+    if model is None or (tokens_in == 0 and tokens_out == 0):
+        return {
+            "actual_spend_usd": 0.0,
+            "actual_spend_label": "MEASURED",
+            "llm_calls": 0,
+            "note": "no LLM call on this path, so no API cost at all. CPU time "
+                    "is in wall_latency_ms.",
+        }
+    per_request_in = tokens_in / requests
+    per_request_out = tokens_out / requests
+    per_1000 = estimated_paid_cost_usd(model, int(per_request_in * 1000),
+                                       int(per_request_out * 1000))
+    return {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED - Gemini free tier",
+        "equivalent_paid_cost_per_1000_requests_usd": round(per_1000, 4),
+        "equivalent_paid_cost_label": "ESTIMATED",
+        "model_priced": model,
+        "mean_input_tokens_per_request": round(per_request_in, 1),
+        "mean_output_tokens_per_request": round(per_request_out, 1),
+        "method": "measured tokens x official paid list price; see "
+                  "common.llm_client.Pricing for the URL and retrieval date",
+    }
+
+
+# ---------------------------------------------------------------------------
+def parser_metrics(live: bool) -> dict:
+    """The four parser metrics defined in tests/data/nl_cases.json."""
+    from parser import parse
+
+    payload = json.loads((DATA / "nl_cases.json").read_text(encoding="utf-8"))
+    client = GeminiClient(LLMConfig(model=DEFAULT_MODEL_REASONING), live=live)
+
+    extract_cases = [c for c in payload["cases"] if c["expected_outcome"] == "extract"]
+    clarify_cases = [c for c in payload["cases"] if c["expected_outcome"] == "clarify"]
+
+    fields_total = fields_right = 0
+    unnecessary = correct_clarifications = wrong_guesses = 0
+    failed: list[str] = []
+    per_case: list[dict] = []
+
+    for case in payload["cases"]:
+        result = parse(case["text"], client, case_id=case["case_id"])
+        per_case.append({"case_id": case["case_id"],
+                         "expected": case["expected_outcome"],
+                         "got": result.status,
+                         "questions": len(result.questions)})
+        if result.status == "failed":
+            failed.append(case["case_id"])
+            continue
+        if case["expected_outcome"] == "extract":
+            for key, want in case["expected_fields"].items():
+                fields_total += 1
+                if result.extracted_fields.get(key) == want:
+                    fields_right += 1
+            if result.status == "clarify":
+                unnecessary += 1
+        else:
+            if result.status == "clarify":
+                correct_clarifications += 1
+            else:
+                wrong_guesses += 1
+
+    attempted_extract = len(extract_cases) - sum(
+        1 for c in extract_cases if c["case_id"] in failed)
+    attempted_clarify = len(clarify_cases) - sum(
+        1 for c in clarify_cases if c["case_id"] in failed)
+
+    if not attempted_extract and not attempted_clarify:
+        return {"measured": False, "status": "not_completed",
+                "reason": "every parse failed", "failed_cases": len(failed),
+                "cases": len(payload["cases"]),
+                "per_case": per_case[:5]}
+
+    def pct(num: int, den: int) -> float | None:
+        return round(100 * num / den, 2) if den else None
+
+    return {
+        "measured": True,
+        "cases": len(payload["cases"]),
+        "failed_parses": len(failed),
+        "field_extraction_accuracy_pct": pct(fields_right, fields_total),
+        "fields_compared": fields_total,
+        "correct_clarification_rate_pct": pct(correct_clarifications,
+                                              attempted_clarify),
+        "wrong_guess_rate_pct": pct(wrong_guesses, attempted_clarify),
+        "unnecessary_clarification_rate_pct": pct(unnecessary, attempted_extract),
+        "denominators": {
+            "field_extraction": "expected fields across 'extract' cases",
+            "clarification_rates": "'clarify' cases that did not fail",
+            "unnecessary_clarification": "'extract' cases that did not fail",
+        },
+        "per_case": per_case,
+    }
+
+
+# ---------------------------------------------------------------------------
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--skip-llm", action="store_true",
+                        help="rules engine only")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+    cfg = load_config("2024-25")
+    cases = load_cases()
+    subset = determinism_subset(cases)
+    registry = cfg.clause_registry
+    log.info("%d computable cases; determinism subset of %d",
+             len(cases), len(subset))
+
+    reports = [score("A_rules", lambda i: rules_compute(i, cfg), cases, registry,
+                     determinism_cases=cases, cost_model=None)]
+
+    if not args.skip_llm:
+        from llm_compiled import compute as compiled_compute
+        from llm_query import compute as query_compute
+
+        client = GeminiClient(LLMConfig(model=DEFAULT_MODEL_REASONING),
+                              live=args.live)
+        reports.append(score("B_llm_query", lambda i: query_compute(i, client),
+                             cases, registry, determinism_cases=subset,
+                             cost_model=DEFAULT_MODEL_REASONING))
+        reports.append(score("C_llm_compiled", compiled_compute, cases, registry,
+                             determinism_cases=subset, cost_model=None))
+
+    payload = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "mode": "live" if args.live else "replay",
+        "fy": "2024-25",
+        "config": cfg.path.name,
+        "cases": len(cases),
+        "determinism_subset_case_ids": [c["case_id"] for c in subset],
+        "implementations": reports,
+        "parser": ({"measured": False, "status": "skipped"} if args.skip_llm
+                   else parser_metrics(args.live)),
+    }
+    OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    log.info("")
+    log.info("%-16s %-9s %-10s %-9s %-11s %s", "implementation", "answered",
+             "accuracy", "determ.", "clause_sup", "cost/1k")
+    for r in reports:
+        if not r["measured"]:
+            log.info("%-16s %-9s %s", r["implementation"], "0",
+                     f"NOT COMPLETED - {r['reason']} "
+                     f"({', '.join(r['failure_codes'])})")
+            continue
+        cost = r["cost"].get("equivalent_paid_cost_per_1000_requests_usd")
+        log.info("%-16s %-9d %-10s %-9s %-11s %s", r["implementation"],
+                 r["cases_answered"], f"{r['rupee_exact_accuracy_pct']}%",
+                 f"{r['determinism']['identical_output_pct']}%",
+                 f"{r['auditability']['clause_supports_pct']}%",
+                 "$0.00 (no LLM)" if cost is None else f"${cost} (est.)")
+    p = payload["parser"]
+    log.info("")
+    log.info("parser: %s", "measured" if p.get("measured")
+             else f"NOT COMPLETED - {p.get('reason', p.get('status'))}")
+    log.info("wrote %s", OUT_JSON.name)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

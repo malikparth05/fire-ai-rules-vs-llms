@@ -219,6 +219,9 @@ regimes:
 # AND that the cited text supports the line.
 # ---------------------------------------------------------------------------
 clause_registry:
+  ITA-15:
+    cite: "Income-tax Act 1961, s.15 (income chargeable under the head Salaries)"
+    extract: ita_s15_salaries_chargeable.txt
   ITA-10(13A):
     cite: "Income-tax Act 1961, s.10(13A)"
     extract: ita_s10_13a_hra.txt
@@ -265,10 +268,20 @@ clause_registry:
     cite: "Income-tax Act 1961, s.87A (main limb)"
     extract: ita_s87a_rebate.txt
   ITA-87A-proviso(a):
-    cite: "Income-tax Act 1961, s.87A first proviso clause (a), as it stood for AY 2025-26"
-    extract: fa_2025_s20_rebate_87a.txt
+    cite: >-
+      Income-tax Act 1961, s.87A first proviso clause (a). The FY 2024-25 figures
+      (Rs 7,00,000 / Rs 25,000) are evidenced by FA2025-s20-87A, which substituted
+      them with effect from 1 April 2026.
+    extract: ita_s87a_rebate.txt
   ITA-87A-proviso(b):
-    cite: "Income-tax Act 1961, s.87A first proviso clause (b), as it stood for AY 2025-26"
+    cite: >-
+      Income-tax Act 1961, s.87A first proviso clause (b) - marginal relief above
+      the new-regime rebate limit.
+    extract: ita_s87a_rebate.txt
+  FA2025-s20-87A:
+    cite: >-
+      Finance Act 2025, s.20, amending s.87A w.e.f. 1 April 2026. Cited as the
+      authority for the figures that applied BEFORE that date, i.e. FY 2024-25.
     extract: fa_2025_s20_rebate_87a.txt
   ITA-115BAC(1A)(ii):
     cite: "Income-tax Act 1961, s.115BAC(1A)(ii), as substituted by Finance (No. 2) Act 2024 s.37"
