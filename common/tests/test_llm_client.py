@@ -302,3 +302,50 @@ def test_unknown_model_refuses_to_guess_a_price():
     with pytest.raises(KeyError) as exc:
         estimated_paid_cost_usd("gemini-made-up", 1000, 1000)
     assert "rather than guessing" in str(exc.value)
+
+
+# --- the server's own retry delay beats our guess --------------------------
+def test_retry_delay_is_parsed_from_a_429_body():
+    from common.llm_client import _retry_delay_from
+    body = ("429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': "
+            "'Quota exceeded ... Please retry in 53.066370585s.', 'details': "
+            "[{'@type': 'type.googleapis.com/google.rpc.RetryInfo', "
+            "'retryDelay': '53s'}]}}")
+    assert _retry_delay_from(Exception(body)) == 53.0
+
+
+def test_no_retry_delay_in_the_body_returns_none():
+    from common.llm_client import _retry_delay_from
+    assert _retry_delay_from(Exception("plain failure")) is None
+
+
+def test_backoff_obeys_the_server_delay_rather_than_the_curve(tmp_path,
+                                                              monkeypatch):
+    """A free-tier 429 says 'retry in 53s'; our curve would wait ~0.001s.
+
+    Retrying inside the blocked minute burns every attempt for nothing, which
+    is how three rule groups failed on the first live compile.
+    """
+    slept: list[float] = []
+    monkeypatch.setattr("time.sleep", lambda s: slept.append(s))
+    transport = raising_transport(
+        QuotaExhausted("429", retry_after_s=53.0), succeed_after=1)
+    response = client(tmp_path, transport).generate_json(
+        prompt="p", output_schema=SCHEMA)
+    assert response.parsed == GOOD_BODY
+    assert slept and slept[0] >= 53.0, slept
+
+
+def test_backoff_falls_back_to_the_curve_without_a_server_delay(tmp_path,
+                                                                monkeypatch):
+    slept: list[float] = []
+    monkeypatch.setattr("time.sleep", lambda s: slept.append(s))
+    transport = raising_transport(NetworkFailure("reset"), succeed_after=1)
+    client(tmp_path, transport).generate_json(prompt="p", output_schema=SCHEMA)
+    assert slept and slept[0] < 1.0, slept
+
+
+def test_default_pacing_stays_inside_the_measured_free_tier_limit():
+    """Measured 2026-11-28: 5 requests per minute per model on the free tier."""
+    from common.llm_client import LLMConfig
+    assert 60.0 / LLMConfig().min_interval_s <= 5.0

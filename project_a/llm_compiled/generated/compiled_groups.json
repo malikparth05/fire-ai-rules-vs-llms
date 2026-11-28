@@ -1,12 +1,12 @@
 {
-  "compiled_at": "2026-11-28T10:58:05+0530",
-  "mode": "replay",
-  "model": "gemini-3.8-flash",
+  "compiled_at": "2026-11-28T11:44:23+0530",
+  "mode": "live",
+  "model": "gemini-3.6-flash",
   "temperature": 0.0,
-  "total_compile_seconds": 0.004,
+  "total_compile_seconds": 8.495,
   "groups_total": 12,
-  "groups_compiled": 0,
-  "groups_failed": 12,
+  "groups_compiled": 12,
+  "groups_failed": 0,
   "groups": [
     {
       "group": "rounding",
@@ -20,11 +20,21 @@
         "ITA-288A": "dbfe97741d362b70fe5ba50bcd754dc65ae536df562ea5fdc49e046e02a17527",
         "ITA-288B": "e561ae0eea97021a98d5460de07aeec672a2783ffa2df98b6fba1110e235a7df"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:rounding (key 2fc7817c3707...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:07+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "total_income_multiple": 10,
+        "tax_payable_multiple": 10,
+        "mode": "half_up",
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 890,
+      "output_tokens": 40,
+      "compile_seconds": 4.91
     },
     {
       "group": "old_regime_slabs",
@@ -36,11 +46,65 @@
       "source_hashes": {
         "FA2025-SCH1-PI-A": "ffdf025810588f3c9e2229711326703e646908eb2efe53d0926baa01b552ebe6"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:old_regime_slabs (key 94c20065f65c...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:12+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "below_60": [
+          {
+            "upto": 250000,
+            "rate": 0.0
+          },
+          {
+            "upto": 500000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "senior": [
+          {
+            "upto": 300000,
+            "rate": 0.0
+          },
+          {
+            "upto": 500000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "super_senior": [
+          {
+            "upto": 500000,
+            "rate": 0.0
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1859,
+      "output_tokens": 171,
+      "compile_seconds": 7.019
     },
     {
       "group": "new_regime_slabs",
@@ -52,11 +116,43 @@
       "source_hashes": {
         "ITA-115BAC(1A)(ii)": "8f104ab44139e28a3676c3843b38f196c57cdaffee98de6d538980a79cce09d2"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:new_regime_slabs (key c1bec4688e35...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:19+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "all_ages": [
+          {
+            "upto": 300000,
+            "rate": 0.0
+          },
+          {
+            "upto": 700000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.1
+          },
+          {
+            "upto": 1200000,
+            "rate": 0.15
+          },
+          {
+            "upto": 1500000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 916,
+      "output_tokens": 102,
+      "compile_seconds": 4.383
     },
     {
       "group": "standard_deduction",
@@ -68,11 +164,21 @@
       "source_hashes": {
         "ITA-16(ia)": "473c7fdfa5306cecb02f123a6c96edc9cf881397256012c500dfe98ed78370a6"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:standard_deduction (key 24ccfdbf1ce1...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:24+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old_amount": 50000,
+        "new_amount": 75000,
+        "capped_at_salary": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 878,
+      "output_tokens": 44,
+      "compile_seconds": 3.829
     },
     {
       "group": "hra",
@@ -88,11 +194,31 @@
         "ITR-2A": "081ba6c05ee44affb08b6c2673bf7981ca8d32d15954d82f9589d06698629ad5",
         "ITA-SCH4-PA-r2(h)": "a9fdd53ba38f2938d7951da3de6e5c7b7f0c35237775d40557ad92c307c938f9"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:hra (key 26823f6c8be3...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:28+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "rent_minus_salary_fraction": 0.1,
+        "metro_fraction": 0.5,
+        "non_metro_fraction": 0.4,
+        "metro_cities": [
+          "Bombay",
+          "Calcutta",
+          "Delhi",
+          "Madras"
+        ],
+        "salary_components": [
+          "basic",
+          "dearness allowance"
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1230,
+      "output_tokens": 78,
+      "compile_seconds": 5.534
     },
     {
       "group": "chapter_via_caps",
@@ -108,11 +234,22 @@
         "ITA-80CCE": "f831b5c462a5cfd5dbdf32d1566ebccf7d73910372c836367e4a4fd0517ebe39",
         "ITA-80CCD(1B)": "2f29b8dbe6b14cb6cce73e0f6b251afa5559f4a0274ddf96e41c731f8c90bec0"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:chapter_via_caps (key 66ef241168c9...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:33+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "section_80c_cap": 150000,
+        "section_80cce_cap": 150000,
+        "section_80ccd_1b_cap": 50000,
+        "section_80ccd_1b_outside_80cce": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1105,
+      "output_tokens": 95,
+      "compile_seconds": 4.169
     },
     {
       "group": "section_80d",
@@ -124,11 +261,28 @@
       "source_hashes": {
         "ITA-80D(2)": "1b553fdd6fc67c617b2b41b01a5c2a62a1070539387d2ff9f5aee38eb2c4a0fd"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:section_80d (key c2bd476259f7...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:37+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "self_family_insurance_cap": 25000,
+        "self_family_insurance_cap_if_senior": 50000,
+        "parents_insurance_cap": 25000,
+        "parents_insurance_cap_if_senior": 50000,
+        "self_family_medical_expenditure_cap": 50000,
+        "parents_medical_expenditure_cap": 50000,
+        "self_family_overall_cap": 50000,
+        "parents_overall_cap": 50000,
+        "preventive_health_checkup_cap": 5000,
+        "senior_citizen_age": 18,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1761,
+      "output_tokens": 170,
+      "compile_seconds": 7.911
     },
     {
       "group": "home_loan",
@@ -142,29 +296,58 @@
         "ITA-24(b)-proviso2": "d9efe69e9381236015240b9495ee7c6ff205dda6533c4e48f1cbcef8b639eba4",
         "ITA-71(3A)": "1a6a5e122d61979f9f8485a13ae557b832e5da5ec8fb320a73b22589007e7854"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:home_loan (key 16190fff5ce4...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:45+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "cap_qualifying": 200000,
+        "cap_non_qualifying": 30000,
+        "qualifying_borrowed_on_or_after": "1999-04-01",
+        "qualifying_completion_years": 5,
+        "set_off_cap": 200000,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1329,
+      "output_tokens": 90,
+      "compile_seconds": 4.982
     },
     {
       "group": "rebate_87a",
       "config_path": "regimes.*.rebate_87a",
       "clause_ids": [
         "ITA-87A",
-        "ITA-87A-proviso(a)"
+        "FA2025-s20-87A"
       ],
       "expected_behaviour": "Old regime: total income up to Rs 5,00,000 gets the lesser of the tax and Rs 12,500, with NO marginal relief. New regime for FY 2024-25: up to Rs 7,00,000 gets the lesser of the tax and Rs 25,000, AND the first proviso clause (b) gives marginal relief above Rs 7,00,000. Beware: the consolidated s.87A text shows Rs 12,00,000 and Rs 60,000, which are the FY 2025-26 figures substituted by Finance Act 2025 with effect from 1 April 2026 - not this year's.",
       "source_hashes": {
         "ITA-87A": "c80b4946c24ca5a9f3e985c48359ce54fd14e0c436a4a6b1a5716aa47d4967dc",
-        "ITA-87A-proviso(a)": "825be19b948e6668398c9e0f524d8d131d1c66ae850160b641ad463bf54f39ca"
+        "FA2025-s20-87A": "825be19b948e6668398c9e0f524d8d131d1c66ae850160b641ad463bf54f39ca"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:rebate_87a (key 120db740270a...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:42:50+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old": {
+          "total_income_limit": 500000,
+          "max_rebate": 12500,
+          "marginal_relief": false
+        },
+        "new": {
+          "total_income_limit": 700000,
+          "max_rebate": 25000,
+          "marginal_relief": true
+        },
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1783,
+      "output_tokens": 74,
+      "compile_seconds": 6.572
     },
     {
       "group": "surcharge",
@@ -178,11 +361,66 @@
         "FA2025-SCH1-PI-A-surcharge": "c2f4144f97be348f2084297bec241ac6f75ef3b2d8e6bc9af3c3d885b4052467",
         "FA2025-s2(3)-115BAC-proviso": "e85a6153861deb13110928c9578cc581b965ac16bfe0989505c3a52fb89d7b4b"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:surcharge (key f0ef1cc8c632...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:44:14+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old": {
+          "bands": [
+            {
+              "above": 5000000,
+              "rate": 0.1
+            },
+            {
+              "above": 10000000,
+              "rate": 0.15
+            },
+            {
+              "above": 20000000,
+              "rate": 0.25
+            },
+            {
+              "above": 50000000,
+              "rate": 0.37
+            }
+          ],
+          "marginal_relief_thresholds": [
+            5000000,
+            10000000,
+            20000000,
+            50000000
+          ]
+        },
+        "new": {
+          "bands": [
+            {
+              "above": 5000000,
+              "rate": 0.1
+            },
+            {
+              "above": 10000000,
+              "rate": 0.15
+            },
+            {
+              "above": 20000000,
+              "rate": 0.25
+            }
+          ],
+          "max_rate": 0.25,
+          "marginal_relief_thresholds": [
+            5000000,
+            10000000,
+            20000000
+          ]
+        },
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 2557,
+      "output_tokens": 224,
+      "compile_seconds": 8.494
     },
     {
       "group": "cess",
@@ -194,11 +432,21 @@
       "source_hashes": {
         "FA2025-s2(11)": "47449a6d96993446e72e3cce897805794a413525190a51815101960cea0ebcbf"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:cess (key 93fef5258b9f...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:43:06+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "rate": 0.04,
+        "name": "Health and Education Cess on income-tax",
+        "base": "such income-tax and surcharge",
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 726,
+      "output_tokens": 38,
+      "compile_seconds": 5.224
     },
     {
       "group": "new_regime_disallowances",
@@ -210,11 +458,24 @@
       "source_hashes": {
         "ITA-115BAC(2)(i)": "155ce30a3774da3a526de63468db133120c14f3faf97af90f8404281fc60b4d5"
       },
-      "compiled_at": "2026-11-28T10:58:05+0530",
-      "status": "failed",
-      "error_type": "CacheMiss",
-      "error": "no cached response for case compile:new_regime_disallowances (key eb75d0e4c7a4...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
-      "compile_seconds": 0.0
+      "compiled_at": "2026-11-28T11:43:12+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "hra_exemption": false,
+        "section_80c": false,
+        "section_80ccd_1b": false,
+        "section_80d": false,
+        "home_loan_interest_self_occupied": false,
+        "standard_deduction": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1209,
+      "output_tokens": 59,
+      "compile_seconds": 8.858
     }
   ]
 }

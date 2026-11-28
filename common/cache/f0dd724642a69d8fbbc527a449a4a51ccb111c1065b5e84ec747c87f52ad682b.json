@@ -1,0 +1,55 @@
+{
+  "key": "f0dd724642a69d8fbbc527a449a4a51ccb111c1065b5e84ec747c87f52ad682b",
+  "written_at": "2026-11-28T11:42:37+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-80C(1)\n(s.80C(1) - Rs 1,50,000 cap)\nSource: ita_s80c.txt\n---\n80C. (1) In computing the total income of an assessee, being an individual or a Hindu undivided family, there shall be deducted, in accordance with and\nsubject to the provisions of this section, the whole of the amount paid or deposited in the previous year, being the aggregate of the sums referred to in sub-\nsection (2), as does not exceed one hundred and fifty thousand rupees.\n(2) The sums referred to in sub-section (1) shall be any sums paid or deposited in the previous year by the assessee—\n(i)   to effect or to keep in force an insurance on the life of persons specified in sub-section (4);\n(ii)   to effect or to keep in force a contract for a deferred annuity, not being an annuity plan\n\n### clause_id: ITA-80CCE\n(s.80CCE - the Rs 1,50,000 aggregate ceiling)\nSource: ita_s80ccd.txt\n---\n80CCE. The aggregate amount of deductions under section 80C, section 80CCC and sub-section (1) of section 80CCD shall not, in any case, exceed one\nhundred and fifty thousand rupees.\nIncome Tax Department\nMinistry of Finance, Government of India\n\n### clause_id: ITA-80CCD(1B)\n(s.80CCD(1B) - additional Rs 50,000)\nSource: ita_s80ccd.txt\n---\n(1B) An assessee referred to in sub-section (1), shall be allowed a deduction in computation of his total income, whether or not any deductions is allowed\nunder sub-section (1), of the whole of the amount paid or deposited in the previous year in his account under a pension scheme notified or as may be notified\nby the Central Government, which shall not exceed fifty thousand rupees:\nProvided that no deduction under this sub-section shall be allowed in respect of the amount on which a deduction has been claimed and allowed under sub-\nsection (1):\n[Provided furtherthat the deduction under this sub-section shall also be allowed, where any payment or deposit is made to the account of a minor under the\npension scheme referred to in the said sub-section, by the assessee, being the parent or guardian of such minor, subject to the condition that the aggregate\namount of deduction under this sub-s\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"section_80c_cap\": {\n      \"type\": \"integer\"\n    },\n    \"section_80cce_cap\": {\n      \"type\": \"integer\"\n    },\n    \"section_80ccd_1b_cap\": {\n      \"type\": \"integer\"\n    },\n    \"section_80ccd_1b_outside_80cce\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"section_80c_cap\",\n    \"section_80cce_cap\",\n    \"section_80ccd_1b_cap\",\n    \"section_80ccd_1b_outside_80cce\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `chapter_via_caps` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "section_80c_cap": {
+          "type": "integer"
+        },
+        "section_80cce_cap": {
+          "type": "integer"
+        },
+        "section_80ccd_1b_cap": {
+          "type": "integer"
+        },
+        "section_80ccd_1b_outside_80cce": {
+          "type": "boolean"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "section_80c_cap",
+        "section_80cce_cap",
+        "section_80ccd_1b_cap",
+        "section_80ccd_1b_outside_80cce"
+      ]
+    },
+    "source_hashes": {
+      "ITA-80C(1)": "91cb36813b8bd402258745f2f346be31c4cc248d22462d13dae900305952e419",
+      "ITA-80CCE": "f831b5c462a5cfd5dbdf32d1566ebccf7d73910372c836367e4a4fd0517ebe39",
+      "ITA-80CCD(1B)": "2f29b8dbe6b14cb6cce73e0f6b251afa5559f4a0274ddf96e41c731f8c90bec0"
+    }
+  },
+  "response": {
+    "text": "{\n  \"section_80c_cap\": 150000,\n  \"section_80cce_cap\": 150000,\n  \"section_80ccd_1b_cap\": 50000,\n  \"section_80ccd_1b_outside_80cce\": true,\n  \"derivation\": {\n        }\n}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "0XAKa521L9LB694P4-blqQs",
+    "usage": {
+      "input_tokens": 1105,
+      "output_tokens": 95,
+      "total_tokens": 2164
+    }
+  },
+  "checksum": "c623e3f47f4eb57f56a42297b51723ab6e9d46f6fc79466303aa8830a5498760"
+}

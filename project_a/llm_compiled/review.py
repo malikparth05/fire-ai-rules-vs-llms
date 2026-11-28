@@ -107,6 +107,74 @@ def diff_group(group_name: str, compiled: dict, hand: dict) -> list[tuple[str, A
     return rows
 
 
+def _run_test_suite(cfg) -> dict:
+    """Run the full case suite against the compiled config.
+
+    A structurally valid config can still be wrong, and a wrong figure with no
+    error is the failure mode that matters. This is where it shows.
+    """
+    if cfg is None:
+        return {"summary": "not run - the config did not load",
+                "detail": ""}
+    import csv as _csv
+    from rules_engine import engine as _engine
+    from schema import TaxInput as _TaxInput
+
+    data = HERE.parents[0] / "tests" / "data" / "cases.csv"
+    int_fields = {
+        "age", "gross_salary", "basic_salary", "da_forming_part",
+        "hra_received", "rent_paid", "deduction_80c", "deduction_80ccd_1b",
+        "premium_80d_self", "premium_80d_parents", "medical_80d_self",
+        "medical_80d_parents", "preventive_80d", "home_loan_interest"}
+    bool_fields = {"parents_are_senior", "home_loan_qualifying"}
+
+    passed, failures = 0, []
+    with data.open(encoding="utf-8") as fh:
+        rows = [r for r in _csv.DictReader(fh)
+                if r["category"] != "invalid_input"]
+    for row in rows:
+        kw: dict = {"case_id": row["case_id"], "fy": row["fy"]}
+        for key, raw in row.items():
+            if key in int_fields:
+                kw[key] = int(raw) if raw not in ("", None) else (
+                    None if key in ("gross_salary", "age") else 0)
+            elif key in bool_fields:
+                kw[key] = raw == "True"
+            elif key == "city":
+                kw[key] = raw
+        out = _engine.compute(_TaxInput(**kw), cfg)
+        if not out.has_tax_figure:
+            failures.append((row["case_id"], row["note"], "refused", ""))
+            continue
+        want_old, want_new = int(row["expected_tax_old"]), int(row["expected_tax_new"])
+        if out.old.tax_payable == want_old and out.new.tax_payable == want_new:
+            passed += 1
+        else:
+            failures.append((row["case_id"], row["note"],
+                             f"old {out.old.tax_payable:,} (expected {want_old:,})",
+                             f"new {out.new.tax_payable:,} (expected {want_new:,})"))
+
+    pct = round(100 * passed / len(rows), 2) if rows else 0.0
+    summary = f"{passed}/{len(rows)} rupee-exact ({pct}%)"
+    if not failures:
+        detail = ("Every case matched. Note what that does and does not show: "
+                  "the expected values come from `oracle.py`, so this is the "
+                  "compiled config agreeing with a transcription of the same "
+                  "statute - not proof that either is right.")
+    else:
+        rows_md = "\n".join(
+            f"| `{cid}` | {note} | {a} | {b} |" for cid, note, a, b in failures[:25])
+        detail = (
+            f"**{len(failures)} case(s) produce the wrong figure with no error "
+            f"raised.** This is the silent-failure mode: the config is "
+            f"structurally valid, the engine runs, and the answer is wrong.\n\n"
+            f"| case | what it tests | old regime | new regime |\n|---|---|---|---|\n"
+            f"{rows_md}\n"
+            + ("\n_(first 25 shown)_\n" if len(failures) > 25 else ""))
+    return {"summary": summary, "detail": detail, "failures": len(failures),
+            "passed": passed, "total": len(rows)}
+
+
 def _blocked_review(reason: str) -> int:
     """No compile has run. Say so plainly instead of writing an empty review."""
     REVIEW_MD.write_text(f"""# Implementation C - LLM-compiled rules: REVIEW
@@ -178,11 +246,14 @@ def main() -> int:
 
     # Does the compiled config even load under the engine's own validation?
     structural = "passed"
+    compiled_cfg = None
     try:
         from rules_engine.config import load_config_from_path
-        load_config_from_path(assembler.OUT_YAML, "2024-25")
+        compiled_cfg = load_config_from_path(assembler.OUT_YAML, "2024-25")
     except Exception as exc:                                   # noqa: BLE001
         structural = f"FAILED: {exc}"
+
+    suite = _run_test_suite(compiled_cfg)
 
     by_name = {g["group"]: g for g in payload["groups"]}
     sections, total_diffs = [], 0
@@ -255,7 +326,10 @@ tax figure.
 | Model | `{payload['model']}`, temperature {payload['temperature']} |
 | Total compile time | {payload['total_compile_seconds']} s |
 | Structural validation of the assembled config | {structural} |
+| Test suite against the compiled config | {suite['summary']} |
 | Total value differences vs Implementation A | {total_diffs} |
+
+{suite['detail']}
 
 ## What the model produced, and what it did not
 

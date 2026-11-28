@@ -1,0 +1,55 @@
+{
+  "key": "8159151f0c911165ed78ed33b760df368af4d42481eedb37a1c7deb26666f715",
+  "written_at": "2026-11-28T11:42:24+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-115BAC(1A)(ii)\n(s.115BAC(1A)(ii) - the new-regime slab table for FY 2024-25)\nSource: fa_no2_2024_s37_new_regime_slabs.txt\n---\n(ii) for any previous year relevant to the assessment year beginning\non or after the 1st day of April, 2025, shall be computed at the rate of \ntax given in the following Table, namely:—\nTABLE\nSl. No. Total income Rate of tax\n(1) (2) (3)\n1. Upto Rs. 3,00,000 Nil\n2. From Rs. 3,00,001 to Rs. 7,00,000 5 per cent.\n3. From Rs. 7,00,001 to Rs. 10,00,000 10 per cent.\n4. From Rs. 10,00,001 to Rs. 12,00,000 15 per cent.\n5. From Rs. 12,00,001 to Rs. 15,00,000 20 per cent.\n6. Above Rs. 15,00,000 30 per cent.”.\n38. In section 115E of the Income-tax Act, in the long line, for clause (ii), the\nfollowing clause shall be substituted and shall be deemed to have been substituted with \neffect from the 23rd day of July, 2024, namely:––\n“(ii) the amount of income -tax calculated on the income by way of\nlong-term capital gains referred to in cla use (b), if any, included in the total\nincome,––\n(A) at the rate\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"all_ages\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"upto\": {\n            \"type\": \"integer\"\n          },\n          \"rate\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"rate\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"all_ages\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `new_regime_slabs` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "all_ages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "upto": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rate"
+            ]
+          }
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "all_ages"
+      ]
+    },
+    "source_hashes": {
+      "ITA-115BAC(1A)(ii)": "8f104ab44139e28a3676c3843b38f196c57cdaffee98de6d538980a79cce09d2"
+    }
+  },
+  "response": {
+    "text": "{\"all_ages\":[{\"upto\":300000,\"rate\":0.0},{\"upto\":700000,\"rate\":0.05},{\"upto\":1000000,\"rate\":0.1},{\"upto\":1200000,\"rate\":0.15},{\"upto\":1500000,\"rate\":0.2},{\"rate\":0.3}],\"derivation\":{}}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "xHAKa4Jm3KnPuw_ohIaRBA",
+    "usage": {
+      "input_tokens": 916,
+      "output_tokens": 102,
+      "total_tokens": 2186
+    }
+  },
+  "checksum": "56ad2ce4dd879b338c1c17d6bbcd51766b47dc1a8fbb0ee0ae1b888a18ea324d"
+}

@@ -1,0 +1,55 @@
+{
+  "key": "7039f662969d6c5585dfcff2de4c45720502d8a83012f5d790e5a6c6e551eebc",
+  "written_at": "2026-11-28T11:42:12+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-288A\n(s.288A - rounding total income)\nSource: ita_s288a_288b_rounding.txt\n---\n288A. The amount of total income computed in accordance with the foregoing provisions of this Act shall be rounded off to the nearest multiple of ten\nrupees and for this purpose any part of a rupee consisting of paise shall be ignored and thereafter if such amount is not a multiple of ten, then, if the last\nfigure in that amount is five or more, the amount shall be increased to the next higher amount which is a multiple of ten and if the last figure is less than\nfive, the amount shall be reduced to the next lower amount which is a multiple of ten; and the amount so rounded off shall be deemed to be the total income\nof the assessee for the purposes of this Act.\nIncome Tax Department\nMinistry of Finance, Government of India\n\n[--- income_tax_act_1961_consolidated.pdf page 1063 ---]\nRounding o\n\n### clause_id: ITA-288B\n(s.288B - rounding the amount payable)\nSource: ita_s288a_288b_rounding.txt\n---\n288B. Any amount payable, and the amount of refund due, under the provisions of this Act shall be rounded off to the nearest multiple of ten rupees and for\nthis purpose any part of a rupee consisting of paise shall be ignored and thereafter if such amount is not a multiple of ten, then, if the last figure in that\namount is five or more, the amount shall be increased to the next higher amount which is a multiple of ten and if the last figure is less than five, the amount\nshall be reduced to the next lower amount which is a multiple of ten.\nIncome Tax Department\nMinistry of Finance, Government of India\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"total_income_multiple\": {\n      \"type\": \"integer\"\n    },\n    \"tax_payable_multiple\": {\n      \"type\": \"integer\"\n    },\n    \"mode\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"half_up\",\n        \"half_down\",\n        \"truncate\"\n      ]\n    }\n  },\n  \"required\": [\n    \"total_income_multiple\",\n    \"tax_payable_multiple\",\n    \"mode\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `rounding` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "total_income_multiple": {
+          "type": "integer"
+        },
+        "tax_payable_multiple": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "half_up",
+            "half_down",
+            "truncate"
+          ]
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "total_income_multiple",
+        "tax_payable_multiple",
+        "mode"
+      ]
+    },
+    "source_hashes": {
+      "ITA-288A": "dbfe97741d362b70fe5ba50bcd754dc65ae536df562ea5fdc49e046e02a17527",
+      "ITA-288B": "e561ae0eea97021a98d5460de07aeec672a2783ffa2df98b6fba1110e235a7df"
+    }
+  },
+  "response": {
+    "text": "{\"total_income_multiple\": 10, \"tax_payable_multiple\": 10, \"mode\": \"half_up\", \"derivation\": {\n  }\n}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "uHAKa4r8Mp7x4t4PvfrFiQw",
+    "usage": {
+      "input_tokens": 890,
+      "output_tokens": 40,
+      "total_tokens": 2016
+    }
+  },
+  "checksum": "da4cbec828629f7dce9497284144d2d1f6decef2482ff037ec7603dc7e7ca1fd"
+}

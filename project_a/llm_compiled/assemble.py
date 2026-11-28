@@ -34,6 +34,9 @@ class AssemblyError(RuntimeError):
     pass
 
 
+DERIVATION_KEY = "derivation"   # the model's own note; never a config value
+
+
 def _slabs(raw: list[dict]) -> list[dict]:
     """Normalise a compiled slab table to the engine's shape."""
     out = []
@@ -160,7 +163,8 @@ def assemble() -> dict[str, Any]:
                 "label": "Old regime (normal provisions)",
                 "slabs_clause": "FA2025-SCH1-PI-A",
                 "slabs": {band: _slabs(table)
-                          for band, table in g["old_regime_slabs"].items()},
+                          for band, table in g["old_regime_slabs"].items()
+                          if band != "derivation"},
                 "standard_deduction": {"ref": "deductions.standard_deduction_old"},
                 "allows": {"hra_exemption": True, "section_80c": True,
                            "section_80ccd_1b": True, "section_80d": True,

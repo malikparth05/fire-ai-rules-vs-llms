@@ -1,0 +1,48 @@
+{
+  "key": "4c87dd164f166455a41ad23cc48f67e2661442311594695fa2108b941cfe8072",
+  "written_at": "2026-11-28T11:43:12+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: FA2025-s2(11)\n(Finance Act 2025 s.2(11) - the 4% Health and Education Cess)\nSource: fa_2025_s2_11_cess.txt\n---\n(11) The amount of income-tax as specified in sub -sections (1) to (3) and as\nincreased by the applicable surcharge, for the purposes of the Union, calculated in \nthe manner provided therein, shall be further in creased by an additional surcharge, \nfor the purposes of the Union, to be called the “Health and Education Cess on \nincome-tax”, calculated at the rate of four per cent. of such income-tax and surcharge \nso as to fulfil the commitment of the Government to pro vide and finance quality \nhealth services and universalised quality basic education and secondary and higher \neducation. \n[--- finance_act_2025.pdf page 16 ---]\n16  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— \nAmendment of \nsection 2. \n(12) The amount of income-tax as specified in sub-sections (4) to (10) and as\nincreased by the applicable surcharge, for the purposes of the Union, calculated in \nthe manner provided therein,\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"rate\": {\n      \"type\": \"number\"\n    },\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"base\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"rate\",\n    \"name\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `cess` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "rate",
+        "name"
+      ]
+    },
+    "source_hashes": {
+      "FA2025-s2(11)": "47449a6d96993446e72e3cce897805794a413525190a51815101960cea0ebcbf"
+    }
+  },
+  "response": {
+    "text": "{\"rate\":0.04,\"name\":\"Health and Education Cess on income-tax\",\"base\":\"such income-tax and surcharge\",\"derivation\":{\n    }\n  }",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "9XAKa83EEOqZz7sPn_WOsQ4",
+    "usage": {
+      "input_tokens": 726,
+      "output_tokens": 38,
+      "total_tokens": 1388
+    }
+  },
+  "checksum": "4c0764fedbe4fe66d6c9ee4dee09c0076432f55f40fdcd03cf3b6330f7d72463"
+}

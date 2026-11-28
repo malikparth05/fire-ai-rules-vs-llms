@@ -1,0 +1,60 @@
+{
+  "key": "849e33798d0263644d34950619c78aabbef9b8611f4b53c28c3469def0409cdb",
+  "written_at": "2026-11-28T11:43:21+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-115BAC(2)(i)\n(s.115BAC(2) - what the new regime disallows)\nSource: ita_s115bac.txt\n---\n(2) For the purposes of sub-section (1A), the total income of the person referred to therein, shall be computed—\n(i)   without any exemption or deduction under the provisions of clause (5) or clause (13A) or prescribed under clause (14) (other than those as may be\nprescribed for this purpose) or clause (17) or clause (32), of section 10 or section 10AA or clause (ii) or clause (iii) of section 16 or clause (b) of\nsection 24 in respect of the property referred to in sub-section (2) of section 23 or clause (iia) of sub-section (1) of section 32 or section 32AD or\nsection 33AB or section 33ABA or sub-clause (ii) or sub-clause (iia) or sub-clause (iii) of sub-section (1) or sub-section (2AA) of section 35 or\nsection 35AD or section 35CCC or under any of the provisions of Chapter VI-A other than the provisions of sub-section (2) of section 80CCD or\nsub-section (2) of section 80CCH or section 80JJAA;\n(ii)   without set off of any loss,—\n(a)   carried forward or depreciation from any earlier assessment year, if such loss or depreciation is attributable to any of the deductions referred\nto in clause (i);\n(b)   under the head \"Income from house property\" with any other head of income;\n(iii)   by claiming the depreciation, if any, under any provision of section 32, except clause (iia) of sub-section (1) of the said section, determined in such\nmanner as may be prescribed; and\n(iv)   without any exemption or deduction for allowances or perquisite, by whatever name called, provided under any other law for the time being in\nforce.\n(3) The loss and depreciation referred to in clause (ii) of sub-section (2) shall be deemed to have been given full effect to and no further deduction for such\nloss or depreciation shall be allowed for any subsequent year:\nProvided that where there is a depreciation allowance in respect of a block of assets which has not been given full effect to prior to the assessment year\nbeginning on the 1st day of April, 2021, corresponding adjustment shall be made to the written down value of such block of assets as on the 1st day of\nApril, 2020 in the prescribed manner, if the option under sub-section (5) is exercised for a previous year relevant to the asses\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"hra_exemption\": {\n      \"type\": \"boolean\"\n    },\n    \"section_80c\": {\n      \"type\": \"boolean\"\n    },\n    \"section_80ccd_1b\": {\n      \"type\": \"boolean\"\n    },\n    \"section_80d\": {\n      \"type\": \"boolean\"\n    },\n    \"home_loan_interest_self_occupied\": {\n      \"type\": \"boolean\"\n    },\n    \"standard_deduction\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"hra_exemption\",\n    \"section_80c\",\n    \"section_80ccd_1b\",\n    \"section_80d\",\n    \"home_loan_interest_self_occupied\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `new_regime_disallowances` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "hra_exemption": {
+          "type": "boolean"
+        },
+        "section_80c": {
+          "type": "boolean"
+        },
+        "section_80ccd_1b": {
+          "type": "boolean"
+        },
+        "section_80d": {
+          "type": "boolean"
+        },
+        "home_loan_interest_self_occupied": {
+          "type": "boolean"
+        },
+        "standard_deduction": {
+          "type": "boolean"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "hra_exemption",
+        "section_80c",
+        "section_80ccd_1b",
+        "section_80d",
+        "home_loan_interest_self_occupied"
+      ]
+    },
+    "source_hashes": {
+      "ITA-115BAC(2)(i)": "155ce30a3774da3a526de63468db133120c14f3faf97af90f8404281fc60b4d5"
+    }
+  },
+  "response": {
+    "text": "{\"hra_exemption\":false,\"section_80c\":false,\"section_80ccd_1b\":false,\"section_80d\":false,\"home_loan_interest_self_occupied\":false,\"standard_deduction\":true,\"derivation\":{}}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "-HAKa62tI5Osg8UP5oup2AM",
+    "usage": {
+      "input_tokens": 1209,
+      "output_tokens": 59,
+      "total_tokens": 3623
+    }
+  },
+  "checksum": "2256e6975dd2621006557c5b88fdd982851bba4cae1eecb78e08c493038d3d5e"
+}

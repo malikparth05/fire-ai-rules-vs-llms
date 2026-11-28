@@ -1,0 +1,91 @@
+{
+  "key": "45675c0428e2a31a04fc54400f7a98df75d691b87fbb7428967ee630964f0cac",
+  "written_at": "2026-11-28T11:42:19+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: FA2025-SCH1-PI-A\n(Finance Act 2025 First Schedule Part I Paragraph A - old-regime slabs for all three age bands)\nSource: fa_2025_sch1_part1_para_a.txt\n---\nParagraph A\n(I) In the case of every individual other than the individual referred to in items (II) and (III)\nof this Paragraph or Hindu undivided family or association of persons or body of individuals, \nwhether incorporated or not, or every artificial juridical person referred to in sub -clause (vii) of \nclause (31) of section 2 of the Income-tax Act, not being a case to which any other Paragraph of \nthis Part applies,— \nRates of income-tax\n(1) where the total income does not\nexceed Rs. 2,50,000 \nNil; \n(2) where the total income exceeds\nRs. 2,50,000 but does not exceed Rs. 5,00,000\n5 per cent. of the amount by which the total \nincome exceeds Rs. 2,50,000; \n(3) where the total income exceeds\nRs. 5,00,000 but does not exceed \nRs. 10,00,000 \nRs.12,500 plus 20 per cent. of the amount \nby which the total income exceeds \nRs. 5,00,000; \n(4) where the total income exceeds\nRs. 10,00,000 \nRs. 1,12,500  plus 30 per cent. of the \namount by which the total income exceeds \nRs.10,00,000. \n(II) In the case of every individual, being a resident in India, who is of the age of sixty years\nor more but less than eighty years at any time during the previous year,— \nRates of income-tax\n(1) where the total income does not\nexceed Rs. 3,00,000 \nNil; \n(2) where the total income exceeds\nRs. 3,00,000 but does not exceed Rs. 5,00,000\n5 per cent. of the amount by which the total \nincome exceeds Rs. 3,00,000; \n(3) where the total income exceeds\nRs. 5,00,000 but does not exceed Rs. 10,00,000\nRs.10,000 plus 20 per cent. of the amount \nby which the total income exceeds \nRs. 5,00,000; \n(4) where the total income exceeds\nRs. 10,00,000 \nRs. 1,10,000 plus 30 per cent. of the \namount by which the total income exceeds \nRs.10,00,000. \n(III) In the case of every individual, being a resident in India, who is of the age of eighty\nyears or more at any time during the previous year,— \nRates of income-tax\n(1) where the total income does not\nexceed Rs. 5,00,000 \nNil; \n(2) where the total income exceeds\nRs. 5,00,000 but does not exceed Rs. 10,00,000\n20 per cent. of the amount by which the \ntotal income exceeds Rs. 5,00,000; \n(3) where the total income exceeds\nRs. 10,00,000\nRs. 1,00,000 plus 30 per cent. of the \namount by which the total income exceeds \nRs. 10,00,000. \n[--- finance_act_2025.pdf page 53 ---]\nSec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 53\nSurcharge on income-tax\nThe amount of income-tax computed as per the preceding provisions of this Paragraph, or \nthe provisions of section 111A or 112 or 112A of the Income -tax Act, shall be increased by a \nsurcharge for the purposes of the Union, calculated, in the case of every individual or Hindu \nundivided family or association of persons or body of individuals, whether incorporated or not, or \nevery artificial juridical person referred to in sub -clause (vii) of clause ( 31) of section 2 of the \nIncome-tax Act,— \n(a) having a total income (including the income by way of dividend or income under\nthe provisions of sections 111A, 112 and 112A of the Income -tax Act) exceeding fifty \nlakh rupees but not exceeding one crore rupees, at the rate of ten per cent. of such \nincome-tax;  \n(b) having a total income (including the income by way of\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"below_60\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"upto\": {\n            \"type\": \"integer\"\n          },\n          \"rate\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"rate\"\n        ]\n      }\n    },\n    \"senior\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"upto\": {\n            \"type\": \"integer\"\n          },\n          \"rate\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"rate\"\n        ]\n      }\n    },\n    \"super_senior\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"upto\": {\n            \"type\": \"integer\"\n          },\n          \"rate\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"rate\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"below_60\",\n    \"senior\",\n    \"super_senior\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `old_regime_slabs` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "below_60": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "upto": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rate"
+            ]
+          }
+        },
+        "senior": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "upto": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rate"
+            ]
+          }
+        },
+        "super_senior": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "upto": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rate"
+            ]
+          }
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "below_60",
+        "senior",
+        "super_senior"
+      ]
+    },
+    "source_hashes": {
+      "FA2025-SCH1-PI-A": "ffdf025810588f3c9e2229711326703e646908eb2efe53d0926baa01b552ebe6"
+    }
+  },
+  "response": {
+    "text": "{\"below_60\":[{\"upto\":250000,\"rate\":0.0},{\"upto\":500000,\"rate\":0.05},{\"upto\":1000000,\"rate\":0.2},{\"rate\":0.3}],\"senior\":[{\"upto\":300000,\"rate\":0.0},{\"upto\":500000,\"rate\":0.05},{\"upto\":1000000,\"rate\":0.2},{\"rate\":0.3}],\"super_senior\":[{\"upto\":500000,\"rate\":0.0},{\"upto\":1000000,\"rate\":0.2},{\"rate\":0.3}],\"derivation\":{}}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "vXAKa9inFKiHz7sP06jZwQw",
+    "usage": {
+      "input_tokens": 1859,
+      "output_tokens": 171,
+      "total_tokens": 3933
+    }
+  },
+  "checksum": "a6fb03a58162d4f235e144f474ced052bfca532fc1c34ddca14d1c167a22395a"
+}

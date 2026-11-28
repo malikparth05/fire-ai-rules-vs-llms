@@ -1,0 +1,64 @@
+{
+  "key": "32b6728b9e75201ce58e1fb2e224cdb946936a81d3c9be1c8d3e7e59e216a814",
+  "written_at": "2026-11-28T11:42:33+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-10(13A)\n(s.10(13A) - HRA exemption, extent 'as may be prescribed')\nSource: ita_s10_13a_hra.txt\n---\nany special allowance specifically granted to an assessee by his employer to meet expenditure actually incurred on payment of rent (by whatever\nname called) in respect of residential accommodation occupied by the assessee, to such extent as may be prescribed having regard to the area or\nplace in which such accommodation is situate and other relevant considerations.\n  Explanation.—For the removal of doubts, it is hereby declared that nothing contained in this clause shall apply in a case where—\n(a)   the residential accommodation occupied by the assessee is owned by him ; or\n(b)   the assessee has not actually incurred expenditure on payment of rent (by whatever name called) in respect of the\n\n### clause_id: ITR-2A\n(Rule 2A - the least-of-three HRA formula)\nSource: itr_rule_2a_hra.txt\n---\n2A. The amount which is not to be included in the total income of an assessee in\nrespect of the special allowance referred to in clause (13A) of section 10 shall be-\n\n(a)  the actual amount of such allowance received by the assessee in respect of the\n     relevant period; or\n(b)  the amount by which the expenditure actually incurred by the assessee in payment\n     of rent in respect of residential accommodation occupied by him exceeds one-tenth\n     of the amount of salary due to the assessee in respect of the relevant period; or\n(c)  an amount equal to-\n     (i)  where such accommodation is situate at Bombay, Calcutta, Delhi or Madras,\n          one-half of the amount of salary due to the assessee in respect of the\n          relevant period; and\n     (ii) where such accommodation is situate at any other place, two-fifth of the\n          amount of salary due to the assessee in respect of the relevant period,\n(d)  [***]\n\nwhichever is the least.\n\nExplanation.-In this rule-\n\n(i)   \"salary\" shall have the meaning assigned to it in clause (h) of rule 2 of Part A\n      of the Fourth Schedule;\n(ii)  \"relevant period\" means the period during which the said accommodation was\n      occupied by the assessee during the previous year.\n(iii) [***]\n\n### clause_id: ITA-SCH4-PA-r2(h)\n(Fourth Schedule Part A rule 2(h) - 'salary' for Rule 2A)\nSource: ita_sch4_part_a_rule2_salary.txt\n---\n(h)   \"salary\" includes dearness allowance, if the terms of employment so provide, but excludes all other allowances and perquisites.\nAccording and withdrawal of recognition.\n3. (1) The Principal Chief Commissioner or Chief Commissioner or Principal Commissioner or Commissioner may accord recognition to any provident fund\nwhich, in his opinion, satisfies the conditions prescribed in rule 4 and the\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"rent_minus_salary_fraction\": {\n      \"type\": \"number\"\n    },\n    \"metro_fraction\": {\n      \"type\": \"number\"\n    },\n    \"non_metro_fraction\": {\n      \"type\": \"number\"\n    },\n    \"metro_cities\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"salary_components\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"rent_minus_salary_fraction\",\n    \"metro_fraction\",\n    \"non_metro_fraction\",\n    \"metro_cities\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `hra` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "rent_minus_salary_fraction": {
+          "type": "number"
+        },
+        "metro_fraction": {
+          "type": "number"
+        },
+        "non_metro_fraction": {
+          "type": "number"
+        },
+        "metro_cities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "salary_components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "rent_minus_salary_fraction",
+        "metro_fraction",
+        "non_metro_fraction",
+        "metro_cities"
+      ]
+    },
+    "source_hashes": {
+      "ITA-10(13A)": "ccccd3ec22d734b2ed134f0f7db7595ba23190424d35e85648b4a61c9a2aae4b",
+      "ITR-2A": "081ba6c05ee44affb08b6c2673bf7981ca8d32d15954d82f9589d06698629ad5",
+      "ITA-SCH4-PA-r2(h)": "a9fdd53ba38f2938d7951da3de6e5c7b7f0c35237775d40557ad92c307c938f9"
+    }
+  },
+  "response": {
+    "text": "{\"rent_minus_salary_fraction\": 0.1, \"metro_fraction\": 0.5, \"non_metro_fraction\": 0.4, \"metro_cities\": [\"Bombay\", \"Calcutta\", \"Delhi\", \"Madras\"], \"salary_components\": [\"basic\", \"dearness allowance\"], \"derivation\": {\n  }\n}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "zHAKa8zvLq_n694P1-X4oAc",
+    "usage": {
+      "input_tokens": 1230,
+      "output_tokens": 78,
+      "total_tokens": 2425
+    }
+  },
+  "checksum": "ca9a563fab6ea52e8c3dd7ba285a93c602389f876a64655c1a22383d88fb2603"
+}

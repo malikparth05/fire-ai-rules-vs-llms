@@ -1,0 +1,56 @@
+{
+  "key": "78e35df7c70928e0978c3643af13d34a9b7b8f01c19974cecdd82f4e28e78b45",
+  "written_at": "2026-11-28T11:42:50+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-24(b)-proviso2\n(s.24(b) - self-occupied interest and its Rs 30,000 / Rs 2,00,000 provisos)\nSource: ita_s24_house_property.txt\n---\n24. Income chargeable under the head \"Income from house property\" shall be computed after making the following deductions, namely:—\n(a)   a sum equal to thirty per cent of the annual value;\n(b)   where the property has been acquired, constructed, repaired, renewed or reconstructed with borrowed capital, the amount of any interest payable on\nsuch capital:\n  Provided that in respect of property referred to in sub-section (2) of section 23, the amount of deduction or, as the case may be, the aggregate of the\namount of deduction shall not exceed thirty thousand rupees :\n  Provided further that where the property referred to in the first proviso is acquired or constructed with capital borrowed on or after the 1st day of\nApril, 1999 and such acquisition or construction is completed within five years from the end of the financial year in which capital was borrowed, the\namount of deduction or, as the case may be, the aggregate of the amounts of deduction under this clause shall not exceed two lakh rupees.\n  Explanation.—Where the property has been acquired or constructed with borrowed capital, the interest, if any, payable on such capital borrowed for\nthe period prior to the previous year in which the property has been acquired or constructed, as reduced by any part thereof allowed as deduction\nunder any other provision of this Act, shall be deducted under this clause in equal instalments for the said previous year and for each of the four\nimmediately succeeding previous years:\n  Provided also that no deduction shall be made under the second proviso unless the assessee furnishes a certificate, from the person to whom any\ninterest is payable on the capital borrowed, specifying the amount of interest payable by the assessee for the purpose of such acquisition or\nconstruction of the property, or, conversion of the whole or any part of the capital borrowed which remains to be repaid as a new loan.\n  Explanation.—For the purposes of this proviso, the expression \"new loan\" means the whole or any part of a loan taken by the assessee subsequent to\nthe capital borrowed, for the purpose of repayment of such capital:\n  Provided also that the aggregate of the amounts of deduction under the first and second provisos shall not exceed two lakh rupees.\nIncome Tax Department\nMinistry of Finance, Government of India\n\n[--- income_tax_act_1961_consolidated.pdf page 93 ---]\nAmounts not\n\n### clause_id: ITA-71(3A)\n(s.71(3A) - Rs 2,00,000 ceiling on setting a house-property loss against salary)\nSource: ita_s71_set_off.txt\n---\n(3A) Notwithstanding anything contained in sub-section (1) or sub-section (2), where in respect of any assessment year, the net result of the computation\nunder the head \"Income from house property\" is a loss and the assessee has income assessable under any other head of income, the assessee shall not be\nentitled to set off such loss, to the extent the amount of the loss exceeds two lakh rupees, against income under the other head.\n(4) Where the net result of the computation under the head \"Income from house property\" is a loss, in respect of the assessment years commencing on the 1st\nday of April, 1995 and the 1st day of April, 1996, such loss shall be first set off under sub-sections (1) an\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cap_qualifying\": {\n      \"type\": \"integer\"\n    },\n    \"cap_non_qualifying\": {\n      \"type\": \"integer\"\n    },\n    \"qualifying_borrowed_on_or_after\": {\n      \"type\": \"string\"\n    },\n    \"qualifying_completion_years\": {\n      \"type\": \"integer\"\n    },\n    \"set_off_cap\": {\n      \"type\": \"integer\"\n    }\n  },\n  \"required\": [\n    \"cap_qualifying\",\n    \"cap_non_qualifying\",\n    \"set_off_cap\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `home_loan` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "cap_qualifying": {
+          "type": "integer"
+        },
+        "cap_non_qualifying": {
+          "type": "integer"
+        },
+        "qualifying_borrowed_on_or_after": {
+          "type": "string"
+        },
+        "qualifying_completion_years": {
+          "type": "integer"
+        },
+        "set_off_cap": {
+          "type": "integer"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "cap_qualifying",
+        "cap_non_qualifying",
+        "set_off_cap"
+      ]
+    },
+    "source_hashes": {
+      "ITA-24(b)-proviso2": "d9efe69e9381236015240b9495ee7c6ff205dda6533c4e48f1cbcef8b639eba4",
+      "ITA-71(3A)": "1a6a5e122d61979f9f8485a13ae557b832e5da5ec8fb320a73b22589007e7854"
+    }
+  },
+  "response": {
+    "text": "{\"cap_qualifying\": 200000, \"cap_non_qualifying\": 30000, \"qualifying_borrowed_on_or_after\": \"1999-04-01\", \"qualifying_completion_years\": 5, \"set_off_cap\": 200000, \"derivation\": {\n  }\n}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "3nAKa_ybF8XEg8UP2Mii4Qs",
+    "usage": {
+      "input_tokens": 1329,
+      "output_tokens": 90,
+      "total_tokens": 2519
+    }
+  },
+  "checksum": "6fbdc628dda1de5233479c98d92db01e0e0439ab3410d7d3bd7c767ca5fcef86"
+}

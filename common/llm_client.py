@@ -27,6 +27,7 @@ import json
 import logging
 import os
 import random
+import re
 import time
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
@@ -39,9 +40,41 @@ CACHE_DIR = HERE / "cache"
 LOG_PATH = HERE / "logs" / "api_calls.jsonl"
 
 # Chosen 2026-11-28. Pinned, not an alias chosen at runtime, so the cache stays
-# meaningful. See IMPLEMENTATION_PLAN.md 6.2 for why these two.
-DEFAULT_MODEL_REASONING = "gemini-3.8-flash"
+# meaningful. See IMPLEMENTATION_PLAN.md 6.2 for why a reasoning model and a
+# bulk model, and RESULTS_A.md for why these particular two.
+#
+# MEASURED 2026-11-28, one trivial structured-output call per model on this
+# project's free-tier key:
+#   gemini-3.8-flash    504 DEADLINE_EXCEEDED after 44-59 s, three attempts
+#   gemini-3.7-flash    504 DEADLINE_EXCEEDED after 44 s
+#   gemini-3.6-flash    OK, 2.8 s
+#   gemini-3.5-flash    OK, 2.2 s
+#   gemini-3.5-flash-lite  OK, 1.8 s
+#   gemini-4-hydrogen   OK, 5.7 s
+# 3.8 was the original choice and is unusable here, so the reasoning model is
+# 3.6-flash: same list price as 3.8, and it answers.
+DEFAULT_MODEL_REASONING = "gemini-3.6-flash"
 DEFAULT_MODEL_BULK = "gemini-3.5-flash-lite"
+
+
+def _api_key_from_env() -> str:
+    """Read GEMINI_API_KEY, loading .env first if it has not been loaded.
+
+    Kept in one place so no other module ever touches the key, and so a missing
+    key produces AuthError rather than a confusing 401 from the SDK.
+    """
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if key:
+        return key
+    env_file = HERE.parent / ".env"
+    if env_file.exists():
+        try:
+            from dotenv import load_dotenv
+        except ImportError:
+            return ""
+        load_dotenv(env_file)
+        return os.environ.get("GEMINI_API_KEY", "")
+    return ""
 
 
 # ---------------------------------------------------------------------------
@@ -51,6 +84,13 @@ class LLMError(RuntimeError):
     """Base class. Carries the status that should reach the caller's output."""
 
     status = "llm_failure"
+
+    def __init__(self, *args, retry_after_s: float | None = None):
+        super().__init__(*args)
+        # When the API tells us how long to wait, guessing is worse than
+        # obeying. A 429 from the free tier carries retryDelay: 53s, which no
+        # sane exponential backoff would ever reach.
+        self.retry_after_s = retry_after_s
 
 
 class QuotaExhausted(LLMError):
@@ -93,9 +133,13 @@ class LLMConfig:
     temperature: float = 0.0
     max_output_tokens: int = 8192
     timeout_s: float = 120.0
-    max_attempts: int = 4
+    max_attempts: int = 5
     backoff_base_s: float = 1.5
-    min_interval_s: float = 1.0      # crude client-side rate limit
+    # MEASURED 2026-11-28: the free tier allows 5 requests per minute per
+    # model (quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier), so
+    # 12.5 s between calls keeps us just inside it. The docs no longer publish
+    # this; the figure came from the 429 body.
+    min_interval_s: float = 12.5
     thinking_budget: int | None = None
 
     def generation_config(self) -> dict:
@@ -272,7 +316,9 @@ class GeminiClient:
         # __len__, so an EMPTY injected cache is falsy and would be silently
         # replaced by the repo-wide default. Test isolation depends on this.
         self.cache = cache if cache is not None else ResponseCache()
-        self._api_key = api_key or os.environ.get("GEMINI_API_KEY") or ""
+        # An explicit "" means "no key" (tests rely on that); only None means
+        # "look in the environment". `api_key or ...` would conflate the two.
+        self._api_key = _api_key_from_env() if api_key is None else api_key
         self._transport = transport        # injected in tests; None = real SDK
         self._last_call_at = 0.0
         self.calls_made = 0
@@ -346,8 +392,14 @@ class GeminiClient:
                 last = exc
                 if attempt == self.config.max_attempts:
                     break
-                backoff = self.config.backoff_base_s ** attempt
-                sleep_s = backoff * random.uniform(1.0, 1.25)   # jitter
+                server_wait = getattr(exc, "retry_after_s", None)
+                if server_wait:
+                    # Obey the API. Our own curve would retry inside the same
+                    # blocked minute and burn every attempt for nothing.
+                    sleep_s = server_wait + 1.0
+                else:
+                    backoff = self.config.backoff_base_s ** attempt
+                    sleep_s = backoff * random.uniform(1.0, 1.25)   # jitter
                 log.warning("case %s attempt %d/%d failed (%s); retrying in %.1fs",
                             case_id or "?", attempt, self.config.max_attempts,
                             type(exc).__name__, sleep_s)
@@ -376,7 +428,12 @@ class GeminiClient:
                 "google-genai is not installed; pip install -r requirements.txt"
             ) from exc
 
-        client = genai.Client(api_key=self._api_key)
+        # LLMConfig.timeout_s has to be handed to the SDK or it is decoration:
+        # without it a stalled call hangs forever and the retry logic never
+        # runs, which is exactly what happened on the first live smoke test.
+        client = genai.Client(
+            api_key=self._api_key,
+            http_options={"timeout": int(self.config.timeout_s * 1000)})
         cfg: dict[str, Any] = dict(request["generation_config"])
         if request.get("system_instruction"):
             cfg["system_instruction"] = request["system_instruction"]
@@ -389,7 +446,8 @@ class GeminiClient:
         except genai_errors.ClientError as exc:             # pragma: no cover
             code = getattr(exc, "code", None)
             if code == 429:
-                raise QuotaExhausted(str(exc)) from exc
+                raise QuotaExhausted(
+                    str(exc), retry_after_s=_retry_delay_from(exc)) from exc
             if code in (401, 403):
                 raise AuthError(str(exc)) from exc
             raise LLMError(f"client error {code}: {exc}") from exc
@@ -397,6 +455,15 @@ class GeminiClient:
             raise NetworkFailure(str(exc)) from exc
         except TimeoutError as exc:                         # pragma: no cover
             raise RequestTimeout(str(exc)) from exc
+        except Exception as exc:                            # pragma: no cover
+            # httpx/httpcore raise their own timeout and transport errors that
+            # are not OSError. Classify by name rather than importing httpx.
+            name = type(exc).__name__
+            if "Timeout" in name:
+                raise RequestTimeout(f"{name}: {exc}") from exc
+            if "Connect" in name or "Network" in name or "Protocol" in name:
+                raise NetworkFailure(f"{name}: {exc}") from exc
+            raise
         except OSError as exc:                              # pragma: no cover
             raise NetworkFailure(str(exc)) from exc
 
@@ -463,6 +530,15 @@ class GeminiClient:
         })
 
 
+def _retry_delay_from(exc: Exception) -> float | None:
+    """Pull `retryDelay: '53s'` out of a 429 body, if it is there."""
+    match = re.search(r"'retryDelay':\s*'(\d+(?:\.\d+)?)s'", str(exc))
+    if match:
+        return float(match.group(1))
+    match = re.search(r"[Pp]lease retry in (\d+(?:\.\d+)?)s", str(exc))
+    return float(match.group(1)) if match else None
+
+
 def _strip_code_fence(text: str) -> str:
     """Models sometimes wrap JSON in ```json fences even when asked not to."""
     if not text.startswith("```"):
@@ -496,11 +572,16 @@ class Pricing:
     note: str = ""
 
 
+_FLASH_NOTE = ("rate in force to 2026-12-31; rises to 1.50 / 7.50 on "
+               "2027-01-01")
+
 PRICING = {
-    "gemini-3.8-flash": Pricing(
-        "gemini-3.8-flash", 0.75, 3.75,
-        note="rate in force to 2026-12-31; rises to 1.50 / 7.50 on 2027-01-01"),
+    "gemini-3.8-flash": Pricing("gemini-3.8-flash", 0.75, 3.75,
+                                note=_FLASH_NOTE),
+    "gemini-3.6-flash": Pricing("gemini-3.6-flash", 0.75, 3.75,
+                                note=_FLASH_NOTE),
     "gemini-3.5-flash-lite": Pricing("gemini-3.5-flash-lite", 0.30, 2.50),
+    "gemini-4-hydrogen": Pricing("gemini-4-hydrogen", 1.50, 7.50),
 }
 
 

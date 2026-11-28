@@ -99,21 +99,14 @@ class TaxInput:
     def as_dict(self) -> dict:
         return asdict(self)
 
+    # NOTE: there is deliberately no `age_band` or `is_senior` here. Both are
+    # statutory thresholds, so they belong in the financial-year config, not in
+    # the input object. An earlier version had them here and the engine used
+    # them, which quietly made s.80D's `senior_citizen_age` config key dead -
+    # the LLM-compiled config set it to 18 and no test failed, because nothing
+    # read it. See RESULTS_A.md.
+
     # -- derived ------------------------------------------------------------
-    @property
-    def age_band(self) -> str:
-        if self.age is None:
-            raise ValueError("age not supplied")
-        if self.age >= 80:
-            return "super_senior"
-        if self.age >= 60:
-            return "senior"
-        return "below_60"
-
-    @property
-    def is_senior(self) -> bool:
-        return self.age is not None and self.age >= 60
-
     @property
     def hra_salary_base(self) -> int:
         """Rule 2A Explanation (i) -> Fourth Schedule Part A rule 2(h)."""
@@ -128,11 +121,14 @@ MONEY_FIELDS = (
 )
 
 
-def validate(inp: TaxInput, supported_years: tuple[str, ...] = ("2024-25",)
-             ) -> list[ValidationIssue]:
+def validate(inp: TaxInput, supported_years: tuple[str, ...] = ("2024-25",),
+             senior_citizen_age: int = 60) -> list[ValidationIssue]:
     """Deterministic validation. Never guesses, never fills a field in.
 
     Error codes match `expected_error_code` in project_a/tests/data/cases.csv.
+
+    `senior_citizen_age` is passed in by the caller from the financial-year
+    config; the default is only for callers that have no config to hand.
     """
     issues: list[ValidationIssue] = []
 
@@ -221,7 +217,8 @@ def validate(inp: TaxInput, supported_years: tuple[str, ...] = ("2024-25",)
             "hra_received")
 
     # --- s.80D consistency against age ------------------------------------
-    if inp.age is not None and not inp.is_senior:
+    is_senior = inp.age is not None and inp.age >= senior_citizen_age
+    if inp.age is not None and not is_senior:
         if inp.premium_80d_self > 25_000:
             bad("contradiction_senior_premium",
                 f"A self premium of {inp.premium_80d_self:,} implies a senior "

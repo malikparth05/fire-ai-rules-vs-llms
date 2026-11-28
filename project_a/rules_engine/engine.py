@@ -112,8 +112,10 @@ def deduction_80d(inp: TaxInput, cfg: FYConfig) -> tuple[int, list[BreakdownLine
     lines: list[BreakdownLine] = []
     total = 0
 
+    senior_age = d["senior_citizen_age"]
+    self_is_senior = inp.age is not None and inp.age >= senior_age
     for who, is_senior, premium, medical, cap_key, cap_senior_key, overall_key in (
-        ("self/family", inp.is_senior, inp.premium_80d_self, inp.medical_80d_self,
+        ("self/family", self_is_senior, inp.premium_80d_self, inp.medical_80d_self,
          "self_family_insurance_cap", "self_family_insurance_cap_if_senior",
          "self_family_overall_cap"),
         ("parents", inp.parents_are_senior, inp.premium_80d_parents,
@@ -244,7 +246,7 @@ def _charge(inp: TaxInput, cfg: FYConfig, regime: str, total_income: int,
             deductions_total: int, lines: list[BreakdownLine]) -> RegimeResult:
     """Slab tax -> rebate -> surcharge -> marginal relief -> cess -> rounding."""
     r = cfg.regime(regime)
-    slabs = cfg.slabs(regime, inp.age_band)
+    slabs = cfg.slabs(regime, cfg.age_band_for(inp.age))
 
     tax = slab_tax(total_income, slabs)
     lines.append(BreakdownLine("Income-tax at slab rates", tax, r["slabs_clause"]))
@@ -304,7 +306,12 @@ def _charge(inp: TaxInput, cfg: FYConfig, regime: str, total_income: int,
 # ---------------------------------------------------------------------------
 def compute(inp: TaxInput, cfg: FYConfig | None = None) -> TaxOutput:
     """Compute both regimes and recommend one. Never raises on bad input."""
-    issues = validate(inp, supported_years=tuple(available_years()))
+    try:
+        senior_age = (cfg or load_config(inp.fy)).senior_citizen_age
+    except Exception:                                   # noqa: BLE001
+        senior_age = 60
+    issues = validate(inp, supported_years=tuple(available_years()),
+                      senior_citizen_age=senior_age)
     if has_errors(issues):
         log.info("case %s refused: %s", inp.case_id,
                  ", ".join(i.code for i in issues if i.severity == "error"))

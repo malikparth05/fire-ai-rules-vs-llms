@@ -1,0 +1,49 @@
+{
+  "key": "1d8a1b21fc6f1cdf01a67985ab169e8e212bbf311fb42ad346ac29f576e3de24",
+  "written_at": "2026-11-28T11:42:28+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-16(ia)\n(s.16(ia) - standard deduction, and its Rs 75,000 proviso)\nSource: ita_s16_deductions_from_salaries.txt\n---\n16. The income chargeable under the head \"Salaries\" shall be computed after making the following deductions, namely :—\n(i)   [***]\n(ia)   a deduction of fifty thousand rupees or the amount of the salary, whichever is less:\n  [Providedthat in a case where income-tax is computed under clause (ii) [or clause (iii)] of sub-section (1A) of section 115BAC, the provisions\nof this clause shall have effect as if for the words \"fifty thousand rupees\", the words \"seventy-five thousand rupees\" had been substituted;]\n(ii)   a deduction in respect of any allowance in the nature of an entertainment allowance specifically granted by an employer to the assessee who is in\nreceipt of a salary from the Government, a sum equal to one-fifth of his salary (exclusive of any allowance, benefit or other perquisite) or five\nthousand rupees, whichever is less;\n(iii)   a deduction of any sum paid by the assessee on account of a tax on employment within the meaning of clause (2) of article 276 of the Constitution,\nleviable by or under any law.\n(iv)   [***]\n(v)   [***]\n52. Ins. by Act No. 15 of 2024, w.e.f. 1-4-2025.\n53. Ins. by Act No. 29 of 2025, w.e.f. 1-4-2025.\n52 53\nIncome Tax Department\nMinistry of Finance\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"old_amount\": {\n      \"type\": \"integer\"\n    },\n    \"new_amount\": {\n      \"type\": \"integer\"\n    },\n    \"capped_at_salary\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"old_amount\",\n    \"new_amount\",\n    \"capped_at_salary\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `standard_deduction` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "old_amount": {
+          "type": "integer"
+        },
+        "new_amount": {
+          "type": "integer"
+        },
+        "capped_at_salary": {
+          "type": "boolean"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "old_amount",
+        "new_amount",
+        "capped_at_salary"
+      ]
+    },
+    "source_hashes": {
+      "ITA-16(ia)": "473c7fdfa5306cecb02f123a6c96edc9cf881397256012c500dfe98ed78370a6"
+    }
+  },
+  "response": {
+    "text": "{\"old_amount\": 50000, \"new_amount\": 75000, \"capped_at_salary\": true, \"derivation\": {  \n  }\n}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "yHAKa4GLGafeg8UPlYyD4Qw",
+    "usage": {
+      "input_tokens": 878,
+      "output_tokens": 44,
+      "total_tokens": 1848
+    }
+  },
+  "checksum": "cdfecce61720a0c534101f1217f55ab57d918240f3024c0dc12d0647e8ea6d0c"
+}

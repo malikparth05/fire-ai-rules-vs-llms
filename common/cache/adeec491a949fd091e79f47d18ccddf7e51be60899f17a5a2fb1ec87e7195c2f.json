@@ -1,0 +1,75 @@
+{
+  "key": "adeec491a949fd091e79f47d18ccddf7e51be60899f17a5a2fb1ec87e7195c2f",
+  "written_at": "2026-11-28T11:42:45+0530",
+  "request": {
+    "model": "gemini-3.6-flash",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. The financial year is 2024-25 (assessment year 2025-26). Where a passage carries amendments effective from a later date, use the text in force for AY 2025-26 and say which you used in `derivation`.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Provisions\n\n### clause_id: ITA-80D(2)\n(s.80D - health insurance, senior-citizen substitution, the second proviso and the preventive check-up sub-limit)\nSource: ita_s80d.txt\n---\n80D. (1) In computing the total income of an assessee, being an individual or a Hindu undivided family, there shall be deducted such sum, as specified in\nsub-section (2) or sub-section (3), payment of which is made by any mode as specified in sub-section (2B), in the previous year out of his income\nchargeable to tax.\n(2) Where the assessee is an individual, the sum referred to in sub-section (1) shall be the aggregate of the following, namely:—\n(a)   the whole of the amount paid to effect or to keep in force an insurance on the health of the assessee or his family or any contribution made to the\nCentral Government Health Scheme or such other scheme as may be notified by the Central Government in this behalf or any payment made on\naccount of preventive health check-up of the assessee or his family as does not exceed in the aggregate twenty-five thousand rupees; and\n(b)   the whole of the amount paid to effect or to keep in force an insurance on the health of the parent or parents of the assessee or any payment made on\naccount of preventive health check-up of the parent or parents of the assessee as does not exceed in the aggregate twenty-five thousand rupees;\n(c)   the whole of the amount paid on account of medical expenditure incurred on the health of the assessee or any member of his family as does not\nexceed in the aggregate fifty thousand rupees; and\n(d)   the whole of the amount paid on account of medical expenditure incurred on the health of any parent of the assessee, as does not exceed in the\naggregate fifty thousand rupees:\nProvided that the amount referred to in clause (c) or clause (d) is paid in respect of a senior citizen and no amount has been paid to effect or to keep in\nforce an insurance on the health of such person:\nProvided further that the aggregate of the sum specified under clause (a) and clause (c) or the aggregate of the sum specified under clause (b)and clause\n(d) shall not exceed fifty thousand rupees.\nExplanation.—For the purposes of clause (a), \"family\" means the spouse and dependant children of the assessee.\n(2A) Where the amounts referred to in clauses (a) and (b) of sub-section (2) are paid on account of preventive health check-up, the deduction for such\namounts shall be allowed to the extent it does not exceed in the aggregate five thousand rupees.\n(2B) For the purposes of deduction under sub-section (1), the payment shall be made by—\n(i)   any mode, including cash, in respect of any sum paid on account of preventive health check-up;\n(ii)   any mode other than cash in all other cases not falling under clause (i).\n(3) Where the assessee is a Hindu undivided family, the sum referred to in sub-section (1), shall be the aggregate of the following, namely:—\n(a)   whole of the amount paid to effect or to keep in force an insurance on the health of any member of that Hindu undivided family as does not exceed\nin the aggregate twenty-five thousand rupees; and\n(b)   the whole of the amount paid on account of medical expenditure incurred on the health of any member of the Hindu undivided family as does not\nexceed in the aggregate fifty thousand rupees:\nProvided that the amount referred to in clause (b)is paid in respect of a senior citizen and no amount has been paid to effect or to keep in force an insurance\non the health of such person:\nProvided further that the aggregate of the sum specified under clause (a) and clause (b)shall not exceed fifty thousand rupees.\n(4) Where the sum specified in clause (a) or clause (b) of sub-section (2) or clause (a) of sub-section (3) is paid to effect or keep in force an insurance on\nthe health of any person specified therein, and who is a senior citizen, the provisions of this section shall have effect as if for the words \"twenty-five\nthousand rupees\", the words \"fifty thousand rupees\" had been substituted.\nExplanation.—[***]\n(4A) Where the amount specified in clause (a) or clause (b) of sub-section (2) or clause (a) of sub-section (3) is paid in lump sum in the previous year to\neffect or to keep in force an insurance on the health of any person specified therein for more than a year, then, subject to the provisions of this section, there\nshall be allowed for each o\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"self_family_insurance_cap\": {\n      \"type\": \"integer\"\n    },\n    \"self_family_insurance_cap_if_senior\": {\n      \"type\": \"integer\"\n    },\n    \"parents_insurance_cap\": {\n      \"type\": \"integer\"\n    },\n    \"parents_insurance_cap_if_senior\": {\n      \"type\": \"integer\"\n    },\n    \"self_family_medical_expenditure_cap\": {\n      \"type\": \"integer\"\n    },\n    \"parents_medical_expenditure_cap\": {\n      \"type\": \"integer\"\n    },\n    \"self_family_overall_cap\": {\n      \"type\": \"integer\"\n    },\n    \"parents_overall_cap\": {\n      \"type\": \"integer\"\n    },\n    \"preventive_health_checkup_cap\": {\n      \"type\": \"integer\"\n    },\n    \"senior_citizen_age\": {\n      \"type\": \"integer\"\n    }\n  },\n  \"required\": [\n    \"self_family_insurance_cap\",\n    \"self_family_insurance_cap_if_senior\",\n    \"parents_insurance_cap\",\n    \"parents_insurance_cap_if_senior\",\n    \"self_family_overall_cap\",\n    \"parents_overall_cap\",\n    \"preventive_health_checkup_cap\",\n    \"senior_citizen_age\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `section_80d` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "self_family_insurance_cap": {
+          "type": "integer"
+        },
+        "self_family_insurance_cap_if_senior": {
+          "type": "integer"
+        },
+        "parents_insurance_cap": {
+          "type": "integer"
+        },
+        "parents_insurance_cap_if_senior": {
+          "type": "integer"
+        },
+        "self_family_medical_expenditure_cap": {
+          "type": "integer"
+        },
+        "parents_medical_expenditure_cap": {
+          "type": "integer"
+        },
+        "self_family_overall_cap": {
+          "type": "integer"
+        },
+        "parents_overall_cap": {
+          "type": "integer"
+        },
+        "preventive_health_checkup_cap": {
+          "type": "integer"
+        },
+        "senior_citizen_age": {
+          "type": "integer"
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "self_family_insurance_cap",
+        "self_family_insurance_cap_if_senior",
+        "parents_insurance_cap",
+        "parents_insurance_cap_if_senior",
+        "self_family_overall_cap",
+        "parents_overall_cap",
+        "preventive_health_checkup_cap",
+        "senior_citizen_age"
+      ]
+    },
+    "source_hashes": {
+      "ITA-80D(2)": "1b553fdd6fc67c617b2b41b01a5c2a62a1070539387d2ff9f5aee38eb2c4a0fd"
+    }
+  },
+  "response": {
+    "text": "{\"self_family_insurance_cap\": 25000, \"self_family_insurance_cap_if_senior\": 50000, \"parents_insurance_cap\": 25000, \"parents_insurance_cap_if_senior\": 50000, \"self_family_medical_expenditure_cap\": 50000, \"parents_medical_expenditure_cap\": 50000, \"self_family_overall_cap\": 50000, \"parents_overall_cap\": 50000, \"preventive_health_checkup_cap\": 5000, \"senior_citizen_age\": 18, \"derivation\": {}}",
+    "model_version": "gemini-3.6-flash",
+    "request_id": "1XAKa7b0OLGK694PtLDxgA4",
+    "usage": {
+      "input_tokens": 1761,
+      "output_tokens": 170,
+      "total_tokens": 4161
+    }
+  },
+  "checksum": "422179b71dadfab6afca0e740bc2ef86a356c7d726d9b1a569edff4d575a2012"
+}

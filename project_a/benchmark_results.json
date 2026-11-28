@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T11:04:35+0530",
+  "generated_at": "2026-11-28T11:46:28+0530",
   "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
@@ -42,9 +42,9 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.04,
-        "median": 0.036,
-        "p95": 0.06
+        "mean": 0.072,
+        "median": 0.063,
+        "p95": 0.091
       },
       "determinism": {
         "runs_per_case": 10,
@@ -69,71 +69,10 @@
         "llm_calls": 0,
         "note": "no LLM call on this path, so no API cost at all. CPU time is in wall_latency_ms."
       }
-    },
-    {
-      "implementation": "B_llm_query",
-      "measured": false,
-      "status": "not_completed",
-      "reason": "no case produced a tax figure",
-      "status_counts": {
-        "llm_failure": 207
-      },
-      "failure_codes": {
-        "CacheMiss": 207
-      },
-      "cases_attempted": 207
-    },
-    {
-      "implementation": "C_llm_compiled",
-      "measured": false,
-      "status": "not_completed",
-      "reason": "no case produced a tax figure",
-      "status_counts": {
-        "config_error": 207
-      },
-      "failure_codes": {
-        "not_approved": 207
-      },
-      "cases_attempted": 207
     }
   ],
   "parser": {
     "measured": false,
-    "status": "not_completed",
-    "reason": "every parse failed",
-    "failed_cases": 50,
-    "cases": 50,
-    "per_case": [
-      {
-        "case_id": "NL-001",
-        "expected": "extract",
-        "got": "failed",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-002",
-        "expected": "extract",
-        "got": "failed",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-003",
-        "expected": "extract",
-        "got": "failed",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-004",
-        "expected": "extract",
-        "got": "failed",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-005",
-        "expected": "extract",
-        "got": "failed",
-        "questions": 0
-      }
-    ]
+    "status": "skipped"
   }
 }

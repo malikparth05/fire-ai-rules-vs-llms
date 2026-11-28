@@ -78,6 +78,20 @@ class FYConfig:
                 f"{regime} regime has no slab table for age band {age_band}"
             ) from exc
 
+    def age_band_for(self, age: int) -> str:
+        """Which slab table applies. Boundaries come from the config, not code."""
+        bands = self.raw["age_bands"]
+        for name, spec in sorted(bands.items(),
+                                 key=lambda kv: -kv[1]["min_age"]):
+            if age >= spec["min_age"]:
+                return name
+        raise ConfigError(f"no age band covers age {age}")
+
+    @property
+    def senior_citizen_age(self) -> int:
+        """s.80D's own age test, which is not the slab age bands."""
+        return int(self.raw["deductions"]["section_80d"]["senior_citizen_age"])
+
     @property
     def deductions(self) -> dict:
         return self.raw["deductions"]
