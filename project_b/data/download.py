@@ -162,10 +162,12 @@ def _fetch_window(
     last: Exception | None = None
     for attempt in range(5):
         try:
-            # 300 s, not 900: a window that has not answered in five minutes
-            # has stalled rather than slowed, and a resumable retry is
-            # cheaper than waiting. Measured window time is ~35 s.
-            r = session.get(BASE_URL, params=params, timeout=300)
+            # 120 s, not 900. Measured window time is 7-140 s, but the server
+            # also hangs outright: three windows in the 2023 download stopped
+            # responding and only a timeout recovered them. A short timeout
+            # plus a resumable retry is strictly cheaper than waiting, because
+            # a retried window starts from scratch anyway.
+            r = session.get(BASE_URL, params=params, timeout=120)
             r.raise_for_status()
             frame = pd.read_csv(
                 io.StringIO(r.text),
