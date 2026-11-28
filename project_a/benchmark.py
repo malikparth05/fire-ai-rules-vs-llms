@@ -314,27 +314,60 @@ def _determinism(runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
         # Not run is not the same as 0%. Say so rather than printing a figure.
         return {"measured": False, "status": "not_run",
                 "reason": "determinism phase not selected"}
-    identical = 0
-    failures: list[str] = []
+    # Two questions, and conflating them loses the answer to both:
+    #   figure-stable  - did every run produce the same tax?
+    #   output-stable  - was the whole response byte-identical?
+    # An LLM can be perfectly stable on the first and never stable on the
+    # second, which is exactly what was measured here.
+    figure_stable = output_stable = 0
+    figure_failures: list[str] = []
+    output_failures: list[str] = []
+    partial: list[dict] = []
     for row in cases:
         inp = row_to_input(row)
-        shots = set()
+        shots: set[str] = set()
+        figures: set[str] = set()
+        completed = 0
         for run in range(DETERMINISM_RUNS):
             out = (variant_runner(inp, run) if variant_runner is not None
                    else runner(inp))
+            if not out.has_tax_figure:
+                # A run that never got an answer says nothing about whether
+                # the answers agree. Counting it as a disagreement would
+                # report a quota outage as non-determinism.
+                continue
+            completed += 1
             payload = out.as_dict()
             payload.pop("meta", None)       # latency and request id always differ
             shots.add(json.dumps(payload, sort_keys=True))
-        if len(shots) == 1:
-            identical += 1
+            figures.add(json.dumps([out.old.tax_payable, out.new.tax_payable,
+                                    out.recommended_regime]))
+        if completed < DETERMINISM_RUNS:
+            partial.append({"case_id": row["case_id"], "runs_completed": completed})
+        if completed == 0:
+            continue
+        if len(figures) == 1:
+            figure_stable += 1
         else:
-            failures.append(row["case_id"])
+            figure_failures.append(row["case_id"])
+        if len(shots) == 1:
+            output_stable += 1
+        else:
+            output_failures.append(row["case_id"])
+    identical = output_stable
+    failures = output_failures
     return {
         "measured": True,
         "runs_per_case": DETERMINISM_RUNS,
         "cases": len(cases),
+        "cases_scored": len(cases) - sum(1 for p in partial
+                                         if p["runs_completed"] == 0),
+        "identical_tax_figure_pct": (round(100 * figure_stable / len(cases), 2)
+                                     if cases else 0),
         "identical_output_pct": round(100 * identical / len(cases), 2) if cases else 0,
+        "cases_where_the_figure_moved": figure_failures[:20],
         "non_deterministic_cases": failures[:20],
+        "cases_with_fewer_than_ten_runs": partial,
         "separate_calls": variant_runner is not None,
         "note": (f"meta (latency, request id) excluded from the comparison; "
                  f"subset of {len(cases)} cases chosen with seed {SUBSET_SEED}"
@@ -543,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
 
     log.info("")
     log.info("%-16s %-9s %-10s %-9s %-11s %s", "implementation", "answered",
-             "accuracy", "determ.", "clause_sup", "cost/1k")
+             "accuracy", "fig/out", "clause_sup", "cost/1k")
     for r in reports:
         if not r["measured"]:
             log.info("%-16s %-9s %s", r["implementation"], "0",
@@ -553,7 +586,8 @@ def main(argv: list[str] | None = None) -> int:
         cost = r["cost"].get("equivalent_paid_cost_per_1000_requests_usd")
         log.info("%-16s %-9d %-10s %-9s %-11s %s", r["implementation"],
                  r["cases_answered"], f"{r['rupee_exact_accuracy_pct']}%",
-                 (f"{r['determinism']['identical_output_pct']}%"
+                 (f"{r['determinism']['identical_tax_figure_pct']}/"
+                  f"{r['determinism']['identical_output_pct']}%"
                   if r["determinism"].get("measured") else "not run"),
                  f"{r['auditability']['clause_supports_pct']}%",
                  "$0.00 (no LLM)" if cost is None else f"${cost} (est.)")

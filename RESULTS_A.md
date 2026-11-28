@@ -46,7 +46,8 @@ FY 2024-25, identical inputs to all three. **Benchmarked** unless marked.
 | Cases attempted | 207 (all) | 20 (sample) | 207 (all) |
 | Cases answered | **207** (100%) | **12** (60%) | 207 (100%) |
 | Rupee-exact, of those answered | **100%** | **100%** | **97.58%** |
-| Determinism, 10 runs | **100%** | see §3 | 100% (same engine) |
+| Determinism, tax figure, 10 runs | **100%** | **100%** | 100% (same engine) |
+| Determinism, whole output, 10 runs | **100%** | **0%** | 100% (same engine) |
 | Latency, mean | **0.046 ms** | 23,438 ms | 0.046 ms |
 | Latency, P95 | 0.061 ms | 39,687 ms | 0.061 ms |
 | Actual spend | **$0** | $0 (free tier) | $0 at request time |
@@ -139,6 +140,105 @@ The argument for LLM-compiled rules is therefore not accuracy. It is that a
 second independent reading of the same statute catches what a single author
 misses.
 
+### Determinism: the figure is stable, the answer is not
+
+**Benchmarked.** `gemini-3.5-flash`, 10 runs on each of 2 cases, 18 runs
+completed before the daily quota stopped it. Each run is a genuinely separate
+API call — the cache key carries a `variant` so a repeat cannot be served from
+the first response. Without that, this experiment would have reported 100% by
+construction and the number would have been worthless.
+
+| | Tax figure identical | Whole output identical |
+|---|---|---|
+| A — rules | **100%** (10 runs x 207 cases) | **100%** |
+| B — LLM at query time | **100%** (18 runs) | **0%** |
+
+Every single run produced the same tax: `(0, 0)` on both cases, matching the
+expected values. Temperature 0 held the arithmetic steady.
+
+Nothing else held steady:
+
+| | OSB-002 | OSB-005 |
+|---|---|---|
+| Runs completed | 10 | 8 |
+| Distinct tax figures | **1** | **1** |
+| Breakdown line counts seen | 4 (x9), 18 (x1) | 4 (x6), 16 (x2) |
+| Distinct explanation texts | **10 of 10** | **8 of 8** |
+
+The explanation was different every time. More importantly the **breakdown
+structure** was: on one run of OSB-002 the model emitted 18 lines, on the other
+nine it emitted 4. Same inputs, same statute, same temperature.
+
+Why this matters more than the headline 0%:
+
+- A tax figure is defensible because of the working behind it. If the working
+  is 4 lines on Monday and 18 on Tuesday for the same taxpayer, the audit trail
+  is not reproducible even though the number is.
+- Any downstream system that reads the breakdown — a PDF computation sheet, a
+  diff against last year, a reviewer checking one line — is reading something
+  that changes between identical requests.
+- It also means **caching an LLM answer changes its character**. The committed
+  cache makes B look fully deterministic on replay. It is not; it only looks
+  that way because the cache is doing the determinism.
+
+This is the clearest single reason the explanation renderer in §7 is a rule
+with optional LLM phrasing, rather than the LLM owning the breakdown.
+
+---
+
+## 3. Parser — plain-language input
+
+**Benchmarked.** `gemini-3.5-flash-lite`, 20 of the 50 cases in
+`tests/data/nl_cases.json`, sampled to preserve the extract/clarify and
+English/Hinglish proportions of the full set. Case ids in
+`benchmark_results.json`.
+
+| Metric | Result |
+|---|---|
+| Field extraction accuracy | **88.57%** (35 fields compared) |
+| Correct clarification rate | **91.67%** |
+| Wrong-guess rate | **8.33%** |
+| Unnecessary clarification rate | 12.50% |
+| Failed parses | **0** |
+
+Definitions, so the denominators are not in doubt:
+
+- *field extraction accuracy* — fields extracted with the exact expected value,
+  over all expected fields in `extract` cases
+- *correct clarification rate* — `clarify` cases where it asked and returned no
+  tax figure, over all `clarify` cases that did not fail
+- *wrong-guess rate* — `clarify` cases where it filled a missing, ambiguous or
+  contradictory field and produced a figure anyway
+- *unnecessary clarification rate* — `extract` cases where it asked although
+  everything required was present
+
+It handled Hinglish cleanly and **refused every CTC-only and in-hand-only
+description** rather than converting. There is no CTC-to-gross ratio anywhere
+in this repository, by design: CTC includes employer PF and gratuity, which are
+not salary income, and in-hand pay is net of the very tax being computed.
+
+### The two mismatches, which are not the same kind of thing
+
+**NL-004 is counted against the parser and is arguably the parser being
+right.** Given "85,000 rupees a month ... 2,000 a month for health insurance"
+it annualised correctly to Rs 10,20,000, got the age, then asked whether the
+premium ran the whole year. My rubric calls that unnecessary. It changes the
+s.80D figure, so asking is defensible — the rubric may simply be too strict.
+Left as measured rather than reclassified in my favour.
+
+**NL-029 is a real failure, and the instructive one.** Given "45 years old,
+13,00,000 gross, I claim 80D for my parents" the model did **not** invent a
+premium — the prompt guarded against that and the guard held. It silently
+dropped the claim instead, returning a clean extraction that would compute tax
+ignoring a deduction the person had just said they were claiming.
+
+The deterministic layer cannot catch this. There is no field to validate, only
+an absent one. The prompt said "omit any field the text does not state" and the
+model obeyed exactly. It now also says that a relief the person *says* they are
+claiming, with no figure, is an uncertain field rather than an absent one.
+**Not re-measured** — the 8.33% above stands as the measured number and the fix
+is unverified.
+
 ---
 
 ## 4. Task 5 — the law changes
@@ -178,6 +278,45 @@ But reusing unchanged groups **also reuses their bugs**: C's five FY 2025-26
 failures are the same five as FY 2024-25. A Budget update does not re-examine
 rules the Finance Act did not move, which is precisely how a wrong rule
 survives for years.
+
+### Implementation B across the two years — and why the numbers are not comparable
+
+| | FY 2024-25 | FY 2025-26 |
+|---|---|---|
+| Model | `gemini-4-hydrogen` | `gemini-3.1-flash-lite` |
+| Cases attempted | 20 | 20 |
+| Cases answered | 12 (60%) | **20 (100%)** |
+| Rupee-exact, of those answered | **100%** | **35%** |
+| Clause ids that support the line | 94.59% | 97.92% |
+| Equivalent paid cost / 1,000 requests | $26.09 | **$3.54** |
+
+**Do not read this as "the law change broke Implementation B".** The two runs
+used different models, forced by the 20-per-day quota, and the errors are not
+concentrated in what the Finance Act changed. Of the 13 wrong cases, the
+mistakes are spread across HRA (both limbs), s.80D, surcharge at all three
+thresholds, the s.87A cliff in the **old** regime — which did not change at all
+— and a general relief-stack case wrong in both regimes. This is a weaker model
+getting the arithmetic wrong, not a design failing to absorb an amendment.
+
+What it does show is worth more than a clean year-on-year delta:
+
+**"LLM at query time" is not one design with one accuracy.** The same prompt,
+the same statutory extracts, the same schema, the same temperature 0 — and
+accuracy moves from 100% to 35% purely on model choice. An eight-fold cost
+reduction bought a two-thirds accuracy collapse.
+
+That is an operational risk, not a benchmarking footnote. Over the course of
+building this, on one API key: `gemini-3.8-flash` (the model originally chosen)
+began returning 504 on every request; `gemini-2.5-flash-lite` started returning
+404, "no longer available to new users"; `gemini-2.5-flash` is documented to
+re-route to a different model on 1 December 2026. A design whose correctness
+depends on which model answers is a design whose correctness changes when a
+provider deprecates something — **silently, and in the direction of wrong tax
+figures**. Implementation A cannot move in that way, because nothing about it
+can be re-routed.
+
+For the final design in §7 this is decisive, and it is a stronger argument than
+the latency or cost columns.
 
 ### What happens when nobody updates — the silent-failure experiment
 
@@ -257,3 +396,112 @@ Two divergences to expect when it is done, both already documented:
    after measurement; the 8.33% wrong-guess rate is the measured number and the
    fix has not been re-measured.
 8. **Update times are agent wall clock**, not human engineering effort.
+
+---
+
+## 7. Final design — what I would ship to 100,000 users
+
+Two pages. Every choice cites a number measured above.
+
+### 7.1 The architecture
+
+```
+  user types free text
+          |
+   [1] INPUT PARSER ................................ LLM  (3.5-flash-lite)
+          |   extracts fields, or returns questions
+          |
+   [2] INPUT VALIDATOR ............................. RULE
+          |   types, ranges, required fields, consistency
+          |   refuses -> clarifying question, never a guess
+          |
+   [3] TAX ENGINE .................................. RULE
+          |   config-driven, both regimes, clause on every line
+          |
+   [4] EXPLANATION RENDERER ........................ RULE + optional LLM
+          |   template from the clause trail; LLM only to rephrase,
+          |   never to compute
+          |
+   [5] REGIME RECOMMENDATION ....................... RULE
+          |
+   OFFLINE, not in the request path:
+   [6] BUDGET-CHANGE COMPILER ...................... LLM  (reasoning model)
+   [7] CLAUSE-DRIFT AUDITOR ........................ LLM  (reasoning model)
+```
+
+### 7.2 Component by component, with the number that decided it
+
+| # | Component | Choice | Why — measured |
+|---|---|---|---|
+| 1 | Input parser | **LLM** | 88.57% field extraction, 0 failed parses, handles Hinglish and monthly/LPA/CTC forms. No rule set reads "mera package 11 lakh ka hai". It refused every CTC-only and in-hand-only description rather than converting. |
+| 2 | Input validator | **Rule** | Deterministic, instant, free. 16/16 invalid inputs refused with the right code. Spending a token to decide that a negative salary is invalid would be absurd. |
+| 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 100% deterministic over 10 runs, 0.046 ms, $0, 100% clause support. The LLM alternative: 23,438 ms, $26.09 per 1,000, and **35%–100% accuracy depending on which model answers**. |
+| 4 | Explanation | **Rule, LLM optional** | The clause trail already exists and is 100% supported. An LLM may rephrase it for readability; it must never produce a number. B put a paragraph of reasoning into a `label` field — that is what happens when the model owns the breakdown. |
+| 5 | Recommendation | **Rule** | A comparison of two integers. |
+| 6 | Budget compiler | **LLM, offline, human-approved** | Compiled 12 rule groups in 8.5 s at 97.58% and got the FY 2025-26 amendment exactly right in both directions. Crucially it **found a bug in the hand-written config** that no test caught. But 4 of its 5 errors were silent, so it gates on human approval and never reaches a user unreviewed. |
+| 7 | Clause-drift auditor | **LLM, offline** | New. Re-reads the statute against the live config on a schedule and raises a diff for review. Cheap because it runs once a quarter, not once a request. |
+
+### 7.3 Why the LLM is nowhere in the request path
+
+Three measured reasons, in order of how much they would hurt:
+
+1. **Model substitution changes the answer.** 100% on `gemini-4-hydrogen`,
+   35% on `gemini-3.1-flash-lite`, same prompt and schema. During this build
+   `gemini-3.8-flash` began returning 504 on every call and
+   `gemini-2.5-flash-lite` began returning 404. A request-path LLM means your
+   tax accuracy is a function of someone else's deprecation calendar, and the
+   failure is silent.
+2. **Availability.** 60% answer rate under a real quota. A tax calculator that
+   declines two requests in five is not a product.
+3. **Cost and latency.** $26.09 per 1,000 against $0; 23 seconds against
+   0.046 ms. At 100,000 users doing one calculation a month that is roughly
+   $31,000 a year to be slower and less reliable.
+
+Note what is *not* on this list: arithmetic ability. Given a capable model the
+LLM was rupee-exact on the twenty hardest cases in the suite. The argument
+against it is engineering, not intelligence — which is exactly why it belongs
+offline, where those three objections evaporate.
+
+### 7.4 Scaling to 100,000 users
+
+| | |
+|---|---|
+| Engine throughput | 0.046 ms per calculation = ~21,700/s on one core, MEASURED |
+| 100,000 users, one calculation each | ~5 s of single-core CPU |
+| Infrastructure | a single small instance; the engine is a pure function with no I/O |
+| Parser cost | the only per-request LLM cost; ~$0.0002 per parse at flash-lite rates, ESTIMATED |
+| Parser cache | identical descriptions are common in a filing season; the existing on-disk cache applies unchanged |
+| State | none. The engine holds no data between requests |
+
+The expensive component is the one that reads English, and it is also the one
+that is easy to cache, batch and downgrade. The component that must be exact is
+free.
+
+### 7.5 Staying correct through the next Budget
+
+A change is drafted, tested, reviewed, approved and deployed as follows — each
+step already exists in this repository, not as a proposal:
+
+1. **Draft.** `compile_rules.py --fy <new> --changed-only` has the LLM read the
+   new Finance Act and emit only the groups it moves. FY 2025-26 needed **2 of
+   12**, in 21 s.
+2. **Test first.** The FY's cases are written from the statute *before* the
+   config, by `build_cases.py <fy>`, whose year definitions are a dict entry.
+3. **Review.** `review.py <fy>` produces a diff of every generated value
+   against the current config, with the clause text beside it and the test
+   suite run against the candidate.
+4. **Approve.** A human edits `approval.json`. Nothing in the repository can
+   set it, and a test asserts it stays false.
+5. **Deploy.** Both years stay live; `run_all.py` runs the full suite for every
+   configured year on every commit.
+
+Two hard rules fall out of the measurements:
+
+- **The financial year is a required input with no default.** A stale engine
+  was silently wrong on **165 of 210** cases, mean error Rs 73,217, with zero
+  errors raised. An unconfigured year is refused 20/20. Defaulting the year
+  converts a loud failure into a silent one.
+- **Reusing unchanged rule groups reuses their bugs.** C's FY 2025-26 failures
+  were identical to its FY 2024-25 failures. Component 7 exists for exactly
+  this: the quarterly drift audit re-reads provisions nobody has touched,
+  because the Budget cycle never will.

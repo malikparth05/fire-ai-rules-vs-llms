@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-11-28T16:01:31+0530",
+  "mode": "live",
+  "fy": "2025-26",
+  "config": "fy_2025_26.yaml",
+  "cases": 210,
+  "llm_sample_size": 20,
+  "llm_sample_case_ids": [
+    "OSB-002",
+    "OSB-005",
+    "OSB-008",
+    "OSB-011",
+    "OSB-020",
+    "NSB-005",
+    "NSB-011",
+    "RT-003",
+    "RT-005",
+    "RT-009",
+    "RT-015",
+    "ST-002",
+    "ST-004",
+    "ST-017",
+    "DC-011",
+    "DC-014",
+    "HC-002",
+    "HC-004",
+    "HLC-010",
+    "IS-030"
+  ],
+  "llm_sample_reasons": {
+    "OSB-002": "old regime exactly on the Rs 2,50,000 exemption",
+    "OSB-005": "old regime exactly on Rs 5,00,000, where 5% becomes 20%",
+    "OSB-008": "old regime exactly on Rs 10,00,000, where 20% becomes 30%",
+    "OSB-011": "senior citizen Rs 3,00,000 exemption",
+    "OSB-020": "super senior Rs 5,00,000 exemption, and no 5% band",
+    "NSB-005": "new regime exactly on Rs 7,00,000",
+    "NSB-011": "new regime exactly on Rs 12,00,000",
+    "RT-003": "s.87A old regime exactly at the Rs 5,00,000 limit",
+    "RT-005": "s.87A old regime just over - the cliff, no marginal relief",
+    "RT-009": "s.87A new regime exactly at Rs 7,00,000",
+    "RT-015": "s.87A new regime inside the marginal-relief band",
+    "ST-002": "surcharge threshold Rs 50,00,000 exactly",
+    "ST-004": "surcharge marginal relief just above Rs 50,00,000",
+    "ST-017": "above Rs 5 crore: old regime 37%, new regime capped at 25%",
+    "DC-011": "s.80C and s.80CCD(1B) both maxed - the Rs 2,00,000 question",
+    "DC-014": "s.80D at its Rs 1,00,000 maximum",
+    "HC-002": "HRA where limb (b) binds, metro",
+    "HC-004": "HRA where limb (c) binds, non-metro at two-fifths",
+    "HLC-010": "non-qualifying home loan, the Rs 30,000 cap",
+    "IS-030": "high income with the full relief stack"
+  },
+  "sampling_note": "Implementation A runs on every case. Implementations B and the parser run on a stratified sample because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure.",
+  "determinism_subset_case_ids": [],
+  "phases_run": [
+    "accuracy"
+  ],
+  "implementations": [
+    {
+      "implementation": "A_rules",
+      "measured": true,
+      "cases_attempted": 210,
+      "cases_answered": 210,
+      "status_counts": {
+        "ok": 210
+      },
+      "rupee_exact_accuracy_pct": 100.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 100.0,
+      "wrong_cases": [],
+      "wrong_case_count": 0,
+      "wall_latency_ms": {
+        "n": 210,
+        "mean": 0.074,
+        "median": 0.065,
+        "p95": 0.092
+      },
+      "determinism": {
+        "measured": false,
+        "status": "not_run",
+        "reason": "determinism phase not selected"
+      },
+      "auditability": {
+        "lines": 2871,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 100.0,
+        "supported_by_figure_pct": 20.55,
+        "supported_by_operation_pct": 79.45,
+        "unsupported_lines": 0,
+        "worst_offenders": [],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED",
+        "llm_calls": 0,
+        "note": "no LLM call on this path, so no API cost at all. CPU time is in wall_latency_ms."
+      }
+    },
+    {
+      "implementation": "B_llm_query",
+      "measured": true,
+      "cases_attempted": 20,
+      "cases_answered": 20,
+      "status_counts": {
+        "ok": 20
+      },
+      "rupee_exact_accuracy_pct": 35.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 100.0,
+      "wrong_cases": [
+        {
+          "case_id": "NSB-011",
+          "note": "new-regime boundary Rs 1,600,000 +0",
+          "expected_old": 312000,
+          "got_old": 312000,
+          "expected_new": 124800,
+          "got_new": 171600,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "RT-005",
+          "note": "old-regime s.87A limit Rs 500,000 +10",
+          "expected_old": 13000,
+          "got_old": 14300,
+          "expected_new": 0,
+          "got_new": 0,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "RT-009",
+          "note": "new-regime s.87A limit Rs 1,200,000 +0",
+          "expected_old": 187200,
+          "got_old": 187200,
+          "expected_new": 0,
+          "got_new": 31200,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "RT-015",
+          "note": "new-regime s.87A marginal relief, TI Rs 1,225,000",
+          "expected_old": 195000,
+          "got_old": 210600,
+          "expected_new": 26000,
+          "got_new": 35100,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "ST-002",
+          "note": "surcharge boundary Rs 5,000,000 +0",
+          "expected_old": 1365000,
+          "got_old": 1385800,
+          "expected_new": 1115400,
+          "got_new": 1292200,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "ST-004",
+          "note": "surcharge boundary Rs 5,000,000 +100000",
+          "expected_old": 1469000,
+          "got_old": 1673100,
+          "expected_new": 1201200,
+          "got_new": 1581580,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "ST-017",
+          "note": "surcharge boundary Rs 50,000,000 +0",
+          "expected_old": 19256250,
+          "got_old": 21136908,
+          "expected_new": 18944250,
+          "got_new": 21158280,
+          "expected_regime": "new",
+          "got_regime": "old"
+        },
+        {
+          "case_id": "DC-011",
+          "note": "s.80C and s.80CCD(1B) both maxed: Rs 2,00,000 total",
+          "expected_old": 106600,
+          "got_old": 117000,
+          "expected_new": 0,
+          "got_new": 3900,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "DC-014",
+          "note": "80D: senior self 50k + senior parents 50k (=1,00,000 max)",
+          "expected_old": 130000,
+          "got_old": 106600,
+          "expected_new": 0,
+          "got_new": 13000,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "HC-002",
+          "note": "metro, limb (b) binds: rent minus 10% of salary is smallest",
+          "expected_old": 120120,
+          "got_old": 92040,
+          "expected_new": 0,
+          "got_new": 19500,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "HC-004",
+          "note": "non-metro, limb (c) at 40% of salary",
+          "expected_old": 207480,
+          "got_old": 169000,
+          "expected_new": 97500,
+          "got_new": 66300,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "HLC-010",
+          "note": "NON-qualifying loan, interest Rs 30,000 (cap 30,000)",
+          "expected_old": 248040,
+          "got_old": 237640,
+          "expected_new": 97500,
+          "got_new": 66300,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "IS-030",
+          "note": "gross Rs 7,500,000 with a typical relief mix",
+          "expected_old": 1818960,
+          "got_old": 2332200,
+          "expected_new": 2067780,
+          "got_new": 2365090,
+          "expected_regime": "old",
+          "got_regime": "old"
+        }
+      ],
+      "wrong_case_count": 13,
+      "wall_latency_ms": {
+        "n": 20,
+        "mean": 11567.272,
+        "median": 12011.828,
+        "p95": 14345.713
+      },
+      "api_latency_ms_live": {
+        "n": 19,
+        "mean": 5646.494,
+        "median": 4976.582,
+        "p95": 7806.061
+      },
+      "api_latency_ms_cached_replay": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "cached_replay_note": "a cache replay is not a measurement of API latency",
+      "api_latency_ms_live_from_call_log": {
+        "measured": true,
+        "source": "common/logs/api_calls.jsonl",
+        "n": 21,
+        "mean": 5727.491,
+        "median": 4976.58,
+        "p95": 8834.55
+      },
+      "determinism": {
+        "measured": false,
+        "status": "not_run",
+        "reason": "determinism phase not selected"
+      },
+      "auditability": {
+        "lines": 96,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 97.92,
+        "supported_by_figure_pct": 51.04,
+        "supported_by_operation_pct": 46.88,
+        "unsupported_lines": 2,
+        "worst_offenders": [
+          [
+            "ITA-24(b)-proviso2 | Deduction under 24(b)",
+            1
+          ],
+          [
+            "ITA-24(b)-proviso2 | House Property Loss",
+            1
+          ]
+        ],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED - Gemini free tier",
+        "equivalent_paid_cost_per_1000_requests_usd": 3.5416,
+        "equivalent_paid_cost_label": "ESTIMATED",
+        "model_priced": "gemini-3.1-flash-lite",
+        "mean_input_tokens_per_request": 10393.0,
+        "mean_output_tokens_per_request": 628.9,
+        "method": "measured tokens x official paid list price; see common.llm_client.Pricing for the URL and retrieval date"
+      }
+    },
+    {
+      "implementation": "C_llm_compiled",
+      "measured": false,
+      "status": "not_completed",
+      "reason": "no case produced a tax figure",
+      "status_counts": {
+        "config_error": 210
+      },
+      "failure_codes": {
+        "not_approved": 210
+      },
+      "cases_attempted": 210
+    }
+  ],
+  "parser": {
+    "measured": false,
+    "status": "skipped"
+  }
+}

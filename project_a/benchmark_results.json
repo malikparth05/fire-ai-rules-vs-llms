@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T15:58:34+0530",
-  "mode": "live",
+  "generated_at": "2026-11-28T18:49:09+0530",
+  "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
@@ -56,16 +56,20 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.071,
-        "median": 0.064,
-        "p95": 0.094
+        "mean": 0.079,
+        "median": 0.068,
+        "p95": 0.099
       },
       "determinism": {
         "measured": true,
         "runs_per_case": 10,
         "cases": 207,
+        "cases_scored": 207,
+        "identical_tax_figure_pct": 100.0,
         "identical_output_pct": 100.0,
+        "cases_where_the_figure_moved": [],
         "non_deterministic_cases": [],
+        "cases_with_fewer_than_ten_runs": [],
         "separate_calls": false,
         "note": "meta (latency, request id) excluded from the comparison; subset of 207 cases chosen with seed 20241129; no API involved"
       },
@@ -88,16 +92,88 @@
     },
     {
       "implementation": "B_llm_query",
-      "measured": false,
-      "status": "not_completed",
-      "reason": "no case produced a tax figure",
+      "measured": true,
+      "cases_attempted": 2,
+      "cases_answered": 2,
       "status_counts": {
-        "llm_failure": 2
+        "ok": 2
       },
-      "failure_codes": {
-        "LLMError": 2
+      "rupee_exact_accuracy_pct": 100.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 100.0,
+      "wrong_cases": [],
+      "wrong_case_count": 0,
+      "wall_latency_ms": {
+        "n": 2,
+        "mean": 2.384,
+        "median": 2.384,
+        "p95": 3.996
       },
-      "cases_attempted": 2
+      "api_latency_ms_cached_replay": {
+        "n": 2,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "cached_replay_note": "a cache replay is not a measurement of API latency",
+      "api_latency_ms_live_from_call_log": {
+        "measured": true,
+        "source": "common/logs/api_calls.jsonl",
+        "n": 21,
+        "mean": 18590.942,
+        "median": 19206.91,
+        "p95": 30869.47
+      },
+      "determinism": {
+        "measured": true,
+        "runs_per_case": 10,
+        "cases": 2,
+        "cases_scored": 2,
+        "identical_tax_figure_pct": 100.0,
+        "identical_output_pct": 0.0,
+        "cases_where_the_figure_moved": [],
+        "non_deterministic_cases": [
+          "OSB-002",
+          "OSB-005"
+        ],
+        "cases_with_fewer_than_ten_runs": [
+          {
+            "case_id": "OSB-005",
+            "runs_completed": 8
+          }
+        ],
+        "separate_calls": true,
+        "note": "meta (latency, request id) excluded from the comparison; subset of 2 cases chosen with seed 20241129; each run is a separate API call (cache key varied)"
+      },
+      "auditability": {
+        "lines": 22,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 90.91,
+        "supported_by_figure_pct": 18.18,
+        "supported_by_operation_pct": 72.73,
+        "unsupported_lines": 2,
+        "worst_offenders": [
+          [
+            "FA2025-SCH1-PI-A | Tax before Rebate",
+            1
+          ],
+          [
+            "ITA-115BAC(1A)(ii) | Tax before Rebate",
+            1
+          ]
+        ],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED - Gemini free tier",
+        "equivalent_paid_cost_per_1000_requests_usd": 9.8812,
+        "equivalent_paid_cost_label": "ESTIMATED",
+        "model_priced": "gemini-3.5-flash",
+        "mean_input_tokens_per_request": 10230.0,
+        "mean_output_tokens_per_request": 589.0,
+        "method": "measured tokens x official paid list price; see common.llm_client.Pricing for the URL and retrieval date"
+      }
     },
     {
       "implementation": "C_llm_compiled",
