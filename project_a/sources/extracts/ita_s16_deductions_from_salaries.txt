@@ -1,0 +1,105 @@
+CITE AS : Income-tax Act 1961, s.16
+SOURCE  : income_tax_act_1961_consolidated.pdf pages 86,87
+RETRIEVED: 2026-11-28
+NOTE    : Standard deduction under s.16(ia).
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- income_tax_act_1961_consolidated.pdf page 86 ---]
+Deductions from salaries.
+16. The income chargeable under the head "Salaries" shall be computed after making the following deductions, namely :—
+(i)   [***]
+(ia)   a deduction of fifty thousand rupees or the amount of the salary, whichever is less:
+  [Providedthat in a case where income-tax is computed under clause (ii) [or clause (iii)] of sub-section (1A) of section 115BAC, the provisions
+of this clause shall have effect as if for the words "fifty thousand rupees", the words "seventy-five thousand rupees" had been substituted;]
+(ii)   a deduction in respect of any allowance in the nature of an entertainment allowance specifically granted by an employer to the assessee who is in
+receipt of a salary from the Government, a sum equal to one-fifth of his salary (exclusive of any allowance, benefit or other perquisite) or five
+thousand rupees, whichever is less;
+(iii)   a deduction of any sum paid by the assessee on account of a tax on employment within the meaning of clause (2) of article 276 of the Constitution,
+leviable by or under any law.
+(iv)   [***]
+(v)   [***]
+52. Ins. by Act No. 15 of 2024, w.e.f. 1-4-2025.
+53. Ins. by Act No. 29 of 2025, w.e.f. 1-4-2025.
+52 53
+Income Tax Department
+Ministry of Finance, Government of India
+Downloaded/Printed on 5/22/26, 6:57 PM from www.incometaxindia.gov.in
+
+[--- income_tax_act_1961_consolidated.pdf page 87 ---]
+"Salary", "perquisite" and "profits in lieu of salary" defined.
+17. For the purposes of sections 15 and 16 and of this section,—
+(1)   "salary" includes—
+(i)   wages;
+(ii)   any annuity or pension;
+(iii)   any gratuity;
+(iv)   any fees, commissions, perquisites or profits in lieu of or in addition to any salary or wages;
+(v)   any advance of salary;
+(va)   any payment received by an employee in respect of any period of leave not availed of by him;
+(vi)   the annual accretion to the balance at the credit of an employee participating in a recognised provident fund, to the extent to which it is
+chargeable to tax under rule 6 of Part A of the Fourth Schedule;
+(vii)   the aggregate of all sums that are comprised in the transferred balance as referred to in sub-rule (2) of rule 11 of Part A of the Fourth
+Schedule of an employee participating in a recognised provident fund, to the extent to which it is chargeable to tax under sub-rule (4)
+thereof; and
+(viii)   the contribution made by the Central Government or any other employer in the previous year, to the account of an employee under a
+pension scheme referred to in section 80CCD;
+(ix)   the contribution made by the Central Government in the previous year, to the Agniveer Corpus Fund account of an individual enrolled in the
+Agnipath Scheme referred to in section 80CCH;
+(2)   "perquisite" includes—
+(i)   the value of rent-free accommodation provided to the assessee by his employer computed in such manner as may be prescribed;
+(ii)   the value of any accommodation provided to the assessee by his employer at a concessional rate.
+  Explanation.—For the purposes of this sub-clause, it is clarified that accommodation shall be deemed to have been provided at a
+concessional rate, if the value of accommodation computed in such manner as may be prescribed, exceeds the rent recoverable from, or
+payable by, the assessee;
+(iii)   the value of any benefit or amenity granted or provided free of cost or at concessional rate in any of the following cases—
+(a)   by a company to an employee who is a director thereof;
+(b)   by a company to an employee being a person who has a substantial interest in the company;
+(c)   by any employer (including a company) to an employee to whom the provisions of paragraphs (a) and (b) of this sub-clause do not
+apply and whose income under the head "Salaries" (whether due from, or paid or allowed by, one or more employers), exclusive of
+the value of all benefits or amenities not provided for by way of monetary payment, exceeds [such amount as may be
+prescribed]:
+  Explanation.—For the removal of doubts, it is hereby declared that the use of any vehicle provided by a company or an employer for
+journey by the assessee from his residence to his office or other place of work, or from such office or place to his residence, shall not be
+regarded as a benefit or amenity granted or provided to him free of cost or at concessional rate for the purposes of this sub-clause;
+(iiia)   [***]
+(iv)   any sum paid by the employer in respect of any obligation which, but for such payment, would have been payable by the assessee;
+(v)   any sum payable by the employer, whether directly or through a fund, other than a recognised provident fund or an approved
+superannuation fund or a Deposit-linked Insurance Fund established under section 3G of the Coal Mines Provident Fund and Miscellaneous
+Provisions Act, 1948 (46 of 1948), or, as the case may be, section 6C of the Employees' Provident Funds and Miscellaneous Provisions Act,
+1952 (19 of 1952), to effect an assurance on the life of the assessee or to effect a contract for an annuity;
+(vi)   the value of any specified security or sweat equity shares allotted or transferred, directly or indirectly, by the employer, or former employer,
+free of cost or at concessional rate to the assessee.
+  Explanation.—For the purposes of this sub-clause,—
+(a)   "specified security" means the securities as defined in clause (h) of section 2 of the Securities Contracts (Regulation) Act, 1956 (42
+of 1956) and, where employees' stock option has been granted under any plan or scheme therefor, includes the securities offered
+under such plan or scheme;
+(b)   "sweat equity shares" means equity shares issued by a company to its employees or directors at a discount or for consideration
+other than cash for providing know-how or making available rights in the nature of intellectual property rights or value additions,
+by whatever name called;
+(c)   the value of any specified security or sweat equity shares shall be the fair market value of the specified security or sweat equity
+shares, as the case may be, on the date on which the option is exercised by the assessee as reduced by the amount actually paid by,
+or recovered from, the assessee in respect of such security or shares;
+(d)   "fair market value" means the value determined in accordance with the method as may be prescribed;
+(e)   "option" means a right but not an obligation granted to an employee to apply for the specified security or sweat equity shares at a
+predetermined price;
+(vii)   the amount or the aggregate of amounts of any contribution made to the account of the assessee by the employer—
+(a)   in a recognised provident fund;
+(b)   in the scheme referred to in sub-section (1) of section 80CCD; and
+(c)   in an approved superannuation fund,
+  to the extent it exceeds seven lakh and fifty thousand rupees in a previous year;
+(viia)   the annual accretion by way of interest, dividend or any other amount of similar nature during the previous year to the balance at the credit
+of the fund or scheme referred to in sub-clause (vii) to the extent it relates to the contribution referred to in the said sub-clause which is
+included in total income under the said sub-clause in any previous year computed in such manner as may be prescribed; and
+(viii)   the value of any other fringe benefit or amenity as may be prescribed:
+  Provided that nothing in this clause shall apply to,—
+(i)   the value of any medical treatment provided to an employee or any member of his family in any hospital maintained by the employer;
+(ii)   any sum paid by the employer in respect of any expenditure actually incurred by the employee on his medical treatment or treatment of any
+member of his family—
+(a)   in any hospital maintained by the Government or any local authority or any other hospital approved by the Government for the
+purposes of medical treatment of its employees;
+54
+Income Tax Department
+Ministry of Finance, Government of India
+Downloaded/Printed on 5/22/26, 6:56 PM from www.incometaxindia.gov.in

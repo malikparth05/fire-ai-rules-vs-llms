@@ -1,0 +1,122 @@
+CITE AS : Finance (No. 2) Act 2024, s.37 [substituting Income-tax Act s.115BAC(1A)]
+SOURCE  : finance_no2_act_2024.pdf pages 29,30
+RETRIEVED: 2026-11-28
+NOTE    : Clause (ii) gives the new-regime slabs for AY 2025-26 onwards = FY 2024-25.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_no2_act_2024.pdf page 29 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 29
+36. In section 115AD of the Income-tax Act, in sub -section (1), with effect
+from the 23rd day of July, 2024,––
+(a) in the long line, in clause (ii), for the proviso, the following proviso
+shall be substituted and shall be deemed to have been substituted, namely:––
+“Provided that the amount of income-tax calculated on the income 
+by way of short-term capital gains referred to in section 111A shall be at 
+the rate of––
+(A) fifteen per cent. for any transfer which takes place before
+the 23rd day of July, 2024; and
+(B) twenty per cent. for any transfer which takes place on or
+after the 23rd day of July, 2024;”;
+(b) in clause ( iii), for the proviso, the following provisos shall be
+substituted and shall be deemed to have been substituted, namely:––
+“Provided that in case of income arising from the transfer of a 
+long-term capital asset referred to in section 112A which exceeds one 
+lakh and twenty-five thousand rupees, income-tax shall be calculated at 
+the rate of––
+(A) ten per cent. where transfer of such asset takes place
+before the 23rd day of July, 2024; and
+(B) twelve and one-half per cent. where transfer of such asset
+takes place on or after the 23rd day of July, 2024: 
+Provided further that the limit of one lakh twenty -five thousand 
+rupees mentioned in the first proviso shall apply on aggregate of the 
+long-term capital gains referred to in clauses (A) and (B); and”.
+37. In section 115BAC of the Income -tax Act, for sub -section ( 1A), the
+following sub -section shall be substituted with effect from the 1st day of 
+April, 2025, namely:––
+“(1A) Notwithstanding anything contained in this Act but subject to the
+provisions of this Chapter, the income -tax payable in respect of the total 
+income of a person, being an individual or Hindu undivided family or 
+association of persons (other than a co -operative society), or body of 
+individuals, whether incorporated or not, or an ar tificial juridical person 
+referred to in sub-clause (vii) of clause ( 31) of section 2, other than a person
+who has exercised an option under sub-section (6),––
+(i) for any previous year relevant to the assessment year beginning
+on the 1st day of April, 2024, shall be computed at the rate of tax given 
+in the following Table, namely:—
+TABLE
+Sl. No. Total income Rate of tax
+(1) (2) (3)
+1. Upto Rs. 3,00,000 Nil
+2. From Rs. 3,00,001 to Rs. 6,00,000 5 per cent.
+3. From Rs. 6,00,001 to Rs. 9,00,000 10 per cent.
+4. From Rs. 9,00,001 to Rs. 12,00,000 15 per cent.
+5. From Rs. 12,00,001 to Rs. 15,00,000 20 per cent.
+6. Above Rs. 15,00,000 30 per cent.;
+Amendment of 
+section 115AD.
+Amendment of 
+section 115BAC.
+[--- finance_no2_act_2024.pdf page 30 ---]
+30  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+Amendment of 
+section 115E.
+Amendment of 
+section 115QA.
+Amendment of 
+section 132B.
+Amendment of 
+section 139.
+Amendment of 
+section 139AA.
+(ii) for any previous year relevant to the assessment year beginning
+on or after the 1st day of April, 2025, shall be computed at the rate of 
+tax given in the following Table, namely:—
+TABLE
+Sl. No. Total income Rate of tax
+(1) (2) (3)
+1. Upto Rs. 3,00,000 Nil
+2. From Rs. 3,00,001 to Rs. 7,00,000 5 per cent.
+3. From Rs. 7,00,001 to Rs. 10,00,000 10 per cent.
+4. From Rs. 10,00,001 to Rs. 12,00,000 15 per cent.
+5. From Rs. 12,00,001 to Rs. 15,00,000 20 per cent.
+6. Above Rs. 15,00,000 30 per cent.”.
+38. In section 115E of the Income-tax Act, in the long line, for clause (ii), the
+following clause shall be substituted and shall be deemed to have been substituted with 
+effect from the 23rd day of July, 2024, namely:––
+“(ii) the amount of income -tax calculated on the income by way of
+long-term capital gains referred to in cla use (b), if any, included in the total
+income,––
+(A) at the rate of ten per cent. for any transfer which takes place
+before the 23rd day of July, 2024; and
+(B) at the rate of twelve and one -half per cent. for any transfer
+which takes place on or after the 23rd day of July, 2024; and”.
+39. In section 115QA of the Income -tax Act, in sub -section ( 1), after the
+proviso and before the Explanation, the following proviso shall be inserted with
+effect from the 1st day of October, 2024, namely:––
+“Provided further that the provisions of this sub-section shall not apply 
+in respect of any buy-back of shares, that takes place on or after the 1st day of 
+October, 2024.”.
+40. In section 132B of the Income-tax Act, in sub-section (1), in clause (i), for
+the words and fi gures “and the Interest -tax Act, 1974”, the words, brackets and 
+figures “the Interest -tax Act, 1974 and the Black Money (Undisclosed Foreign 
+Income and Assets) and Imposition of Tax Act, 2015” shall be substituted with 
+effect from the 1st day of October, 2024.
+41. In section 139 of the Income-tax Act, after sub-section (9) and the proviso
+to the Explanation thereof, the following sub -section shall be inserted with effect
+from the 1st day of October, 2024, namely:––
+“(9A) Where any return of income is furnished in pursuance of an order
+under clause (b) of sub-section (2) of section 119, the provisions of thissection
+shall apply.”.
+42. In section 139AA of the Income -tax Act, with effect from the 1st day of
+October, 2024,––
+(a) in sub -section (1), after the proviso, the following proviso shall be
+inserted, namely:––
+“Provided further that nothing in the first proviso shall apply in 
+respect of any application form for allotment of permanent account 
+number or return of income furnished on or after the 1st day of October, 
+2024.”;
+45 of 1974.
+22 of 2015.

@@ -1,0 +1,122 @@
+CITE AS : Finance Act 2025, s.2(11)
+SOURCE  : finance_act_2025.pdf pages 15,16
+RETRIEVED: 2026-11-28
+NOTE    : 4% Health and Education Cess on (income-tax + surcharge).
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_act_2025.pdf page 15 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 15
+under sub -section ( 2) of section 174 or section 174A or section 175 or 
+sub-section (2) of section 176 of the said Act or in computing the “advance tax” 
+payable under Chapter XVII-C of the said Act, at the rate or rates in force,— 
+(a) the net agricultural income shall be taken into account, in the manner
+provided in clause (b) that is to say, as if the net agricultural income were 
+comprised in the total income after the first two lakh fifty thousand rupees of 
+the total income but without being liable to tax, only for the purpose of 
+charging or computing such income-tax or, as the case may be, “advance tax” 
+in respect of the total income; and 
+(b) such income-tax or, as the case may be, “advance tax” shall be so
+charged or computed as follows:— 
+(i) the total income and the net agricultural income shall be
+aggregated and the amount of income -tax or “advance tax” shall be 
+determined in respect of the aggregate income at the rates specified in 
+the said Paragraph A, or sub-section (1A) of section 115BAC, as if such 
+aggregate income were the total income; 
+(ii) the net agricultural income shall be increased by a sum of two
+lakh fifty thousand rupees, and the amount of income -tax or 
+“advance tax” shall be determined in respect of the net agricultu ral 
+income as so increased at the rates specified in the said Paragraph A, or 
+sub-section (1A) of section 115BAC, as if the net agricultural income 
+were the total income; 
+(iii) the amount of income-tax or “advance tax” determined as per
+sub-clause (i) shall be reduced by the amount of income -tax or, as the 
+case may be, “advance tax” determined as per sub-clause (ii) and the sum 
+so arrived at shall be the income -tax or, as the case may be, 
+“advance tax” in respect of the total income: 
+Provided that in the case of every individual, being a resident in India, who is 
+of the age of sixty years or more but less than eighty years at any time during the 
+previous year, referred to in item (II) of Paragraph A of Part III of the First Schedule, 
+the provisions of this sub-section shall have effect as if for the words “two lakh fifty 
+thousand rupees”, the words “three lakh rupees” had been substituted: 
+Provided further that in the case of every individual, being a resident in India, 
+who is of the age of eighty years or more at any time during the previous year, 
+referred to in item ( III) of Paragraph A of Part III of the First Schedule, the 
+provisions of this sub -section shall have effect as if for the words “two lakh fifty 
+thousand rupees”, the words “five lakh rupees” had been substituted: 
+Provided also that in the cases where income is chargeable to tax under 
+sub-section (1A) of section 115BAC of the Income -tax Act, the provisions of this 
+sub-section shall have effect as if fo r the words “two lakh fifty thousand rupees”, 
+the words “four lakh rupees” had been substituted: 
+Provided also that the amount of income -tax or “advance tax” so arrived at, 
+shall be increased by a surcharge for the purposes of the Union, calculated in each  
+case, in the manner provided in this section. 
+(11) The amount of income-tax as specified in sub -sections (1) to (3) and as
+increased by the applicable surcharge, for the purposes of the Union, calculated in 
+the manner provided therein, shall be further in creased by an additional surcharge, 
+for the purposes of the Union, to be called the “Health and Education Cess on 
+income-tax”, calculated at the rate of four per cent. of such income-tax and surcharge 
+so as to fulfil the commitment of the Government to pro vide and finance quality 
+health services and universalised quality basic education and secondary and higher 
+education. 
+[--- finance_act_2025.pdf page 16 ---]
+16  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+Amendment of 
+section 2. 
+(12) The amount of income-tax as specified in sub-sections (4) to (10) and as
+increased by the applicable surcharge, for the purposes of the Union, calculated in 
+the manner provided therein, shall be further increased by an additional surcharge, 
+for the purposes of the Union, to be called  the “Health and Education  Cess on 
+income-tax”, calculated at the rate of four per cent. of such income-tax and surcharge 
+so as to fulfil the commitment of the Government to provide and finance quality 
+health services and universalised quality basic education and secondary and higher 
+education: 
+Provided that nothing contained in this sub-section shall apply to cases in 
+which tax is to be deducted or collected under the sections of the Income-tax Act 
+mentioned in sub-sections (5), (6), (7) and (8), if the income subjected to deduction 
+of tax at source or collection of tax at source is paid to a domestic company and any 
+other person who is resident in India: 
+Provided further that nothing contained in this sub-section shall apply in 
+respect of income-tax as specified in sub-section ( 9), calculated on income, 
+referred to in clause (a) of sub-section (1) of section 115AD of the Income-tax 
+Act, of specified fund referred to in clause (c) of the Explanation to   
+clause (4D) of section 10 of the Income-tax Act. 
+(13) For the purposes of this section and the First Schedule,—
+(a) “domestic company” means an Indian company or any other
+company which, in respect of its income liable to income -tax under the 
+Income-tax Act, for the assessment year commencing on the 1st April, 2025,  
+has made the prescribed arrangements for the declaration and payment within 
+India of the dividends (including dividends on preference shares) payable out 
+of such income; 
+(b) “insurance commission” means any remuneration or reward, whether
+by way of commis sion or otherwise, for soliciting or procuring insurance 
+business (including business relating to the continuance, renewal or revival of 
+policies of insurance); 
+(c) “net agricultural income” in relation to a person, means the total
+amount of agricultural income, from whatever source derived, of that person 
+computed as per the rules contained in Part IV of the First Schedule; 
+(d) all other words and expressions used in this section and the First
+Schedule but not defined in this sub-section and defined in the Income-tax Act 
+shall have the meanings, respectively, assigned to them in that Act. 
+CHAPTER III 
+DIRECT TAXES 
+Income-tax
+3. In section 2 of the Income-tax Act,––
+(a) in clause (14), with effect from the 1st April, 2026,—
+(i) for sub-clause (b), the following sub-clause shall be substituted,
+namely:— 
+“(b) any securities held by— 
+(i) a Foreign Institutional investor which has invested in
+such securities in accordance with the regulations made under 
+the Securities and Exchange Board of India Act, 1992; or 
+(ii) an investment fund specified in clause ( a) of
+Explanation 1 to section 115UB which has invested such 
+securities in accordance with the provisions of the regulations 
+made under the Securities and Exchange Board of India 
+Act, 1992 or under the International Financial Services 
+Centres Authority Act, 2019;”; 
+15 of 1992. 
+15 of 1992. 
+50 of 2019. 

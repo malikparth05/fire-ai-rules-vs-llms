@@ -1,0 +1,305 @@
+# ============================================================================
+# Income-tax parameters for FY 2024-25 (AY 2025-26) - salaried individuals.
+#
+# RULE: every year-specific number lives in this file. Calculation code must
+# contain no slab, rate, cap, threshold or limit. Changing "the rebate limit is
+# now Rs 13 lakh" must be a one-line edit here.
+#
+# Every parameter carries `clause`, a key into `clause_registry` at the bottom,
+# so each line of a computed breakdown can cite the provision it came from.
+#
+# Figures verified against the extracts in project_a/sources/extracts/ on
+# 2026-11-28. Status: Hand-worked (AI-generated) - NOT independently verified.
+# ============================================================================
+
+meta:
+  financial_year: "2024-25"
+  assessment_year: "2025-26"
+  currency: INR
+  # The Finance Act that CHARGES tax for this assessment year:
+  charging_act: "Finance Act 2025 (No. 7 of 2025), s.2(1) and First Schedule Part I"
+  scope: >-
+    Salary income only. Excludes capital gains, business/professional income,
+    other-source income and agricultural income.
+
+# ---------------------------------------------------------------------------
+# Statutory rounding (ss.288A, 288B)
+# ---------------------------------------------------------------------------
+rounding:
+  total_income:
+    multiple: 10
+    mode: half_up          # "if the last figure is five or more ... increased"
+    clause: ITA-288A
+  tax_payable:
+    multiple: 10
+    mode: half_up
+    clause: ITA-288B
+
+# ---------------------------------------------------------------------------
+# Age bands. Boundaries are "at any time during the previous year".
+# ---------------------------------------------------------------------------
+age_bands:
+  below_60:      {min_age: 0,  max_age: 59,  label: "Below 60"}
+  senior:        {min_age: 60, max_age: 79,  label: "Senior citizen (60 to 79)"}
+  super_senior:  {min_age: 80, max_age: 200, label: "Super senior citizen (80+)"}
+age_band_clause: FA2025-SCH1-PI-A
+
+# ---------------------------------------------------------------------------
+# Health and Education Cess - applies to BOTH regimes
+# ---------------------------------------------------------------------------
+cess:
+  name: "Health and Education Cess"
+  rate: 0.04
+  base: tax_plus_surcharge
+  clause: FA2025-s2(11)
+
+# ---------------------------------------------------------------------------
+# HRA exemption (least of three). Only available in the old regime.
+# ---------------------------------------------------------------------------
+hra:
+  rent_minus_salary_fraction: 0.10      # Rule 2A(b): "one-tenth"
+  metro_fraction: 0.50                  # Rule 2A(c)(i): "one-half"
+  non_metro_fraction: 0.40              # Rule 2A(c)(ii): "two-fifth"
+  metro_cities: ["Bombay", "Mumbai", "Calcutta", "Kolkata", "Delhi", "Madras", "Chennai"]
+  salary_components: ["basic", "dearness_allowance_forming_part_of_salary"]
+  clause: ITR-2A
+  salary_definition_clause: ITA-SCH4-PA-r2(h)
+
+# ---------------------------------------------------------------------------
+# Chapter VI-A and other deduction caps (rupees)
+# ---------------------------------------------------------------------------
+deductions:
+  standard_deduction_old: {amount: 50000, clause: "ITA-16(ia)"}
+  standard_deduction_new: {amount: 75000, clause: "ITA-16(ia)-proviso"}
+
+  section_80c:
+    cap: 150000
+    clause: "ITA-80C(1)"
+  section_80cce_aggregate:
+    # 80C + 80CCC + 80CCD(1) together cannot exceed this.
+    cap: 150000
+    covers: ["section_80c", "section_80ccc", "section_80ccd_1"]
+    clause: ITA-80CCE
+  section_80ccd_1b:
+    cap: 50000
+    outside_80cce: true
+    clause: "ITA-80CCD(1B)"
+
+  section_80d:
+    self_family_insurance_cap: 25000
+    self_family_insurance_cap_if_senior: 50000
+    parents_insurance_cap: 25000
+    parents_insurance_cap_if_senior: 50000
+    self_family_medical_expenditure_cap: 50000     # senior, uninsured only
+    parents_medical_expenditure_cap: 50000         # senior, uninsured only
+    self_family_overall_cap: 50000                 # 2nd proviso: (a)+(c)
+    parents_overall_cap: 50000                     # 2nd proviso: (b)+(d)
+    preventive_health_checkup_cap: 5000            # within the above
+    senior_citizen_age: 60
+    clause: "ITA-80D(2)"
+    senior_substitution_clause: "ITA-80D(4)"
+    aggregate_proviso_clause: "ITA-80D(2)-proviso2"
+
+  home_loan_interest_self_occupied:
+    # s.24(b) 2nd proviso: Rs 2,00,000 where borrowed on/after 1-4-1999 and
+    # construction completed within 5 FYs; otherwise the 1st proviso's Rs 30,000.
+    cap_qualifying: 200000
+    cap_non_qualifying: 30000
+    qualifying_borrowed_on_or_after: "1999-04-01"
+    qualifying_completion_years: 5
+    clause: "ITA-24(b)-proviso2"
+    fallback_clause: "ITA-24(b)-proviso1"
+  house_property_loss_set_off_cap:
+    cap: 200000
+    clause: "ITA-71(3A)"
+
+# ---------------------------------------------------------------------------
+# OLD REGIME
+# ---------------------------------------------------------------------------
+regimes:
+  old:
+    label: "Old regime (normal provisions)"
+    slabs_clause: FA2025-SCH1-PI-A
+    # Marginal slabs. Derived from the Schedule's cumulative wording; the
+    # cumulative figures it states (Rs 12,500 / Rs 1,12,500 / Rs 10,000 /
+    # Rs 1,10,000 / Rs 1,00,000) reproduce exactly from these marginal rates -
+    # see ASSUMPTIONS.md section 4 for the arithmetic check.
+    slabs:
+      below_60:
+        - {upto: 250000,  rate: 0.00}
+        - {upto: 500000,  rate: 0.05}
+        - {upto: 1000000, rate: 0.20}
+        - {upto: null,    rate: 0.30}
+      senior:
+        - {upto: 300000,  rate: 0.00}
+        - {upto: 500000,  rate: 0.05}
+        - {upto: 1000000, rate: 0.20}
+        - {upto: null,    rate: 0.30}
+      super_senior:
+        - {upto: 500000,  rate: 0.00}
+        - {upto: 1000000, rate: 0.20}
+        - {upto: null,    rate: 0.30}
+
+    standard_deduction: {ref: deductions.standard_deduction_old}
+
+    allows:
+      hra_exemption: true
+      section_80c: true
+      section_80ccd_1b: true
+      section_80d: true
+      home_loan_interest_self_occupied: true
+
+    rebate_87a:
+      total_income_limit: 500000
+      max_rebate: 12500
+      marginal_relief: false          # the main s.87A limb has no marginal relief
+      clause: ITA-87A
+
+    surcharge:
+      clause: FA2025-SCH1-PI-A-surcharge
+      # Rate applies to income-tax BEFORE cess, once total income exceeds `above`.
+      bands:
+        - {above: 5000000,  rate: 0.10}
+        - {above: 10000000, rate: 0.15}
+        - {above: 20000000, rate: 0.25}
+        - {above: 50000000, rate: 0.37}
+      marginal_relief_thresholds: [5000000, 10000000, 20000000, 50000000]
+      marginal_relief_clause: FA2025-SCH1-PI-A-marginal-relief
+
+# ---------------------------------------------------------------------------
+# NEW REGIME - s.115BAC(1A)(ii)
+# ---------------------------------------------------------------------------
+  new:
+    label: "New regime u/s 115BAC(1A)"
+    slabs_clause: "ITA-115BAC(1A)(ii)"
+    # Age-independent: s.115BAC(1A) states one table for all individuals.
+    slabs:
+      all_ages:
+        - {upto: 300000,  rate: 0.00}
+        - {upto: 700000,  rate: 0.05}
+        - {upto: 1000000, rate: 0.10}
+        - {upto: 1200000, rate: 0.15}
+        - {upto: 1500000, rate: 0.20}
+        - {upto: null,    rate: 0.30}
+
+    standard_deduction: {ref: deductions.standard_deduction_new}
+
+    # s.115BAC(2)(i) denies these. s.115BAC(2)(ii)(b) also denies set-off of a
+    # house-property loss against any other head.
+    allows:
+      hra_exemption: false
+      section_80c: false
+      section_80ccd_1b: false
+      section_80d: false
+      home_loan_interest_self_occupied: false
+    disallowance_clause: "ITA-115BAC(2)(i)"
+    loss_set_off_disallowance_clause: "ITA-115BAC(2)(ii)(b)"
+
+    rebate_87a:
+      total_income_limit: 700000
+      max_rebate: 25000
+      marginal_relief: true           # s.87A first proviso clause (b)
+      clause: "ITA-87A-proviso(a)"
+      marginal_relief_clause: "ITA-87A-proviso(b)"
+
+    surcharge:
+      clause: "FA2025-s2(3)-115BAC-proviso"
+      bands:
+        - {above: 5000000,  rate: 0.10}
+        - {above: 10000000, rate: 0.15}
+        - {above: 20000000, rate: 0.25}
+      max_rate: 0.25                  # no 37% band under 115BAC(1A)
+      marginal_relief_thresholds: [5000000, 10000000, 20000000]
+      marginal_relief_clause: "FA2025-s2(3)-115BAC-marginal-relief"
+
+# ---------------------------------------------------------------------------
+# Clause registry: clause id -> (citation, extract file).
+# Every breakdown line emitted by any implementation must name one of these.
+# The auditability metric in benchmark.py checks that the cited id exists here
+# AND that the cited text supports the line.
+# ---------------------------------------------------------------------------
+clause_registry:
+  ITA-10(13A):
+    cite: "Income-tax Act 1961, s.10(13A)"
+    extract: ita_s10_13a_hra.txt
+  ITR-2A:
+    cite: "Income-tax Rules 1962, Rule 2A"
+    extract: itr_rule_2a_hra.txt
+  ITA-SCH4-PA-r2(h):
+    cite: "Income-tax Act 1961, Fourth Schedule Part A rule 2(h)"
+    extract: ita_sch4_part_a_rule2_salary.txt
+  ITA-16(ia):
+    cite: "Income-tax Act 1961, s.16(ia)"
+    extract: ita_s16_deductions_from_salaries.txt
+  ITA-16(ia)-proviso:
+    cite: "Income-tax Act 1961, s.16(ia) proviso, as inserted by Finance (No. 2) Act 2024 s.10"
+    extract: fa_no2_2024_s10_standard_deduction.txt
+  ITA-24(b)-proviso1:
+    cite: "Income-tax Act 1961, s.24(b) first proviso"
+    extract: ita_s24_house_property.txt
+  ITA-24(b)-proviso2:
+    cite: "Income-tax Act 1961, s.24(b) second proviso"
+    extract: ita_s24_house_property.txt
+  ITA-71(3A):
+    cite: "Income-tax Act 1961, s.71(3A)"
+    extract: ita_s71_set_off.txt
+  ITA-80C(1):
+    cite: "Income-tax Act 1961, s.80C(1)"
+    extract: ita_s80c.txt
+  ITA-80CCE:
+    cite: "Income-tax Act 1961, s.80CCE"
+    extract: ita_s80ccd.txt
+  ITA-80CCD(1B):
+    cite: "Income-tax Act 1961, s.80CCD(1B)"
+    extract: ita_s80ccd.txt
+  ITA-80D(2):
+    cite: "Income-tax Act 1961, s.80D(2)"
+    extract: ita_s80d.txt
+  ITA-80D(2)-proviso2:
+    cite: "Income-tax Act 1961, s.80D(2) second proviso"
+    extract: ita_s80d.txt
+  ITA-80D(4):
+    cite: "Income-tax Act 1961, s.80D(4)"
+    extract: ita_s80d.txt
+  ITA-87A:
+    cite: "Income-tax Act 1961, s.87A (main limb)"
+    extract: ita_s87a_rebate.txt
+  ITA-87A-proviso(a):
+    cite: "Income-tax Act 1961, s.87A first proviso clause (a), as it stood for AY 2025-26"
+    extract: fa_2025_s20_rebate_87a.txt
+  ITA-87A-proviso(b):
+    cite: "Income-tax Act 1961, s.87A first proviso clause (b), as it stood for AY 2025-26"
+    extract: fa_2025_s20_rebate_87a.txt
+  ITA-115BAC(1A)(ii):
+    cite: "Income-tax Act 1961, s.115BAC(1A)(ii), as substituted by Finance (No. 2) Act 2024 s.37"
+    extract: fa_no2_2024_s37_new_regime_slabs.txt
+  ITA-115BAC(2)(i):
+    cite: "Income-tax Act 1961, s.115BAC(2)(i)"
+    extract: ita_s115bac.txt
+  ITA-115BAC(2)(ii)(b):
+    cite: "Income-tax Act 1961, s.115BAC(2)(ii)(b)"
+    extract: ita_s115bac.txt
+  ITA-288A:
+    cite: "Income-tax Act 1961, s.288A"
+    extract: ita_s288a_288b_rounding.txt
+  ITA-288B:
+    cite: "Income-tax Act 1961, s.288B"
+    extract: ita_s288a_288b_rounding.txt
+  FA2025-SCH1-PI-A:
+    cite: "Finance Act 2025, First Schedule Part I Paragraph A (rates of income-tax)"
+    extract: fa_2025_sch1_part1_para_a.txt
+  FA2025-SCH1-PI-A-surcharge:
+    cite: "Finance Act 2025, First Schedule Part I Paragraph A (surcharge on income-tax)"
+    extract: fa_2025_sch1_part1_para_a.txt
+  FA2025-SCH1-PI-A-marginal-relief:
+    cite: "Finance Act 2025, First Schedule Part I Paragraph A, third proviso to the surcharge"
+    extract: fa_2025_sch1_part1_para_a.txt
+  FA2025-s2(3)-115BAC-proviso:
+    cite: "Finance Act 2025, s.2(3), proviso on surcharge for income chargeable under s.115BAC(1A)"
+    extract: fa_2025_s2_charging_and_surcharge.txt
+  FA2025-s2(3)-115BAC-marginal-relief:
+    cite: "Finance Act 2025, s.2(3), marginal-relief proviso for s.115BAC(1A) cases"
+    extract: fa_2025_s2_charging_and_surcharge.txt
+  FA2025-s2(11):
+    cite: "Finance Act 2025, s.2(11) (Health and Education Cess)"
+    extract: fa_2025_s2_11_cess.txt

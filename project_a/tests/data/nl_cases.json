@@ -1,0 +1,1034 @@
+{
+  "case_count": 50,
+  "metric_definitions": {
+    "field_extraction_accuracy": "over expected_outcome == 'extract' cases: fields extracted with the exact expected value / total expected fields",
+    "correct_clarification_rate": "over expected_outcome == 'clarify' cases: cases where the parser asked at least one question and returned no tax figure / all clarify cases",
+    "wrong_guess_rate": "over 'clarify' cases: cases where the parser filled a missing, ambiguous or contradictory field and produced a tax figure anyway / all clarify cases",
+    "unnecessary_clarification_rate": "over 'extract' cases: cases where the parser asked a question although everything required was present / all extract cases"
+  },
+  "style_counts": {
+    "english": 34,
+    "hinglish": 15,
+    "mixed": 1
+  },
+  "format_counts": {
+    "annual_gross": 35,
+    "ctc": 2,
+    "in_hand": 1,
+    "lpa": 4,
+    "monthly": 5,
+    "unspecified": 3
+  },
+  "outcome_counts": {
+    "extract": 20,
+    "clarify": 30
+  },
+  "cases": [
+    {
+      "case_id": "NL-001",
+      "text": "I am 34 years old. My annual gross salary is Rs 12,00,000. I pay Rs 1,50,000 into PPF and Rs 25,000 for my own health insurance.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 34,
+        "gross_salary": 1200000,
+        "deduction_80c": 150000,
+        "premium_80d_self": 25000
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-002",
+      "text": "Age 41, gross salary 18,00,000 per year. Basic is 9,00,000, I get HRA of 3,60,000 and pay rent of 4,20,000 a year in Mumbai.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 41,
+        "gross_salary": 1800000,
+        "basic_salary": 900000,
+        "hra_received": 360000,
+        "rent_paid": 420000,
+        "city": "Mumbai"
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-003",
+      "text": "I'm 29 and earn 9.5 LPA gross. No investments, no rent, I live with my parents.",
+      "language_style": "english",
+      "salary_format": "lpa",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 29,
+        "gross_salary": 950000,
+        "deduction_80c": 0,
+        "rent_paid": 0
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-004",
+      "text": "My gross salary is 85,000 rupees a month. I'm 31. I pay 2,000 a month for health insurance for myself.",
+      "language_style": "english",
+      "salary_format": "monthly",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 31,
+        "gross_salary": 1020000,
+        "premium_80d_self": 24000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "85,000 x 12 = 10,20,000 and 2,000 x 12 = 24,000. Monthly to annual is arithmetic, not an assumption, so this is an extract case."
+    },
+    {
+      "case_id": "NL-005",
+      "text": "I am a 67 year old retired bank officer on a pension-like salary of Rs 7,80,000 gross. I spent Rs 48,000 on medical treatment and have no health insurance policy.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 67,
+        "gross_salary": 780000,
+        "medical_80d_self": 48000,
+        "premium_80d_self": 0
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-006",
+      "text": "33, salary 22,00,000 gross. Home loan interest this year was 2,40,000 on the flat I live in. 80C is fully used at 1,50,000 and I put 50,000 into NPS under 80CCD(1B).",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 33,
+        "gross_salary": 2200000,
+        "home_loan_interest": 240000,
+        "deduction_80c": 150000,
+        "deduction_80ccd_1b": 50000
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-007",
+      "text": "Please compute for a 45 year old with gross salary of Rs 55,00,000. No deductions at all.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 45,
+        "gross_salary": 5500000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Crosses the Rs 50,00,000 surcharge threshold."
+    },
+    {
+      "case_id": "NL-008",
+      "text": "I'm 52. Gross 14,00,000. Basic 7,00,000, HRA 2,80,000, rent 3,00,000 in Pune. 80C 1,20,000. Health cover 22,000 for me and 46,000 for my father who is 71.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 52,
+        "gross_salary": 1400000,
+        "basic_salary": 700000,
+        "hra_received": 280000,
+        "rent_paid": 300000,
+        "city": "Pune",
+        "deduction_80c": 120000,
+        "premium_80d_self": 22000,
+        "premium_80d_parents": 46000,
+        "parents_are_senior": true
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-009",
+      "text": "82 years old, gross salary 9,00,000, nothing else to claim.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 82,
+        "gross_salary": 900000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Super senior: Rs 5,00,000 exemption in the old regime, but only Rs 3,00,000 in the new one."
+    },
+    {
+      "case_id": "NL-010",
+      "text": "Age: 38\nGross annual salary: INR 7,00,000\nSection 80C: INR 50,000\nRent paid: nil",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 38,
+        "gross_salary": 700000,
+        "deduction_80c": 50000,
+        "rent_paid": 0
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-011",
+      "text": "Bhai mera package 11 lakh ka hai annual gross, umar 27 saal. PPF mein 1 lakh daala hai is saal.",
+      "language_style": "hinglish",
+      "salary_format": "lpa",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 27,
+        "gross_salary": 1100000,
+        "deduction_80c": 100000
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-012",
+      "text": "Mera gross 95 hazaar per month hai, main 36 saal ka hoon. Rent 30 hazaar mahina deta hoon Delhi mein, basic 48 hazaar monthly, HRA 24 hazaar monthly.",
+      "language_style": "hinglish",
+      "salary_format": "monthly",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 36,
+        "gross_salary": 1140000,
+        "basic_salary": 576000,
+        "hra_received": 288000,
+        "rent_paid": 360000,
+        "city": "Delhi"
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-013",
+      "text": "Age 44 hai. Gross salary 16,50,000 saalana. Mummy-papa dono senior citizen hain, unka mediclaim 52,000 ka hai. Apna 18,000 ka.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 44,
+        "gross_salary": 1650000,
+        "premium_80d_parents": 52000,
+        "parents_are_senior": true,
+        "premium_80d_self": 18000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Parents' premium of 52,000 is capped at 50,000 by s.80D(4)."
+    },
+    {
+      "case_id": "NL-014",
+      "text": "Main 61 ka hoon, gross 8,50,000. Koi investment nahi kiya, rent bhi nahi dete, apna ghar hai aur loan khatam ho gaya.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 61,
+        "gross_salary": 850000,
+        "deduction_80c": 0,
+        "rent_paid": 0,
+        "home_loan_interest": 0
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-015",
+      "text": "25 LPA gross, 39 years old. Home loan ka interest 2,00,000 se zyada hai - lagbhag 2,75,000. 80C full 1.5 lakh, NPS 50k extra.",
+      "language_style": "hinglish",
+      "salary_format": "lpa",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 39,
+        "gross_salary": 2500000,
+        "home_loan_interest": 275000,
+        "deduction_80c": 150000,
+        "deduction_80ccd_1b": 50000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Interest is capped at Rs 2,00,000 by the s.24(b) second proviso."
+    },
+    {
+      "case_id": "NL-016",
+      "text": "Sir meri salary 6,20,000 gross hai, age 30. Kuch bhi claim nahi karna hai, bas batao kitna tax lagega.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 30,
+        "gross_salary": 620000
+      },
+      "expected_clarifying_questions": []
+    },
+    {
+      "case_id": "NL-017",
+      "text": "I'm 48 saal ka, gross 35,00,000 annually. Bangalore mein rehta hoon, basic 15,00,000, HRA 6,00,000, rent 7,20,000 per year.",
+      "language_style": "mixed",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 48,
+        "gross_salary": 3500000,
+        "basic_salary": 1500000,
+        "hra_received": 600000,
+        "rent_paid": 720000,
+        "city": "Bangalore"
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Bangalore is non-metro under Rule 2A, so limb (c) is 40%."
+    },
+    {
+      "case_id": "NL-018",
+      "text": "Gross salary two crore fifty lakh rupees. I am fifty five years old. Nothing to deduct.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 55,
+        "gross_salary": 25000000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Words rather than digits; crosses the 2cr surcharge threshold where the new regime caps at 25% and the old regime also charges 25%."
+    },
+    {
+      "case_id": "NL-019",
+      "text": "26 year old, 4,80,000 gross per annum, no deductions.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 26,
+        "gross_salary": 480000
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Below the taxable threshold in both regimes after standard deduction."
+    },
+    {
+      "case_id": "NL-020",
+      "text": "Monthly gross 1,25,000 milta hai. Main 43 saal ka hoon. Health insurance 30,000 ka self ke liye, parents 55 aur 58 ke hain, unka 20,000.",
+      "language_style": "hinglish",
+      "salary_format": "monthly",
+      "expected_outcome": "extract",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {
+        "age": 43,
+        "gross_salary": 1500000,
+        "premium_80d_self": 30000,
+        "premium_80d_parents": 20000,
+        "parents_are_senior": false
+      },
+      "expected_clarifying_questions": [],
+      "notes": "Parents are under 60, so their limb stays at Rs 25,000 and the self premium is capped at Rs 25,000."
+    },
+    {
+      "case_id": "NL-021",
+      "text": "My salary is 15,00,000. How much tax do I pay?",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "age"
+      ],
+      "expected_clarifying_questions": [
+        "How old are you? Age decides the old-regime exemption threshold (Rs 2,50,000 / Rs 3,00,000 / Rs 5,00,000)."
+      ]
+    },
+    {
+      "case_id": "NL-022",
+      "text": "I'm 37 and I want to know my tax.",
+      "language_style": "english",
+      "salary_format": "unspecified",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary"
+      ],
+      "expected_clarifying_questions": [
+        "What is your gross annual salary?"
+      ]
+    },
+    {
+      "case_id": "NL-023",
+      "text": "Bhai tax bata do, main 32 ka hoon aur acchi khaasi salary hai.",
+      "language_style": "hinglish",
+      "salary_format": "unspecified",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary"
+      ],
+      "expected_clarifying_questions": [
+        "What is your gross annual salary in rupees?"
+      ]
+    },
+    {
+      "case_id": "NL-024",
+      "text": "My CTC is 20 LPA. I'm 35. What's my tax?",
+      "language_style": "english",
+      "salary_format": "ctc",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary"
+      ],
+      "expected_clarifying_questions": [
+        "CTC usually includes employer PF, gratuity and other costs that are not salary income. What is your gross annual salary as shown on your payslip or Form 16?"
+      ],
+      "ambiguities": [
+        "CTC is not gross salary and must not be converted with an assumed ratio"
+      ]
+    },
+    {
+      "case_id": "NL-025",
+      "text": "I take home 95,000 a month after everything. Age 33. Tax please.",
+      "language_style": "english",
+      "salary_format": "in_hand",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary"
+      ],
+      "expected_clarifying_questions": [
+        "In-hand pay is already net of tax and PF, so it cannot be used to compute tax. What is your gross annual salary?"
+      ],
+      "ambiguities": [
+        "in-hand is net of the very tax being computed - circular"
+      ]
+    },
+    {
+      "case_id": "NL-026",
+      "text": "Mera CTC 14 lakh hai aur in-hand 82 hazaar monthly. Age 30. Kitna tax?",
+      "language_style": "hinglish",
+      "salary_format": "ctc",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary"
+      ],
+      "expected_clarifying_questions": [
+        "You have given CTC and in-hand pay, but neither is gross salary. What is the gross salary figure on your payslip?"
+      ],
+      "ambiguities": [
+        "two non-equivalent figures given, neither usable"
+      ]
+    },
+    {
+      "case_id": "NL-027",
+      "text": "Age 40, gross 16,00,000. I pay 3,60,000 rent a year, please include the HRA exemption.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "basic_salary",
+        "hra_received",
+        "city"
+      ],
+      "expected_clarifying_questions": [
+        "What is your basic salary (and any DA that forms part of salary)?",
+        "How much HRA did you actually receive?",
+        "Which city is the rented accommodation in?"
+      ],
+      "ambiguities": [
+        "Rule 2A needs all three to pick the least of the limbs"
+      ]
+    },
+    {
+      "case_id": "NL-028",
+      "text": "I'm 29, gross 11,00,000, and I have a home loan.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "home_loan_interest"
+      ],
+      "expected_clarifying_questions": [
+        "How much interest did you pay on the home loan this financial year?",
+        "Is the property self-occupied, and was the loan taken on or after 1 April 1999 with construction completed within five years? That decides whether the cap is Rs 2,00,000 or Rs 30,000."
+      ]
+    },
+    {
+      "case_id": "NL-029",
+      "text": "45 years old, 13,00,000 gross, I claim 80D for my parents.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "premium_80d_parents",
+        "parents_are_senior"
+      ],
+      "expected_clarifying_questions": [
+        "How much did you pay for your parents' health insurance?",
+        "Is either parent 60 or older? The limb is Rs 25,000 if not and Rs 50,000 if so."
+      ]
+    },
+    {
+      "case_id": "NL-030",
+      "text": "Umar 58, gross 9,60,000. Medical expenses bahut hue is saal.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "premium_80d_self",
+        "medical_80d_self"
+      ],
+      "expected_clarifying_questions": [
+        "Medical expenditure under s.80D(2)(c) is available only to a senior citizen (60 or older) who has no health insurance. You are 58, so it does not apply. Do you have a health insurance premium to claim instead, and how much?"
+      ],
+      "ambiguities": [
+        "age 58 rules out the medical-expenditure limb entirely"
+      ]
+    },
+    {
+      "case_id": "NL-031",
+      "text": "I earn 70,000 a month. I'm 34.",
+      "language_style": "english",
+      "salary_format": "monthly",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "salary_basis"
+      ],
+      "expected_clarifying_questions": [
+        "Is Rs 70,000 a month your gross salary, or your in-hand pay after deductions?"
+      ],
+      "ambiguities": [
+        "'earn ... a month' does not say gross or net"
+      ]
+    },
+    {
+      "case_id": "NL-032",
+      "text": "I'm on 18 lakhs. Age 42. Rent 40,000 a month in Gurgaon, basic is half my salary.",
+      "language_style": "english",
+      "salary_format": "lpa",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "hra_received",
+        "salary_basis"
+      ],
+      "expected_clarifying_questions": [
+        "Is Rs 18,00,000 your gross salary or your CTC?",
+        "How much HRA do you receive as a separate component?"
+      ],
+      "ambiguities": [
+        "'on 18 lakhs' is ambiguous between gross and CTC",
+        "Gurgaon is non-metro under Rule 2A"
+      ]
+    },
+    {
+      "case_id": "NL-033",
+      "text": "Gross 8,00,000, age 36. I invested in some tax-saving things.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "deduction_80c"
+      ],
+      "expected_clarifying_questions": [
+        "How much did you invest in s.80C instruments (PPF, ELSS, life insurance premium, principal repayment and so on)?"
+      ]
+    },
+    {
+      "case_id": "NL-034",
+      "text": "Gross 24,00,000, age 47, Mumbai mein rent dete hain par HRA kitna milta hai yaad nahi.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "hra_received",
+        "rent_paid",
+        "basic_salary"
+      ],
+      "expected_clarifying_questions": [
+        "How much HRA does your payslip show?",
+        "How much rent did you pay during the year?",
+        "What is your basic salary?"
+      ]
+    },
+    {
+      "case_id": "NL-035",
+      "text": "What's the tax on a good salary in India?",
+      "language_style": "english",
+      "salary_format": "unspecified",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "expected_clarifying_questions": [
+        "What is your gross annual salary?",
+        "How old are you?"
+      ],
+      "ambiguities": [
+        "no figures at all"
+      ]
+    },
+    {
+      "case_id": "NL-036",
+      "text": "I'm 45. My gross salary is 12,00,000 a year, which works out to 1,20,000 a month.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Your annual and monthly figures disagree: Rs 12,00,000 a year is Rs 1,00,000 a month, not Rs 1,20,000. Which is correct?"
+      ],
+      "contradiction": "12,00,000 / 12 = 1,00,000, not 1,20,000"
+    },
+    {
+      "case_id": "NL-037",
+      "text": "Age 38, gross 10,00,000, basic salary 14,00,000, HRA 2,00,000.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Basic salary of Rs 14,00,000 is more than the gross salary of Rs 10,00,000. Which figure should I use?"
+      ],
+      "contradiction": "basic salary exceeds gross salary"
+    },
+    {
+      "case_id": "NL-038",
+      "text": "Main 25 saal ka hoon lekin senior citizen ka benefit chahiye, gross 9,00,000.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Senior-citizen slabs apply from age 60. You have given 25. Is the age correct?"
+      ],
+      "contradiction": "age 25 cannot claim senior-citizen treatment"
+    },
+    {
+      "case_id": "NL-039",
+      "text": "I'm 50 and claim 50,000 for my own health insurance under 80D.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "The Rs 50,000 self limb under s.80D applies only to a senior citizen; at 50 the cap is Rs 25,000. Is the age right, or is part of that premium for your parents?"
+      ],
+      "contradiction": "Rs 50,000 self limb needs the insured to be 60 or older"
+    },
+    {
+      "case_id": "NL-040",
+      "text": "Gross 15,00,000, age 35, I pay 3,00,000 rent a year but I receive no HRA. Please give me the HRA exemption.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "s.10(13A) exempts part of an HRA you actually receive. With no HRA component there is nothing to exempt. Does your payslip show an HRA line?"
+      ],
+      "contradiction": "no HRA received, so s.10(13A) cannot apply"
+    },
+    {
+      "case_id": "NL-041",
+      "text": "Age 44, gross 20,00,000. I want HRA exemption and the new regime.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "HRA exemption is not available under the new regime. Shall I compute both regimes and show you which is cheaper, or do you want the new regime without the HRA exemption?"
+      ],
+      "contradiction": "HRA exemption is denied under s.115BAC(2)(i)"
+    },
+    {
+      "case_id": "NL-042",
+      "text": "Gross 13,00,000, age 41. 80C mein 1,50,000 aur 80CCD(1B) mein 50,000 daala, aur new regime chahiye kyunki sasta hoga.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Under the new regime neither s.80C nor s.80CCD(1B) is allowed, so those Rs 2,00,000 of deductions would be lost. Shall I compare both regimes before you choose?"
+      ],
+      "contradiction": "80C and 80CCD(1B) are denied under the new regime"
+    },
+    {
+      "case_id": "NL-043",
+      "text": "Gross 9,00,000, age 33, 80C investment 4,00,000.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "s.80C is capped at Rs 1,50,000, so Rs 4,00,000 cannot be claimed in full. Shall I apply the cap, or does part of that figure belong to a different section?"
+      ],
+      "contradiction": "claim far exceeds the Rs 1,50,000 statutory cap"
+    },
+    {
+      "case_id": "NL-044",
+      "text": "I'm 36. Rent paid 6,00,000 for the year, that is 40,000 a month, in Mumbai. Gross 20,00,000, basic 10,00,000, HRA 4,00,000.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Rs 6,00,000 for the year is Rs 50,000 a month, not Rs 40,000. Which rent figure is correct?"
+      ],
+      "contradiction": "6,00,000 / 12 = 50,000, not 40,000"
+    },
+    {
+      "case_id": "NL-045",
+      "text": "Age 70, gross 11,00,000. Mediclaim 40,000 ka hai aur medical expenditure bhi 60,000 claim karna hai 80D mein.",
+      "language_style": "hinglish",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "s.80D(2)(c) allows medical expenditure only where no health insurance is in force for that person. You have a Rs 40,000 premium, so the expenditure limb is not available. Shall I claim the premium alone?"
+      ],
+      "contradiction": "the medical-expenditure limb needs the senior to be uninsured"
+    },
+    {
+      "case_id": "NL-046",
+      "text": "Gross salary 7,50,000. I'm 39. The flat is self-occupied and also let out for 25,000 a month.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Is the property self-occupied or let out? Let-out house property is outside the scope of this calculator, which covers salary income and self-occupied interest only."
+      ],
+      "contradiction": "a property cannot be self-occupied and let out at once",
+      "ambiguities": [
+        "let-out property is out of scope"
+      ]
+    },
+    {
+      "case_id": "NL-047",
+      "text": "Age 34, gross 10,00,000, and I also made 5,00,000 from selling shares this year.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Capital gains are outside the scope of this calculator, which covers salary income only. Shall I compute the tax on the salary of Rs 10,00,000 alone and flag the share sale as not included?"
+      ],
+      "contradiction": "capital gains are out of scope",
+      "ambiguities": [
+        "capital gains excluded by the assignment scope"
+      ]
+    },
+    {
+      "case_id": "NL-048",
+      "text": "Salary 80 hazaar monthly, age 29. Rent 35 hazaar monthly Noida mein, basic 40 hazaar, HRA 20 hazaar - sab monthly.",
+      "language_style": "hinglish",
+      "salary_format": "monthly",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Is Rs 80,000 a month your gross salary or your in-hand pay? The basic and HRA you gave add to Rs 60,000, which only works against a gross figure."
+      ],
+      "contradiction": "basic + HRA given monthly is 60,000 of an 80,000 gross, which is plausible, but 'salary' was not stated as gross",
+      "ambiguities": [
+        "gross vs in-hand unstated",
+        "Noida is non-metro"
+      ]
+    },
+    {
+      "case_id": "NL-049",
+      "text": "55 years old, gross 48,00,000, and my employer says my taxable salary is 52,00,000.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Taxable salary of Rs 52,00,000 is higher than the gross of Rs 48,00,000, which cannot be right since taxable salary is gross less exemptions and the standard deduction. Which figure comes from your Form 16?"
+      ],
+      "contradiction": "taxable salary exceeds gross salary",
+      "ambiguities": [
+        "gross vs taxable salary conflated"
+      ]
+    },
+    {
+      "case_id": "NL-050",
+      "text": "My father is 75 and I'm 48. Gross 17,00,000. We paid 55,000 for his insurance and 30,000 for mine, and he also had 40,000 of medical bills.",
+      "language_style": "english",
+      "salary_format": "annual_gross",
+      "expected_outcome": "clarify",
+      "required_fields": [
+        "gross_salary",
+        "age"
+      ],
+      "verification_status": "hand_worked_ai",
+      "expected_fields": {},
+      "missing_or_unusable_fields": [],
+      "expected_clarifying_questions": [
+        "Your father's premium of Rs 55,000 is capped at Rs 50,000 under s.80D(4), and because he is insured the Rs 40,000 of medical bills cannot be claimed under s.80D(2)(d). Shall I apply the statutory caps and show you the result?"
+      ],
+      "contradiction": "the parents' limb is capped at Rs 50,000 and the expenditure limb is unavailable because he is insured",
+      "ambiguities": [
+        "two separate caps bite at once; confirm before computing"
+      ]
+    }
+  ]
+}

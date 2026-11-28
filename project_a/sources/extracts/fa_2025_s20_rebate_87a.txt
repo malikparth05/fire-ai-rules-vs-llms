@@ -1,0 +1,66 @@
+CITE AS : Finance Act 2025, s.20 [amending Income-tax Act s.87A] w.e.f. 1 Apr 2026
+SOURCE  : finance_act_2025.pdf pages 23
+RETRIEVED: 2026-11-28
+NOTE    : Substitutes Rs 7,00,000 -> Rs 12,00,000 and Rs 25,000 -> Rs 60,000. Because it is a substitution, it also EVIDENCES the FY 2024-25 text (Rs 7,00,000 / Rs 25,000).
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_act_2025.pdf page 23 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 23
+18. In section 80-IAC of the Income-tax Act, in the Explanation, in clause (ii),
+in sub-clause (a), for the figures “2025”, the figures “2030” shall be substituted. 
+19. In section 80LA of the Income-tax Act, in sub -section (2), in clause ( d),
+for the figures “2025”, the figures “2030” shall be substituted. 
+20. In section 87A of the Income-tax Act, with effect from the 1st April, 2026,––
+(a) in the proviso,—
+(i) in clause (a),––
+(I) for the words “seven hundred thousand rupees”, the words
+“twelve hundred thousand rupees” shall be substituted; 
+(II) for the words “twenty-five thousand rupees”, the words
+“sixty thousand rupees” shall be substituted; 
+(ii) in clause (b), for the words “seven hundred thousand rupees”
+at both the places where they occur, the words “twelve hundred thousand 
+rupees” shall be substituted; 
+(b) after the proviso, the following proviso shall be inserted, namely:––
+“Provided further that the deduction under the first proviso, shall
+not exceed the amount of income -tax payable as per the rates provided 
+in sub-section (1A) of section 115BAC.”. 
+21. In section 92CA of the Income-tax Act,––
+(a) with effect from the 1st April, 2026,––
+(i) in sub-section ( 1), the following provisos shall be inserted,
+namely:–– 
+“Provided that no reference for computation of the arm ’s
+length price in relation to an international transaction or a 
+specified domestic transaction shall be made, if t he Transfer 
+Pricing Officer has declared that option exercised by the assessee 
+in sub-section (3B) in relation to such transaction is valid for such 
+previous year: 
+Provided further that if any reference for an international 
+transaction or a specified domes tic transaction, in respect of a 
+previous year, for which the option is declared valid under 
+sub-section (3B) is made before or after such declaration by the 
+Transfer Pricing Officer, the provisions of this sub -section shall 
+have the effect as if no reference is made for such transaction.”;  
+(ii) after sub -section ( 3A), the following sub -section shall be
+inserted, namely:–– 
+“(3B) The arm’s length price, being determined in relation 
+to the international transaction or the specified domestic 
+transaction under sub -section ( 3) for any previous year shall 
+apply to similar international transaction or specified domestic 
+transaction for the two consecutive previous years immediately 
+following such previous year, on fulfilment of the following 
+conditions, namely:–– 
+(a) the assesee exercises an option or options to the
+above effect for the said two consecutive previous years; 
+(b) such option or options are exercised in such form,
+manner and within such period as prescribed; and 
+Amendment of 
+section 80-IAC. 
+Amendment of 
+section 80LA. 
+Amendment of 
+section 87A. 
+Amendment of 
+section 92CA. 

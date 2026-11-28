@@ -1,0 +1,15 @@
+# Pinned so that run_all.py reproduces the same numbers in a fresh venv.
+# Versions are the ones present on the development machine (Python 3.12.7,
+# macOS 27.0, Apple M3) except google-genai, which was the latest on PyPI on
+# 2026-11-28 and is pinned exactly for the same reason.
+
+google-genai==3.6.1     # the only Gemini SDK; used solely by common/llm_client.py
+PyYAML==6.0.1           # financial-year config files
+pandas==2.2.2           # NYC 311 profiling and test-case tables
+pyarrow==16.1.0         # Parquet, to keep 311 data inside 8 GB of RAM
+numpy==1.26.4           # statistical detectors
+scikit-learn==1.5.1     # Isolation Forest, TF-IDF similarity, text classifier
+requests==2.32.5        # Socrata download
+python-dotenv==1.2.2    # loads GEMINI_API_KEY from .env
+pytest==7.4.4           # test runner
+pypdf==6.18.0           # extracting statutory text from the official PDFs

@@ -1,0 +1,126 @@
+CITE AS : Finance Act 2025, First Schedule, Part I, Paragraph A
+SOURCE  : finance_act_2025.pdf pages 52,53
+RETRIEVED: 2026-11-28
+NOTE    : FY 2024-25 old-regime slabs for all three age bands, surcharge rates, and the surcharge marginal-relief provisos.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_act_2025.pdf page 52 ---]
+52  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 52 
+THE FIRST SCHEDULE 
+(See section 2) 
+PART I 
+INCOME-TAX 
+Paragraph A
+(I) In the case of every individual other than the individual referred to in items (II) and (III)
+of this Paragraph or Hindu undivided family or association of persons or body of individuals, 
+whether incorporated or not, or every artificial juridical person referred to in sub -clause (vii) of 
+clause (31) of section 2 of the Income-tax Act, not being a case to which any other Paragraph of 
+this Part applies,— 
+Rates of income-tax
+(1) where the total income does not
+exceed Rs. 2,50,000 
+Nil; 
+(2) where the total income exceeds
+Rs. 2,50,000 but does not exceed Rs. 5,00,000
+5 per cent. of the amount by which the total 
+income exceeds Rs. 2,50,000; 
+(3) where the total income exceeds
+Rs. 5,00,000 but does not exceed 
+Rs. 10,00,000 
+Rs.12,500 plus 20 per cent. of the amount 
+by which the total income exceeds 
+Rs. 5,00,000; 
+(4) where the total income exceeds
+Rs. 10,00,000 
+Rs. 1,12,500  plus 30 per cent. of the 
+amount by which the total income exceeds 
+Rs.10,00,000. 
+(II) In the case of every individual, being a resident in India, who is of the age of sixty years
+or more but less than eighty years at any time during the previous year,— 
+Rates of income-tax
+(1) where the total income does not
+exceed Rs. 3,00,000 
+Nil; 
+(2) where the total income exceeds
+Rs. 3,00,000 but does not exceed Rs. 5,00,000
+5 per cent. of the amount by which the total 
+income exceeds Rs. 3,00,000; 
+(3) where the total income exceeds
+Rs. 5,00,000 but does not exceed Rs. 10,00,000
+Rs.10,000 plus 20 per cent. of the amount 
+by which the total income exceeds 
+Rs. 5,00,000; 
+(4) where the total income exceeds
+Rs. 10,00,000 
+Rs. 1,10,000 plus 30 per cent. of the 
+amount by which the total income exceeds 
+Rs.10,00,000. 
+(III) In the case of every individual, being a resident in India, who is of the age of eighty
+years or more at any time during the previous year,— 
+Rates of income-tax
+(1) where the total income does not
+exceed Rs. 5,00,000 
+Nil; 
+(2) where the total income exceeds
+Rs. 5,00,000 but does not exceed Rs. 10,00,000
+20 per cent. of the amount by which the 
+total income exceeds Rs. 5,00,000; 
+(3) where the total income exceeds
+Rs. 10,00,000
+Rs. 1,00,000 plus 30 per cent. of the 
+amount by which the total income exceeds 
+Rs. 10,00,000. 
+[--- finance_act_2025.pdf page 53 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 53
+Surcharge on income-tax
+The amount of income-tax computed as per the preceding provisions of this Paragraph, or 
+the provisions of section 111A or 112 or 112A of the Income -tax Act, shall be increased by a 
+surcharge for the purposes of the Union, calculated, in the case of every individual or Hindu 
+undivided family or association of persons or body of individuals, whether incorporated or not, or 
+every artificial juridical person referred to in sub -clause (vii) of clause ( 31) of section 2 of the 
+Income-tax Act,— 
+(a) having a total income (including the income by way of dividend or income under
+the provisions of sections 111A, 112 and 112A of the Income -tax Act) exceeding fifty 
+lakh rupees but not exceeding one crore rupees, at the rate of ten per cent. of such 
+income-tax;  
+(b) having a total income (including the income by way of dividend or income under
+the provisions of sections 111A, 112 and 112A of the Income-tax Act) exceeding one crore 
+rupees, but not exceeding two crore rupees, at the rate of fifte en per cent. of such  
+income-tax;  
+(c) having a total income (excluding the income by way of dividend or income under
+the provisions of sections 111A, 112 and 112A of the Income-tax Act) exceeding two crore 
+rupees but not exceeding five crore r upees, at the rate of twenty -five per cent. of such 
+income-tax;  
+(d) having a total income (excluding the income by way of dividend or income under
+the provisions of sections 111A, 112 and 112A of the Income-tax Act) exceeding five crore 
+rupees, at the rate of thirty-seven per cent. of such income-tax; and 
+(e) having a total income (including the income by way of dividend or income under
+the provisions of sections 111A, 112 and 112A of the Income-tax Act) exceeding two crore 
+rupees but is not covered under clauses (c) and (d), at the rate of fifteen per cent. of such 
+income-tax: 
+Provided that in case where the total income includes any income by way of dividend or 
+income under the provisions of sections 111A, 112 and 112A of the Income -tax Act, the rate of 
+surcharge on the amount of income-tax computed in respect of that part of income shall not exceed 
+fifteen per cent.: 
+Provided further that in case of an association of persons consisting of only companies as its 
+members, the rate of surcharge on the amount of income-tax shall not exceed fifteen per cent.: 
+Provided also that in the case of persons mentioned above having total income exceeding,— 
+(a) fifty lakh rupees but not exceeding one crore rupees, the total amount payable as
+income-tax and surcharge on su ch income shall not exceed the total amount payable as 
+income-tax on a total income of fifty lakh rupees by more than the amount of income that 
+exceeds fifty lakh rupees; 
+(b) one crore rupees but does not exceed two crore rupees, the total amount payable as
+income-tax and surcharge on such income shall not exceed the total amount payable as 
+income-tax and surcharge on a total income of one crore rupees by more than the amount of 
+income that exceeds one crore rupees; 
+(c) two crore rupees but does not exceed five crore rupees, the total amount payable as
+income-tax and surcharge on such income shall not exceed the total amount payable as 
+income-tax and surcharge on a total income of two crore rupees by more than the amount of 
+income that exceeds two crore rupees; 
+(d) five crore rupees, the total amount payable as income -tax and surcharge on such
+income shall not exceed the total amount payable as income -tax and surcharge on a total 
+income of five crore rupees by more than the amount of income that exceeds five crore 
+rupees. 

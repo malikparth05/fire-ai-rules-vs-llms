@@ -1,0 +1,67 @@
+CITE AS : Income-tax Act 1961, Fourth Schedule, Part A, rule 2(h)
+SOURCE  : income_tax_act_1961_consolidated.pdf pages 1100
+RETRIEVED: 2026-11-28
+NOTE    : Definition of 'salary' imported by Rule 2A Explanation (i) for HRA.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- income_tax_act_1961_consolidated.pdf page 1100 ---]
+THE FOURTH SCHEDULE
+PART A
+RECOGNISED PROVIDENT FUNDS
+[See sections 2(38), 10 (12), 10 (25), 36 (1)(iv), 87 (1)(d), 111 , 192 (4)]
+Application of Part.
+1. This Part shall not apply to any provident fund to which the Provident Funds Act, 1925 (19 of 1925), applies.
+Definitions.
+2. In this Part, unless the context otherwise requires,—
+(a)   "employer" means any person who maintains a provident fund for the benefit of his or its employees, being—
+(i)  a Hindu undivided family, company, firm or other association of persons, or
+(ii)  an individual engaged in a business or profession the profits and gains whereof are assessable to income-tax under the head "Profits and gains
+of business or profession";
+(b)   "employee" means an employee participating in a provident fund, but does not include a personal or domestic servant;
+(c)   "contribution" means any sum credited by or on behalf of any employee out of his salary, or by an employer out of his own moneys, to the individual
+account of an employee, but does not include any sum credited as interest;
+(d)   "balance to the credit of an employee" means the total amount to the credit of his individual account in a provident fund at any time;
+(e)   "annual accretion", in relation to the balance to the credit of an employee, means the increase to such balance in any year, arising from contributions
+and interest;
+(f)   "accumulated balance due to an employee" means the balance to his credit, or such portion thereof as may be claimable by him under the regulations
+of the fund, on the day he ceases to be an employee of the employer maintaining the fund;
+(g)   "regulations of a fund" means the special body of regulations governing the constitution and administration of a particular provident fund; and
+(h)   "salary" includes dearness allowance, if the terms of employment so provide, but excludes all other allowances and perquisites.
+According and withdrawal of recognition.
+3. (1) The Principal Chief Commissioner or Chief Commissioner or Principal Commissioner or Commissioner may accord recognition to any provident fund
+which, in his opinion, satisfies the conditions prescribed in rule 4 and the rules made by the Board in this behalf, and may, at any time, withdraw such
+recognition if, in his opinion, the provident fund contravenes any of those conditions :
+Provided that in a case where recognition has been accorded to any provident fund on or before the 31st day of March, 2006 and such provident fund does not
+satisfy the conditions set out in clause (ea) of rule 4, the recognition to such fund shall be withdrawn, if such fund does not satisfy, on or before the 31st day of
+March, 2014, the conditions set out in the said clause and any other condition which the Board may, by rules specify, in this behalf :
+Provided further that nothing contained in the first proviso shall apply to the provident fund of an establishment in respect of which a notification has been
+issued by the Central Government under sub-section (2) of section 16 of the Employees' Provident Funds and Miscellaneous Provisions Act, 1952 (19 of
+1952).
+(2) An order according recognition shall take effect on such date as the Principal Chief Commissioner or Chief Commissioner or Principal Commissioner or
+Commissioner may fix in accordance with any rules the Board may make in this behalf, such date not being later than the last day of the financial year in
+which the order is made.
+(3) An order withdrawing recognition shall take effect from the date on which it is made.
+(4) An order according recognition to a provident fund shall not, unless the Principal Chief Commissioner or Chief Commissioner or Principal Commissioner
+or Commissioner otherwise directs, be affected by the fact that the fund is subsequently amalgamated with another provident fund on the occurrence of an
+amalgamation of the undertakings in connection with which the two funds are maintained, or that it subsequently absorbs the whole or a part of another
+provident fund belonging to an undertaking which is wholly or in part transferred to or merged in the undertaking of the employer maintaining the first-
+mentioned fund.
+Conditions to be satisfied by recognised provident funds.
+4. In order that a provident fund may receive and retain recognition, it shall, subject to the provisions of rule 5, satisfy the conditions set out below and any
+other conditions which the Board may, by rules, specify—
+(a)   all employees shall be employed in India, or shall be employed by an employer whose principal place of business is in India;
+(b)   the contributions of an employee in any year shall be a definite proportion of his salary for that year, and shall be deducted by the employer from the
+employee's salary in that proportion, at each periodical payment of such salary in that year, and credited to the employee's individual account in the
+fund;
+(c)   the contributions of an employer to the individual account of an employee in any year shall not exceed the amount of the contributions of the employee
+in that year, and shall be credited to the employee's individual account at intervals not exceeding one year;
+(d)   the fund shall be vested in two or more trustees or in the Official Trustee under a trust which shall not be revocable, save with the consent of all the
+beneficiaries;
+(e)   the fund shall consist of contributions as above specified, received by the trustees, of accumulations thereof, and of interest credited in respect of such
+contributions and accumulations, and of securities purchased therewith and of any capital gains arising from the transfer of capital assets of the fund,
+and of no other sums;
+Income Tax Department
+Ministry of Finance, Government of India

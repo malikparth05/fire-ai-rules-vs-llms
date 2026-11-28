@@ -1,0 +1,30 @@
+# --- Secrets ---
+.env
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- OS ---
+.DS_Store
+
+# --- Project B raw data (large, re-downloadable via project_b/data/download.py) ---
+project_b/data/raw/
+project_b/data/interim/
+*.parquet
+*.csv.gz
+
+# --- Project A sources: the consolidated Income-tax Act 1961 PDF is 179 MB.
+# Only the extracted, hashed section text is committed (see project_a/sources/METADATA.json).
+# The three Finance Act Gazette PDFs ARE committed in full.
+project_a/sources/acts/income_tax_act_1961_consolidated.pdf
+
+# --- API call logs (may be large; a sample is committed instead) ---
+common/logs/*.jsonl
+!common/logs/sample_api_calls.jsonl

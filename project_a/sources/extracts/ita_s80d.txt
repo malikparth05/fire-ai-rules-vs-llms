@@ -1,0 +1,153 @@
+CITE AS : Income-tax Act 1961, s.80D
+SOURCE  : income_tax_act_1961_consolidated.pdf pages 296,297,298
+RETRIEVED: 2026-11-28
+NOTE    : Health insurance; senior-citizen limits.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- income_tax_act_1961_consolidated.pdf page 296 ---]
+Deduction in respect of health insurance premia.
+80D. (1) In computing the total income of an assessee, being an individual or a Hindu undivided family, there shall be deducted such sum, as specified in
+sub-section (2) or sub-section (3), payment of which is made by any mode as specified in sub-section (2B), in the previous year out of his income
+chargeable to tax.
+(2) Where the assessee is an individual, the sum referred to in sub-section (1) shall be the aggregate of the following, namely:—
+(a)   the whole of the amount paid to effect or to keep in force an insurance on the health of the assessee or his family or any contribution made to the
+Central Government Health Scheme or such other scheme as may be notified by the Central Government in this behalf or any payment made on
+account of preventive health check-up of the assessee or his family as does not exceed in the aggregate twenty-five thousand rupees; and
+(b)   the whole of the amount paid to effect or to keep in force an insurance on the health of the parent or parents of the assessee or any payment made on
+account of preventive health check-up of the parent or parents of the assessee as does not exceed in the aggregate twenty-five thousand rupees;
+(c)   the whole of the amount paid on account of medical expenditure incurred on the health of the assessee or any member of his family as does not
+exceed in the aggregate fifty thousand rupees; and
+(d)   the whole of the amount paid on account of medical expenditure incurred on the health of any parent of the assessee, as does not exceed in the
+aggregate fifty thousand rupees:
+Provided that the amount referred to in clause (c) or clause (d) is paid in respect of a senior citizen and no amount has been paid to effect or to keep in
+force an insurance on the health of such person:
+Provided further that the aggregate of the sum specified under clause (a) and clause (c) or the aggregate of the sum specified under clause (b)and clause
+(d) shall not exceed fifty thousand rupees.
+Explanation.—For the purposes of clause (a), "family" means the spouse and dependant children of the assessee.
+(2A) Where the amounts referred to in clauses (a) and (b) of sub-section (2) are paid on account of preventive health check-up, the deduction for such
+amounts shall be allowed to the extent it does not exceed in the aggregate five thousand rupees.
+(2B) For the purposes of deduction under sub-section (1), the payment shall be made by—
+(i)   any mode, including cash, in respect of any sum paid on account of preventive health check-up;
+(ii)   any mode other than cash in all other cases not falling under clause (i).
+(3) Where the assessee is a Hindu undivided family, the sum referred to in sub-section (1), shall be the aggregate of the following, namely:—
+(a)   whole of the amount paid to effect or to keep in force an insurance on the health of any member of that Hindu undivided family as does not exceed
+in the aggregate twenty-five thousand rupees; and
+(b)   the whole of the amount paid on account of medical expenditure incurred on the health of any member of the Hindu undivided family as does not
+exceed in the aggregate fifty thousand rupees:
+Provided that the amount referred to in clause (b)is paid in respect of a senior citizen and no amount has been paid to effect or to keep in force an insurance
+on the health of such person:
+Provided further that the aggregate of the sum specified under clause (a) and clause (b)shall not exceed fifty thousand rupees.
+(4) Where the sum specified in clause (a) or clause (b) of sub-section (2) or clause (a) of sub-section (3) is paid to effect or keep in force an insurance on
+the health of any person specified therein, and who is a senior citizen, the provisions of this section shall have effect as if for the words "twenty-five
+thousand rupees", the words "fifty thousand rupees" had been substituted.
+Explanation.—[***]
+(4A) Where the amount specified in clause (a) or clause (b) of sub-section (2) or clause (a) of sub-section (3) is paid in lump sum in the previous year to
+effect or to keep in force an insurance on the health of any person specified therein for more than a year, then, subject to the provisions of this section, there
+shall be allowed for each of the relevant previous year, a deduction equal to the appropriate fraction of the amount.
+Explanation.—For the purposes of this sub-section,—
+(i)   "appropriate fraction" means the fraction, the numerator of which is one and the denominator of which is the total number of relevant previous
+years;
+(ii)   "relevant previous year" means the previous year beginning with the previous year in which such amount is paid and the subsequent previous year
+or years during which the insurance shall have effect or be in force.
+(5) The insurance referred to in this section shall be in accordance with a scheme made in this behalf by—
+(a)   the General Insurance Corporation of India formed under section 9 of the General Insurance Business (Nationalisation) Act, 1972 (57 of 1972) and
+approved by the Central Government in this behalf; or
+(b)   any other insurer and approved by the Insurance Regulatory and Development Authority established under sub-section (1) of section 3 of the
+Insurance Regulatory and Development Authority Act, 1999 (41 of 1999).
+Explanation.—For the purposes of this section,—
+(i)   "senior citizen" means an individual resident in India who is of the age of sixty years or more at any time during the relevant previous year;
+(ii)   [***]
+Income Tax Department
+Ministry of Finance, Government of India
+
+[--- income_tax_act_1961_consolidated.pdf page 297 ---]
+Deduction in respect of maintenance including medical treatment of a dependant who is a person with disability.
+80DD. (1) Where an assessee, being an individual or a Hindu undivided family, who is a resident in India, has, during the previous year,—
+(a)   incurred any expenditure for the medical treatment (including nursing), training and rehabilitation of a dependant, being a person with disability; or
+(b)   paid or deposited any amount under a scheme framed in this behalf by the Life Insurance Corporation or any other insurer or the Administrator or
+the specified company subject to the conditions specified in sub-section (2) and approved by the Board in this behalf for the maintenance of a
+dependant, being a person with disability,
+the assessee shall, in accordance with and subject to the provisions of this section, be allowed a deduction of a sum of seventy-five thousand rupees from
+his gross total income in respect of the previous year:
+Provided that where such dependant is a person with severe disability, the provisions of this sub-section shall have effect as if for the words "seventy-five
+thousand rupees", the words "one hundred and twenty-five thousand rupees" had been substituted.
+(2) The deduction under clause (b) of sub-section (1) shall be allowed only if the following conditions are fulfilled, namely:—
+(a)   the scheme referred to in clause (b) of sub-section (1) provides for payment of annuity or lump sum amount for the benefit of a dependant, being a
+person with disability,—
+(i)   in the event of the death of the individual or the member of the Hindu undivided family in whose name subscription to the scheme has been
+made; or
+(ii)   on attaining the age of sixty years or more by such individual or the member of the Hindu undivided family, and the payment or deposit to
+such scheme has been discontinued;
+(b)   the assessee nominates either the dependant, being a person with disability, or any other person or a trust to receive the payment on his behalf, for
+the benefit of the dependant, being a person with disability.
+(3) If the dependant, being a person with disability, predeceases the individual or the member of the Hindu undivided family referred to in sub-section (2),
+an amount equal to the amount paid or deposited under clause (b) of sub-section (1) shall be deemed to be the income of the assessee of the previous year in
+which such amount is received by the assessee and shall accordingly be chargeable to tax as the income of that previous year.
+(3A) The provisions of sub-section (3) shall not apply to the amount received by the dependant, being a person with disability, before his death, by way of
+annuity or lump sum by application of the condition referred to in sub-clause (ii) of clause (a) of sub-section (2).
+(4) The assessee, claiming a deduction under this section, shall furnish a copy of the certificate issued by the medical authority in the prescribed form and
+manner, along with the return of income under section 139, in respect of the assessment year for which the deduction is claimed:
+Provided that where the condition of disability requires reassessment of its extent after a period stipulated in the aforesaid certificate, no deduction under
+this section shall be allowed for any assessment year relating to any previous year beginning after the expiry of the previous year during which the
+aforesaid certificate of disability had expired, unless a new certificate is obtained from the medical authority in the form and manner, as may be prescribed,
+and a copy thereof is furnished along with the return of income.
+Explanation.—For the purposes of this section,—
+(a)   "Administrator" means the Administrator as referred to in clause (a) of section 2 of the Unit Trust of India (Transfer of Undertaking and Repeal)
+Act, 2002 (58 of 2002);
+(b)   "dependant" means—
+(i)   in the case of an individual, the spouse, children, parents, brothers and sisters of the individual or any of them;
+(ii)   in the case of a Hindu undivided family, a member of the Hindu undivided family,
+  dependant wholly or mainly on such individual or Hindu undivided family for his support and maintenance, and who has not claimed any deduction
+under section 80U in computing his total income for the assessment year relating to the previous year;
+(c)   "disability" shall have the meaning assigned to it in clause (i) of section 2 of the Persons with Disabilities (Equal Opportunities, Protection of Rights
+and Full Participation) Act, 1995 (1 of 1996) and includes "autism", "cerebral palsy" and "multiple disability" referred to in clauses (a), (c) and (h)
+of section 2 of the National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities Act, 1999 (44 of
+1999);
+(d)   "Life Insurance Corporation" shall have the same meaning as in clause (iii) of sub-section (8) of section 88;
+(e)   "medical authority" means the medical authority as referred to in clause (p) of section 2 of the Persons with Disabilities (Equal Opportunities,
+Protection of Rights and Full Participation) Act, 1995 (1 of 1996) or such other medical authority as may, by notification, be specified by the
+Central Government for certifying "autism", "cerebral palsy", "multiple disabilities", "person with disability" and "severe disability" referred to in
+clauses (a), (c), (h), (j) and (o) of section 2 of the National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and
+Multiple Disabilities Act, 1999 (44 of 1999);
+(f)   "person with disability" means a person as referred to in clause (t) of section 2 of the Persons with Disabilities (Equal Opportunities, Protection of
+Rights and Full Participation) Act, 1995 (1 of 1996) or clause (j) of section 2 of the National Trust for Welfare of Persons with Autism, Cerebral
+Palsy, Mental Retardation and Multiple Disabilities Act, 1999 (44 of 1999);
+(g)   "person with severe disability" means—
+(i)   a person with eighty per cent or more of one or more disabilities, as referred to in sub-section (4) of section 56 of the Persons with
+Disabilities (Equal Opportunities, Protection of Rights and Full Participation) Act, 1995 (1 of 1996); or
+(ii)   a person with severe disability referred to in clause (o) of section 2 of the National Trust for Welfare of Persons with Autism, Cerebral
+Palsy, Mental Retardation and Multiple Disabilities Act, 1999 (44 of 1999);
+(h)   "specified company" means a company as referred to in clause (h) of section 2 of the Unit Trust of India (Transfer of Undertaking and Repeal) Act,
+2002 (58 of 2002).
+Income Tax Department
+Ministry of Finance, Government of India
+
+[--- income_tax_act_1961_consolidated.pdf page 298 ---]
+Deduction in respect of medical treatment, etc.
+80DDB. Where an assessee who is resident in India has, during the previous year, actually paid any amount for the medical treatment of such disease or
+ailment as may be specified in the rules made in this behalf by the Board—
+(a)   for himself or a dependant, in case the assessee is an individual; or
+(b)   for any member of a Hindu undivided family, in case the assessee is a Hindu undivided family,
+the assessee shall be allowed a deduction of the amount actually paid or a sum of forty thousand rupees, whichever is less, in respect of that previous year
+in which such amount was actually paid :
+Provided that no such deduction shall be allowed unless the assessee obtains the prescription for such medical treatment from a neurologist, an oncologist,
+a urologist, a haematologist, an immunologist or such other specialist, as may be prescribed :
+Provided further that the deduction under this section shall be reduced by the amount received, if any, under an insurance from an insurer, or reimbursed
+by an employer, for the medical treatment of the person referred to in clause (a) or clause (b) :
+Provided also that where the amount actually paid is in respect of the assessee or his dependant or any member of a Hindu undivided family of the assessee
+and who is a senior citizen, the provisions of this section shall have effect as if for the words "forty thousand rupees", the words "one hundred thousand
+rupees" had been substituted :
+Explanation.—For the purposes of this section,—
+(i)   "dependant" means—
+(a)   in the case of an individual, the spouse, children, parents, brothers and sisters of the individual or any of them,
+(b)   in the case of a Hindu undivided family, a member of the Hindu undivided family,
+  dependant wholly or mainly on such individual or Hindu undivided family for his support and maintenance;
+(ii)   [***]
+(iii)   "insurer" shall have the meaning assigned to it in clause (9) of section 2 of the Insurance Act, 1938 (4 of 1938);
+(iv)   "senior citizen" means an individual resident in India who is of the age of sixty years or more at any time during the relevant previous year;
+(v)   [***]
+Income Tax Department
+Ministry of Finance, Government of India

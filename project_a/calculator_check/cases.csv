@@ -1,0 +1,31 @@
+check_id,case_id,why_this_case,fy,age,gross_salary,basic_salary,da_forming_part,hra_received,rent_paid,city,deduction_80c,deduction_80ccd_1b,premium_80d_self,premium_80d_parents,medical_80d_self,medical_80d_parents,preventive_80d,parents_are_senior,home_loan_interest,home_loan_qualifying,our_expected_tax_old,our_expected_tax_new,our_expected_recommended_regime
+CC-01,OSB-002,"old-regime 2,50,000 threshold, exactly on it",2024-25,35,300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-02,OSB-005,"old-regime 5,00,000 threshold, exactly on it",2024-25,35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-03,OSB-008,"old-regime 10,00,000 threshold, exactly on it",2024-25,35,1050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,117000,49400,new
+CC-04,OSB-011,"senior citizen 3,00,000 threshold",2024-25,65,350000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-05,OSB-020,"super senior 5,00,000 threshold",2024-25,85,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-06,NSB-002,"new-regime 3,00,000 threshold",2024-25,35,375000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-07,NSB-005,"new-regime 7,00,000 threshold",2024-25,35,775000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,59800,0,new
+CC-08,NSB-008,"new-regime 10,00,000 threshold",2024-25,35,1075000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,124800,52000,new
+CC-09,NSB-011,"new-regime 12,00,000 threshold",2024-25,35,1275000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,187200,83200,new
+CC-10,NSB-014,"new-regime 15,00,000 threshold",2024-25,35,1575000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,280800,145600,new
+CC-11,RT-003,"old-regime s.87A rebate, exactly at 5,00,000",2024-25,35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,0,0,new
+CC-12,RT-005,"old-regime s.87A, just over - the cliff",2024-25,35,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,13000,0,new
+CC-13,RT-009,"new-regime s.87A, exactly at 7,00,000",2024-25,35,775000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,59800,0,new
+CC-14,RT-015,"new-regime s.87A marginal relief, inside the band",2024-25,35,785000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,61880,10400,new
+CC-15,RT-019,"new-regime s.87A, just past the relief band",2024-25,35,797230,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,64420,23110,new
+CC-16,DC-003,"s.80C exactly at the 1,50,000 cap",2024-25,35,1200000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,117000,71500,new
+CC-17,DC-008,"s.80CCD(1B) exactly at the 50,000 cap",2024-25,35,1200000,0,0,0,0,Pune,0,50000,0,0,0,0,0,False,0,True,148200,71500,new
+CC-18,DC-011,s.80C and s.80CCD(1B) both maxed,2024-25,35,1200000,0,0,0,0,Pune,150000,50000,0,0,0,0,0,False,0,True,106600,71500,new
+CC-19,DC-013,"s.80D: non-senior self with senior-citizen parents (75,000)",2024-25,35,1200000,0,0,0,0,Pune,0,0,25000,50000,0,0,0,True,0,True,140400,71500,new
+CC-20,DC-014,"s.80D at the 1,00,000 maximum, senior self and senior parents",2024-25,65,1200000,0,0,0,0,Pune,0,0,50000,50000,0,0,0,True,0,True,130000,71500,new
+CC-21,HC-002,"HRA where limb (b) binds, metro",2024-25,35,1200000,600000,0,300000,200000,Delhi,0,0,0,0,0,0,0,False,0,True,120120,71500,new
+CC-22,HC-004,"HRA where limb (c) binds, non-metro at 40%",2024-25,35,1500000,400000,0,300000,500000,Pune,0,0,0,0,0,0,0,False,0,True,207480,130000,new
+CC-23,HC-005,HRA with nil rent - exemption should be nil,2024-25,35,1200000,600000,0,240000,0,Mumbai,0,0,0,0,0,0,0,False,0,True,163800,71500,new
+CC-24,HLC-006,"home-loan interest exactly at 2,00,000",2024-25,35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,200000,True,195000,130000,new
+CC-25,HLC-010,"non-qualifying loan, 30,000 cap",2024-25,35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,30000,False,248040,130000,new
+CC-26,ST-002,"surcharge threshold 50,00,000, exactly on it",2024-25,35,5050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1365000,1229800,new
+CC-27,ST-004,"surcharge marginal relief just above 50,00,000",2024-25,35,5150000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1469000,1315600,new
+CC-28,ST-007,"surcharge threshold 1,00,00,000",2024-25,35,10050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,3217500,3068780,new
+CC-29,ST-017,"surcharge threshold 5,00,00,000 - old 37%, new capped at 25%",2024-25,35,50050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,19256250,19087250,new
+CC-30,IS-030,high income with the full relief stack,2024-25,35,7500000,3000000,0,1200000,1350000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,1818960,2193620,old

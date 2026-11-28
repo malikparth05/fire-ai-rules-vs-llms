@@ -1,0 +1,81 @@
+CITE AS : Income-tax Act 1961, s.10(13A)
+SOURCE  : income_tax_act_1961_consolidated.pdf pages 38
+RETRIEVED: 2026-11-28
+NOTE    : HRA exemption, 'to such extent as may be prescribed' -> Rule 2A.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- income_tax_act_1961_consolidated.pdf page 38 ---]
+(iv)   by way of refund of contributions to an employee on his leaving the service in connection with which the fund is established otherwise than
+by retirement at or after a specified age or on his becoming incapacitated prior to such retirement, to the extent to which such payment does
+not exceed the contributions made prior to the commencement of this Act and any interest thereon; or
+(v)   by way of transfer to the account of the employee under a pension scheme referred to in section 80CCD and notified by the Central
+Government;
+(13A)   any special allowance specifically granted to an assessee by his employer to meet expenditure actually incurred on payment of rent (by whatever
+name called) in respect of residential accommodation occupied by the assessee, to such extent as may be prescribed having regard to the area or
+place in which such accommodation is situate and other relevant considerations.
+  Explanation.—For the removal of doubts, it is hereby declared that nothing contained in this clause shall apply in a case where—
+(a)   the residential accommodation occupied by the assessee is owned by him ; or
+(b)   the assessee has not actually incurred expenditure on payment of rent (by whatever name called) in respect of the residential
+accommodation occupied by him ;
+(14)   (i) any such special allowance or benefit, not being in the nature of a perquisite within the meaning of clause (2) of section 17, specifically granted
+to meet expenses wholly, necessarily and exclusively incurred in the performance of the duties of an office or employment of profit, as may be
+prescribed, to the extent to which such expenses are actually incurred for that purpose ;
+  (ii) any such allowance granted to the assessee either to meet his personal expenses at the place where the duties of his office or employment of
+profit are ordinarily performed by him or at the place where he ordinarily resides, or to compensate him for the increased cost of living, as may be
+prescribed and to the extent as may be prescribed :
+  Provided that nothing in sub-clause (ii) shall apply to any allowance in the nature of personal allowance granted to the assessee to remunerate or
+compensate him for performing duties of a special nature relating to his office or employment unless such allowance is related to the place of his
+posting or residence ;
+(14A)   [***]
+(15)   (i) income by way of interest, premium on redemption or other payment on such securities, bonds, annuity certificates, savings certificates, other
+certificates issued by the Central Government and deposits as the Central Government may, by notification in the Official Gazette, specify in this
+behalf, subject to such conditions and limits as may be specified in the said notification ;
+  (iib) in the case of an individual or a Hindu undivided family, interest on such Capital Investment Bonds as the Central Government may, by
+notification in the Official Gazette, specify in this behalf :
+  Provided that the Central Government shall not specify, for the purposes of this sub-clause, such Capital Investment Bonds on or after the 1st day
+of June, 2002;
+  (iic) in the case of an individual or a Hindu undivided family, interest on such Relief Bonds as the Central Government may, by notification in the
+Official Gazette, specify in this behalf ;
+  (iid) interest on such bonds, as the Central Government may, by notification in the Official Gazette, specify, arising to—
+(a)   a non-resident Indian, being an individual owning the bonds ; or
+(b)   any individual owning the bonds by virtue of being a nominee or survivor of the non-resident Indian ; or
+(c)   any individual to whom the bonds have been gifted by the non-resident Indian :
+  Provided that the aforesaid bonds are purchased by a non-resident Indian in foreign exchange and the interest and principal received in respect of
+such bonds, whether on their maturity or otherwise, is not allowable to be taken out of India :
+  Provided further that where an individual, who is a non-resident Indian in any previous year in which the bonds are acquired, becomes a resident
+in India in any subsequent year, the provisions of this sub-clause shall continue to apply in relation to such individual :
+  Provided also that in a case where the bonds are encashed in a previous year prior to their maturity by an individual who is so entitled, the
+provisions of this sub-clause shall not apply to such individual in relation to the assessment year relevant to such previous year :
+  Provided also that the Central Government shall not specify, for the purposes of this sub-clause, such bonds on or after the 1st day of June, 2002.
+  Explanation.—For the purposes of this sub-clause, the expression "non-resident Indian" shall have the meaning assigned to it in clause (e) of section
+115C;
+  (iii) interest on securities held by the Issue Department of the Central Bank of Ceylon constituted under the Ceylon Monetary Law Act, 1949;
+  (iiia) interest payable to any bank incorporated in a country outside India and authorised to perform central banking functions in that country on any
+deposits made by it, with the approval of the Reserve Bank of India, with any scheduled bank.
+  Explanation.—For the purposes of this sub-clause, "scheduled bank" shall have the meaning assigned to it in clause (ii) of the Explanation to clause
+(viia) of sub-section (1) of section 36;
+  (iiib) interest payable to the Nordic Investment Bank, being a multilateral financial institution constituted by the Governments of Denmark, Finland,
+Iceland, Norway and Sweden, on a loan advanced by it to a project approved by the Central Government in terms of the Memorandum of
+Understanding entered into by the Central Government with that Bank on the 25th day of November, 1986;
+  (iiic) interest payable to the European Investment Bank, on a loan granted by it in pursuance of the framework-agreement for financial co-operation
+entered into on the 25th day of November, 1993 by the Central Government with that Bank;
+  (iv) interest payable—
+(a)   by Government or a local authority on moneys borrowed by it before the 1st day of June, 2001 from, or debts owed by it before the 1st day
+of June, 2001 to, sources outside India;
+(b)   by an industrial undertaking in India on moneys borrowed by it under a loan agreement entered into before the 1st day of June, 2001 with
+any such financial institution in a foreign country as may be approved in this behalf by the Central Government by general or special order ;
+(c)   by an industrial undertaking in India on any moneys borrowed or debt incurred by it before the 1st day of June, 2001 in a foreign country in
+respect of the purchase outside India of raw materials or components or capital plant and machinery, to the extent to which such interest
+does not exceed the amount of interest calculated at the rate approved by the Central Government in this behalf, having regard to the terms
+of the loan or debt and its repayment.
+  Explanation 1.—For the purposes of this item, "purchase of capital plant and machinery" includes the purchase of such capital plant and
+machinery under a hire-purchase agreement or a lease agreement with an option to purchase such plant and machinery.
+  Explanation 2.—For the removal of doubts, it is hereby declared that the usance interest payable outside India by an undertaking engaged in
+the business of ship-breaking in respect of purchase of a ship from outside India shall be deemed to be the interest payable on a debt
+incurred in a foreign country in respect of the purchase outside India;
+Income Tax Department
+Ministry of Finance, Government of India
+Downloaded/Printed on 5/22/26, 5:26 PM from www.incometaxindia.gov.in

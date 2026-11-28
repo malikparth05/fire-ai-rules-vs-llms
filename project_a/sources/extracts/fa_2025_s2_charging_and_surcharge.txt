@@ -1,0 +1,327 @@
+CITE AS : Finance Act 2025, s.2(1)-(3)
+SOURCE  : finance_act_2025.pdf pages 2,3,4,5,6,7
+RETRIEVED: 2026-11-28
+NOTE    : CHARGING provision for AY 2025-26 (= FY 2024-25). The proviso on p.6-7 gives the 115BAC(1A) surcharge rates (10/15/25, capped at 25) and the marginal-relief provisos at Rs 50L / 1cr / 2cr.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_act_2025.pdf page 2 ---]
+2  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+Income-tax. 
+CHAPTER II 
+RATES OF INCOME-TAX 
+2.( 1) Subject to the provisions of sub-sections (2) and (3), for the assessment
+year commencing on the 1st April, 2025, income -tax shall be charged at the rates 
+specified in Part I of the First Schedule and such tax shall be increased b y a 
+surcharge, for the purposes of the Union, calculated in each case in the manner 
+provided therein.  
+(2) In the cases to which Paragraph A of Part I of the First Schedule applies,
+or in the cases where income is chargeable to tax under sub -section ( 1A) o f 
+section 115BAC of the Income -tax Act, 1961 (hereinafter referred to as the 
+Income-tax Act) and, where the assessee has, in the previous year, any net 
+agricultural income exceeding five thousand rupees, in addition to total income, and 
+the total income exceeds two lakh fifty thousand rupees, then,— 
+(a) the net agricultural income shall be taken into account, in the manner
+provided in clause ( b) (that is to say, as if the net agricultural income were 
+comprised in the total income after the first two lakh fifty thousand rupees of 
+the total income but without being liable to tax), only for the purpose of 
+charging income-tax in respect of the total income; and 
+(b) the income-tax chargeable shall be computed as follows:—
+(i) the total income and the  net agricultural income shall be
+aggregated and the amount of income-tax shall be determined in respect 
+of the aggregate income at the rates specified in the said Paragraph A or 
+sub-section (1A) of section 115BAC, as if such aggregate income were 
+the total income; 
+(ii) the net agricultural income shall be increased by a sum of two
+lakh fifty thousand rupees, and the amount of income -tax shall be 
+determined in respect of the net agricultural income as so increased at 
+the rates specified in the said Paragrap h A or sub -section ( 1A) of 
+section 115BAC, as if the net agricultural income as so increased were 
+the total income; 
+(iii) the amount of income -tax determined as per sub -clause (i )
+shall be reduced by the amount of income -tax determined as per 
+sub-clause (ii) and the sum so arrived at shall be the income -tax in 
+respect of the total income: 
+Provided that in the case of every individual, being a resident in India, who is 
+of the age of sixty years or more but less than eighty years at any time d uring the 
+previous year, referred to in item (II) of Paragraph A of Part I of the First Schedule, 
+the provisions of this sub-section shall have effect as if for the words “two lakh fifty 
+thousand rupees”, the words “three lakh rupees” had been substituted: 
+Provided further that in the case of every individual, being a resident in India, 
+who is of the age of eighty years or more at any time during the previous year, 
+referred to in item (III) of Paragraph A of Part I of the First Schedule, the provisions 
+of this sub-section shall have effect as if for the words “two lakh fifty thousand 
+rupees”, the words “five lakh rupees” had been substituted: 
+Provided also that in the cases where income is chargeable to tax under 
+sub-section (1A) of section 115BAC of the Income -tax Act, the provisions of this 
+sub-section shall have effect as if for the words “two lakh fifty thousand rupees”, 
+the words “three lakh rupees” had been substituted. 
+(3) In cases to which the provisions of Chapter XII or Chapter XII -A or
+section 115JB or section 115JC or Chapter XII -FA or Chapter XII -FB or 
+sub-section (1A) of section 161 or section 164 or section 164A or section 167B  of 
+43 of 1961. 
+[--- finance_act_2025.pdf page 3 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 3
+the Income-tax Act apply, the tax chargeable shall be determined as provided in that 
+Chapter or that section, and with reference to the rates imposed by sub -section (1) 
+or the rates as specified in that Chapter or section, as the case may be: 
+Provided that the amount of income -tax computed as per the provisions of 
+section 111A or section 112 or section 112A of the Income -tax Act shall be 
+increased by a surcharge, for the purposes of the Union, as provided in 
+Paragraph A, B, C, D or E, as the case may be, of Part I of the First Schedule, except 
+in case of a domestic company whose income is chargeable to tax under 
+section 115BAA or section 115BAB of the Income -tax Act or in case of an 
+individual or  Hindu undivided family or  association of persons, or body of 
+individuals, whether incorporated or not, or an artificial juridical person referred to 
+in sub-clause (vii) of clause (31) of section 2 of the Income -tax Act whose income 
+is chargeable to tax under sub -section ( 1A)  o f  s ection 115BAC of the 
+Income-tax Act, or in case of co -operative society resident in India, whose income 
+is chargeable to tax under section 115BAD or 115BAE of the Income-tax Act: 
+Provided further that in respect of any income chargeable to tax under 
+sections 115A, 115AB, 115AC, 115ACA, 115AD, 115B, 115BA, 115BB, 115BBA, 
+115BBC, 115BBF, 115BBG, 115BBH, 115BBI, 115BBJ, 115E, 115JB or 115JC of 
+the Income-tax Act, the amount of income-tax computed under this sub-section shall 
+be increased by a surcharge, for the purposes of the Union, calculated,—  
+(a) in the case of every individual or Hindu undivided family or association
+o f  p e r s o n s  e x c e p t  i n  a  c a s e  o f  a n  a s s o c i a t i o n  o f  p e r s o n s  c o n s i s t i n g  o f  o n l y  
+companies as its members, or body of individuals, whether incorporated or not, or 
+every artificial juridical person referred to in sub-clause (vii)  o f  c l a u s e  (31) of 
+section 2 of the Income-tax Act, not having any income under section 115AD of 
+the Income-tax Act, and not having any income chargeable  to tax under 
+sub-section (1A) of section 115BAC of the Income-tax Act,—  
+(i) having a total income exceeding fifty lakh rupees but not
+exceeding one crore rupees, at the rate of ten per cent. of such 
+income-tax;  
+(ii) having a tot al income exceeding one crore rupees, but not
+exceeding two crore rupees, at the rate of fifteen per cent. of such 
+income-tax;  
+(iii) having a total income exceeding two crore rupees, but not
+exceeding five crore rupees, at the rate of twenty -five per cent. of such 
+income-tax; and  
+(iv) having a total income exceeding five crore rupees, at the rate
+of thirty-seven per cent. of such income-tax; 
+(b) in the case of every individual or association of persons, except in a
+case of an association of persons consisting of only companies as its members 
+or body of individuals, whether incorporated or not, or every artificial juridical 
+person refe rred to in sub -clause ( vii) of clause (31) of section 2 of the 
+Income-tax Act, having income under section 115AD of the Income -tax Act, 
+and not having any income chargeable to tax under sub -section ( 1A) of 
+section 115BAC of the Income-tax Act,—  
+(i) having a total income exceeding fifty lakh rupees but not
+exceeding one crore rupees, at the rate of ten per cent. of such 
+income-tax;  
+(ii) having a total income exceeding one crore rupees, but not
+exceeding two crore rupees, at the rate o f fifteen per cent. of such 
+income-tax;  
+[--- finance_act_2025.pdf page 4 ---]
+4  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+(iii) having a total income [excluding the income by way of dividend
+or income of the nature referred to in clause ( b) of sub -section (1) of 
+section 115AD of the Income-tax Act] exceeding two crore rupees but not 
+exceeding five crore rupees, at the rate of twenty -five per cent. of such 
+income-tax; 
+(iv) having a total income [excluding the income by way of
+dividend or income of the nature referred to in clause ( b) of 
+sub-section (1) of section 115AD of the Income-tax Act] exceeding five 
+crore rupees, at the rate of thirty-seven per cent. of such income-tax; and 
+(v) having a total income [including the income by way of dividend
+or income of the nature referred to in clause ( b) of sub -section (1) of 
+section 115AD of the Income-tax Act] exceeding two crore rupees, but 
+is not covered in sub-clauses (iii) and (iv), at the rate of fifteen per cent. 
+of such income-tax:  
+Provided that in case where the total income includes any income by way 
+of dividend or income chargeable under clause ( b) of sub- section ( 1) of 
+section 115AD of the Income-tax Act, the rate of surcharge on the income-tax 
+calculated on that part of income shall not exceed fifteen per cent.; 
+(c) in the case of an association of persons consisting of only companies
+as its members,— 
+(i) at the rate of ten per cent. of such income -tax, where the total
+income exceeds fifty lakh rupees but does not exceed one crore rupees; 
+(ii) at the rate of fifteen per cent. of such income -tax, where the
+total income exceeds one crore rupees; 
+(d) in the case of every co-operative society except a co-operative society
+whose income is chargeable to tax under section 115BAD or section 115BAE 
+of the Income-tax Act,—  
+(i) at the rate of seven per cent. of such income-tax, where the total
+income exceeds one crore rupees but does not exceed ten crore rupees; 
+(ii) at the rate of twelve per cent. of such income -tax, where the
+total income exceeds ten crore rupees; 
+(e) in the case of every firm or local au thority, at the rate of twelve
+per cent. of such income-tax, where the total income exceeds one crore rupees;
+(f) in the case of every domestic company except such domestic company
+whose income is chargeable to tax under section 115BAA or section 115BAB 
+of the Income-tax Act,—  
+(i) at the rate of seven per cent. of such income-tax, where the total
+income exceeds one crore rupees but does not exceed ten crore rupees; 
+(ii) at the rate of twelve per cent. of such income -tax, where the
+total income exceeds ten crore rupees; 
+(g) in the case of every company, other than a domestic company,—
+(i) at the rate of two per cent. of such income-tax, where the total
+income exceeds one crore rupees but does not exceed ten crore rupees; 
+(ii) at the rate of five per cent. of such income-tax, where the total
+income exceeds ten crore rupees: 
+Provided also that in the case of persons mentioned in ( a) and ( b) above, 
+having total income chargeable to tax under section 115JC of the Income -tax Act, 
+and such income exceeds,—  
+[--- finance_act_2025.pdf page 5 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 5
+(i) fifty lakh rupees but does not exceed one crore rupees, the total
+amount payable as income-tax and surcharge thereon shall not exceed the total 
+amount payable as income-tax on a total income of fifty lakh rupees by more 
+than the amount of income that exceeds fifty lakh rupees;  
+(ii) one crore rupees but does not exceed two crore rupees, the total
+amount payable as income-tax and surcharge thereon shall not exceed the total 
+amount payable as income -tax and surcharge on a total income of one crore 
+rupees by more than the amount of income that exceeds one crore rupees;  
+(iii) two crore rupees but does not exceed five crore rupees, the total
+amount payable as income-tax and surcharge thereon shall not exceed the total 
+amount payable as income -tax and surcharge on a total income of two crore 
+rupees by more than the amount of income that exceeds two crore rupees;  
+(iv) five crore rupees, the total amount payable as income -tax and
+surcharge thereon shall not exceed the total amount payable as income-tax and 
+surcharge on a total income of five crore rupees by more than the amount of 
+income that exceeds five crore rupees:  
+Provided also that in the case of association of persons mentioned in (c) above, 
+having total income chargeable to tax under section 115JC of the Income -tax Act 
+exceeds,—  
+(i) fifty lakh rupees but does not exceed one crore rupees, the total
+amount payable as income-tax and surcharge thereon shall not exceed the total 
+amount payable as income-tax on a total income of fifty lakh rupees by more 
+than the amount of income that exceeds fifty lakh rupees;  
+(ii) one crore rupees, the total amount payable as income -tax and
+surcharge thereon shall not exceed the total amount payable as income-tax and 
+surcharge on a total income of one crore rupees by more than the amount of 
+income that exceeds one crore rupees:  
+Provided also that in the case of a co-operative society mentioned in (d) above, 
+having total income chargeable to tax under se ction 115JC of the Income -tax Act, 
+and such income exceeds,—  
+(i) one crore rupees but does not exceed ten crore rupees, the total amount
+payable as income-tax and surcharge thereon shall not exceed the total amount 
+payable as income-tax on a total income of one crore rupees by more than the 
+amount of income that exceeds one crore rupees; 
+(ii) ten crore rupees, the total amount payable as income -tax and
+surcharge thereon shall not exceed the total amount payable as income-tax and 
+surcharge on a total income  of ten crore rupees by more than the amount of 
+income that exceeds ten crore rupees:  
+Provided also that in the case of persons mentioned in (e) above, having total 
+income chargeable to tax under section 115JC of the Income -tax Act, and such 
+income exceeds one crore rupees, the total amount payable as income -tax on such 
+income and surcharge thereon shall not exceed the total amount payable as 
+income-tax on a total income of one crore rupees by more than the amount of income 
+that exceeds one crore rupees:  
+Provided also that in the case of every company having total income 
+chargeable to tax under section 115JB of the Income -tax Act, and such income 
+exceeds one crore rupees but does not exceed ten crore rupees, the total amount 
+payable as income-tax on such income and surcharge thereon, shall not exceed the 
+total amount payable as income-tax on a total income of one crore rupees by more 
+than the amount of income that exceeds one crore rupees:  
+[--- finance_act_2025.pdf page 6 ---]
+6  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+Provided also that in the case of every company having total income 
+chargeable to tax under section 115JB of the Income -tax Act, and such income 
+exceeds ten crore rupees, the total amount payable as income -tax on such income 
+and surcharge thereon, shall not exceed the total amount payable as income-tax and 
+surcharge on a total income of ten crore rupees by more than the amount of income 
+that exceeds ten crore rupees:  
+Provided also that in respect of any income chargeable to tax under clause (i) 
+of sub -section ( 1) of section 115BBE of the Income -tax Act, the amount of 
+income-tax computed under this sub-section shall be increased by a surcharge, for 
+the purposes of the Union, calculated at the rate of twenty -five per cent. of such 
+income-tax:  
+Provided a lso that in case of every domestic company whose income is 
+chargeable to tax under section 115BAA or section 115BAB of the Income-tax Act, 
+the income-tax computed under this sub-section shall be increased by a surcharge, 
+for the purposes of the Union, calc ulated at the rate of ten per cent. of such 
+income-tax:  
+Provided also that in respect of income chargeable to tax under sub-section (1A) 
+of section 115BAC of the Income -tax Act, the income -tax computed under this 
+sub-section shall be increased by a surcharge, for the purposes of the Union, calculated, 
+in the case of an individual or Hindu undivided family or association of persons or body 
+of individuals, whether incorporated or not, or every artificial juridical person referred 
+to in sub-clause (vii) of clause (31) of section 2 of the Income-tax Act,— 
+(i) having a total income (including the income by way of dividend or
+income under the provisions of sections 111A, 112 and 112A of the 
+Income-tax Act) exceeding fifty lakh rupees but not exceeding one crore 
+rupees, at the rate of ten per cent. of such income-tax;  
+(ii) having a total income (including the income by way of dividend or
+income under the provisions of sections 111A, 112 and 112A of the 
+Income-tax Act) exceeding one crore rupees but not exceeding two crore 
+rupees, at the rate of fifteen per cent. of such income-tax;  
+(iii) having a total income (excluding the income by way of dividend or
+income under the provisions of sections 111A, 112 and 112A of the 
+Income-tax Act) exceeding two crore rupees, at the rate of twenty -five 
+per cent. of such income-tax; and  
+(iv) having a total income (including the income by way of dividend or
+income under the provisions of sections 111A, 112 and 112A of the 
+Income-tax Act) exceeding two crore rupees, but is not cover ed under 
+clause (iii) above, at the rate of fifteen per cent. of such income-tax: 
+Provided also that in case where the provisions of sub -section ( 1A) of 
+section 115BAC are applicable and the total income includes any income by way of 
+dividend or income chargeable under sections 111A, 112 and 112A of the 
+Income-tax Act, the rate of surcharge on the income -tax in respect of that part of 
+income shall not exceed fifteen per cent.:  
+Provided also that in case of an association of persons consisting of only 
+companies as its members, and having its income chargeable to tax under 
+sub-section (1A) of section 115BAC, the rate of surcharge on the income -tax shall 
+not exceed fifteen per cent.:  
+Provided also that in case of every individual or Hindu undivided family or 
+association of persons, or body of individuals, whether incorporated or not, or every 
+artificial juridical person referred to in sub-clause (vii) of clause (31) of section 2 of 
+the Income-tax Act, having total income chargeable to tax under sub-section (1A) of 
+section 115BAC of the Income-tax Act, and such income exceeds,—  
+[--- finance_act_2025.pdf page 7 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 7
+(i) fifty lakh rupees but does not exceed one crore rupees, the total
+amount payable as income-tax on such income and surcharge thereon shall not 
+exceed the total amount payable as income-tax on a total income of fifty lakh 
+rupees by more than the amount of income that exceeds fifty lakh rupees;  
+(ii) one crore rupees but does not exceed two crore rupees, the total amount
+payable as income-tax on such income and surcharge thereon shall not exceed 
+the total amount payable as income-tax and surcharge on a total income of one 
+crore rupees by more than the amount of income that exceeds one crore rupees;  
+(iii) two crore rupees, the total amount payable as income -tax on such
+income and surcharge thereon shall not exceed the total amount payable as 
+income-tax and surcharge on a total income of two crore rupees by more than 
+the amount of income that exceeds two crore rupees: 
+Provided also that in case of every co -operative society resident in India, 
+whose income is chargeable to tax under section 115BAD or section 115BAE of the 
+Income-tax Act, the income-tax computed under this sub-section shall be increased 
+by a surcharge, for the purposes of the Union, calculated at the rate of ten per cent. 
+of such income-tax: 
+Provided also that in the case of a specified fund, refe rred to in clause ( c) of 
+the Explanation to clause (4D) of section 10 of the Income-tax Act, whose income 
+includes any income under clause ( a) of sub -section (1) of section 115AD of the 
+Income-tax Act, the income -tax computed on that part of income shall n ot be 
+increased by any surcharge. 
+(4) In cases in which tax has to be charged and paid under sub-section (2A) of
+section 92CE or section 115QA or section 115TD of the Income -tax Act, the tax 
+shall be charged and paid at the rates as specified in those sect ions and shall be 
+increased by a surcharge, for the purposes of the Union, calculated at the rate of 
+twelve per cent. of such tax. 
+(5) In cases in which tax has to be deducted under sections 193, 194A, 194B,
+194BA, 194BB, 194D, 194LBA, 194LBB, 194LBC and 195 of the Income-tax Act, 
+at the rates in force, the deductions shall be made at the rates specified in Part II of 
+the First Schedule and shall be increased by a surcharge, for the purposes of the 
+Union, calculated in cases wherever prescribed, in the manner provided therein. 
+(6) In cases in which tax has to be deducted under sections 192A, 194, 194C,
+194DA, 194E, 194EE, 194G, 194H, 194 -I, 194-IA, 194-IB, 194-IC, 194J, 194LA, 
+194LB, 194LBA, 194LBB, 194LBC, 194LC, 194LD, 194K, 194M, 194N, 194 -O, 
+194Q, 194R, 194S, 194T, 196A, 196B, 196C and 196D of the Income-tax Act, the 
+deductions shall be made at the rates specified in those sections and shall be 
+increased by a surcharge, for the purposes of the Union,— 
+(a) in the case of every individual or Hindu undivided  family or
+association of persons, except in case of an association of persons consisting 
+of only companies as its members, or body of individuals, whether 
+incorporated or not, or every artificial juridical person referred to in 
+sub-clause (vii) of clause ( 31) of section 2 of the Income -tax Act, being a 
+non-resident except in case of deduction on income by way of dividend under 
+section 196D of the Income-tax Act, calculated,— 
+(i) at the rate of ten per cent. of such tax, where the income or the
+aggregate of such incomes paid or likely to be paid and subject to the 
+deduction exceeds fifty lakh rupees but does not exceed one crore rupees; 
+(ii) at the rate of fifteen per cent. of such tax, where the income or
+the aggregate of such incomes paid or likely to be paid and subject to the 
+deduction exceeds one crore rupees but does not exceed two crore 
+rupees; 

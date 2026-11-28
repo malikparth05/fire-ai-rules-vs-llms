@@ -1,0 +1,42 @@
+CITE AS : Income-tax Act 1961, s.87A
+SOURCE  : income_tax_act_1961_consolidated.pdf pages 380,381
+RETRIEVED: 2026-11-28
+NOTE    : CAUTION: this consolidated text is the 2026 version, i.e. POST Finance Act 2025. For FY 2024-25 read it together with fa_2025_s20_rebate_87a.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- income_tax_act_1961_consolidated.pdf page 380 ---]
+Rebate of income-tax in case of certain individuals.
+87A. An assessee, being an individual resident in India, whose total income does not exceed five hundred thousand rupees, shall be entitled to a deduction,
+from the amount of income-tax (as computed before allowing the deductions under this Chapter) on his total income with which he is chargeable for any
+assessment year, of an amount equal to hundred per cent of such income-tax or an amount of twelve thousand and five hundred rupees, whichever is less:
+Provided that where the total income of the assessee is chargeable to tax under sub-section (1A) of section 115BAC, and the total income—
+(a)   does not exceed [twelve] hundred thousand rupees, the assessee shall be entitled to a deduction from the amount of income-tax (as computed before
+allowing for the deductions under this Chapter) on his total income with which he is chargeable for any assessment year, of an amount equal to one
+hundred per cent of such income-tax or an amount of [sixty] thousand rupees, whichever is less;
+(b)   exceeds [twelve] hundred thousand rupees and the income-tax payable on such total income exceeds the amount by which the total income is in
+excess of [twelve] hundred thousand rupees, the assessee shall be entitled to a deduction from the amount of income-tax (as computed before
+allowing the deductions under this Chapter) on his total income, of an amount equal to the amount by which the income-tax payable on such total
+income is in excess of the amount by which the total income exceeds [twelve] hundred thousand rupees:
+[Provided further that the deduction under the first proviso, shall not exceed the amount of income-tax payable as per the rates provided in sub-section
+(1A) of section 115BAC.]
+2. Sub. for "seven" by Act No. 7 of 2025, w.e.f. 1-4-2026.
+3. Sub. for "twenty-five" by Act No. 7 of 2025, w.e.f. 1-4-2026.
+4. Sub. for "seven" by Act No. 7 of 2025, w.e.f. 1-4-2026 [As amended by Act No. 4 of 2026, w.r.e.f. 1-4-2025].
+5. Ins. by Act No. 7 of 2025, w.e.f. 1-4-2026.
+2
+3
+2
+2
+4
+5
+Income Tax Department
+Ministry of Finance, Government of India
+
+[--- income_tax_act_1961_consolidated.pdf page 381 ---]
+Rebate on life insurance premia, contribution to provident fund, etc.
+88. [Omitted by the Finance Act, 2023, w.e.f. 1-4-2023.]
+Income Tax Department
+Ministry of Finance, Government of India

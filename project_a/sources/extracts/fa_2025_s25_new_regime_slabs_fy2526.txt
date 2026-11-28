@@ -1,0 +1,129 @@
+CITE AS : Finance Act 2025, s.25 [inserting Income-tax Act s.115BAC(1A)(iii)]
+SOURCE  : finance_act_2025.pdf pages 24,25
+RETRIEVED: 2026-11-28
+NOTE    : New-regime slabs for AY 2026-27 = FY 2025-26.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_act_2025.pdf page 24 ---]
+24  THE GAZETTE OF INDIA EXTRAORDINARY [Part II— 
+Amendment of 
+section 112A. 
+Amendment of 
+section 113. 
+Amendment of 
+section 115AD. 
+Amendment of 
+section 115BAC. 
+(c) the Transfer Pricing Officer shall, within one month
+from the end of the month in which such option or options 
+are exercised, by an order in writing, declare that such option 
+or options are valid subject to the conditions, as prescribed: 
+Provided that the provisions of this sub -section shall not 
+apply to any proceedings under Chapter XIV-B.”; 
+(iii) after sub- section ( 4), the following sub -section shall be
+inserted, namely:–– 
+“(4A) Notwithstanding anything contained in sub-section (4), 
+where the Transfer Pricing Officer has declared an option exercised 
+by the assessee as valid option under sub -section (3B), he shall 
+examine and determine the arm’s length price in relation to such 
+similar transaction for two consecutive previous years immediately 
+following such previous year, in the order referred to in 
+sub-section (3) and on receipt of such order, the Assessing Officer 
+shall proceed to recompute the total income of the assessee for the 
+said two consecutive previous years as per the provisions of 
+sub-section (21) of section 155.”; 
+(b) in sub-section (9), the proviso shall be omitted;
+(c) after sub-section (10), the following sub -sections shall b e inserted
+with effect from the 1st April, 2026, namely:–– 
+“(11) If any difficulty arises in giving effect to the provisions of 
+sub-sections (3B) and (4A), the Board may, with the previous approval 
+of the Central Government, issue guidelines for the purpose of removing 
+such difficulty: 
+Provided that no such guideline shall be made after the expiration 
+of two years from the 1st April, 2026. 
+(12) Every guideline issued by the Board under sub -section (11)
+shall be laid before each House of Parliament while it is in session for a 
+total period of thirty days which may be comprised in one session or in 
+two or more successive sessions, and if, before the expiry of the session 
+immediately following the session or the successive sessions aforesaid, 
+both houses agree in making any modification in such guideline or both 
+Houses agree that the guideline, should not be issued, the guideline shall 
+thereafter have effect only in such modified form or be of no effect, as 
+the case may be; so, however, that any such mo dification or annulment 
+shall be without prejudice to the validity of anything previously done 
+under that guideline.”. 
+22. In section 112A of the Income-tax Act, in the Explanation, in clause (a),
+with effect from the 1st April, 2026,–– 
+(a) in the opening portion, the words “on account of the applicability of
+the fourth and fifth provisos thereof” shall be omitted; 
+(b) in the second proviso, the words “on account of the applicability of
+the fourth and fifth provisos thereof” shall be omitted. 
+23. In section 113 of the Income -tax Act, after the word “total”, the word
+“undisclosed” shall be inserted and shall be deemed to have been inserted with effect 
+from the 1st day of September, 2024. 
+24. In section 115AD of the Income-tax Act, in sub-section (1), in clause (iii),
+in the long line, for the words “ten per cent.”, the words “twelve and one -half per 
+cent.” shall be substituted with effect from the 1st April, 2026. 
+25. In section 115BAC of the Income-tax Act, in sub-section (1A), with effect
+from the 1st April, 2026,–– 
+4
+[--- finance_act_2025.pdf page 25 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 25
+24 of 2021. 
+44 of 1958. 
+24 of 2021. 
+(a) in clause (ii), the words “or after” shall be omitted;
+(b) after clause (ii), the following clause shall be inserted, namely:––
+“(iii) for any previous year relevant to the assessment year
+beginning on or after the 1st April, 2026, shall be computed at the rate 
+of tax given in the following Table, namely:—  
+Table 
+Sl. No. Total income Rate of tax 
+(1) (2) (3) 
+1. Upto Rs. 4,00,000 Nil
+2. From Rs. 4,00,001 to Rs. 8,00,000 5 per cent. 
+3. From Rs. 8,00,001 to Rs. 12,00,000 10 per cent. 
+4. From Rs. 12,00,001 to Rs. 16,00,000 15 per cent. 
+5. From Rs. 16,00,001 to Rs. 20,00,000 20 per cent. 
+6. From Rs. 20,00,001 to Rs. 24,00,000 25 per cent. 
+7. Above Rs. 24,00,000 30 per cent.”. 
+26. In section 115UA of the Income -tax Act, in sub -section ( 2), for the
+words, figures and letter “section 111A and section 112”, the words, figures and 
+letters “sections 111A, 112 and 112A” shall be substituted with effect from the 
+1st April, 2026.  
+27. In section 115V of the Income -tax Act, with effect from the
+1st April, 2026, — 
+(i) in clauses (a), (b), (f) and (h), for the word “ship”, the words “ship or
+inland vessel, as the case may be,” shall be substituted; 
+(ii) after clause (e), the following clause shall be inserted, namely:––
+‘(ea) “inland vessel” shall have the same meaning as assigned to it
+in clause (q) of section 3 of the Inland Vessels Act, 2021;’. 
+28. In section 115VB of the Income -tax Act, with effect from the
+1st April, 2026, — 
+(a) after the words “any ship”, the words “or inland vessel, as the case
+may be,” shall be inserted; 
+(b) after the words “the ship”, the words “or inland vessel, as the case
+may be,” shall be inserted; 
+(c) in the proviso, after the words “a ship”, the words “or inland vessel,
+as the case may be,” shall be inserted. 
+29. In section 115VD of the Income -tax Act, with effect from the
+1st April, 2026, — 
+(i) after the words “Chapter, a ship”, the words “or inland vessel, as the
+case may be,” shall be inserted; 
+(ii) in clause (a), after the wor ds “or vessel”, the words “, or inland
+vessel, as the case may be,” shall be inserted; 
+(iii) in clause ( b), after the words and figures “section 407 of the
+Merchant Shipping Act, 1958”, the words and figures “or an inland vessel 
+registered under the Inland  Vessels Act, 2021, as the case may be,” shall be 
+inserted; 
+Amendment of 
+section 115UA. 
+Amendment of 
+section 115V. 
+Amendment of 
+section 115VB. 
+Amendment of 
+section 115VD. 

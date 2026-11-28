@@ -1,0 +1,323 @@
+{
+  "generated_by": "project_a/sources/extract_sources.py",
+  "generated_on": "2026-11-28",
+  "scope": "Salaried individuals, FY 2024-25 (AY 2025-26) and FY 2025-26 (AY 2026-27)",
+  "sources": [
+    {
+      "file": "acts/finance_act_2024.pdf",
+      "name": "The Finance Act, 2024 (No. 8 of 2024), assented 15 Feb 2024",
+      "official_url": "https://egazette.gov.in/ (CG-DL-E-16022024-252143)",
+      "retrieved": "2026-11-28",
+      "bytes": 490926,
+      "sha256": "61c6ab8909b8fffc735973c0e0188631b4eb3d1d0618c321bdffb0e91737c19b",
+      "committed_to_repo": true,
+      "relevant_parts": [
+        "Interim Act continuing existing rates for FY 2024-25"
+      ]
+    },
+    {
+      "file": "acts/finance_no2_act_2024.pdf",
+      "name": "The Finance (No. 2) Act, 2024 (No. 15 of 2024), assented 16 Aug 2024",
+      "official_url": "https://egazette.gov.in/ (CG-DL-E-16082024-256436)",
+      "retrieved": "2026-11-28",
+      "bytes": 2477172,
+      "sha256": "16bf85c2bd66af15ba709816a8fd00501a9092e21ae3c9576537a435825ac73a",
+      "committed_to_repo": true,
+      "relevant_parts": [
+        "s.10: amends s.16(ia) - Rs 75,000 standard deduction under 115BAC(1A)(ii)",
+        "s.37: substitutes s.115BAC(1A) - new-regime slabs for AY 2025-26 onwards",
+        "First Schedule Part III: FY 2024-25 rates for advance tax / TDS"
+      ]
+    },
+    {
+      "file": "acts/finance_act_2025.pdf",
+      "name": "The Finance Act, 2025 (No. 7 of 2025), assented 29 Mar 2025",
+      "official_url": "https://egazette.gov.in/ (CG-DL-E-29032025-262125)",
+      "retrieved": "2026-11-28",
+      "bytes": 1643207,
+      "sha256": "1b7c61b42a330291385d074c929b29f3a2bec36f3b8d395e81bcf03a8d202204",
+      "committed_to_repo": true,
+      "relevant_parts": [
+        "s.2(1)-(3) + First Schedule Part I: CHARGING provision for AY 2025-26 (= FY 2024-25)",
+        "s.2(11): 4% Health and Education Cess",
+        "s.20: amends s.87A w.e.f. 1 Apr 2026 (reveals the FY 2024-25 text)",
+        "s.25: inserts s.115BAC(1A)(iii) - new-regime slabs for AY 2026-27",
+        "First Schedule Part III: FY 2025-26 rates"
+      ]
+    },
+    {
+      "file": "acts/income_tax_act_1961_consolidated.pdf",
+      "name": "Income-tax Act, 1961 (consolidated text as published 2026)",
+      "official_url": "https://www.incometaxindia.gov.in/income-tax-act",
+      "retrieved": "2026-11-28",
+      "bytes": 179141656,
+      "sha256": "73d264fd05bc3b19ee003f399aeb50faf7ea36a42f345fa94ebb9b3a2ad0cb93",
+      "committed_to_repo": false,
+      "relevant_parts": [
+        "ss.10(13A), 16, 24, 80C, 80CCD, 80D, 87A, 115BAC, 288A, 288B",
+        "Fourth Schedule Part A rule 2(h): definition of 'salary'"
+      ]
+    }
+  ],
+  "extracts": [
+    {
+      "slug": "fa_no2_2024_s10_standard_deduction",
+      "file": "extracts/fa_no2_2024_s10_standard_deduction.txt",
+      "cite_as": "Finance (No. 2) Act 2024, s.10 [amending Income-tax Act s.16(ia)]",
+      "source_pdf": "finance_no2_act_2024.pdf",
+      "pages": [
+        21
+      ],
+      "note": "Raises the standard deduction to Rs 75,000, but ONLY where tax is computed under s.115BAC(1A)(ii). Old regime therefore stays at Rs 50,000.",
+      "sha256": "4a305ca28ccc203ba6874418c455a6dfed16848a2f7cef6c6c1e9b892465712e"
+    },
+    {
+      "slug": "fa_no2_2024_s37_new_regime_slabs",
+      "file": "extracts/fa_no2_2024_s37_new_regime_slabs.txt",
+      "cite_as": "Finance (No. 2) Act 2024, s.37 [substituting Income-tax Act s.115BAC(1A)]",
+      "source_pdf": "finance_no2_act_2024.pdf",
+      "pages": [
+        29,
+        30
+      ],
+      "note": "Clause (ii) gives the new-regime slabs for AY 2025-26 onwards = FY 2024-25.",
+      "sha256": "e4733e7e8b9b263311cbff5594a46f3182fc06362746b07c9e927eee2a06fe6b"
+    },
+    {
+      "slug": "fa_no2_2024_sch1_part3_para_a",
+      "file": "extracts/fa_no2_2024_sch1_part3_para_a.txt",
+      "cite_as": "Finance (No. 2) Act 2024, First Schedule, Part III, Paragraph A",
+      "source_pdf": "finance_no2_act_2024.pdf",
+      "pages": [
+        86,
+        87,
+        88
+      ],
+      "note": "FY 2024-25 old-regime slabs and surcharge for advance tax / TDS. Corroborates the charging rates in Finance Act 2025 Part I.",
+      "sha256": "de2b2ea48ba46a41b65789a0cccca5726f4d98b5925c6ea84f3a550c675fef4d"
+    },
+    {
+      "slug": "fa_2025_s2_charging_and_surcharge",
+      "file": "extracts/fa_2025_s2_charging_and_surcharge.txt",
+      "cite_as": "Finance Act 2025, s.2(1)-(3)",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "note": "CHARGING provision for AY 2025-26 (= FY 2024-25). The proviso on p.6-7 gives the 115BAC(1A) surcharge rates (10/15/25, capped at 25) and the marginal-relief provisos at Rs 50L / 1cr / 2cr.",
+      "sha256": "13433d90da620319bafca5802887631334b0b6c64e303bb03afdf5aeda43231d"
+    },
+    {
+      "slug": "fa_2025_s2_11_cess",
+      "file": "extracts/fa_2025_s2_11_cess.txt",
+      "cite_as": "Finance Act 2025, s.2(11)",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        15,
+        16
+      ],
+      "note": "4% Health and Education Cess on (income-tax + surcharge).",
+      "sha256": "543374fc69513dbeb1b86c5414d4791d05878ac34b9946da6dd7ac57d10e0f3c"
+    },
+    {
+      "slug": "fa_2025_s20_rebate_87a",
+      "file": "extracts/fa_2025_s20_rebate_87a.txt",
+      "cite_as": "Finance Act 2025, s.20 [amending Income-tax Act s.87A] w.e.f. 1 Apr 2026",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        23
+      ],
+      "note": "Substitutes Rs 7,00,000 -> Rs 12,00,000 and Rs 25,000 -> Rs 60,000. Because it is a substitution, it also EVIDENCES the FY 2024-25 text (Rs 7,00,000 / Rs 25,000).",
+      "sha256": "247d13e77be9582cbd2442ec39b18f8b871724f5efd7d6ed8dbbaeded3232c30"
+    },
+    {
+      "slug": "fa_2025_s25_new_regime_slabs_fy2526",
+      "file": "extracts/fa_2025_s25_new_regime_slabs_fy2526.txt",
+      "cite_as": "Finance Act 2025, s.25 [inserting Income-tax Act s.115BAC(1A)(iii)]",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        24,
+        25
+      ],
+      "note": "New-regime slabs for AY 2026-27 = FY 2025-26.",
+      "sha256": "c89cda9a07b3ad1e998fb0d455a620537ec95f53910b9fa072b58499c5808c75"
+    },
+    {
+      "slug": "fa_2025_sch1_part1_para_a",
+      "file": "extracts/fa_2025_sch1_part1_para_a.txt",
+      "cite_as": "Finance Act 2025, First Schedule, Part I, Paragraph A",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        52,
+        53
+      ],
+      "note": "FY 2024-25 old-regime slabs for all three age bands, surcharge rates, and the surcharge marginal-relief provisos.",
+      "sha256": "d6f32e725840f98e83f8dd5622cf7deab832aa9cd3449618e1e1d4f4d407174a"
+    },
+    {
+      "slug": "fa_2025_sch1_part3_para_a",
+      "file": "extracts/fa_2025_sch1_part3_para_a.txt",
+      "cite_as": "Finance Act 2025, First Schedule, Part III, Paragraph A",
+      "source_pdf": "finance_act_2025.pdf",
+      "pages": [
+        62,
+        63,
+        64
+      ],
+      "note": "FY 2025-26 old-regime slabs and surcharge.",
+      "sha256": "3267f5d8b867d2b94cca82b76112bfc7d33673c3a3b6f316b874a1c71e3a524e"
+    },
+    {
+      "slug": "ita_s10_13a_hra",
+      "file": "extracts/ita_s10_13a_hra.txt",
+      "cite_as": "Income-tax Act 1961, s.10(13A)",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        38
+      ],
+      "note": "HRA exemption, 'to such extent as may be prescribed' -> Rule 2A.",
+      "sha256": "9ed6a1b381f7d757846bf7cc109abb308ed4b4f0e18f7ef20ae05ac3851a0d67"
+    },
+    {
+      "slug": "ita_s16_deductions_from_salaries",
+      "file": "extracts/ita_s16_deductions_from_salaries.txt",
+      "cite_as": "Income-tax Act 1961, s.16",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        86,
+        87
+      ],
+      "note": "Standard deduction under s.16(ia).",
+      "sha256": "3690f1e2719cc2b9d8576ed52990c726b26f9a3ff2fcca6584349bd74a0b037b"
+    },
+    {
+      "slug": "ita_s24_house_property",
+      "file": "extracts/ita_s24_house_property.txt",
+      "cite_as": "Income-tax Act 1961, s.24",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        92,
+        93
+      ],
+      "note": "Home-loan interest; the self-occupied cap sits in s.24(b) provisos.",
+      "sha256": "c7f67877a320fbbe586797a9395ad6787db9f1bb307672c88802b6a8410e3414"
+    },
+    {
+      "slug": "ita_s80c",
+      "file": "extracts/ita_s80c.txt",
+      "cite_as": "Income-tax Act 1961, s.80C",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289
+      ],
+      "note": "Rs 1,50,000 cap in s.80C(1).",
+      "sha256": "751934cd399b0209dc70d6eb775cd44ab1a4797a33a18b456f5266db19cd7b40"
+    },
+    {
+      "slug": "ita_s80ccd",
+      "file": "extracts/ita_s80ccd.txt",
+      "cite_as": "Income-tax Act 1961, s.80CCD",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        290,
+        291,
+        292
+      ],
+      "note": "s.80CCD(1B): additional Rs 50,000.",
+      "sha256": "b60a06bf3b8e6ce4c0dccbe6ab2bf390ae81906e636c83f8a44bfa92099c048b"
+    },
+    {
+      "slug": "ita_s80d",
+      "file": "extracts/ita_s80d.txt",
+      "cite_as": "Income-tax Act 1961, s.80D",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        296,
+        297,
+        298
+      ],
+      "note": "Health insurance; senior-citizen limits.",
+      "sha256": "4bd0f41e608ee48e232954a2d73b81555d7806e254e56f77bad6a6620af1ba0a"
+    },
+    {
+      "slug": "ita_s87a_rebate",
+      "file": "extracts/ita_s87a_rebate.txt",
+      "cite_as": "Income-tax Act 1961, s.87A",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        380,
+        381
+      ],
+      "note": "CAUTION: this consolidated text is the 2026 version, i.e. POST Finance Act 2025. For FY 2024-25 read it together with fa_2025_s20_rebate_87a.",
+      "sha256": "619c811657f1d51a0f2289ca14af8fc93ba03e1713fbe8ef9f83ca15ebcbcc49"
+    },
+    {
+      "slug": "ita_s115bac",
+      "file": "extracts/ita_s115bac.txt",
+      "cite_as": "Income-tax Act 1961, s.115BAC",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        445,
+        446,
+        447,
+        448
+      ],
+      "note": "s.115BAC(2) lists the deductions NOT available under the new regime.",
+      "sha256": "a1fca03c24a90b6de8a934d98a0eee8be08d921c53f62a173409c57072e83323"
+    },
+    {
+      "slug": "ita_s71_set_off",
+      "file": "extracts/ita_s71_set_off.txt",
+      "cite_as": "Income-tax Act 1961, s.71(3A)",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        259
+      ],
+      "note": "Caps set-off of a house-property loss against other heads at Rs 2,00,000. Binds the self-occupied interest deduction in the OLD regime.",
+      "sha256": "b38e99dd6b67d514e0552c62e8a72926d689286298b55bf1e4efb1d5e9f4cfb7"
+    },
+    {
+      "slug": "ita_s288a_288b_rounding",
+      "file": "extracts/ita_s288a_288b_rounding.txt",
+      "cite_as": "Income-tax Act 1961, ss.288A and 288B",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        1062,
+        1063
+      ],
+      "note": "Statutory rounding.",
+      "sha256": "29f68168f98d5d7a6bc4cc3fd61ace9072d68d8b1201a19870720c3569635f25"
+    },
+    {
+      "slug": "ita_sch4_part_a_rule2_salary",
+      "file": "extracts/ita_sch4_part_a_rule2_salary.txt",
+      "cite_as": "Income-tax Act 1961, Fourth Schedule, Part A, rule 2(h)",
+      "source_pdf": "income_tax_act_1961_consolidated.pdf",
+      "pages": [
+        1100
+      ],
+      "note": "Definition of 'salary' imported by Rule 2A Explanation (i) for HRA.",
+      "sha256": "84ee5eedb6a33319c9e98d317c922c0f7d6f739cde7a4756c376f5070236dd2f"
+    },
+    {
+      "slug": "itr_rule_2a_hra",
+      "file": "extracts/itr_rule_2a_hra.txt",
+      "cite_as": "Income-tax Rules 1962, Rule 2A",
+      "source_pdf": null,
+      "pages": [],
+      "note": "Captured from the Income Tax Department's own rule viewer (incometaxindia.gov.in/income-tax-rules, Rule 2A) because the bulk Rules PDF endpoint returns HTTP 403 to non-browser clients.",
+      "sha256": "367a27ed266c798f83f689044147a9785ab49f23c3ba1d30708aaac7d495ae57"
+    }
+  ]
+}

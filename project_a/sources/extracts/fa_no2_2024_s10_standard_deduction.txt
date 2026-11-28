@@ -1,0 +1,73 @@
+CITE AS : Finance (No. 2) Act 2024, s.10 [amending Income-tax Act s.16(ia)]
+SOURCE  : finance_no2_act_2024.pdf pages 21
+RETRIEVED: 2026-11-28
+NOTE    : Raises the standard deduction to Rs 75,000, but ONLY where tax is computed under s.115BAC(1A)(ii). Old regime therefore stays at Rs 50,000.
+==============================================================================
+Text below is extracted verbatim by pypdf. Line breaks and spacing are the
+PDF's own; no wording has been edited.
+==============================================================================
+
+[--- finance_no2_act_2024.pdf page 21 ---]
+Sec. 1]  THE GAZETTE OF INDIA EXTRAORDINARY 21
+(i) three months calculated from the end of the month in which the
+application was received in case of clause (a);
+(ii) six months calculated from the end of the quarter in which the
+application was received in case of sub-clause (ii) of clause (b); and
+(iii) one month calculated from the end of the month in which the
+application was received in case of clause (c).”.
+8. After section 12AB of the Income -tax Act, the following section shall be
+inserted with effect from the 1st day of April, 2025, namely:––
+“12AC. Where any trust or institution registered under section 12AB 
+or approved under sub -clause ( iv) or sub -clause ( v) or sub -clause ( vi) or
+sub-clause ( via) of clause ( 23C) of section 10, as the case may be, merges
+with another trust or institution, the provisions of Chapter XII -EB shall not 
+apply if ––
+(a) the other trust or institution has same or similar objects;
+(b) the other trust or institution is registered under section 12AA
+or section 12AB or approved under sub-clause (iv) or sub-clause (v) or
+sub-clause (vi) or sub-clause (via) of clause ( 23C) of section 10, as the
+case may be; and
+(c) the said merger fulfils such conditions as may be prescribed.”.
+9. In section 13 of the Income-tax Act, in sub-section (1), in clause (d), in the
+proviso, after clause (iii), the following clause shall be inserted with effect from the
+1st day of October, 2024, namely:––
+“(iv) any asset referred to in sub-clauses (i), (ia) and (ii) of clause (b) of
+the third proviso to clause (23C) of section 10 or any accretion to the shares,
+forming part of the corpus mentioned in the said sub-clauses (i) and (ia)
+and voluntary contributions referred to in sub-clause (iv) of clause (b) of the
+said proviso.”.
+10. In section 16 of the Income-tax Act, in clause (ia), the following proviso
+shall be inserted with effect from the 1st day of April, 2025, namely:––
+‘Provided that in a case where income-tax is computed under clause (ii)
+of sub-section (1A) of section 115BAC, the provisions of this clause shall have
+effect as if for the words “fifty thousand rupees”, the words “seventy -five 
+thousand rupees” had been substituted;’.
+11. In section 28 of the Income -tax Act, after Explanation 2, the following
+Explanationshall be inserted with effect from the 1st day of April, 2025, namely:––
+‘Explanation 3.––It is hereby clarified that any income from letting out
+of a residential house or a part of the house by the owner shall not be 
+chargeable under the head “Profits and gains of business or profession” and 
+shall be chargeable under the head “Income from house property”.’.
+12. In section 36 of the Income-tax Act, in sub-section (1), in clause (iva), for
+the words “ten per cent.”, the words “fourteen per cent.” shall be substituted with 
+effect from the 1st day of April, 2025.
+13. In section 37 of the Income-tax Act, in sub-section (1), in Explanation 3,
+in clause (iii), for the words “outside India.”, the following shall be substituted with
+effect from the 1st day of April, 2025, namely:––
+“outside India; or
+Insertion of new 
+section 12AC.
+Merger of 
+charitable trusts 
+or institutions in 
+certain cases.
+Amendment of 
+section 13.
+Amendment of 
+section 16.
+Amendment of 
+section 28.
+Amendment of 
+section 36.
+Amendment of 
+section 37.
