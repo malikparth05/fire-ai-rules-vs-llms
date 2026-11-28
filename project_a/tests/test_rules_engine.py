@@ -43,12 +43,14 @@ def row_to_input(row: dict) -> TaxInput:
     return TaxInput(**kw)
 
 
-def load_rows() -> list[dict]:
-    with (DATA / "cases.csv").open(encoding="utf-8") as fh:
+def load_rows(filename: str = "cases.csv") -> list[dict]:
+    with (DATA / filename).open(encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
 
 ROWS = load_rows()
+ROWS_2025_26 = load_rows("cases_2025_26.csv")
+VALID_2025_26 = [r for r in ROWS_2025_26 if r["category"] != "invalid_input"]
 VALID = [r for r in ROWS if r["category"] != "invalid_input"]
 INVALID = [r for r in ROWS if r["category"] == "invalid_input"]
 WARNING_ROWS = [r for r in ROWS if r.get("expected_warning_codes")]
@@ -127,3 +129,75 @@ def test_no_tax_figure_survives_a_validation_failure(cfg):
     out = compute(TaxInput(case_id="guard", gross_salary=None, age=30), cfg)
     assert out.old is None and out.new is None
     assert out.recommended_regime is None
+
+
+# ---------------------------------------------------------------------------
+# FY 2025-26. Same engine, different config file - that is the whole change.
+# These run alongside the FY 2024-25 cases, so both years stay live and a
+# regression in either is caught by the same command.
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def cfg_2025_26():
+    return load_config("2025-26")
+
+
+@pytest.mark.parametrize("row", VALID_2025_26,
+                         ids=[r["case_id"] for r in VALID_2025_26])
+def test_fy_2025_26_is_rupee_exact(row, cfg_2025_26):
+    out = compute(row_to_input(row), cfg_2025_26)
+    assert out.status is Status.OK, (row["case_id"],
+                                     [i.code for i in out.issues])
+    assert out.old.tax_payable == int(row["expected_tax_old"]), row["note"]
+    assert out.new.tax_payable == int(row["expected_tax_new"]), row["note"]
+    assert out.recommended_regime == row["expected_recommended_regime"]
+
+
+def test_the_famous_twelve_lakh_result(cfg_2025_26):
+    """A salary of Rs 12,75,000 pays nothing under the FY 2025-26 new regime.
+
+    Rs 75,000 standard deduction brings total income to Rs 12,00,000, which is
+    exactly the s.87A limit as amended, so the Rs 60,000 of tax is rebated in
+    full. Worth pinning: it is the single most quoted consequence of the change
+    and it exercises the slab table, the standard deduction and the rebate at
+    once.
+    """
+    out = compute(TaxInput(case_id="12L", gross_salary=1_275_000, age=35),
+                  cfg_2025_26)
+    assert out.new.total_income == 1_200_000
+    assert out.new.tax_before_rebate == 60_000
+    assert out.new.rebate == 60_000
+    assert out.new.tax_payable == 0
+
+
+def test_one_rupee_over_is_not_a_cliff_in_the_new_regime(cfg_2025_26):
+    """s.87A's second limb means the extra tax can never exceed the extra income."""
+    out = compute(TaxInput(case_id="12L+", gross_salary=1_285_000, age=35),
+                  cfg_2025_26)
+    assert out.new.total_income == 1_210_000
+    assert out.new.tax_payable <= 10_000 + 400   # extra income, plus cess on it
+
+
+def test_old_regime_is_unchanged_between_the_two_years(cfg, cfg_2025_26):
+    """Finance Act 2025 Part III restates the old regime identically.
+
+    If a future Budget does change it, this test fails and says so, rather than
+    the change being noticed only in production.
+    """
+    for band in ("below_60", "senior", "super_senior"):
+        assert cfg.slabs("old", band) == cfg_2025_26.slabs("old", band), band
+    assert (cfg.regime("old")["rebate_87a"]
+            == cfg_2025_26.regime("old")["rebate_87a"])
+    assert cfg.regime("old")["surcharge"] == cfg_2025_26.regime("old")["surcharge"]
+
+
+def test_both_years_stay_runnable(cfg, cfg_2025_26):
+    """PDF Task 5 requires the old year to keep working after the change."""
+    inp = TaxInput(case_id="both", gross_salary=1_500_000, age=40)
+    a = compute(inp, cfg)
+    inp_new = TaxInput(case_id="both", fy="2025-26",
+                       gross_salary=1_500_000, age=40)
+    b = compute(inp_new, cfg_2025_26)
+    assert a.has_tax_figure and b.has_tax_figure
+    assert a.new.tax_payable != b.new.tax_payable, (
+        "the new-regime slabs changed, so the same salary cannot pay the same "
+        "tax in both years")

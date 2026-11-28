@@ -129,7 +129,10 @@ def old_regime_slab_tax(total_income: int, age_band: str, fy: str) -> float:
 
     Written in the Schedule's own cumulative form on purpose.
     """
-    if fy != "2024-25":
+    # FY 2025-26 is identical: Finance Act 2025, First Schedule Part III,
+    # Paragraph A states the same three tables. Verified against the extract,
+    # not assumed from the absence of a news story about it.
+    if fy not in ("2024-25", "2025-26"):
         raise ValueError(f"oracle has no old-regime table for FY {fy}")
     ti = total_income
     if age_band == "below_60":                      # item (I)
@@ -163,8 +166,16 @@ def new_regime_slab_tax(total_income: int, fy: str) -> float:
     FY 2024-25 = clause (ii), inserted by Finance (No. 2) Act 2024 s.37.
     """
     if fy == "2024-25":
+        # clause (ii), inserted by Finance (No. 2) Act 2024 s.37
         table = [(300_000, 0.00), (700_000, 0.05), (1_000_000, 0.10),
                  (1_200_000, 0.15), (1_500_000, 0.20), (None, 0.30)]
+    elif fy == "2025-26":
+        # clause (iii), inserted by Finance Act 2025 s.25. Note the new 25%
+        # band between Rs 20,00,000 and Rs 24,00,000 - the old table went
+        # straight from 20% to 30%.
+        table = [(400_000, 0.00), (800_000, 0.05), (1_200_000, 0.10),
+                 (1_600_000, 0.15), (2_000_000, 0.20), (2_400_000, 0.25),
+                 (None, 0.30)]
     else:
         raise ValueError(f"oracle has no new-regime table for FY {fy}")
     tax, lower = 0.0, 0
@@ -242,7 +253,9 @@ def home_loan_deduction(tp: Taxpayer) -> tuple[int, str]:
 # Surcharge and marginal relief
 # ---------------------------------------------------------------------------
 def surcharge_rate(total_income: int, regime: Regime, fy: str) -> float:
-    if fy != "2024-25":
+    # Unchanged for FY 2025-26: Finance Act 2025 First Schedule Part III
+    # Paragraph A states the same rates and the same provisos.
+    if fy not in ("2024-25", "2025-26"):
         raise ValueError(fy)
     if total_income <= 5_000_000:
         return 0.0
@@ -291,16 +304,22 @@ def marginal_relief_on_surcharge(total_income: int, tax_plus_sc: float,
 
 def rebate_87a(total_income: int, tax: float, regime: Regime, fy: str) -> float:
     """s.87A. Old regime: a cliff at Rs 5,00,000. New regime: relief above the limit."""
-    if fy != "2024-25":
+    if fy not in ("2024-25", "2025-26"):
         raise ValueError(fy)
     if regime == "old":
+        # The main limb of s.87A is not year-specific and was not amended by
+        # Finance Act 2025, which touched only the proviso.
         if total_income <= 500_000:
             return min(tax, 12_500)
         return 0.0
-    # new regime, s.87A first proviso
-    if total_income <= 700_000:
-        return min(tax, 25_000)
-    excess = total_income - 700_000
+    # New regime, s.87A first proviso. Finance Act 2025 s.20 substituted
+    # "seven hundred thousand" with "twelve hundred thousand" and
+    # "twenty-five thousand" with "sixty thousand", w.e.f. 1 April 2026.
+    limit, cap = ((700_000, 25_000) if fy == "2024-25"
+                  else (1_200_000, 60_000))
+    if total_income <= limit:
+        return min(tax, cap)
+    excess = total_income - limit
     if tax > excess:                                       # clause (b)
         return tax - excess
     return 0.0

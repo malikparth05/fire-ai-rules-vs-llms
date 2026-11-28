@@ -171,7 +171,7 @@
         "fy": "2019-20"
       },
       "expected_error_code": "unsupported_financial_year",
-      "expected_message_contains": "Only FY 2024-25 and FY 2025-26 are configured.",
+      "expected_message_contains": "Only configured financial years are accepted.",
       "category": "invalid_input",
       "verification_status": "hand_worked_ai"
     },

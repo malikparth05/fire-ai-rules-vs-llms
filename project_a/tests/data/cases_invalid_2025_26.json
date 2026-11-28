@@ -1,0 +1,202 @@
+{
+  "case_count": 16,
+  "cases": [
+    {
+      "case_id": "INV-001",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": -500000
+      },
+      "expected_error_code": "gross_salary_negative",
+      "expected_message_contains": "Gross salary cannot be negative.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-002",
+      "fy": "2025-26",
+      "inputs": {
+        "age": -5,
+        "gross_salary": 800000
+      },
+      "expected_error_code": "age_out_of_range",
+      "expected_message_contains": "Age must be between 0 and 120.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-003",
+      "fy": "2025-26",
+      "inputs": {
+        "age": 240,
+        "gross_salary": 800000
+      },
+      "expected_error_code": "age_out_of_range",
+      "expected_message_contains": "Age must be between 0 and 120.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-004",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": null
+      },
+      "expected_error_code": "gross_salary_missing",
+      "expected_message_contains": "Gross salary is required and was not supplied.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-005",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "basic_salary": 900000
+      },
+      "expected_error_code": "basic_exceeds_gross",
+      "expected_message_contains": "Basic salary cannot exceed gross salary.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-006",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "hra_received": 900000
+      },
+      "expected_error_code": "hra_exceeds_gross",
+      "expected_message_contains": "HRA received cannot exceed gross salary.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-007",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "hra_received": 200000,
+        "rent_paid": 100000,
+        "basic_salary": 0
+      },
+      "expected_error_code": "basic_missing_for_hra",
+      "expected_message_contains": "HRA was claimed but basic salary is zero, so Rule 2A cannot be applied.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-008",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "rent_paid": 240000,
+        "hra_received": 0
+      },
+      "expected_error_code": "rent_without_hra",
+      "expected_message_contains": "Rent was paid but no HRA was received; s.10(13A) needs an HRA component.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-009",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "deduction_80c": -10000
+      },
+      "expected_error_code": "deduction_negative",
+      "expected_message_contains": "s.80C amount cannot be negative.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-010",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "home_loan_interest": -1
+      },
+      "expected_error_code": "interest_negative",
+      "expected_message_contains": "Home-loan interest cannot be negative.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-011",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "age": 35,
+        "basic_salary": 500000,
+        "hra_received": 400000
+      },
+      "expected_error_code": "components_exceed_gross",
+      "expected_message_contains": "Basic plus HRA exceeds gross salary.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-012",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000
+      },
+      "expected_error_code": "age_missing",
+      "expected_message_contains": "Age is required and was not supplied.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-013",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "age": 35,
+        "basic_salary": 400000,
+        "hra_received": 200000,
+        "rent_paid": 240000,
+        "city": ""
+      },
+      "expected_error_code": "city_missing_for_hra",
+      "expected_message_contains": "City is required to decide the Rule 2A metro fraction.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-014",
+      "fy": "2019-20",
+      "inputs": {
+        "gross_salary": 800000,
+        "fy": "2019-20"
+      },
+      "expected_error_code": "unsupported_financial_year",
+      "expected_message_contains": "Only configured financial years are accepted.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-015",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 800000,
+        "da_forming_part": 900000
+      },
+      "expected_error_code": "da_exceeds_gross",
+      "expected_message_contains": "Dearness allowance cannot exceed gross salary.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    },
+    {
+      "case_id": "INV-016",
+      "fy": "2025-26",
+      "inputs": {
+        "gross_salary": 0
+      },
+      "expected_error_code": "gross_salary_zero",
+      "expected_message_contains": "Gross salary is zero; nothing to compute. Confirm the figure.",
+      "category": "invalid_input",
+      "verification_status": "hand_worked_ai"
+    }
+  ]
+}

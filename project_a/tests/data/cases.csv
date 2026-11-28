@@ -38,19 +38,19 @@ NSB-012,2024-25,new_slab_boundary,"new-regime boundary Rs 1,200,000 +10",35,1275
 NSB-013,2024-25,new_slab_boundary,"new-regime boundary Rs 1,500,000 -10",35,1574990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1524990,1499990,280800,145600,new,,,hand_worked_ai
 NSB-014,2024-25,new_slab_boundary,"new-regime boundary Rs 1,500,000 +0",35,1575000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1525000,1500000,280800,145600,new,,,hand_worked_ai
 NSB-015,2024-25,new_slab_boundary,"new-regime boundary Rs 1,500,000 +10",35,1575010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1525010,1500010,280800,145600,new,,,hand_worked_ai
-RT-001,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 -10",35,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
-RT-002,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 -1",35,549999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
-RT-003,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 +0",35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
-RT-004,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 +1",35,550001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
-RT-005,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 +10",35,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,13000,0,new,,,hand_worked_ai
-RT-006,2024-25,rebate_threshold,"old-regime s.87A limit Rs 5,00,000 +100",35,550100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500100,475100,13020,0,new,,,hand_worked_ai
-RT-007,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 -10",35,774990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,724990,699990,59800,0,new,,,hand_worked_ai
-RT-008,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 -1",35,774999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
-RT-009,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 +0",35,775000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
-RT-010,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 +1",35,775001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
-RT-011,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 +10",35,775010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725010,700010,59800,10,new,,,hand_worked_ai
-RT-012,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 +100",35,775100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725100,700100,59820,100,new,,,hand_worked_ai
-RT-013,2024-25,rebate_threshold,"new-regime s.87A limit Rs 7,00,000 +1000",35,776000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,726000,701000,60010,1040,new,,,hand_worked_ai
+RT-001,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 -10",35,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
+RT-002,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 -1",35,549999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-003,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 +0",35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-004,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 +1",35,550001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-005,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 +10",35,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,13000,0,new,,,hand_worked_ai
+RT-006,2024-25,rebate_threshold,"old-regime s.87A limit Rs 500,000 +100",35,550100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500100,475100,13020,0,new,,,hand_worked_ai
+RT-007,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 -10",35,774990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,724990,699990,59800,0,new,,,hand_worked_ai
+RT-008,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 -1",35,774999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
+RT-009,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 +0",35,775000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
+RT-010,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 +1",35,775001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725000,700000,59800,0,new,,,hand_worked_ai
+RT-011,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 +10",35,775010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725010,700010,59800,10,new,,,hand_worked_ai
+RT-012,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 +100",35,775100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,725100,700100,59820,100,new,,,hand_worked_ai
+RT-013,2024-25,rebate_threshold,"new-regime s.87A limit Rs 700,000 +1000",35,776000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,726000,701000,60010,1040,new,,,hand_worked_ai
 RT-014,2024-25,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 705,000",35,780000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,730000,705000,60840,5200,new,,,hand_worked_ai
 RT-015,2024-25,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 710,000",35,785000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,735000,710000,61880,10400,new,,,hand_worked_ai
 RT-016,2024-25,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 715,000",35,790000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,740000,715000,62920,15600,new,,,hand_worked_ai
@@ -219,6 +219,6 @@ INV-010,2024-25,invalid_input,Home-loan interest cannot be negative.,,800000,,,,
 INV-011,2024-25,invalid_input,Basic plus HRA exceeds gross salary.,35,800000,500000,,400000,,,,,,,,,,,,,,,,,,components_exceed_gross,,hand_worked_ai
 INV-012,2024-25,invalid_input,Age is required and was not supplied.,,800000,,,,,,,,,,,,,,,,,,,,,age_missing,,hand_worked_ai
 INV-013,2024-25,invalid_input,City is required to decide the Rule 2A metro fraction.,35,800000,400000,,200000,240000,,,,,,,,,,,,,,,,,city_missing_for_hra,,hand_worked_ai
-INV-014,2019-20,invalid_input,Only FY 2024-25 and FY 2025-26 are configured.,,800000,,,,,,,,,,,,,,,,,,,,,unsupported_financial_year,,hand_worked_ai
+INV-014,2019-20,invalid_input,Only configured financial years are accepted.,,800000,,,,,,,,,,,,,,,,,,,,,unsupported_financial_year,,hand_worked_ai
 INV-015,2024-25,invalid_input,Dearness allowance cannot exceed gross salary.,,800000,,900000,,,,,,,,,,,,,,,,,,,da_exceeds_gross,,hand_worked_ai
 INV-016,2024-25,invalid_input,Gross salary is zero; nothing to compute. Confirm the figure.,,0,,,,,,,,,,,,,,,,,,,,,gross_salary_zero,,hand_worked_ai

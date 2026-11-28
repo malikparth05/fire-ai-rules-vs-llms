@@ -1,0 +1,227 @@
+case_id,fy,category,note,age,gross_salary,basic_salary,da_forming_part,hra_received,rent_paid,city,deduction_80c,deduction_80ccd_1b,premium_80d_self,premium_80d_parents,medical_80d_self,medical_80d_parents,preventive_80d,parents_are_senior,home_loan_interest,home_loan_qualifying,expected_total_income_old,expected_total_income_new,expected_tax_old,expected_tax_new,expected_recommended_regime,expected_error_code,expected_warning_codes,verification_status
+OSB-001,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 250,000 -10",35,299990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,249990,224990,0,0,new,,,hand_worked_ai
+OSB-002,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 250,000 +0",35,300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,250000,225000,0,0,new,,,hand_worked_ai
+OSB-003,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 250,000 +10",35,300010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,250010,225010,0,0,new,,,hand_worked_ai
+OSB-004,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 500,000 -10",35,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
+OSB-005,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 500,000 +0",35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+OSB-006,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 500,000 +10",35,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,13000,0,new,,,hand_worked_ai
+OSB-007,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 1,000,000 -10",35,1049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,999990,974990,117000,0,new,,,hand_worked_ai
+OSB-008,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 1,000,000 +0",35,1050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000000,975000,117000,0,new,,,hand_worked_ai
+OSB-009,2025-26,old_slab_boundary,"below_60 old-regime boundary Rs 1,000,000 +10",35,1050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000010,975010,117000,0,new,,,hand_worked_ai
+OSB-010,2025-26,old_slab_boundary,"senior old-regime boundary Rs 300,000 -10",65,349990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,299990,274990,0,0,new,,,hand_worked_ai
+OSB-011,2025-26,old_slab_boundary,"senior old-regime boundary Rs 300,000 +0",65,350000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,300000,275000,0,0,new,,,hand_worked_ai
+OSB-012,2025-26,old_slab_boundary,"senior old-regime boundary Rs 300,000 +10",65,350010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,300010,275010,0,0,new,,,hand_worked_ai
+OSB-013,2025-26,old_slab_boundary,"senior old-regime boundary Rs 500,000 -10",65,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
+OSB-014,2025-26,old_slab_boundary,"senior old-regime boundary Rs 500,000 +0",65,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+OSB-015,2025-26,old_slab_boundary,"senior old-regime boundary Rs 500,000 +10",65,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,10400,0,new,,,hand_worked_ai
+OSB-016,2025-26,old_slab_boundary,"senior old-regime boundary Rs 1,000,000 -10",65,1049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,999990,974990,114400,0,new,,,hand_worked_ai
+OSB-017,2025-26,old_slab_boundary,"senior old-regime boundary Rs 1,000,000 +0",65,1050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000000,975000,114400,0,new,,,hand_worked_ai
+OSB-018,2025-26,old_slab_boundary,"senior old-regime boundary Rs 1,000,000 +10",65,1050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000010,975010,114400,0,new,,,hand_worked_ai
+OSB-019,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 500,000 -10",85,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
+OSB-020,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 500,000 +0",85,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+OSB-021,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 500,000 +10",85,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,0,0,new,,,hand_worked_ai
+OSB-022,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 1,000,000 -10",85,1049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,999990,974990,104000,0,new,,,hand_worked_ai
+OSB-023,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 1,000,000 +0",85,1050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000000,975000,104000,0,new,,,hand_worked_ai
+OSB-024,2025-26,old_slab_boundary,"super_senior old-regime boundary Rs 1,000,000 +10",85,1050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1000010,975010,104000,0,new,,,hand_worked_ai
+NSB-001,2025-26,new_slab_boundary,"new-regime boundary Rs 400,000 -10",35,474990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,424990,399990,0,0,new,,,hand_worked_ai
+NSB-002,2025-26,new_slab_boundary,"new-regime boundary Rs 400,000 +0",35,475000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,425000,400000,0,0,new,,,hand_worked_ai
+NSB-003,2025-26,new_slab_boundary,"new-regime boundary Rs 400,000 +10",35,475010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,425010,400010,0,0,new,,,hand_worked_ai
+NSB-004,2025-26,new_slab_boundary,"new-regime boundary Rs 800,000 -10",35,874990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,824990,799990,80600,0,new,,,hand_worked_ai
+NSB-005,2025-26,new_slab_boundary,"new-regime boundary Rs 800,000 +0",35,875000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,825000,800000,80600,0,new,,,hand_worked_ai
+NSB-006,2025-26,new_slab_boundary,"new-regime boundary Rs 800,000 +10",35,875010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,825010,800010,80600,0,new,,,hand_worked_ai
+NSB-007,2025-26,new_slab_boundary,"new-regime boundary Rs 1,200,000 -10",35,1274990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1224990,1199990,187200,0,new,,,hand_worked_ai
+NSB-008,2025-26,new_slab_boundary,"new-regime boundary Rs 1,200,000 +0",35,1275000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225000,1200000,187200,0,new,,,hand_worked_ai
+NSB-009,2025-26,new_slab_boundary,"new-regime boundary Rs 1,200,000 +10",35,1275010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225010,1200010,187200,10,new,,,hand_worked_ai
+NSB-010,2025-26,new_slab_boundary,"new-regime boundary Rs 1,600,000 -10",35,1674990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1624990,1599990,312000,124800,new,,,hand_worked_ai
+NSB-011,2025-26,new_slab_boundary,"new-regime boundary Rs 1,600,000 +0",35,1675000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1625000,1600000,312000,124800,new,,,hand_worked_ai
+NSB-012,2025-26,new_slab_boundary,"new-regime boundary Rs 1,600,000 +10",35,1675010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1625010,1600010,312000,124800,new,,,hand_worked_ai
+NSB-013,2025-26,new_slab_boundary,"new-regime boundary Rs 2,000,000 -10",35,2074990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2024990,1999990,436800,208000,new,,,hand_worked_ai
+NSB-014,2025-26,new_slab_boundary,"new-regime boundary Rs 2,000,000 +0",35,2075000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2025000,2000000,436800,208000,new,,,hand_worked_ai
+NSB-015,2025-26,new_slab_boundary,"new-regime boundary Rs 2,000,000 +10",35,2075010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2025010,2000010,436800,208000,new,,,hand_worked_ai
+NSB-016,2025-26,new_slab_boundary,"new-regime boundary Rs 2,400,000 -10",35,2474990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2424990,2399990,561600,312000,new,,,hand_worked_ai
+NSB-017,2025-26,new_slab_boundary,"new-regime boundary Rs 2,400,000 +0",35,2475000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2425000,2400000,561600,312000,new,,,hand_worked_ai
+NSB-018,2025-26,new_slab_boundary,"new-regime boundary Rs 2,400,000 +10",35,2475010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2425010,2400010,561600,312000,new,,,hand_worked_ai
+RT-001,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 -10",35,549990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,499990,474990,0,0,new,,,hand_worked_ai
+RT-002,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 -1",35,549999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-003,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 +0",35,550000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-004,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 +1",35,550001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500000,475000,0,0,new,,,hand_worked_ai
+RT-005,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 +10",35,550010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500010,475010,13000,0,new,,,hand_worked_ai
+RT-006,2025-26,rebate_threshold,"old-regime s.87A limit Rs 500,000 +100",35,550100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,500100,475100,13020,0,new,,,hand_worked_ai
+RT-007,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 -10",35,1274990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1224990,1199990,187200,0,new,,,hand_worked_ai
+RT-008,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 -1",35,1274999,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225000,1200000,187200,0,new,,,hand_worked_ai
+RT-009,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 +0",35,1275000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225000,1200000,187200,0,new,,,hand_worked_ai
+RT-010,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 +1",35,1275001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225000,1200000,187200,0,new,,,hand_worked_ai
+RT-011,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 +10",35,1275010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225010,1200010,187200,10,new,,,hand_worked_ai
+RT-012,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 +100",35,1275100,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1225100,1200100,187230,100,new,,,hand_worked_ai
+RT-013,2025-26,rebate_threshold,"new-regime s.87A limit Rs 1,200,000 +1000",35,1276000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1226000,1201000,187510,1040,new,,,hand_worked_ai
+RT-014,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,210,000",35,1285000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1235000,1210000,190320,10400,new,,,hand_worked_ai
+RT-015,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,225,000",35,1300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1250000,1225000,195000,26000,new,,,hand_worked_ai
+RT-016,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,240,000",35,1315000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1265000,1240000,199680,41600,new,,,hand_worked_ai
+RT-017,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,255,000",35,1330000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1280000,1255000,204360,57200,new,,,hand_worked_ai
+RT-018,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,266,660",35,1341660,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1291660,1266660,208000,69330,new,,,hand_worked_ai
+RT-019,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,266,670",35,1341670,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1291670,1266670,208000,69340,new,,,hand_worked_ai
+RT-020,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,275,000",35,1350000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1300000,1275000,210600,74100,new,,,hand_worked_ai
+RT-021,2025-26,rebate_threshold,"new-regime s.87A marginal relief, TI Rs 1,300,000",35,1375000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1325000,1300000,218400,78000,new,,,hand_worked_ai
+ST-001,2025-26,surcharge_threshold,"surcharge boundary Rs 5,000,000 -10",35,5049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,4999990,4974990,1365000,1115400,new,,,hand_worked_ai
+ST-002,2025-26,surcharge_threshold,"surcharge boundary Rs 5,000,000 +0",35,5050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,5000000,4975000,1365000,1115400,new,,,hand_worked_ai
+ST-003,2025-26,surcharge_threshold,"surcharge boundary Rs 5,000,000 +10",35,5050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,5000010,4975010,1365010,1115400,new,,,hand_worked_ai
+ST-004,2025-26,surcharge_threshold,"surcharge boundary Rs 5,000,000 +100000",35,5150000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,5100000,5075000,1469000,1201200,new,,,hand_worked_ai
+ST-005,2025-26,surcharge_threshold,"surcharge boundary Rs 5,000,000 +1000000",35,6050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,6000000,5975000,1844700,1570140,new,,,hand_worked_ai
+ST-006,2025-26,surcharge_threshold,"surcharge boundary Rs 10,000,000 -10",35,10049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,9999990,9974990,3217500,2942940,new,,,hand_worked_ai
+ST-007,2025-26,surcharge_threshold,"surcharge boundary Rs 10,000,000 +0",35,10050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,10000000,9975000,3217500,2942940,new,,,hand_worked_ai
+ST-008,2025-26,surcharge_threshold,"surcharge boundary Rs 10,000,000 +10",35,10050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,10000010,9975010,3217510,2942940,new,,,hand_worked_ai
+ST-009,2025-26,surcharge_threshold,"surcharge boundary Rs 10,000,000 +100000",35,10150000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,10100000,10075000,3321500,3029520,new,,,hand_worked_ai
+ST-010,2025-26,surcharge_threshold,"surcharge boundary Rs 10,000,000 +1000000",35,11050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,11000000,10975000,3722550,3435510,new,,,hand_worked_ai
+ST-011,2025-26,surcharge_threshold,"surcharge boundary Rs 20,000,000 -10",35,20049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,19999990,19974990,6951750,6664710,new,,,hand_worked_ai
+ST-012,2025-26,surcharge_threshold,"surcharge boundary Rs 20,000,000 +0",35,20050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,20000000,19975000,6951750,6664710,new,,,hand_worked_ai
+ST-013,2025-26,surcharge_threshold,"surcharge boundary Rs 20,000,000 +10",35,20050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,20000010,19975010,6951760,6664710,new,,,hand_worked_ai
+ST-014,2025-26,surcharge_threshold,"surcharge boundary Rs 20,000,000 +100000",35,20150000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,20100000,20075000,7055750,6751680,new,,,hand_worked_ai
+ST-015,2025-26,surcharge_threshold,"surcharge boundary Rs 20,000,000 +1000000",35,21050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,21000000,20975000,7946250,7634250,new,,,hand_worked_ai
+ST-016,2025-26,surcharge_threshold,"surcharge boundary Rs 50,000,000 -10",35,50049990,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,49999990,49974990,19256250,18944250,new,,,hand_worked_ai
+ST-017,2025-26,surcharge_threshold,"surcharge boundary Rs 50,000,000 +0",35,50050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,50000000,49975000,19256250,18944250,new,,,hand_worked_ai
+ST-018,2025-26,surcharge_threshold,"surcharge boundary Rs 50,000,000 +10",35,50050010,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,50000010,49975010,19256260,18944250,new,,,hand_worked_ai
+ST-019,2025-26,surcharge_threshold,"surcharge boundary Rs 50,000,000 +100000",35,50150000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,50100000,50075000,19360250,18983250,new,,,hand_worked_ai
+ST-020,2025-26,surcharge_threshold,"surcharge boundary Rs 50,000,000 +1000000",35,51050000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,51000000,50975000,20296250,19334250,new,,,hand_worked_ai
+DC-001,2025-26,deduction_cap,"s.80C claimed Rs 0 (cap 1,50,000)",35,1200000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1150000,1125000,163800,0,new,,,hand_worked_ai
+DC-002,2025-26,deduction_cap,"s.80C claimed Rs 149,990 (cap 1,50,000)",35,1200000,0,0,0,0,Pune,149990,0,0,0,0,0,0,False,0,True,1000010,1125000,117000,0,new,,,hand_worked_ai
+DC-003,2025-26,deduction_cap,"s.80C claimed Rs 150,000 (cap 1,50,000)",35,1200000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,1000000,1125000,117000,0,new,,,hand_worked_ai
+DC-004,2025-26,deduction_cap,"s.80C claimed Rs 150,010 (cap 1,50,000)",35,1200000,0,0,0,0,Pune,150010,0,0,0,0,0,0,False,0,True,1000000,1125000,117000,0,new,,,hand_worked_ai
+DC-005,2025-26,deduction_cap,"s.80C claimed Rs 250,000 (cap 1,50,000)",35,1200000,0,0,0,0,Pune,250000,0,0,0,0,0,0,False,0,True,1000000,1125000,117000,0,new,,,hand_worked_ai
+DC-006,2025-26,deduction_cap,"s.80CCD(1B) claimed Rs 0 (cap 50,000)",35,1200000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1150000,1125000,163800,0,new,,,hand_worked_ai
+DC-007,2025-26,deduction_cap,"s.80CCD(1B) claimed Rs 49,990 (cap 50,000)",35,1200000,0,0,0,0,Pune,0,49990,0,0,0,0,0,False,0,True,1100010,1125000,148200,0,new,,,hand_worked_ai
+DC-008,2025-26,deduction_cap,"s.80CCD(1B) claimed Rs 50,000 (cap 50,000)",35,1200000,0,0,0,0,Pune,0,50000,0,0,0,0,0,False,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-009,2025-26,deduction_cap,"s.80CCD(1B) claimed Rs 50,010 (cap 50,000)",35,1200000,0,0,0,0,Pune,0,50010,0,0,0,0,0,False,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-010,2025-26,deduction_cap,"s.80CCD(1B) claimed Rs 100,000 (cap 50,000)",35,1200000,0,0,0,0,Pune,0,100000,0,0,0,0,0,False,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-011,2025-26,deduction_cap,"s.80C and s.80CCD(1B) both maxed: Rs 2,00,000 total",35,1200000,0,0,0,0,Pune,150000,50000,0,0,0,0,0,False,0,True,950000,1125000,106600,0,new,,,hand_worked_ai
+DC-012,2025-26,deduction_cap,"80D: non-senior self 25k, non-senior parents 25k",35,1200000,0,0,0,0,Pune,0,0,25000,25000,0,0,0,False,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-013,2025-26,deduction_cap,"80D: non-senior self 25k, SENIOR parents 50k (=75k)",35,1200000,0,0,0,0,Pune,0,0,25000,50000,0,0,0,True,0,True,1075000,1125000,140400,0,new,,,hand_worked_ai
+DC-014,2025-26,deduction_cap,"80D: senior self 50k + senior parents 50k (=1,00,000 max)",65,1200000,0,0,0,0,Pune,0,0,50000,50000,0,0,0,True,0,True,1050000,1125000,130000,0,new,,,hand_worked_ai
+DC-015,2025-26,deduction_cap,"80D: over-claim 60k each, capped at 25k/25k",35,1200000,0,0,0,0,Pune,0,0,60000,60000,0,0,0,False,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-016,2025-26,deduction_cap,"80D: senior self, NO insurance, 60k medical expenditure -> 50k",70,1200000,0,0,0,0,Pune,0,0,0,0,60000,0,0,False,0,True,1100000,1125000,145600,0,new,,,hand_worked_ai
+DC-017,2025-26,deduction_cap,80D: senior self WITH insurance -> medical expenditure denied,70,1200000,0,0,0,0,Pune,0,0,20000,0,60000,0,0,False,0,True,1130000,1125000,154960,0,new,,,hand_worked_ai
+DC-018,2025-26,deduction_cap,"80D: senior parents, no insurance, 80k medical -> 50k",35,1200000,0,0,0,0,Pune,0,0,0,0,0,80000,0,True,0,True,1100000,1125000,148200,0,new,,,hand_worked_ai
+DC-019,2025-26,deduction_cap,80D: preventive check-up 8k capped at 5k inside the 25k limb,35,1200000,0,0,0,0,Pune,0,0,20000,0,0,0,8000,False,0,True,1125000,1125000,156000,0,new,,,hand_worked_ai
+DC-020,2025-26,deduction_cap,"80D: insurance 25k + preventive 5k, second proviso caps at 25k",35,1200000,0,0,0,0,Pune,0,0,25000,0,0,0,5000,False,0,True,1125000,1125000,156000,0,new,,,hand_worked_ai
+DC-021,2025-26,deduction_cap,Chapter VI-A exceeds gross total income (s.80A(2)),35,250000,0,0,0,0,Pune,150000,50000,25000,0,0,0,0,False,0,True,0,175000,0,0,new,,,hand_worked_ai
+HC-001,2025-26,hra_condition,"metro, limb (a) binds: HRA received is smallest",35,1200000,600000,0,60000,400000,Mumbai,0,0,0,0,0,0,0,False,0,True,1090000,1125000,145080,0,new,,,hand_worked_ai
+HC-002,2025-26,hra_condition,"metro, limb (b) binds: rent minus 10% of salary is smallest",35,1200000,600000,0,300000,200000,Delhi,0,0,0,0,0,0,0,False,0,True,1010000,1125000,120120,0,new,,,hand_worked_ai
+HC-003,2025-26,hra_condition,"metro, limb (c) binds: 50% of salary is smallest",35,1500000,400000,0,300000,500000,Chennai,0,0,0,0,0,0,0,False,0,True,1250000,1425000,195000,97500,new,,,hand_worked_ai
+HC-004,2025-26,hra_condition,"non-metro, limb (c) at 40% of salary",35,1500000,400000,0,300000,500000,Pune,0,0,0,0,0,0,0,False,0,True,1290000,1425000,207480,97500,new,,,hand_worked_ai
+HC-005,2025-26,hra_condition,rent paid is nil -> exemption nil,35,1200000,600000,0,240000,0,Mumbai,0,0,0,0,0,0,0,False,0,True,1150000,1125000,163800,0,new,,,hand_worked_ai
+HC-006,2025-26,hra_condition,"rent below 10% of salary -> limb (b) negative, floored at nil",35,1200000,600000,0,240000,50000,Mumbai,0,0,0,0,0,0,0,False,0,True,1150000,1125000,163800,0,new,,,hand_worked_ai
+HC-007,2025-26,hra_condition,rent exactly 10% of salary -> exemption nil,35,1200000,600000,0,240000,60000,Mumbai,0,0,0,0,0,0,0,False,0,True,1150000,1125000,163800,0,new,,,hand_worked_ai
+HC-008,2025-26,hra_condition,DA forming part of salary raises every limb,35,1200000,500000,100000,300000,250000,Kolkata,0,0,0,0,0,0,0,False,0,True,960000,1125000,108680,0,new,,,hand_worked_ai
+HC-009,2025-26,hra_condition,same case with DA NOT forming part of salary,35,1200000,500000,0,300000,250000,Kolkata,0,0,0,0,0,0,0,False,0,True,950000,1125000,106600,0,new,,,hand_worked_ai
+HC-010,2025-26,hra_condition,"Bangalore is non-metro under Rule 2A (40%, not 50%)",35,1500000,600000,0,300000,400000,Bangalore,0,0,0,0,0,0,0,False,0,True,1210000,1425000,182520,97500,new,,,hand_worked_ai
+HC-011,2025-26,hra_condition,Bombay and Mumbai are the same city under Rule 2A,35,1500000,600000,0,300000,400000,Bombay,0,0,0,0,0,0,0,False,0,True,1150000,1425000,163800,97500,new,,,hand_worked_ai
+HLC-001,2025-26,home_loan_cap,"qualifying loan, interest Rs 0 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1450000,1425000,257400,97500,new,,,hand_worked_ai
+HLC-002,2025-26,home_loan_cap,"qualifying loan, interest Rs 29,990 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,29990,True,1420010,1425000,248040,97500,new,,,hand_worked_ai
+HLC-003,2025-26,home_loan_cap,"qualifying loan, interest Rs 30,000 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,30000,True,1420000,1425000,248040,97500,new,,,hand_worked_ai
+HLC-004,2025-26,home_loan_cap,"qualifying loan, interest Rs 30,010 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,30010,True,1419990,1425000,248040,97500,new,,,hand_worked_ai
+HLC-005,2025-26,home_loan_cap,"qualifying loan, interest Rs 199,990 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,199990,True,1250010,1425000,195000,97500,new,,,hand_worked_ai
+HLC-006,2025-26,home_loan_cap,"qualifying loan, interest Rs 200,000 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,200000,True,1250000,1425000,195000,97500,new,,,hand_worked_ai
+HLC-007,2025-26,home_loan_cap,"qualifying loan, interest Rs 200,010 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,200010,True,1250000,1425000,195000,97500,new,,,hand_worked_ai
+HLC-008,2025-26,home_loan_cap,"qualifying loan, interest Rs 350,000 (cap 2,00,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,350000,True,1250000,1425000,195000,97500,new,,,hand_worked_ai
+HLC-009,2025-26,home_loan_cap,"NON-qualifying loan, interest Rs 29,990 (cap 30,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,29990,False,1420010,1425000,248040,97500,new,,,hand_worked_ai
+HLC-010,2025-26,home_loan_cap,"NON-qualifying loan, interest Rs 30,000 (cap 30,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,30000,False,1420000,1425000,248040,97500,new,,,hand_worked_ai
+HLC-011,2025-26,home_loan_cap,"NON-qualifying loan, interest Rs 30,010 (cap 30,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,30010,False,1420000,1425000,248040,97500,new,,,hand_worked_ai
+HLC-012,2025-26,home_loan_cap,"NON-qualifying loan, interest Rs 200,000 (cap 30,000)",35,1500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,200000,False,1420000,1425000,248040,97500,new,,,hand_worked_ai
+AB-001,2025-26,age_band,"age 18 at total income Rs 6,00,000",18,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,33800,0,new,,,hand_worked_ai
+AB-002,2025-26,age_band,"age 59 at total income Rs 6,00,000",59,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,33800,0,new,,,hand_worked_ai
+AB-003,2025-26,age_band,"age 60 at total income Rs 6,00,000",60,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,31200,0,new,,,hand_worked_ai
+AB-004,2025-26,age_band,"age 61 at total income Rs 6,00,000",61,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,31200,0,new,,,hand_worked_ai
+AB-005,2025-26,age_band,"age 79 at total income Rs 6,00,000",79,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,31200,0,new,,,hand_worked_ai
+AB-006,2025-26,age_band,"age 80 at total income Rs 6,00,000",80,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,20800,0,new,,,hand_worked_ai
+AB-007,2025-26,age_band,"age 81 at total income Rs 6,00,000",81,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,20800,0,new,,,hand_worked_ai
+AB-008,2025-26,age_band,"age 100 at total income Rs 6,00,000",100,650000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,600000,575000,20800,0,new,,,hand_worked_ai
+IS-001,2025-26,income_spread,"gross Rs 100,000, no reliefs",35,100000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,50000,25000,0,0,new,,,hand_worked_ai
+IS-002,2025-26,income_spread,"gross Rs 300,000, no reliefs",35,300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,250000,225000,0,0,new,,,hand_worked_ai
+IS-003,2025-26,income_spread,"gross Rs 450,000, no reliefs",35,450000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,400000,375000,0,0,new,,,hand_worked_ai
+IS-004,2025-26,income_spread,"gross Rs 600,000, no reliefs",35,600000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,550000,525000,23400,0,new,,,hand_worked_ai
+IS-005,2025-26,income_spread,"gross Rs 750,000, no reliefs",35,750000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,700000,675000,54600,0,new,,,hand_worked_ai
+IS-006,2025-26,income_spread,"gross Rs 900,000, no reliefs",35,900000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,850000,825000,85800,0,new,,,hand_worked_ai
+IS-007,2025-26,income_spread,"gross Rs 1,100,000, no reliefs",35,1100000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1050000,1025000,132600,0,new,,,hand_worked_ai
+IS-008,2025-26,income_spread,"gross Rs 1,300,000, no reliefs",35,1300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1250000,1225000,195000,26000,new,,,hand_worked_ai
+IS-009,2025-26,income_spread,"gross Rs 1,600,000, no reliefs",35,1600000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1550000,1525000,288600,113100,new,,,hand_worked_ai
+IS-010,2025-26,income_spread,"gross Rs 2,000,000, no reliefs",35,2000000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1950000,1925000,413400,192400,new,,,hand_worked_ai
+IS-011,2025-26,income_spread,"gross Rs 2,500,000, no reliefs",35,2500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,2450000,2425000,569400,319800,new,,,hand_worked_ai
+IS-012,2025-26,income_spread,"gross Rs 3,500,000, no reliefs",35,3500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,3450000,3425000,881400,631800,new,,,hand_worked_ai
+IS-013,2025-26,income_spread,"gross Rs 4,900,000, no reliefs",35,4900000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,4850000,4825000,1318200,1068600,new,,,hand_worked_ai
+IS-014,2025-26,income_spread,"gross Rs 7,500,000, no reliefs",35,7500000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,7450000,7425000,2342340,2067780,new,,,hand_worked_ai
+IS-015,2025-26,income_spread,"gross Rs 15,000,000, no reliefs",35,15000000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,14950000,14925000,5139810,4852770,new,,,hand_worked_ai
+IS-016,2025-26,income_spread,"gross Rs 30,000,000, no reliefs",35,30000000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,29950000,29925000,11436750,11124750,new,,,hand_worked_ai
+IS-017,2025-26,income_spread,"gross Rs 60,000,000, no reliefs",35,60000000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,59950000,59925000,25357880,22824750,new,,,hand_worked_ai
+IS-018,2025-26,income_spread,"gross Rs 120,000,000, no reliefs",35,120000000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,119950000,119925000,51004280,46224750,new,,,hand_worked_ai
+IS-019,2025-26,income_spread,"gross Rs 450,000 with a typical relief mix",35,450000,180000,0,72000,81000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,0,375000,0,0,new,,,hand_worked_ai
+IS-020,2025-26,income_spread,"gross Rs 600,000 with a typical relief mix",35,600000,240000,0,96000,108000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,0,525000,0,0,new,,,hand_worked_ai
+IS-021,2025-26,income_spread,"gross Rs 750,000 with a typical relief mix",35,750000,300000,0,120000,135000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,120000,675000,0,0,new,,,hand_worked_ai
+IS-022,2025-26,income_spread,"gross Rs 900,000 with a typical relief mix",35,900000,360000,0,144000,162000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,249000,825000,0,0,new,,,hand_worked_ai
+IS-023,2025-26,income_spread,"gross Rs 1,100,000 with a typical relief mix",35,1100000,440000,0,176000,198000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,421000,1025000,0,0,new,,,hand_worked_ai
+IS-024,2025-26,income_spread,"gross Rs 1,300,000 with a typical relief mix",35,1300000,520000,0,208000,234000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,593000,1225000,32340,26000,new,,,hand_worked_ai
+IS-025,2025-26,income_spread,"gross Rs 1,600,000 with a typical relief mix",35,1600000,640000,0,256000,288000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,851000,1525000,86010,113100,old,,,hand_worked_ai
+IS-026,2025-26,income_spread,"gross Rs 2,000,000 with a typical relief mix",35,2000000,800000,0,320000,360000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,1195000,1925000,177840,192400,old,,,hand_worked_ai
+IS-027,2025-26,income_spread,"gross Rs 2,500,000 with a typical relief mix",35,2500000,1000000,0,400000,450000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,1625000,2425000,312000,319800,old,,,hand_worked_ai
+IS-028,2025-26,income_spread,"gross Rs 3,500,000 with a typical relief mix",35,3500000,1400000,0,560000,630000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,2485000,3425000,580320,631800,old,,,hand_worked_ai
+IS-029,2025-26,income_spread,"gross Rs 4,900,000 with a typical relief mix",35,4900000,1960000,0,784000,882000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,3689000,4825000,955970,1068600,old,,,hand_worked_ai
+IS-030,2025-26,income_spread,"gross Rs 7,500,000 with a typical relief mix",35,7500000,3000000,0,1200000,1350000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,5925000,7425000,1818960,2067780,old,,,hand_worked_ai
+IS-031,2025-26,income_spread,"gross Rs 15,000,000 with a typical relief mix",35,15000000,6000000,0,2400000,2700000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,12375000,14925000,4215900,4852770,old,,,hand_worked_ai
+IS-032,2025-26,income_spread,"gross Rs 30,000,000 with a typical relief mix",35,30000000,12000000,0,4800000,5400000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,25275000,29925000,9613500,11124750,old,,,hand_worked_ai
+IS-033,2025-26,income_spread,"gross Rs 60,000,000 with a typical relief mix",35,60000000,24000000,0,9600000,10800000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,51075000,59925000,20374250,22824750,old,,,hand_worked_ai
+IS-034,2025-26,income_spread,"gross Rs 120,000,000 with a typical relief mix",35,120000000,48000000,0,19200000,21600000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,102675000,119925000,43620250,46224750,old,,,hand_worked_ai
+RE-001,2025-26,rounding_edge,total income ending in 1 (s.288A half-up),35,850001,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800000,775000,75400,0,new,,,hand_worked_ai
+RE-002,2025-26,rounding_edge,total income ending in 2 (s.288A half-up),35,850002,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800000,775000,75400,0,new,,,hand_worked_ai
+RE-003,2025-26,rounding_edge,total income ending in 3 (s.288A half-up),35,850003,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800000,775000,75400,0,new,,,hand_worked_ai
+RE-004,2025-26,rounding_edge,total income ending in 4 (s.288A half-up),35,850004,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800000,775000,75400,0,new,,,hand_worked_ai
+RE-005,2025-26,rounding_edge,total income ending in 5 (s.288A half-up),35,850005,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-006,2025-26,rounding_edge,total income ending in 6 (s.288A half-up),35,850006,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-007,2025-26,rounding_edge,total income ending in 7 (s.288A half-up),35,850007,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-008,2025-26,rounding_edge,total income ending in 8 (s.288A half-up),35,850008,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-009,2025-26,rounding_edge,total income ending in 9 (s.288A half-up),35,850009,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-010,2025-26,rounding_edge,total income ending in 5 rounds UP (s.288A),35,850005,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800010,775010,75400,0,new,,,hand_worked_ai
+RE-011,2025-26,rounding_edge,total income ending in 4 rounds DOWN (s.288A),35,850004,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,800000,775000,75400,0,new,,,hand_worked_ai
+RE-012,2025-26,rounding_edge,"awkward gross Rs 1,234,567 exercises both roundings",35,1234567,0,0,0,0,Pune,123456,0,7777,0,0,0,0,False,0,True,1053330,1159570,133640,0,new,,,hand_worked_ai
+RE-013,2025-26,rounding_edge,"awkward gross Rs 987,654 exercises both roundings",35,987654,0,0,0,0,Pune,123456,0,7777,0,0,0,0,False,0,True,806420,912650,76740,0,new,,,hand_worked_ai
+RE-014,2025-26,rounding_edge,"awkward gross Rs 2,345,679 exercises both roundings",35,2345679,0,0,0,0,Pune,123456,0,7777,0,0,0,0,False,0,True,2164450,2270680,480310,278380,new,,,hand_worked_ai
+CW-001,2025-26,contradiction_warning,"age 45 with a Rs 50,000 self premium: capped at 25,000, warn",45,800000,0,0,0,0,Pune,0,0,50000,0,0,0,0,False,0,True,725000,725000,59800,0,new,,contradiction_senior_premium,hand_worked_ai
+CW-002,2025-26,contradiction_warning,"age 50 claiming medical expenditure: limb unavailable, warn",50,800000,0,0,0,0,Pune,0,0,0,0,40000,0,0,False,0,True,750000,725000,65000,0,new,,contradiction_non_senior_medical,hand_worked_ai
+CW-003,2025-26,contradiction_warning,"non-senior parents claiming medical expenditure: limb unavailable, warn",35,800000,0,0,0,0,Pune,0,0,0,0,0,40000,0,False,0,True,750000,725000,65000,0,new,,contradiction_non_senior_parent_medical,hand_worked_ai
+RC-001,2025-26,regime_crossover,"gross Rs 700,000, s.80C Rs 0 - which regime wins?",35,700000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,650000,625000,44200,0,new,,,hand_worked_ai
+RC-002,2025-26,regime_crossover,"gross Rs 700,000, s.80C Rs 50,000 - which regime wins?",35,700000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,600000,625000,33800,0,new,,,hand_worked_ai
+RC-003,2025-26,regime_crossover,"gross Rs 700,000, s.80C Rs 150,000 - which regime wins?",35,700000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,500000,625000,0,0,new,,,hand_worked_ai
+RC-004,2025-26,regime_crossover,"gross Rs 900,000, s.80C Rs 0 - which regime wins?",35,900000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,850000,825000,85800,0,new,,,hand_worked_ai
+RC-005,2025-26,regime_crossover,"gross Rs 900,000, s.80C Rs 50,000 - which regime wins?",35,900000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,800000,825000,75400,0,new,,,hand_worked_ai
+RC-006,2025-26,regime_crossover,"gross Rs 900,000, s.80C Rs 150,000 - which regime wins?",35,900000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,700000,825000,54600,0,new,,,hand_worked_ai
+RC-007,2025-26,regime_crossover,"gross Rs 1,100,000, s.80C Rs 0 - which regime wins?",35,1100000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1050000,1025000,132600,0,new,,,hand_worked_ai
+RC-008,2025-26,regime_crossover,"gross Rs 1,100,000, s.80C Rs 50,000 - which regime wins?",35,1100000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,1000000,1025000,117000,0,new,,,hand_worked_ai
+RC-009,2025-26,regime_crossover,"gross Rs 1,100,000, s.80C Rs 150,000 - which regime wins?",35,1100000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,900000,1025000,96200,0,new,,,hand_worked_ai
+RC-010,2025-26,regime_crossover,"gross Rs 1,300,000, s.80C Rs 0 - which regime wins?",35,1300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1250000,1225000,195000,26000,new,,,hand_worked_ai
+RC-011,2025-26,regime_crossover,"gross Rs 1,300,000, s.80C Rs 50,000 - which regime wins?",35,1300000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,1200000,1225000,179400,26000,new,,,hand_worked_ai
+RC-012,2025-26,regime_crossover,"gross Rs 1,300,000, s.80C Rs 150,000 - which regime wins?",35,1300000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,1100000,1225000,148200,26000,new,,,hand_worked_ai
+RC-013,2025-26,regime_crossover,"gross Rs 1,575,000, s.80C Rs 0 - which regime wins?",35,1575000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1525000,1500000,280800,109200,new,,,hand_worked_ai
+RC-014,2025-26,regime_crossover,"gross Rs 1,575,000, s.80C Rs 50,000 - which regime wins?",35,1575000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,1475000,1500000,265200,109200,new,,,hand_worked_ai
+RC-015,2025-26,regime_crossover,"gross Rs 1,575,000, s.80C Rs 150,000 - which regime wins?",35,1575000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,1375000,1500000,234000,109200,new,,,hand_worked_ai
+RC-016,2025-26,regime_crossover,"gross Rs 1,800,000, s.80C Rs 0 - which regime wins?",35,1800000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,1750000,1725000,351000,150800,new,,,hand_worked_ai
+RC-017,2025-26,regime_crossover,"gross Rs 1,800,000, s.80C Rs 50,000 - which regime wins?",35,1800000,0,0,0,0,Pune,50000,0,0,0,0,0,0,False,0,True,1700000,1725000,335400,150800,new,,,hand_worked_ai
+RC-018,2025-26,regime_crossover,"gross Rs 1,800,000, s.80C Rs 150,000 - which regime wins?",35,1800000,0,0,0,0,Pune,150000,0,0,0,0,0,0,False,0,True,1600000,1725000,304200,150800,new,,,hand_worked_ai
+RC-019,2025-26,regime_crossover,"old regime wins only once HRA, 80C, 80D and interest are all claimed",35,1400000,700000,0,280000,360000,Mumbai,150000,50000,25000,50000,0,0,0,True,200000,True,595000,1325000,32760,81900,old,,,hand_worked_ai
+RC-020,2025-26,regime_crossover,both regimes compute nil tax - the tie-break in ASSUMPTIONS.md 11.4 decides,35,300000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,250000,225000,0,0,new,,,hand_worked_ai
+ST-021,2025-26,surcharge_threshold,reliefs pull total income from above 50L to below it,35,5300000,2000000,0,800000,900000,Delhi,150000,50000,0,0,0,0,0,False,200000,True,4150000,5225000,1099800,1312740,old,,,hand_worked_ai
+ST-022,2025-26,surcharge_threshold,senior citizen above the 1cr surcharge threshold,68,12000000,0,0,0,0,Pune,0,0,50000,50000,0,0,0,True,0,True,11850000,11925000,4024540,3776370,new,,,hand_worked_ai
+ST-023,2025-26,surcharge_threshold,super senior just over 2cr - old 25% vs new 25%,82,20100000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,20050000,20025000,6988800,6699680,new,,,hand_worked_ai
+ST-024,2025-26,surcharge_threshold,"just over 5cr - old regime 37%, new regime still 25%",35,50100000,0,0,0,0,Pune,0,0,0,0,0,0,0,False,0,True,50050000,50025000,19308250,18963750,new,,,hand_worked_ai
+INV-001,2025-26,invalid_input,Gross salary cannot be negative.,,-500000,,,,,,,,,,,,,,,,,,,,,gross_salary_negative,,hand_worked_ai
+INV-002,2025-26,invalid_input,Age must be between 0 and 120.,-5,800000,,,,,,,,,,,,,,,,,,,,,age_out_of_range,,hand_worked_ai
+INV-003,2025-26,invalid_input,Age must be between 0 and 120.,240,800000,,,,,,,,,,,,,,,,,,,,,age_out_of_range,,hand_worked_ai
+INV-004,2025-26,invalid_input,Gross salary is required and was not supplied.,,,,,,,,,,,,,,,,,,,,,,,gross_salary_missing,,hand_worked_ai
+INV-005,2025-26,invalid_input,Basic salary cannot exceed gross salary.,,800000,900000,,,,,,,,,,,,,,,,,,,,basic_exceeds_gross,,hand_worked_ai
+INV-006,2025-26,invalid_input,HRA received cannot exceed gross salary.,,800000,,,900000,,,,,,,,,,,,,,,,,,hra_exceeds_gross,,hand_worked_ai
+INV-007,2025-26,invalid_input,"HRA was claimed but basic salary is zero, so Rule 2A cannot be applied.",,800000,0,,200000,100000,,,,,,,,,,,,,,,,,basic_missing_for_hra,,hand_worked_ai
+INV-008,2025-26,invalid_input,Rent was paid but no HRA was received; s.10(13A) needs an HRA component.,,800000,,,0,240000,,,,,,,,,,,,,,,,,rent_without_hra,,hand_worked_ai
+INV-009,2025-26,invalid_input,s.80C amount cannot be negative.,,800000,,,,,,-10000,,,,,,,,,,,,,,,deduction_negative,,hand_worked_ai
+INV-010,2025-26,invalid_input,Home-loan interest cannot be negative.,,800000,,,,,,,,,,,,,,-1,,,,,,,interest_negative,,hand_worked_ai
+INV-011,2025-26,invalid_input,Basic plus HRA exceeds gross salary.,35,800000,500000,,400000,,,,,,,,,,,,,,,,,,components_exceed_gross,,hand_worked_ai
+INV-012,2025-26,invalid_input,Age is required and was not supplied.,,800000,,,,,,,,,,,,,,,,,,,,,age_missing,,hand_worked_ai
+INV-013,2025-26,invalid_input,City is required to decide the Rule 2A metro fraction.,35,800000,400000,,200000,240000,,,,,,,,,,,,,,,,,city_missing_for_hra,,hand_worked_ai
+INV-014,2019-20,invalid_input,Only configured financial years are accepted.,,800000,,,,,,,,,,,,,,,,,,,,,unsupported_financial_year,,hand_worked_ai
+INV-015,2025-26,invalid_input,Dearness allowance cannot exceed gross salary.,,800000,,900000,,,,,,,,,,,,,,,,,,,da_exceeds_gross,,hand_worked_ai
+INV-016,2025-26,invalid_input,Gross salary is zero; nothing to compute. Confirm the figure.,,0,,,,,,,,,,,,,,,,,,,,,gross_salary_zero,,hand_worked_ai

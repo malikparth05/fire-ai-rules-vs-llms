@@ -1,5 +1,6 @@
 {
   "generated_by": "project_a/tests/build_cases.py",
+  "financial_year": "2024-25",
   "expected_values_from": "project_a/tests/oracle.py (independent statutory transcription, reads no engine config)",
   "verification_status_legend": {
     "hand_worked_ai": "inputs and arithmetic produced by the oracle; no human has checked them",
@@ -6050,7 +6051,7 @@
       "case_id": "RT-001",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 -10",
+      "note": "old-regime s.87A limit Rs 500,000 -10",
       "inputs": {
         "age": 35,
         "gross_salary": 549990,
@@ -6208,7 +6209,7 @@
       "case_id": "RT-002",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 -1",
+      "note": "old-regime s.87A limit Rs 500,000 -1",
       "inputs": {
         "age": 35,
         "gross_salary": 549999,
@@ -6366,7 +6367,7 @@
       "case_id": "RT-003",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 +0",
+      "note": "old-regime s.87A limit Rs 500,000 +0",
       "inputs": {
         "age": 35,
         "gross_salary": 550000,
@@ -6524,7 +6525,7 @@
       "case_id": "RT-004",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 +1",
+      "note": "old-regime s.87A limit Rs 500,000 +1",
       "inputs": {
         "age": 35,
         "gross_salary": 550001,
@@ -6682,7 +6683,7 @@
       "case_id": "RT-005",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 +10",
+      "note": "old-regime s.87A limit Rs 500,000 +10",
       "inputs": {
         "age": 35,
         "gross_salary": 550010,
@@ -6840,7 +6841,7 @@
       "case_id": "RT-006",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "old-regime s.87A limit Rs 5,00,000 +100",
+      "note": "old-regime s.87A limit Rs 500,000 +100",
       "inputs": {
         "age": 35,
         "gross_salary": 550100,
@@ -6998,7 +6999,7 @@
       "case_id": "RT-007",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 -10",
+      "note": "new-regime s.87A limit Rs 700,000 -10",
       "inputs": {
         "age": 35,
         "gross_salary": 774990,
@@ -7156,7 +7157,7 @@
       "case_id": "RT-008",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 -1",
+      "note": "new-regime s.87A limit Rs 700,000 -1",
       "inputs": {
         "age": 35,
         "gross_salary": 774999,
@@ -7314,7 +7315,7 @@
       "case_id": "RT-009",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 +0",
+      "note": "new-regime s.87A limit Rs 700,000 +0",
       "inputs": {
         "age": 35,
         "gross_salary": 775000,
@@ -7472,7 +7473,7 @@
       "case_id": "RT-010",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 +1",
+      "note": "new-regime s.87A limit Rs 700,000 +1",
       "inputs": {
         "age": 35,
         "gross_salary": 775001,
@@ -7630,7 +7631,7 @@
       "case_id": "RT-011",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 +10",
+      "note": "new-regime s.87A limit Rs 700,000 +10",
       "inputs": {
         "age": 35,
         "gross_salary": 775010,
@@ -7795,7 +7796,7 @@
       "case_id": "RT-012",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 +100",
+      "note": "new-regime s.87A limit Rs 700,000 +100",
       "inputs": {
         "age": 35,
         "gross_salary": 775100,
@@ -7960,7 +7961,7 @@
       "case_id": "RT-013",
       "fy": "2024-25",
       "category": "rebate_threshold",
-      "note": "new-regime s.87A limit Rs 7,00,000 +1000",
+      "note": "new-regime s.87A limit Rs 700,000 +1000",
       "inputs": {
         "age": 35,
         "gross_salary": 776000,

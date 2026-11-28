@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-28T12:34:02+0530",
+  "silent_failure": {
+    "cases": 210,
+    "loud_failures": 0,
+    "silent_failures": 165,
+    "coincidentally_correct": 45,
+    "silent_failure_rate_pct": 78.57,
+    "mean_absolute_error_rupees": 73217,
+    "worst_cases": [
+      {
+        "case_id": "ST-015",
+        "what": "surcharge boundary Rs 20,000,000 +1000000",
+        "stale_answer": 7777250,
+        "correct_answer": 7634250,
+        "error": 143000
+      },
+      {
+        "case_id": "ST-016",
+        "what": "surcharge boundary Rs 50,000,000 -10",
+        "stale_answer": 19087250,
+        "correct_answer": 18944250,
+        "error": 143000
+      },
+      {
+        "case_id": "ST-017",
+        "what": "surcharge boundary Rs 50,000,000 +0",
+        "stale_answer": 19087250,
+        "correct_answer": 18944250,
+        "error": 143000
+      },
+      {
+        "case_id": "ST-018",
+        "what": "surcharge boundary Rs 50,000,000 +10",
+        "stale_answer": 19087250,
+        "correct_answer": 18944250,
+        "error": 143000
+      },
+      {
+        "case_id": "ST-019",
+        "what": "surcharge boundary Rs 50,000,000 +100000",
+        "stale_answer": 19126250,
+        "correct_answer": 18983250,
+        "error": 143000
+      },
+      {
+        "case_id": "ST-020",
+        "what": "surcharge boundary Rs 50,000,000 +1000000",
+        "stale_answer": 19477250,
+        "correct_answer": 19334250,
+        "error": 143000
+      },
+      {
+        "case_id": "IS-016",
+        "what": "gross Rs 30,000,000, no reliefs",
+        "stale_answer": 11267750,
+        "correct_answer": 11124750,
+        "error": 143000
+      },
+      {
+        "case_id": "IS-017",
+        "what": "gross Rs 60,000,000, no reliefs",
+        "stale_answer": 22967750,
+        "correct_answer": 22824750,
+        "error": 143000
+      },
+      {
+        "case_id": "IS-018",
+        "what": "gross Rs 120,000,000, no reliefs",
+        "stale_answer": 46367750,
+        "correct_answer": 46224750,
+        "error": 143000
+      },
+      {
+        "case_id": "IS-032",
+        "what": "gross Rs 30,000,000 with a typical relief mix",
+        "stale_answer": 11267750,
+        "correct_answer": 11124750,
+        "error": 143000
+      }
+    ],
+    "reading": "Nothing errored. The engine ran, the breakdown looked complete, every line cited a real clause, and the figure was wrong for 165 of 210 taxpayers. That is the failure mode the brief asks about, and it is why the FY is a required input rather than a default."
+  },
+  "protective_failure": {
+    "cases": 20,
+    "refused": 20,
+    "answered_anyway": 0,
+    "codes": {
+      "unsupported_financial_year": 20
+    },
+    "reading": "Asking for an unconfigured year is refused outright. The danger is not the unknown year - it is the known-but-stale one above."
+  }
+}

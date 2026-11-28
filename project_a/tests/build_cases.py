@@ -28,8 +28,54 @@ from oracle import Taxpayer, compute, recommend  # noqa: E402
 
 log = logging.getLogger(__name__)
 DATA = Path(__file__).resolve().parent / "data"
-FY = "2024-25"
+
+# Which year to build. Everything year-specific below keys off this, so adding
+# FY 2025-26 was a matter of adding one entry to YEARS - which is the same
+# promise the engine's config makes, tested on the test suite itself.
+FY = sys.argv[1] if len(sys.argv) > 1 else "2024-25"
 STD_OLD, STD_NEW = 50_000, 75_000
+
+YEARS = {
+    "2024-25": {
+        # Finance Act 2025 First Schedule Part I Paragraph A
+        "old_boundaries": {
+            "below_60": [250_000, 500_000, 1_000_000],
+            "senior": [300_000, 500_000, 1_000_000],
+            "super_senior": [500_000, 1_000_000],
+        },
+        # s.115BAC(1A)(ii), inserted by Finance (No. 2) Act 2024 s.37
+        "new_boundaries": [300_000, 700_000, 1_000_000, 1_200_000, 1_500_000],
+        "rebate_old": 500_000,
+        "rebate_new": 700_000,
+        # relief runs until slab tax equals the excess over the limit
+        "relief_band": [705_000, 710_000, 715_000, 720_000, 722_220, 722_230,
+                        725_000, 730_000],
+        "surcharge_boundaries": [5_000_000, 10_000_000, 20_000_000, 50_000_000],
+    },
+    "2025-26": {
+        # Finance Act 2025 First Schedule Part III Paragraph A - unchanged
+        "old_boundaries": {
+            "below_60": [250_000, 500_000, 1_000_000],
+            "senior": [300_000, 500_000, 1_000_000],
+            "super_senior": [500_000, 1_000_000],
+        },
+        # s.115BAC(1A)(iii), inserted by Finance Act 2025 s.25. Note the new
+        # 25% band at Rs 20,00,000 that did not exist in FY 2024-25.
+        "new_boundaries": [400_000, 800_000, 1_200_000, 1_600_000, 2_000_000,
+                           2_400_000],
+        "rebate_old": 500_000,
+        "rebate_new": 1_200_000,
+        # tax = 0.05*(x-400000) ... relief ends where slab tax equals the
+        # excess over Rs 12,00,000, around Rs 12,66,667
+        "relief_band": [1_210_000, 1_225_000, 1_240_000, 1_255_000, 1_266_660,
+                        1_266_670, 1_275_000, 1_300_000],
+        "surcharge_boundaries": [5_000_000, 10_000_000, 20_000_000, 50_000_000],
+    },
+}
+if FY not in YEARS:
+    raise SystemExit(f"no case definitions for FY {FY}; known: {list(YEARS)}")
+YEAR = YEARS[FY]
+SUFFIX = "" if FY == "2024-25" else f"_{FY.replace('-', '_')}"
 
 # Cases that also get a full worked calculation in cases_detail.json.
 DETAIL_CATEGORIES = {
@@ -61,11 +107,7 @@ def gross_for_total_income(ti: int, regime: str = "old") -> int:
 # ---------------------------------------------------------------------------
 # 1. Old-regime slab boundaries, every age band, just below / on / just above
 # ---------------------------------------------------------------------------
-OLD_BOUNDARIES = {
-    "below_60":     [250_000, 500_000, 1_000_000],
-    "senior":       [300_000, 500_000, 1_000_000],
-    "super_senior": [500_000, 1_000_000],
-}
+OLD_BOUNDARIES = YEAR["old_boundaries"]
 AGE_FOR_BAND = {"below_60": 35, "senior": 65, "super_senior": 85}
 
 for band, bounds in OLD_BOUNDARIES.items():
@@ -79,7 +121,7 @@ for band, bounds in OLD_BOUNDARIES.items():
 # ---------------------------------------------------------------------------
 # 2. New-regime slab boundaries (one table for all ages)
 # ---------------------------------------------------------------------------
-for b in (300_000, 700_000, 1_000_000, 1_200_000, 1_500_000):
+for b in YEAR["new_boundaries"]:
     for delta in (-10, 0, +10):
         add("new_slab_boundary", f"new-regime boundary Rs {b:,} {delta:+d}",
             gross_salary=gross_for_total_income(b + delta, "new"))
@@ -89,21 +131,23 @@ for b in (300_000, 700_000, 1_000_000, 1_200_000, 1_500_000):
 #    s.288A rounding, not the rebate, is what decides those cases.
 # ---------------------------------------------------------------------------
 for delta in (-10, -1, 0, +1, +10, +100):
-    add("rebate_threshold", f"old-regime s.87A limit Rs 5,00,000 {delta:+d}",
-        gross_salary=gross_for_total_income(500_000 + delta))
+    add("rebate_threshold",
+        f"old-regime s.87A limit Rs {YEAR['rebate_old']:,} {delta:+d}",
+        gross_salary=gross_for_total_income(YEAR["rebate_old"] + delta))
 for delta in (-10, -1, 0, +1, +10, +100, +1_000):
-    add("rebate_threshold", f"new-regime s.87A limit Rs 7,00,000 {delta:+d}",
-        gross_salary=gross_for_total_income(700_000 + delta, "new"))
+    add("rebate_threshold",
+        f"new-regime s.87A limit Rs {YEAR['rebate_new']:,} {delta:+d}",
+        gross_salary=gross_for_total_income(YEAR["rebate_new"] + delta, "new"))
 # Inside and just past the new-regime marginal-relief band. Relief runs until
 # slab tax equals the excess over Rs 7,00,000, i.e. total income ~Rs 7,22,222.
-for ti in (705_000, 710_000, 715_000, 720_000, 722_220, 722_230, 725_000, 730_000):
+for ti in YEAR["relief_band"]:
     add("rebate_threshold", f"new-regime s.87A marginal relief, TI Rs {ti:,}",
         gross_salary=gross_for_total_income(ti, "new"))
 
 # ---------------------------------------------------------------------------
 # 4. Surcharge thresholds, both regimes. The new regime has no 5cr band.
 # ---------------------------------------------------------------------------
-for b in (5_000_000, 10_000_000, 20_000_000, 50_000_000):
+for b in YEAR["surcharge_boundaries"]:
     for delta in (-10, 0, +10, +100_000, +1_000_000):
         add("surcharge_threshold", f"surcharge boundary Rs {b:,} {delta:+d}",
             gross_salary=gross_for_total_income(b + delta))
@@ -325,7 +369,7 @@ INVALID = [
      "City is required to decide the Rule 2A metro fraction."),
     ("INV-014", {"gross_salary": 800_000, "fy": "2019-20"},
      "unsupported_financial_year",
-     "Only FY 2024-25 and FY 2025-26 are configured."),
+     "Only configured financial years are accepted."),
     ("INV-015", {"gross_salary": 800_000, "da_forming_part": 900_000},
      "da_exceeds_gross", "Dearness allowance cannot exceed gross salary."),
     ("INV-016", {"gross_salary": 0},
@@ -421,14 +465,15 @@ def main() -> None:
                  "expected_tax_old", "expected_tax_new",
                  "expected_recommended_regime", "expected_error_code",
                  "expected_warning_codes", "verification_status"])
-    with (DATA / "cases.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (DATA / f"cases{SUFFIX}.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=header)
         w.writeheader()
         w.writerows(rows)
 
-    (DATA / "cases_detail.json").write_text(
+    (DATA / f"cases_detail{SUFFIX}.json").write_text(
         json.dumps({
             "generated_by": "project_a/tests/build_cases.py",
+            "financial_year": FY,
             "expected_values_from": "project_a/tests/oracle.py "
                                     "(independent statutory transcription, reads no engine config)",
             "verification_status_legend": {
@@ -440,17 +485,17 @@ def main() -> None:
             "cases": details,
         }, indent=2) + "\n", encoding="utf-8")
 
-    (DATA / "cases_invalid.json").write_text(
+    (DATA / f"cases_invalid{SUFFIX}.json").write_text(
         json.dumps({"case_count": len(invalid), "cases": invalid}, indent=2) + "\n",
         encoding="utf-8")
 
     by_cat: dict[str, int] = {}
     for r in rows:
         by_cat[r["category"]] = by_cat.get(r["category"], 0) + 1
-    log.info("cases.csv: %d rows", len(rows))
+    log.info("cases%s.csv: %d rows", SUFFIX, len(rows))
     for cat, n in sorted(by_cat.items()):
         log.info("  %-22s %d", cat, n)
-    log.info("cases_detail.json: %d worked cases", len(details))
+    log.info("cases_detail%s.json: %d worked cases", SUFFIX, len(details))
 
 
 if __name__ == "__main__":
