@@ -1,12 +1,58 @@
 {
-  "generated_at": "2026-11-28T11:48:44+0530",
-  "mode": "replay",
+  "generated_at": "2026-11-28T12:02:00+0530",
+  "mode": "live",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
+  "llm_sample_size": 20,
+  "llm_sample_case_ids": [
+    "OSB-002",
+    "OSB-005",
+    "OSB-008",
+    "OSB-011",
+    "OSB-020",
+    "NSB-005",
+    "NSB-011",
+    "RT-003",
+    "RT-005",
+    "RT-009",
+    "RT-015",
+    "ST-002",
+    "ST-004",
+    "ST-017",
+    "DC-011",
+    "DC-014",
+    "HC-002",
+    "HC-004",
+    "HLC-010",
+    "IS-030"
+  ],
+  "llm_sample_reasons": {
+    "OSB-002": "old regime exactly on the Rs 2,50,000 exemption",
+    "OSB-005": "old regime exactly on Rs 5,00,000, where 5% becomes 20%",
+    "OSB-008": "old regime exactly on Rs 10,00,000, where 20% becomes 30%",
+    "OSB-011": "senior citizen Rs 3,00,000 exemption",
+    "OSB-020": "super senior Rs 5,00,000 exemption, and no 5% band",
+    "NSB-005": "new regime exactly on Rs 7,00,000",
+    "NSB-011": "new regime exactly on Rs 12,00,000",
+    "RT-003": "s.87A old regime exactly at the Rs 5,00,000 limit",
+    "RT-005": "s.87A old regime just over - the cliff, no marginal relief",
+    "RT-009": "s.87A new regime exactly at Rs 7,00,000",
+    "RT-015": "s.87A new regime inside the marginal-relief band",
+    "ST-002": "surcharge threshold Rs 50,00,000 exactly",
+    "ST-004": "surcharge marginal relief just above Rs 50,00,000",
+    "ST-017": "above Rs 5 crore: old regime 37%, new regime capped at 25%",
+    "DC-011": "s.80C and s.80CCD(1B) both maxed - the Rs 2,00,000 question",
+    "DC-014": "s.80D at its Rs 1,00,000 maximum",
+    "HC-002": "HRA where limb (b) binds, metro",
+    "HC-004": "HRA where limb (c) binds, non-metro at two-fifths",
+    "HLC-010": "non-qualifying home loan, the Rs 30,000 cap",
+    "IS-030": "high income with the full relief stack"
+  },
+  "sampling_note": "Implementation A runs on every case. Implementations B and the parser run on a stratified sample because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure.",
   "determinism_subset_case_ids": [],
   "phases_run": [
-    "accuracy"
+    "parser"
   ],
   "implementations": [
     {
@@ -24,9 +70,9 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.07,
+        "mean": 0.068,
         "median": 0.06,
-        "p95": 0.093
+        "p95": 0.092
       },
       "determinism": {
         "measured": false,
@@ -52,7 +98,164 @@
     }
   ],
   "parser": {
-    "measured": false,
-    "status": "skipped"
+    "measured": true,
+    "model": "gemini-3.5-flash-lite",
+    "cases": 20,
+    "sampled_from": 50,
+    "sampled_case_ids": [
+      "NL-011",
+      "NL-012",
+      "NL-013",
+      "NL-001",
+      "NL-002",
+      "NL-003",
+      "NL-004",
+      "NL-005",
+      "NL-023",
+      "NL-026",
+      "NL-030",
+      "NL-021",
+      "NL-022",
+      "NL-024",
+      "NL-025",
+      "NL-027",
+      "NL-028",
+      "NL-029",
+      "NL-031",
+      "NL-032"
+    ],
+    "failed_parses": 0,
+    "field_extraction_accuracy_pct": 88.57,
+    "fields_compared": 35,
+    "correct_clarification_rate_pct": 91.67,
+    "wrong_guess_rate_pct": 8.33,
+    "unnecessary_clarification_rate_pct": 12.5,
+    "denominators": {
+      "field_extraction": "expected fields across 'extract' cases",
+      "clarification_rates": "'clarify' cases that did not fail",
+      "unnecessary_clarification": "'extract' cases that did not fail"
+    },
+    "per_case": [
+      {
+        "case_id": "NL-011",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-012",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-013",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-001",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-002",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-003",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-004",
+        "expected": "extract",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-005",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-023",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-026",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-030",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-021",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 4
+      },
+      {
+        "case_id": "NL-022",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-024",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-025",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 2
+      },
+      {
+        "case_id": "NL-027",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 2
+      },
+      {
+        "case_id": "NL-028",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 4
+      },
+      {
+        "case_id": "NL-029",
+        "expected": "clarify",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-031",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-032",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      }
+    ]
   }
 }

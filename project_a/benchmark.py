@@ -45,8 +45,13 @@ DETERMINISM_RUNS = 10
 # A fixed, seeded subset for the LLM determinism repeats, so the quota cost is
 # 10 x 20 rather than 10 x 207. The ids are listed in the output so nobody can
 # mistake this for a full-suite figure.
-DETERMINISM_SUBSET_SIZE = 20
+DETERMINISM_SUBSET_SIZE = 2        # 10 runs each = 20 calls = one model-day
 SUBSET_SEED = 20241129
+
+# The free tier allows 20 requests per model per day (measured; see
+# IMPLEMENTATION_PLAN.md 6.1). Every LLM experiment is therefore a declared
+# sample of this size, and the chosen case ids are written into the results.
+LLM_SAMPLE_SIZE = 20
 
 INT_FIELDS = {
     "age", "gross_salary", "basic_salary", "da_forming_part", "hra_received",
@@ -81,6 +86,81 @@ def determinism_subset(cases: list[dict]) -> list[dict]:
     import random
     rng = random.Random(SUBSET_SEED)
     return rng.sample(cases, min(DETERMINISM_SUBSET_SIZE, len(cases)))
+
+
+# The 20 cases Implementations B and the parser are measured on. Hand-picked,
+# not sampled at random: with 20 calls a day, a uniform draw would spend most of
+# them on ordinary income levels and could miss the surcharge thresholds
+# altogether. These are the cases where a wrong reading of the statute actually
+# shows up - thresholds exactly on the boundary, the rebate cliff, marginal
+# relief, each deduction cap, each HRA limb, and the new-regime surcharge cap.
+#
+# Listed here and echoed into benchmark_results.json so a reader can see
+# exactly what the sampled figures cover.
+LLM_SAMPLE_CASES: tuple[tuple[str, str], ...] = (
+    ("OSB-002", "old regime exactly on the Rs 2,50,000 exemption"),
+    ("OSB-005", "old regime exactly on Rs 5,00,000, where 5% becomes 20%"),
+    ("OSB-008", "old regime exactly on Rs 10,00,000, where 20% becomes 30%"),
+    ("OSB-011", "senior citizen Rs 3,00,000 exemption"),
+    ("OSB-020", "super senior Rs 5,00,000 exemption, and no 5% band"),
+    ("NSB-005", "new regime exactly on Rs 7,00,000"),
+    ("NSB-011", "new regime exactly on Rs 12,00,000"),
+    ("RT-003", "s.87A old regime exactly at the Rs 5,00,000 limit"),
+    ("RT-005", "s.87A old regime just over - the cliff, no marginal relief"),
+    ("RT-009", "s.87A new regime exactly at Rs 7,00,000"),
+    ("RT-015", "s.87A new regime inside the marginal-relief band"),
+    ("ST-002", "surcharge threshold Rs 50,00,000 exactly"),
+    ("ST-004", "surcharge marginal relief just above Rs 50,00,000"),
+    ("ST-017", "above Rs 5 crore: old regime 37%, new regime capped at 25%"),
+    ("DC-011", "s.80C and s.80CCD(1B) both maxed - the Rs 2,00,000 question"),
+    ("DC-014", "s.80D at its Rs 1,00,000 maximum"),
+    ("HC-002", "HRA where limb (b) binds, metro"),
+    ("HC-004", "HRA where limb (c) binds, non-metro at two-fifths"),
+    ("HLC-010", "non-qualifying home loan, the Rs 30,000 cap"),
+    ("IS-030", "high income with the full relief stack"),
+)
+
+
+def stratified_sample(cases: list[dict], size: int = LLM_SAMPLE_SIZE
+                      ) -> list[dict]:
+    """The hand-picked sample above, trimmed or extended to `size`.
+
+    Deterministic. If `size` exceeds the curated list, the remainder is filled
+    round-robin across categories so every category still appears.
+    """
+    by_id = {row["case_id"]: row for row in cases}
+    missing = [cid for cid, _ in LLM_SAMPLE_CASES if cid not in by_id]
+    if missing:
+        raise SystemExit(
+            f"benchmark sample names case ids that are not in cases.csv: "
+            f"{missing}. Fix LLM_SAMPLE_CASES rather than silently sampling "
+            f"something else.")
+
+    picked = [by_id[cid] for cid, _ in LLM_SAMPLE_CASES][:size]
+    if len(picked) >= size:
+        return picked
+
+    chosen = {row["case_id"] for row in picked}
+    by_category: dict[str, list[dict]] = {}
+    for row in cases:
+        if row["case_id"] not in chosen:
+            by_category.setdefault(row["category"], []).append(row)
+    round_no = 0
+    while len(picked) < size:
+        added = False
+        for category in sorted(by_category):
+            rows = by_category[category]
+            if round_no < len(rows) and len(picked) < size:
+                picked.append(rows[round_no])
+                added = True
+        if not added:
+            break
+        round_no += 1
+    return picked[:size]
+
+
+def sample_reasons() -> dict[str, str]:
+    return {cid: why for cid, why in LLM_SAMPLE_CASES}
 
 
 # ---------------------------------------------------------------------------
@@ -258,12 +338,29 @@ def _cost(name: str, model: str | None, tokens_in: int, tokens_out: int,
 
 
 # ---------------------------------------------------------------------------
-def parser_metrics(live: bool) -> dict:
+def parser_metrics(live: bool, sample: int = LLM_SAMPLE_SIZE,
+                   model: str | None = None) -> dict:
     """The four parser metrics defined in tests/data/nl_cases.json."""
     from parser import parse
 
     payload = json.loads((DATA / "nl_cases.json").read_text(encoding="utf-8"))
-    client = GeminiClient(LLMConfig(model=DEFAULT_MODEL_REASONING), live=live)
+    client = GeminiClient(LLMConfig(model=model or DEFAULT_MODEL_BULK),
+                          live=live)
+
+    # Keep the extract/clarify balance of the full set, and keep the Hinglish
+    # share, so the sampled rates mean something.
+    all_cases = payload["cases"]
+    wanted_extract = max(1, round(sample * sum(
+        1 for c in all_cases if c["expected_outcome"] == "extract") / len(all_cases)))
+    chosen: list[dict] = []
+    for outcome, quota in (("extract", wanted_extract),
+                           ("clarify", sample - wanted_extract)):
+        pool = [c for c in all_cases if c["expected_outcome"] == outcome]
+        hinglish = [c for c in pool if c["language_style"] != "english"]
+        english = [c for c in pool if c["language_style"] == "english"]
+        take_h = min(len(hinglish), round(quota * len(hinglish) / max(1, len(pool))))
+        chosen += hinglish[:take_h] + english[:quota - take_h]
+    payload = {**payload, "cases": chosen}
 
     extract_cases = [c for c in payload["cases"] if c["expected_outcome"] == "extract"]
     clarify_cases = [c for c in payload["cases"] if c["expected_outcome"] == "clarify"]
@@ -311,7 +408,10 @@ def parser_metrics(live: bool) -> dict:
 
     return {
         "measured": True,
+        "model": client.config.model,
         "cases": len(payload["cases"]),
+        "sampled_from": 50,
+        "sampled_case_ids": [c["case_id"] for c in payload["cases"]],
         "failed_parses": len(failed),
         "field_extraction_accuracy_pct": pct(fields_right, fields_total),
         "fields_compared": fields_total,
@@ -334,6 +434,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--skip-llm", action="store_true",
                         help="rules engine only")
+    parser.add_argument("--sample", type=int, default=LLM_SAMPLE_SIZE,
+                        help="how many cases the LLM implementations run on "
+                             "(free tier allows 20 per model per day). "
+                             "Implementation A always runs on all of them.")
+    parser.add_argument("--llm-model", default=None,
+                        help="override the model for Implementation B")
+    parser.add_argument("--parser-model", default=None,
+                        help="override the model for the parser")
     parser.add_argument("--phases", default="accuracy,parser,determinism",
                         help="comma-separated: accuracy, parser, determinism. "
                              "Ordered so that if a daily quota runs out, the "
@@ -343,26 +451,27 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = load_config("2024-25")
     cases = load_cases()
-    subset = determinism_subset(cases)
+    llm_cases = stratified_sample(cases, args.sample)
+    subset = determinism_subset(llm_cases)
     registry = cfg.clause_registry
-    log.info("%d computable cases; determinism subset of %d",
-             len(cases), len(subset))
+    log.info("%d computable cases; LLM sample of %d; determinism subset of %d",
+             len(cases), len(llm_cases), len(subset))
 
     phases = {p.strip() for p in args.phases.split(",") if p.strip()}
     reports = [score("A_rules", lambda i: rules_compute(i, cfg), cases, registry,
                      determinism_cases=cases if "determinism" in phases else [],
                      cost_model=None)]
 
-    if not args.skip_llm:
+    if not args.skip_llm and "accuracy" in phases:
         from llm_compiled import compute as compiled_compute
         from llm_query import compute as query_compute
 
-        client = GeminiClient(LLMConfig(model=DEFAULT_MODEL_REASONING),
-                              live=args.live)
+        model_b = args.llm_model or DEFAULT_MODEL_REASONING
+        client = GeminiClient(LLMConfig(model=model_b), live=args.live)
         reports.append(score(
-            "B_llm_query", lambda i: query_compute(i, client), cases, registry,
+            "B_llm_query", lambda i: query_compute(i, client), llm_cases, registry,
             determinism_cases=subset if "determinism" in phases else [],
-            cost_model=DEFAULT_MODEL_REASONING,
+            cost_model=model_b,
             variant_runner=lambda i, v: query_compute(i, client, variant=v)))
         reports.append(score(
             "C_llm_compiled", compiled_compute, cases, registry,
@@ -375,13 +484,22 @@ def main(argv: list[str] | None = None) -> int:
         "fy": "2024-25",
         "config": cfg.path.name,
         "cases": len(cases),
+        "llm_sample_size": len(llm_cases),
+        "llm_sample_case_ids": [c["case_id"] for c in llm_cases],
+        "llm_sample_reasons": sample_reasons(),
+        "sampling_note": (
+            "Implementation A runs on every case. Implementations B and the "
+            "parser run on a stratified sample because the Gemini free tier "
+            "allows 20 requests per model per day (measured). A sampled figure "
+            "is never a full-suite figure."),
         "determinism_subset_case_ids": ([c["case_id"] for c in subset]
                                         if "determinism" in phases else []),
         "phases_run": sorted(phases),
         "implementations": reports,
         "parser": ({"measured": False, "status": "skipped"}
                    if args.skip_llm or "parser" not in phases
-                   else parser_metrics(args.live)),
+                   else parser_metrics(args.live, args.sample,
+                                       args.parser_model)),
     }
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 

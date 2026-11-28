@@ -1,0 +1,149 @@
+{
+  "key": "37cbbb5c05da15cec8402872e9c35bebe3e32b9583add7982622310caed57eaa",
+  "written_at": "2026-11-28T12:04:57+0530",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system_instruction": "You extract structured facts from a person's description of their salary, for an Indian income-tax calculation for FY 2024-25.\n\nYou EXTRACT. You do not compute tax, and you do not fill gaps.\n\nRules:\n1. Report amounts as whole annual rupees. Convert a monthly figure by multiplying by 12, and 'LPA'/'lakh' by 100000 - that is arithmetic on a figure the person gave you, which is fine.\n2. NEVER convert CTC or in-hand pay into gross salary. There is no reliable ratio. Set salary_basis to 'ctc' or 'in_hand', leave gross_salary out of `fields`, and put a question in uncertain_fields.\n3. If the description does not say whether a figure is gross or net, set salary_basis to 'unclear' and ask.\n4. Omit any field the text does not state. Do not infer a city from a name, a rent from a salary, or an age from a job title. Omitting is always better than guessing.\n5. If two statements disagree - an annual figure that does not match a monthly one, a basic salary above the gross, an age that contradicts a claimed senior-citizen relief - list it in `contradictions` with a question. Do not pick one.\n6. Hinglish is common: 'lakh', 'hazaar' (thousand), 'saal' (year), 'mahina' (month), 'umar' (age), 'mediclaim' (health insurance).\n7. Mention anything outside salary income - capital gains, business income, let-out property - in `out_of_scope`.\n8. Reply with JSON matching the schema and nothing else.",
+    "prompt": "## Description\n\nMy CTC is 20 LPA. I'm 35. What's my tax?\n\n## Task\n\nExtract the fields.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "salary_basis": {
+          "type": "string",
+          "enum": [
+            "gross_annual",
+            "gross_monthly",
+            "ctc",
+            "in_hand",
+            "taxable",
+            "unclear"
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "age": {
+              "type": "integer"
+            },
+            "gross_salary": {
+              "type": "integer"
+            },
+            "basic_salary": {
+              "type": "integer"
+            },
+            "da_forming_part": {
+              "type": "integer"
+            },
+            "hra_received": {
+              "type": "integer"
+            },
+            "rent_paid": {
+              "type": "integer"
+            },
+            "deduction_80c": {
+              "type": "integer"
+            },
+            "deduction_80ccd_1b": {
+              "type": "integer"
+            },
+            "premium_80d_self": {
+              "type": "integer"
+            },
+            "premium_80d_parents": {
+              "type": "integer"
+            },
+            "medical_80d_self": {
+              "type": "integer"
+            },
+            "medical_80d_parents": {
+              "type": "integer"
+            },
+            "preventive_80d": {
+              "type": "integer"
+            },
+            "home_loan_interest": {
+              "type": "integer"
+            },
+            "city": {
+              "type": "string"
+            },
+            "parents_are_senior": {
+              "type": "boolean"
+            },
+            "home_loan_qualifying": {
+              "type": "boolean"
+            }
+          }
+        },
+        "uncertain_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "field",
+              "why",
+              "question"
+            ]
+          }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "what",
+              "question"
+            ]
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "salary_basis",
+        "fields",
+        "uncertain_fields",
+        "contradictions"
+      ]
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"salary_basis\": \"ctc\",\n  \"fields\": {\n    \"age\": 35\n  },\n  \"uncertain_fields\": [\n    {\n      \"field\": \"gross_salary\",\n      \"why\": \"CTC is provided instead of gross salary and cannot be directly converted.\",\n      \"question\": \"What is your annual gross salary?\"\n    }\n  ],\n  \"contradictions\": [],\n  \"out_of_scope\": []\n}",
+    "model_version": "gemini-3.5-flash-lite",
+    "request_id": "EHYKa8-WIbLmqfkPpOCkwA8",
+    "usage": {
+      "input_tokens": 410,
+      "output_tokens": 107,
+      "total_tokens": 517
+    }
+  },
+  "checksum": "b43bf4e9466d5f97218fe148dbfa578b3966cae4bf1e88dce8136a91baf46b2a"
+}
