@@ -250,11 +250,44 @@ def score(name: str, runner: Callable[[TaxInput], TaxOutput], cases: list[dict],
         report["cached_replay_note"] = (
             "a cache replay is not a measurement of API latency")
 
+    if cost_model:
+        report["api_latency_ms_live_from_call_log"] = \
+            live_latency_from_call_log(cost_model)
     report["determinism"] = _determinism(runner, determinism_cases,
                                          variant_runner)
     report["auditability"] = audit(answered, registry)
     report["cost"] = _cost(name, cost_model, tokens_in, tokens_out, len(answered))
     return report
+
+
+def live_latency_from_call_log(model: str) -> dict:
+    """Live API latency, read from common/logs/api_calls.jsonl.
+
+    The response cache stores what the model said, not how long it took, so a
+    replay cannot report API latency - and inventing one from the replay would
+    be reporting a cache lookup as a network call. The call log does record it
+    per call, so that is where this comes from. Reported separately and
+    labelled, never merged with the wall-clock figures above.
+    """
+    log_path = Path(__file__).resolve().parents[1] / "common" / "logs" / "api_calls.jsonl"
+    if not log_path.exists():
+        return {"measured": False, "reason": "no call log"}
+    samples = []
+    for line in log_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if (record.get("model") == model
+                and record.get("cache_status") == "live"
+                and record.get("latency_ms")):
+            samples.append(record["latency_ms"])
+    if not samples:
+        return {"measured": False, "reason": f"no live calls logged for {model}"}
+    return {"measured": True, "source": "common/logs/api_calls.jsonl",
+            **_latency(samples)}
 
 
 def _latency(samples: list[float]) -> dict:

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T12:02:00+0530",
-  "mode": "live",
+  "generated_at": "2026-11-28T12:40:24+0530",
+  "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
@@ -52,7 +52,7 @@
   "sampling_note": "Implementation A runs on every case. Implementations B and the parser run on a stratified sample because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure.",
   "determinism_subset_case_ids": [],
   "phases_run": [
-    "parser"
+    "accuracy"
   ],
   "implementations": [
     {
@@ -70,9 +70,9 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.068,
-        "median": 0.06,
-        "p95": 0.092
+        "mean": 0.046,
+        "median": 0.041,
+        "p95": 0.061
       },
       "determinism": {
         "measured": false,
@@ -95,167 +95,113 @@
         "llm_calls": 0,
         "note": "no LLM call on this path, so no API cost at all. CPU time is in wall_latency_ms."
       }
+    },
+    {
+      "implementation": "B_llm_query",
+      "measured": true,
+      "cases_attempted": 20,
+      "cases_answered": 12,
+      "status_counts": {
+        "ok": 12,
+        "llm_failure": 8
+      },
+      "rupee_exact_accuracy_pct": 100.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 60.0,
+      "wrong_cases": [],
+      "wrong_case_count": 0,
+      "wall_latency_ms": {
+        "n": 20,
+        "mean": 0.491,
+        "median": 0.379,
+        "p95": 0.742
+      },
+      "api_latency_ms_cached_replay": {
+        "n": 12,
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "cached_replay_note": "a cache replay is not a measurement of API latency",
+      "api_latency_ms_live_from_call_log": {
+        "measured": true,
+        "source": "common/logs/api_calls.jsonl",
+        "n": 11,
+        "mean": 23438.152,
+        "median": 22128.83,
+        "p95": 39687.31
+      },
+      "determinism": {
+        "measured": false,
+        "status": "not_run",
+        "reason": "determinism phase not selected"
+      },
+      "auditability": {
+        "lines": 185,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 94.59,
+        "supported_by_figure_pct": 16.76,
+        "supported_by_operation_pct": 77.84,
+        "unsupported_lines": 10,
+        "worst_offenders": [
+          [
+            "FA2025-s20-87A | Rebate u/s 87A",
+            3
+          ],
+          [
+            "ITA-115BAC(1A)(ii) | Income-tax on total income",
+            2
+          ],
+          [
+            "FA2025-s20-87A | Rebate under section 87A",
+            1
+          ],
+          [
+            "FA2025-SCH1-PI-A | Tax on total income (super senior citizen aged 80+, nil up to Rs 5,00,000 assuming resident in India; note: if non-resident, tax would be Rs 12,500 without s.87A rebate, not determinable from fields given so resident status assumed for salaried individual in India and non-applicable fields absent/zero including home loan interest despite home_loan_qualifying being True).",
+            1
+          ],
+          [
+            "ITA-115BAC(1A)(ii) | Tax on total income (5% on Rs 1,75,000 above Rs 3,00,000).",
+            1
+          ],
+          [
+            "FA2025-s20-87A | Rebate u/s 87A (FY 2024-25 limit Rs 7,00,000 / max Rs 25,000 as evidenced by FA 2025 s.20 pre-amendment text read with s.87A).",
+            1
+          ],
+          [
+            "FA2025-SCH1-PI-A | Income-tax on total income",
+            1
+          ]
+        ],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED - Gemini free tier",
+        "equivalent_paid_cost_per_1000_requests_usd": 26.0895,
+        "equivalent_paid_cost_label": "ESTIMATED",
+        "model_priced": "gemini-4-hydrogen",
+        "mean_input_tokens_per_request": 11064.2,
+        "mean_output_tokens_per_request": 1265.8,
+        "method": "measured tokens x official paid list price; see common.llm_client.Pricing for the URL and retrieval date"
+      }
+    },
+    {
+      "implementation": "C_llm_compiled",
+      "measured": false,
+      "status": "not_completed",
+      "reason": "no case produced a tax figure",
+      "status_counts": {
+        "config_error": 207
+      },
+      "failure_codes": {
+        "not_approved": 207
+      },
+      "cases_attempted": 207
     }
   ],
   "parser": {
-    "measured": true,
-    "model": "gemini-3.5-flash-lite",
-    "cases": 20,
-    "sampled_from": 50,
-    "sampled_case_ids": [
-      "NL-011",
-      "NL-012",
-      "NL-013",
-      "NL-001",
-      "NL-002",
-      "NL-003",
-      "NL-004",
-      "NL-005",
-      "NL-023",
-      "NL-026",
-      "NL-030",
-      "NL-021",
-      "NL-022",
-      "NL-024",
-      "NL-025",
-      "NL-027",
-      "NL-028",
-      "NL-029",
-      "NL-031",
-      "NL-032"
-    ],
-    "failed_parses": 0,
-    "field_extraction_accuracy_pct": 88.57,
-    "fields_compared": 35,
-    "correct_clarification_rate_pct": 91.67,
-    "wrong_guess_rate_pct": 8.33,
-    "unnecessary_clarification_rate_pct": 12.5,
-    "denominators": {
-      "field_extraction": "expected fields across 'extract' cases",
-      "clarification_rates": "'clarify' cases that did not fail",
-      "unnecessary_clarification": "'extract' cases that did not fail"
-    },
-    "per_case": [
-      {
-        "case_id": "NL-011",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-012",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-013",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-001",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-002",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-003",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-004",
-        "expected": "extract",
-        "got": "clarify",
-        "questions": 1
-      },
-      {
-        "case_id": "NL-005",
-        "expected": "extract",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-023",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      },
-      {
-        "case_id": "NL-026",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      },
-      {
-        "case_id": "NL-030",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 1
-      },
-      {
-        "case_id": "NL-021",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 4
-      },
-      {
-        "case_id": "NL-022",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      },
-      {
-        "case_id": "NL-024",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      },
-      {
-        "case_id": "NL-025",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 2
-      },
-      {
-        "case_id": "NL-027",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 2
-      },
-      {
-        "case_id": "NL-028",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 4
-      },
-      {
-        "case_id": "NL-029",
-        "expected": "clarify",
-        "got": "extract",
-        "questions": 0
-      },
-      {
-        "case_id": "NL-031",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      },
-      {
-        "case_id": "NL-032",
-        "expected": "clarify",
-        "got": "clarify",
-        "questions": 3
-      }
-    ]
+    "measured": false,
+    "status": "skipped"
   }
 }
