@@ -15,7 +15,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from project_b import clean, injector, reference as reference_mod
+from project_b import clean, injector, reference as reference_mod  # noqa: F401
 from project_b.clean import RESULTS_DIR
 from project_b.keys import NEAR_DUP_WINDOW_SECONDS
 
@@ -39,6 +39,7 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     profile = _load(results_dir / "profile_raw.json")
     cleaning = _load(results_dir / "clean_report.json")
     selfcheck = _load(results_dir / "injector_self_check.json")
+    benchmark = _load(results_dir / "benchmark.json")
     tables = _load(REPO_ROOT / "project_b" / "reference" / "reference_tables.json")
 
     L: list[str] = []
@@ -86,18 +87,34 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         )
     except Exception:  # pragma: no cover - the report must still render
         w("| 3 | Three detector families × 12 problem types | Not completed |")
-    w(
-        "| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
-        "explanation clarity | Not completed — no benchmark has been run |"
-    )
+    if benchmark:
+        measured = len({(c["problem_type"], c["family"]) for c in benchmark["cells"]})
+        rates = benchmark["configuration"]["injection_rates"]
+        w(
+            f"| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
+            f"explanation clarity | **{measured} of 36 cells measured** at "
+            f"{len(rates)} injection rate(s) — section 8 |"
+        )
+    else:
+        w(
+            "| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
+            "explanation clarity | Not completed — no benchmark has been run |"
+        )
     w("| 5 | Hybrid pipeline, end to end | Not completed |")
     w("| 6 | Scale design for 50 M rows/day across 120 customers | Not completed |")
     w("")
-    w(
-        "Two of the three detector families are written and tested but **no "
-        "detector result appears anywhere in this document**, because none has "
-        "been benchmarked yet. Tasks 4–6 are absent rather than estimated."
-    )
+    if benchmark:
+        w(
+            "The LLM family is not written, so **no LLM cell appears anywhere "
+            "below**. The 12 missing cells are absent rather than estimated, and "
+            "the comparison in section 8 is between rules and statistics only."
+        )
+    else:
+        w(
+            "Two of the three detector families are written and tested but **no "
+            "detector result appears anywhere in this document**, because none "
+            "has been benchmarked yet. Tasks 4–6 are absent rather than estimated."
+        )
     w("")
 
     # ------------------------------------------------------------------
@@ -109,6 +126,7 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     w("python -m project_b.clean             # -> data/clean/{reference,benchmark}/, results/clean_report.json")
     w("python -m project_b.reference         # -> project_b/reference/reference_tables.json")
     w("python -m project_b.injector --self-check   # -> results/injector_self_check.json")
+    w("python -m project_b.benchmark --batches 3 --rates 0.02,0.20   # -> results/benchmark.json")
     w("python -m project_b.report            # -> this file")
     w("```")
     w("")
@@ -455,7 +473,11 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         w("")
 
     # ------------------------------------------------------------------
-    w("## 8. Tasks 3–6 — not completed")
+    if benchmark:
+        _benchmark_section(w, benchmark)
+
+    # ------------------------------------------------------------------
+    w("## 9. Tasks 3 (LLM family), 5 and 6 — not completed")
     w("")
     w(
         "The 36 detectors (12 problem types × rules / statistical-ML / LLM "
@@ -481,6 +503,222 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     )
     w("")
     return "\n".join(L) + "\n"
+
+
+def _benchmark_section(w, benchmark: dict) -> None:
+    """Section 8: the measured cells, with every denominator named."""
+    config = benchmark["configuration"]
+    cells = benchmark["cells"]
+    rates = config["injection_rates"]
+    base_rate = min(rates)
+    hardware = benchmark["hardware"]
+
+    w("## 8. Task 4 — what each detector actually does")
+    w("")
+    measured = len({(c["problem_type"], c["family"]) for c in cells})
+    w(
+        f"**{measured} of 36 cells.** Two families × 12 problem types, each at "
+        f"{len(rates)} injection rate(s) ({', '.join(str(r) for r in rates)}), "
+        f"on {config['batches_per_condition']} batches of "
+        f"{config['batch_size']:,} rows per condition. "
+        f"Measured on {hardware['platform']}, Python {hardware['python']}."
+    )
+    w("")
+    w("### How to read the columns")
+    w("")
+    w(
+        "- **detect** — corrupted batches with at least one alert / corrupted "
+        "batches. The only meaningful detection figure for the four "
+        "batch-scope problems (a, b, c, g)."
+    )
+    w(
+        "- **recall / precision** — per row, matched on position in the "
+        "corrupted frame. `n/a` for batch-scope problems, where no row-level "
+        "truth exists and none is invented."
+    )
+    w(
+        "- **clean FAR (batch)** and **clean FAR (row)** — alerts on the clean "
+        "baseline. The most flattering denominator, because that baseline "
+        "excluded all 12 problems by construction."
+    )
+    w(
+        "- **raw alarm** — alerts on the real 2023 data, typed but not cleaned. "
+        "**Not** a false-alarm rate: the raw data genuinely contains these "
+        "problems, so an alert here may be a true find."
+    )
+    w(
+        "- **rows/s** and **s/M rows** — measured wall clock around the "
+        "detector call only. For the two schema checks the figure is "
+        "meaningless as a throughput (they read column names, not rows) and is "
+        "left in only for completeness."
+    )
+    w(
+        "- **expl** — mean explanation score on the 0/1/2 rubric, computed by "
+        "`score_explanation`, which no detector can influence."
+    )
+    w(
+        "- **$/M rows** is zero for both families: neither makes an API call. "
+        "It is reported as zero rather than converted into dollars with an "
+        "invented instance price."
+    )
+    w("")
+    w(f"### Results at injection rate {base_rate}")
+    w("")
+    w(
+        "| Type | Problem | Family | Detector | detect | recall | precision | F1 "
+        "| clean FAR (batch) | clean FAR (row) | raw alarm | rows/s | s/M rows | expl |"
+    )
+    w("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    titles = {c.letter: c.title for c in injector.CORRUPTIONS}
+    for cell in sorted(
+        (c for c in cells if c["injection_rate"] == base_rate),
+        key=lambda c: (c["problem_type"], c["family"]),
+    ):
+        m = cell["metrics"]
+        w(
+            f"| ({cell['problem_type']}) | {titles[cell['problem_type']]} "
+            f"| {cell['family']} | `{cell['detector']}` "
+            f"| {_num(m['batch_detection_rate'])} "
+            f"| {_num(m['recall'])} | {_num(m['precision'])} | {_num(m['f1'])} "
+            f"| {_num(m['clean_batch_false_alarm_rate'])} "
+            f"| {_num(m['clean_row_false_alarm_rate'], 5)} "
+            f"| {_num(m['raw_batch_alarm_rate'])} "
+            f"| {_int(m['rows_per_second'])} | {_num(m['seconds_per_million_rows'], 1)} "
+            f"| {_num(m['mean_explanation_score'], 2)} |"
+        )
+    w("")
+
+    # --- rate sensitivity -------------------------------------------------
+    if len(rates) > 1:
+        other = max(rates)
+        by_key = {(c["problem_type"], c["family"], c["injection_rate"]): c for c in cells}
+        moved = []
+        for (letter, family, rate), cell in by_key.items():
+            if rate != base_rate:
+                continue
+            twin = by_key.get((letter, family, other))
+            if not twin:
+                continue
+            for metric in ("batch_detection_rate", "recall"):
+                a = cell["metrics"][metric]
+                b = twin["metrics"][metric]
+                if a is None or b is None or abs(a - b) < 0.1:
+                    continue
+                moved.append((letter, family, cell["detector"], metric, a, b))
+        if moved:
+            w(f"### What changes when the corruption is larger ({base_rate} → {other})")
+            w("")
+            w(
+                "A detector that only notices a problem once a fifth of the batch "
+                "is affected is a different proposition from one that catches 2%, "
+                "and averaging the two would hide it."
+            )
+            w("")
+            w(f"| Type | Family | Detector | Metric | at {base_rate} | at {other} |")
+            w("|---|---|---|---|---:|---:|")
+            for letter, family, detector, metric, a, b in sorted(moved):
+                w(
+                    f"| ({letter}) | {family} | `{detector}` | {metric} "
+                    f"| {_num(a)} | {_num(b)} |"
+                )
+            w("")
+
+    # --- the findings -----------------------------------------------------
+    w("### What these numbers say")
+    w("")
+    by_pair = {
+        (c["problem_type"], c["family"]): c
+        for c in cells
+        if c["injection_rate"] == base_rate
+    }
+
+    def metric(letter: str, family: str, name: str):
+        cell = by_pair.get((letter, family))
+        return cell["metrics"][name] if cell else None
+
+    w(
+        f"1. **Where a rule is simply right.** Types (d), (e) and (h) are "
+        f"decidable facts — a coordinate outside the city, two identical rows, a "
+        f"close date before an open date. The rules reach recall "
+        f"{_num(metric('d', 'rules', 'recall'))}, "
+        f"{_num(metric('e', 'rules', 'recall'))} and "
+        f"{_num(metric('h', 'rules', 'recall'))} with a clean false-alarm rate "
+        f"of {_num(metric('d', 'rules', 'clean_batch_false_alarm_rate'))} at "
+        f"{_int(metric('d', 'rules', 'rows_per_second'))} and "
+        f"{_int(metric('h', 'rules', 'rows_per_second'))} rows/s. No model needs "
+        f"to be involved, and the raw-year profile (finding P10: zero bad "
+        f"coordinates in 3.2 M rows) says the same thing from the other side."
+    )
+    w(
+        f"2. **Where statistics clearly wins: near-duplicates.** The rule can "
+        f"only match rows identical after upper-casing, so it recalls "
+        f"{_num(metric('f', 'rules', 'recall'))}. TF-IDF cosine similarity "
+        f"inside a blocking key recalls {_num(metric('f', 'stats_ml', 'recall'))} "
+        f"— at {_int(metric('f', 'stats_ml', 'rows_per_second'))} rows/s against "
+        f"{_int(metric('f', 'rules', 'rows_per_second'))}, which is the trade "
+        f"being made. Its clean false-alarm rate of "
+        f"{_num(metric('f', 'stats_ml', 'clean_batch_false_alarm_rate'))} per "
+        f"batch is **not** all error: the clean baseline is only clean by the "
+        f"rule's definition of a near-duplicate, so the similarity detector "
+        f"finds pairs the baseline never excluded."
+    )
+    w(
+        f"3. **Where both are weak, which is where an LLM has a case.** Type (k), "
+        f"a resolution text contradicting its status: the phrase rule recalls "
+        f"{_num(metric('k', 'rules', 'recall'))} and the text classifier "
+        f"{_num(metric('k', 'stats_ml', 'recall'))}. Neither reads the sentence; "
+        f"one matches fixed phrases and the other matches word frequencies. This "
+        f"is the clearest remaining gap in the 24 measured cells."
+    )
+    w(
+        f"4. **A statistical detector can be strictly worse and still worth "
+        f"measuring.** The Isolation Forest for type (d) matches the rule's "
+        f"recall but at precision {_num(metric('d', 'stats_ml', 'precision'))} "
+        f"and a clean batch false-alarm rate of "
+        f"{_num(metric('d', 'stats_ml', 'clean_batch_false_alarm_rate'))}, "
+        f"because a contamination parameter manufactures outliers whether or not "
+        f"any exist. The duplicate-rate monitor for type (e) detects every "
+        f"corrupted batch and names no rows, so its row recall is "
+        f"{_num(metric('e', 'stats_ml', 'recall'))} by construction. Both are "
+        f"reported rather than dropped: knowing which statistical approaches "
+        f"fail here is part of the evidence."
+    )
+    w(
+        f"5. **The tautological cells, marked as such.** Types (i), (j) and (l) "
+        f"share a reference table or a regex set with the injector, so their "
+        f"rules recall ({_num(metric('i', 'rules', 'recall'))}, "
+        f"{_num(metric('j', 'rules', 'recall'))}, "
+        f"{_num(metric('l', 'rules', 'recall'))}) is an upper bound and not "
+        f"evidence. The honest numbers are elsewhere in the same row: the "
+        f"allowed-pair rule for (j) already raises false alarms on "
+        f"{_num(metric('j', 'rules', 'clean_batch_false_alarm_rate'))} of clean "
+        f"batches, because 173 of the 922 pairs seen in the reference split fell "
+        f"below the frequency threshold and are treated as unknown."
+    )
+    w(
+        "6. **A baseline learned from cleaned data cannot police raw data.** The "
+        "per-agency null baseline is fitted on the clean split, where the clean "
+        "definition requires several columns to be present — so the baseline for "
+        "those columns is zero, and on raw batches any emptiness looks like a "
+        "spike. Both null-spike detectors therefore alarm on most raw batches. "
+        "That is a design lesson rather than a detector defect, and the fix "
+        "belongs in the hybrid pipeline: fit the baseline on raw history, not on "
+        "the cleaned subset."
+    )
+    w("")
+    w(
+        f"**Not measured here:** the 12 LLM cells. "
+        f"{benchmark['llm_family']['reason']}"
+    )
+    w("")
+
+
+def _num(value, digits: int = 3) -> str:
+    return "n/a" if value is None else f"{value:.{digits}f}"
+
+
+def _int(value) -> str:
+    return "n/a" if value is None else f"{value:,.0f}"
 
 
 def main(argv: list[str] | None = None) -> int:

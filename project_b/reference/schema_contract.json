@@ -43,8 +43,8 @@
     "community_board": "string",
     "latitude": "float64",
     "longitude": "float64",
-    "x_coordinate_state_plane": "int64",
-    "y_coordinate_state_plane": "int64",
+    "x_coordinate_state_plane": "float64",
+    "y_coordinate_state_plane": "float64",
     "open_data_channel_type": "string"
   },
   "rows_per_batch": 10000,

@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T17:21:09.081937+00:00",
-  "finished_at_utc": "2026-11-28T17:23:00.064971+00:00",
+  "generated_at_utc": "2026-11-28T17:26:49.061520+00:00",
+  "finished_at_utc": "2026-11-28T17:28:40.304766+00:00",
   "source": {
     "raw_dir": "/Users/parthmalik/Desktop/fire ai assignment/project_b/data/raw",
     "parts_used": 53,
@@ -224,8 +224,8 @@
       "community_board": "string",
       "latitude": "float64",
       "longitude": "float64",
-      "x_coordinate_state_plane": "int64",
-      "y_coordinate_state_plane": "int64",
+      "x_coordinate_state_plane": "float64",
+      "y_coordinate_state_plane": "float64",
       "open_data_channel_type": "string"
     },
     "rows_per_batch": 10000,

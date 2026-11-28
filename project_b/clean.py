@@ -359,7 +359,16 @@ def cast_types(df: pd.DataFrame) -> pd.DataFrame:
         elif dtype == "int64":
             out[c] = pd.to_numeric(text, errors="coerce").astype("int64")
         else:
-            out[c] = pd.to_numeric(text.replace("", np.nan), errors="coerce")
+            # The astype is not redundant. pd.to_numeric returns int64 when
+            # every value happens to be integral and nothing is missing, so
+            # x_coordinate_state_plane came out int64 in a batch with no gaps
+            # and float64 in one with a gap. The schema contract is derived
+            # from these dtypes, so that instability made the type-change
+            # detector raise a false alarm on the raw data for a difference
+            # this module had introduced itself.
+            out[c] = pd.to_numeric(text.replace("", np.nan), errors="coerce").astype(
+                dtype
+            )
     for c in out.columns:
         if c not in TYPED_DTYPES:
             out[c] = keys.as_text(out, c).astype("string")
