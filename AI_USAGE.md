@@ -1,0 +1,92 @@
+# AI_USAGE.md
+
+The assignment says AI tools are allowed and expected, and that I must be able
+to explain and change every line. This file records what was used, for what,
+and where it was wrong.
+
+## The tools
+
+| Tool | Used for | Not used for |
+|---|---|---|
+| **Claude (Claude Code, Opus)** | Writing most of the code and the prose in this repository, from the implementation plan through the test suites, the detectors and the result documents. Driven interactively: I set the stage boundaries, approved or rejected each stage, and made the judgement calls listed in `ASSUMPTIONS.md`. | Deciding what to measure, or what the numbers mean. The metric definitions and the honesty rules came first and the code was written to them. |
+| **Gemini (`gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-4-hydrogen`)** | A component under test, not a coding aid: Implementation B reads the statute per request, Implementation C compiled it once, the parser turns plain language into structured input, and the LLM detector family reviews 311 rows. Every call goes through `common/llm_client.py`. | Anything in the request path of the shipped design. See `RESULTS_A.md` §7.3 for the three measured reasons. |
+
+No other models, tools or people were involved. Total actual API spend: **$0** —
+everything ran on the free tier, which is why so much of this repository is
+about sampling honestly.
+
+## How the AI was constrained
+
+Three constraints did most of the work, and they are worth stating because they
+are the difference between "AI wrote it" and "AI wrote it and I can defend it":
+
+1. **Tests and metric definitions first.** The 207 test cases, the oracle, and
+   the metric definitions in `RESULTS_B.md` §8 were written before the code
+   they judge. An agent that writes both the implementation and the test it
+   passes proves nothing; an agent that writes an implementation against a
+   test somebody else fixed is doing ordinary work.
+2. **A separate oracle for Project A.** `project_a/tests/oracle.py` is an
+   independent transcription of the statute that reads none of the engine's
+   config. Implementation A agreeing with it is two readings agreeing — which
+   is still not proof, and §5 of `RESULTS_A.md` says so.
+3. **Independent oracles for Project B's injector.** Each of the 12
+   corruptions is verified by re-deriving the defect from the frame rather than
+   by trusting the injector's own labels. This caught two real bugs (below).
+
+## Where the AI was wrong — found and fixed
+
+These are the ones the process caught. They are listed because a list of only
+successes would be evidence that nobody was checking.
+
+| # | What the AI got wrong | How it was caught | Why it mattered |
+|---|---|---|---|
+| 1 | `ResponseCache` was injected as `cache or ResponseCache()`. `ResponseCache` defines `__len__`, so an **empty** injected cache is falsy and was silently replaced by the repository-wide default. | A test that injected an empty cache found its entries in `common/cache/`. | Test runs would have polluted the committed cache, which is the evidence behind every replayed number. |
+| 2 | The determinism measurement called the same implementation ten times through the cache, so it would have reported 100% by construction for every implementation including the LLM. | Reading the benchmark code while writing `RESULTS_A.md`. | It would have published a meaningless 100% as a headline figure. `RESULTS_A.md` §1 now separates the tax figure from the whole output: the query-time LLM is 100% on one and 0% on the other. |
+| 3 | A dead `senior_citizen_age` key sat in the config, read by nothing. | Config-coverage test. | A config key nobody reads is a trap for the next person who edits it. |
+| 4 | The personal-data name pattern was case-sensitive on its keyword, so it matched "contact John Smith" but missed every "Caller John Smith" and "Tenant John Smith" — which is how real 311 text is written. | A unit test with real-looking 311 phrasing. | Type (l)'s recall would have been measured on a pattern that misses the common case. |
+| 5 | In Project B's injector, labels written before a row-adding corruption (exact or near duplicates) kept pointing at their old positions after rows were inserted above them. | A test that injects (d) then (e) and checks the (d) labels still describe the right rows. | Silent and scoring-destroying: every multi-problem batch would have scored against the wrong rows with nothing to show it. |
+| 6 | `cast_types` declared dtypes but never enforced them, so `pd.to_numeric` returned `int64` for a batch with no missing values and `float64` for one with a gap. The schema contract is derived from those dtypes. | The type-change detector raised a false alarm on raw data; investigating it found the cause was mine, not the data's. | A detector reporting a defect that the pipeline itself introduced. |
+| 7 | The hybrid pipeline let the LLM's verdict **replace** the rules' alerts, so every flagged row beyond the per-batch review cap was silently downgraded to clean. Type (j)'s catch rate read 0.085 against the rule's 1.000. | Reading the pipeline's own per-type numbers and finding one that could not be right. | The same document's scale design calls this exact behaviour untrustworthy. It is now fixed, and a regression test pins it: an unreviewed row keeps its alert, marked. |
+| 8 | The date-format-switch injector placed its switch point by row index rather than by non-null value, so on `closed_date` — empty for still-open requests — it could write a label while changing nothing in the frame. | The type (c) detector tests started failing after the fixture gained open-status rows. | A detector would have been scored as missing a corruption that was never made. |
+| 9 | The client obeyed the server's `retryDelay` literally. For an exhausted **daily** quota that delay is the time until midnight Pacific — 51,765 seconds was observed — so a run appeared to hang for fourteen hours. | Watching a benchmark run produce no output. | Now capped: past a ceiling the call fails and the caller decides. |
+
+## The one I was asked to write myself
+
+> **To be written by the candidate.** The assignment asks for one place where
+> the AI was wrong and how I caught it. The table above was compiled by the
+> agent itself, which is exactly the wrong author for this section — so it is
+> left blank deliberately rather than filled in by the thing being assessed.
+>
+> The strongest candidates, in my view, are #2, #7 and #1:
+>
+> - **#2 (the determinism measurement)** is the best story about judgement
+>   rather than debugging: the code worked, the test passed, and the number it
+>   would have published was meaningless. Catching it required asking "could
+>   this number have come out any other way?" — which is the question the whole
+>   assignment is about.
+> - **#7 (the pipeline downgrading unreviewed rows)** is the best story about
+>   reading your own output: nothing failed, nothing errored, and one number in
+>   a table of eight was impossible. It is also the most embarrassing, because
+>   the same document warns against it.
+> - **#1 (the falsy empty cache)** is the sharpest technical one: a correct-
+>   looking Python idiom that is wrong for one specific reason.
+>
+> Pick one, write how you found it in your own words, and say what you changed
+> about how you work as a result.
+
+## What I would tell a reviewer about using an agent here
+
+Two things that are true and not flattering.
+
+**The agent is fast enough to outrun your ability to check it.** Most of the
+nine errors above were found by reading numbers, not by reading code — the code
+all looked reasonable. The defence that worked was insisting that every figure
+carry a denominator and a status label, because an impossible number is visible
+in a way that a subtly wrong function is not.
+
+**It will happily measure the wrong thing well.** Items #2, #5, #6 and #8 are
+all cases where the implementation was fine and the *measurement* was wrong, in
+a direction that flattered the result. That is the failure mode to watch for
+when an agent builds its own benchmark, and it is why `project_b/injector.py`
+keeps ground truth in a separate table and why every corruption is checked by
+an independent oracle.

@@ -1,0 +1,54 @@
+{
+  "key": "ce4493e625d82a2bc3d71fea3421c760f4df4c901398bbf71ddf3b21214391d3",
+  "written_at": "2026-11-29T00:00:11+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Department of Health and Mental Hygiene found violations on the property you reported. Follow-up inspections will be scheduled. | closed_date=2023-01-08 00:01:26\nrow 1: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-08 02:46:19\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-08 02:10:31\nrow 3: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-08 04:32:48\nrow 4: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-08 10:44:56\nrow 5: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-08 08:20:53\nrow 6: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-08 10:43:58\nrow 7: status=Closed | resolution_description=The Department of Health and Mental Hygiene found violations on the property you reported. Follow-up inspections will be scheduled. | closed_date=2023-01-08 09:50:38\nrow 8: status=Closed | resolution_description=NYC Parks determined that the requested location cannot receive a new tree because of conflicts with surrounding infrastructure. | closed_date=2023-07-10 12:32:33\nrow 9: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-16 10:39:58\nrow 10: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-11 19:17:29\nrow 11: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-09 12:17:31\nrow 12: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-02-04 12:06:57\nrow 13: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-04-24 14:33:28\nrow 14: status=Closed | resolution_description=The Department of Consumer Affairs has already mailed you a complaint form. In order for DCA to be able to help, you must complete that form and return it to DCA along with requested documentation. DCA will contact you approximately 30 days after receiving your complete complaint which we must forwa… | closed_date=2023-01-10 11:34:58\nrow 15: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-09 17:50:48\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-10 01:01:17\nrow 17: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-10 00:24:28\nrow 18: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-02-02 09:34:51\nrow 19: status=Closed | resolution_description=The Department of Sanitation removed the items. | closed_date=2023-01-14 13:04:32\nrow 20: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-10 13:31:23\nrow 21: status=Closed | resolution_description=The New York City Economic Development Corporation determined that this issue is not within its jurisdiction because the helicopter did not belong to a tour company departing from a NYC heliport.Â  Instead, it was most likely a law enforcement or news gathering helicopter not subject to the routing … | closed_date=2023-02-16 13:53:57\nrow 22: status=Closed | resolution_description=The Department of Consumer Affairs (DCA) received your report. DCA will investigate your request and work with other relevant City agencies to resolve it. If necessary, the City will take enforcement action.   To check the status of your complaint, call 311 with your Service Request Number. | closed_date=2023-01-11 10:06:01\nrow 23: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to your apartment or others in the building to inspect for a lack of heat or hot water. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-14 09:48:03\nrow 24: status=Closed | resolution_description=The Department of Transportation has determined that this issue is not within its jurisdiction. It has been referred to the Metropolitan Transportation Authority. | closed_date=2023-01-11 07:39:15",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 0,\n      \"reason\": \"Status is Closed but resolution description indicates follow-up inspections are still required.\"\n    },\n    {\n      \"row\": 7,\n      \"reason\": \"Status is Closed but resolution description indicates follow-up inspections are still required.\"\n    },\n    {\n      \"row\": 22,\n      \"reason\": \"Status is Closed but resolution description indicates the investigation is ongoing and provides instructions to check the status.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "sh0La_rrKK_cz7sP87yn8Ak",
+    "usage": {
+      "input_tokens": 1720,
+      "output_tokens": 123,
+      "total_tokens": 1843
+    }
+  },
+  "checksum": "4cc8509564034acff109bd47dac8587bf5993cf67fe277f632a3f1313600e808"
+}

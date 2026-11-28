@@ -190,8 +190,16 @@ with optional LLM phrasing, rather than the LLM owning the breakdown.
 
 **Benchmarked.** `gemini-3.5-flash-lite`, 20 of the 50 cases in
 `tests/data/nl_cases.json`, sampled to preserve the extract/clarify and
-English/Hinglish proportions of the full set. Case ids in
-`benchmark_results.json`.
+English/Hinglish proportions of the full set. Case ids are in
+`results_archive/benchmark_fy2024_25_parser_gemini-3.5-flash-lite.json`, the
+run these figures come from.
+
+**This run does not replay in the current tree.** Making the prompt pack
+year-aware changed the parser's prompt text, and the cache key covers the
+prompt, so a replay today reports `NOT COMPLETED - every parse failed
+(CacheMiss)` rather than 88.57%. That is the cache key doing its job: a changed
+prompt is a different experiment. The figures below are from commit `cf641fa`;
+`run_all.py` lists this as an incomplete experiment on every run.
 
 | Metric | Result |
 |---|---|

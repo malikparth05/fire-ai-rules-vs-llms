@@ -32,7 +32,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 from auditability import audit                                    # noqa: E402
-from common.llm_client import (DEFAULT_MODEL_REASONING, GeminiClient,  # noqa: E402
+from common.llm_client import (DEFAULT_MODEL_BULK,                 # noqa: E402
+                               DEFAULT_MODEL_REASONING, GeminiClient,
                                LLMConfig, estimated_paid_cost_usd)
 from rules_engine import compute as rules_compute, load_config    # noqa: E402
 from schema import Status, TaxInput, TaxOutput                    # noqa: E402
@@ -511,6 +512,15 @@ def main(argv: list[str] | None = None) -> int:
                         help="override the model for Implementation B")
     parser.add_argument("--parser-model", default=None,
                         help="override the model for the parser")
+    parser.add_argument(
+        "--out", type=Path, default=None,
+        help=(
+            "where to write the results JSON. Default overwrites "
+            "benchmark_results.json for FY 2024-25, which is why "
+            "project_a/results_archive exists: the figures in RESULTS_A.md come "
+            "from several runs, because no single run fits inside a 20-request "
+            "daily quota. run_all.py passes a per-run path instead."
+        ))
     parser.add_argument("--phases", default="accuracy,parser,determinism",
                         help="comma-separated: accuracy, parser, determinism. "
                              "Ordered so that if a daily quota runs out, the "
@@ -570,8 +580,10 @@ def main(argv: list[str] | None = None) -> int:
                    else parser_metrics(args.live, args.sample,
                                        args.parser_model)),
     }
-    out = (OUT_JSON if args.fy == "2024-25" else
-           OUT_JSON.with_name(f"benchmark_results_{args.fy.replace('-', '_')}.json"))
+    out = args.out or (
+        OUT_JSON if args.fy == "2024-25" else
+        OUT_JSON.with_name(f"benchmark_results_{args.fy.replace('-', '_')}.json"))
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     log.info("")

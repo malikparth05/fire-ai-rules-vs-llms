@@ -31,3 +31,8 @@ common/logs/*.jsonl
 
 # The LLM-compiled config IS committed: it is the evidence behind REVIEW.md and
 # a grader must be able to read exactly what the model produced.
+
+# --- run_all.py writes one results file per run here, rather than overwriting
+# a single file. The canonical runs the documents quote are committed in
+# project_a/results_archive/ instead.
+project_a/runs/

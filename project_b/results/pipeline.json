@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T17:52:42.832846+00:00",
-  "finished_at_utc": "2026-11-28T17:53:26.414879+00:00",
+  "generated_at_utc": "2026-11-28T18:36:03.581134+00:00",
+  "finished_at_utc": "2026-11-28T18:36:48.920371+00:00",
   "configuration": {
     "batches": 3,
     "batch_size": 10000,
@@ -88,9 +88,9 @@
     },
     "k": {
       "injected": 624,
-      "caught": 2,
-      "false_positives": 2,
-      "catch_rate": 0.003205128205128205,
+      "caught": 3,
+      "false_positives": 3,
+      "catch_rate": 0.004807692307692308,
       "scope": "row"
     },
     "l": {
@@ -104,17 +104,17 @@
   "totals": {
     "rows": 31212,
     "batches": 3,
-    "alerts": 6372,
+    "alerts": 6375,
     "llm_calls": 9,
     "llm_rows": 315,
-    "seconds": 30.44995504002145,
-    "input_tokens": 19861,
-    "output_tokens": 5671,
-    "estimated_paid_cost_usd": 0.01347175
+    "seconds": 32.19201787700149,
+    "input_tokens": 19929,
+    "output_tokens": 5784,
+    "estimated_paid_cost_usd": 0.01365825
   },
   "stages": {
     "1_rules_every_row": {
-      "seconds": 0.9374,
+      "seconds": 0.939,
       "rows": 31212,
       "alerts": 5007,
       "llm_calls": 0,
@@ -122,10 +122,10 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 33294.728182029605
+      "rows_per_second": 33238.26410991528
     },
     "2_statistics_per_batch": {
-      "seconds": 1.7748,
+      "seconds": 1.7649,
       "rows": 31212,
       "alerts": 1262,
       "llm_calls": 0,
@@ -133,30 +133,30 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 17585.952570047393
+      "rows_per_second": 17684.63422184734
     },
     "3_llm_flagged_rows": {
-      "seconds": 27.7377,
+      "seconds": 29.4881,
       "rows": 315,
-      "alerts": 174,
+      "alerts": 177,
       "llm_calls": 9,
-      "input_tokens": 19861,
-      "output_tokens": 5671,
-      "estimated_paid_cost_usd": 0.01347175,
+      "input_tokens": 19929,
+      "output_tokens": 5784,
+      "estimated_paid_cost_usd": 0.01365825,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 11.356391679738739
+      "rows_per_second": 10.682290557975548
     }
   },
   "end_to_end": {
     "rows": 31212,
-    "alerts": 6372,
-    "alerts_per_1000_rows": 204.1522491349481,
-    "seconds_per_million_rows": 975.5848724856289,
+    "alerts": 6375,
+    "alerts_per_1000_rows": 204.2483660130719,
+    "seconds_per_million_rows": 1031.398752947632,
     "llm_calls_per_million_rows": 288.35063437139564,
     "llm_rows_reviewed_share": 0.010092272202998846,
-    "estimated_paid_llm_cost_per_million_rows_usd": 0.431620850954761,
+    "estimated_paid_llm_cost_per_million_rows_usd": 0.4375961168781238,
     "actual_spend_usd": 0.0,
-    "mean_explanation_score": 1.972693032015066
+    "mean_explanation_score": 1.972235294117647
   },
   "notes": [
     "benchmark:2023-01-01:000: (j) 466 rows flagged, capped at 40 for the LLM stage",

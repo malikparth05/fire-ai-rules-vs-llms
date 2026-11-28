@@ -1,0 +1,54 @@
+{
+  "key": "5d980f4dc65dd518c48833daadc46ef74fbf59e646e35a472de5074e7ff10b1a",
+  "written_at": "2026-11-28T23:59:56+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-01 06:58:08\nrow 1: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-01 20:18:09\nrow 2: status=Closed | resolution_description=The vehicle you reported exceeds the monetary value eligible for collection as junk. The Department of Sanitation has forwarded the request to the NYPD for further action. | closed_date=2023-01-03 11:14:00\nrow 3: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-01 22:05:36\nrow 4: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-02 01:15:44\nrow 5: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-02 03:06:42\nrow 6: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-01-20 13:43:00\nrow 7: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 12:34:48\nrow 8: status=Closed | resolution_description=The New York City Economic Development Corporation determined that this issue is not within its jurisdiction because the helicopter did not belong to a tour company departing from a NYC heliport.Â  Instead, it was most likely a law enforcement or news gathering helicopter not subject to the routing … | closed_date=2023-02-03 13:03:57\nrow 9: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-02 10:34:00\nrow 10: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-02 21:21:44\nrow 11: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-03 02:36:57\nrow 12: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 23:06:52\nrow 13: status=Closed | resolution_description=The owner claimed the vehicle.Â Your request is now closed and no further action will be taken. | closed_date=2023-01-06 12:25:00\nrow 14: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-03 12:44:18\nrow 15: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-09-27 15:43:02\nrow 16: status=Closed | resolution_description=This complaint does not fall under the Police Department's jurisdiction. | closed_date=2023-01-03 12:50:56\nrow 17: status=Closed | resolution_description=The Department of Sanitation cleaned the location. | closed_date=2023-01-10 12:44:22\nrow 18: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-11 20:38:14\nrow 19: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-05-02 11:32:28\nrow 20: status=Closed | resolution_description=The owner claimed the vehicle.Â Your request is now closed and no further action will be taken. | closed_date=2023-01-04 13:59:00\nrow 21: status=Closed | resolution_description=The Department of Transportation has completed the request or corrected the condition. | closed_date=2023-01-06 06:08:06\nrow 22: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-25 12:14:15\nrow 23: status=Closed | resolution_description=The Department of Sanitation did not find any E-Waste at the location. Call 311 to make another appointment if you still need E-Waste removal. | closed_date=2023-01-05 11:05:00\nrow 24: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-04 02:29:25",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": []\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "Yx0La4qlNKuX3LUPoaHroQE",
+    "usage": {
+      "input_tokens": 1620,
+      "output_tokens": 10,
+      "total_tokens": 1630
+    }
+  },
+  "checksum": "825443e6d68660c405705816c3a9a613349a709bc6a13b0b73e71f7084ba2671"
+}

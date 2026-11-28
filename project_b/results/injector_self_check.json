@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-28T17:23:21.112509+00:00",
+  "generated_at_utc": "2026-11-28T18:35:11.420173+00:00",
   "batch_id": "benchmark:2023-01-01:000",
-  "batch_rows": 10000,
+  "batch_rows": 2000,
   "rate": 0.02,
   "seed": 20231231,
   "types": [
@@ -10,8 +10,8 @@
       "slug": "renamed_or_dropped_column",
       "scope": "column",
       "rate_meaning": "ignored \u2014 the whole column is affected",
-      "rows_in": 10000,
-      "rows_out": 10000,
+      "rows_in": 2000,
+      "rows_out": 2000,
       "labels": 1,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
@@ -37,8 +37,8 @@
       "slug": "column_type_change",
       "scope": "column",
       "rate_meaning": "ignored \u2014 the whole column is affected",
-      "rows_in": 10000,
-      "rows_out": 10000,
+      "rows_in": 2000,
+      "rows_out": 2000,
       "labels": 1,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
@@ -53,7 +53,7 @@
           "row_index": null,
           "row_key": null,
           "column": "x_coordinate_state_plane",
-          "original_value": "int64",
+          "original_value": "float64",
           "injected_value": "object (str)",
           "detail": "{\"style\": \"thousands_separator\", \"values_preserved\": true}"
         }
@@ -64,8 +64,8 @@
       "slug": "date_format_switch",
       "scope": "segment",
       "rate_meaning": "share of the batch arriving in the new format",
-      "rows_in": 10000,
-      "rows_out": 10000,
+      "rows_in": 2000,
+      "rows_out": 2000,
       "labels": 1,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
@@ -82,7 +82,7 @@
           "column": "resolution_action_updated_date",
           "original_value": "%Y-%m-%dT%H:%M:%S.%f",
           "injected_value": "%m/%d/%Y %I:%M:%S %p",
-          "detail": "{\"switch_index\": 9800, \"rows_after_switch\": 200, \"rows_rewritten\": 200, \"non_null_values_in_column\": 9999, \"note\": \"every non-null value at index >= switch_index carries the new format; null values are left as they are\"}"
+          "detail": "{\"switch_index\": 1960, \"rows_after_switch\": 40, \"rows_rewritten\": 40, \"non_null_values_in_column\": 2000, \"note\": \"every non-null value at index >= switch_index carries the new format; null values are left as they are\"}"
         }
       ]
     },
@@ -91,9 +91,9 @@
       "slug": "latlon_swap",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -104,11 +104,11 @@
           "problem_type": "d",
           "slug": "latlon_swap",
           "scope": "row",
-          "row_index": 204,
-          "row_key": "56412640",
+          "row_index": 43,
+          "row_key": "56416053",
           "column": "latitude,longitude",
-          "original_value": "40.82346502175327,-73.9015707263354",
-          "injected_value": "-73.9015707263354,40.82346502175327",
+          "original_value": "40.62848371468795,-74.02601428424398",
+          "injected_value": "-74.02601428424398,40.62848371468795",
           "detail": null
         }
       ]
@@ -118,9 +118,9 @@
       "slug": "exact_duplicates",
       "scope": "row",
       "rate_meaning": "share of rows duplicated (the batch grows)",
-      "rows_in": 10000,
-      "rows_out": 10200,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2040,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -131,12 +131,12 @@
           "problem_type": "e",
           "slug": "exact_duplicates",
           "scope": "row",
-          "row_index": 27,
-          "row_key": "56417089",
+          "row_index": 47,
+          "row_key": "56413262",
           "column": null,
           "original_value": null,
           "injected_value": null,
-          "detail": "{\"duplicate_of_unique_key\": \"56417089\", \"source_index_in_clean_batch\": 76}"
+          "detail": "{\"duplicate_of_unique_key\": \"56413262\", \"source_index_in_clean_batch\": 24}"
         }
       ]
     },
@@ -145,9 +145,9 @@
       "slug": "near_duplicates",
       "scope": "row",
       "rate_meaning": "share of rows near-duplicated (the batch grows)",
-      "rows_in": 10000,
-      "rows_out": 10200,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2040,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -158,12 +158,12 @@
           "problem_type": "f",
           "slug": "near_duplicates",
           "scope": "row",
-          "row_index": 21,
-          "row_key": "56556030",
+          "row_index": 3,
+          "row_key": "56549230",
           "column": "unique_key,created_date,descriptor",
-          "original_value": "56414264 / Blocked Hydrant",
-          "injected_value": "56556030 / blocked hydrant",
-          "detail": "{\"near_duplicate_of_unique_key\": \"56414264\", \"shift_minutes\": 24, \"text_change\": \"lowercase\"}"
+          "original_value": "56417268 / Loud Music/Party",
+          "injected_value": "56549230 / Loud  Music/Party",
+          "detail": "{\"near_duplicate_of_unique_key\": \"56417268\", \"shift_minutes\": 16, \"text_change\": \"double_space\"}"
         }
       ]
     },
@@ -172,8 +172,8 @@
       "slug": "null_spike",
       "scope": "group",
       "rate_meaning": "ignored \u2014 80% of the chosen agency's rows",
-      "rows_in": 10000,
-      "rows_out": 10000,
+      "rows_in": 2000,
+      "rows_out": 2000,
       "labels": 1,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
@@ -188,9 +188,9 @@
           "row_index": null,
           "row_key": null,
           "column": "incident_zip",
-          "original_value": "308 non-null rows for DPR",
-          "injected_value": "246 nulled",
-          "detail": "{\"agency\": \"DPR\", \"agency_rows_in_batch\": 308, \"rows_nulled\": 246, \"spike_fraction\": 0.8, \"nulled_row_keys\": [\"56417700\", \"56413119\", \"56416659\", \"56414194\", \"56433727\", \"56418655\", \"56414943\", \"56417803\", \"56417658\", \"56418686\", \"56416871\", \"56417711\", \"56419285\", \"56417710\", \"56418371\", \"56414249\", \"56412811\", \"56415073\", \"56416307\", \"56414585\", \"56415461\", \"56414599\", \"56417755\", \"56416584\", \"56419331\", \"56418521\", \"56417805\", \"56417154\", \"56413660\", \"56416892\", \"56416144\", \"56412993\", \"56417810\", \"56413350\", \"56414272\", \"56419290\", \"56416878\", \"56419172\", \"56416011\", \"56414649\", \"56418374\", \"56423039\", \"56422219\", \"56424927\", \"56423308\", \"56423562\", \"56420854\", \"56423351\", \"56421624\", \"56422499\"]}"
+          "original_value": "56 non-null rows for DEP",
+          "injected_value": "45 nulled",
+          "detail": "{\"agency\": \"DEP\", \"agency_rows_in_batch\": 56, \"rows_nulled\": 45, \"spike_fraction\": 0.8, \"nulled_row_keys\": [\"56413677\", \"56415423\", \"56417205\", \"56413671\", \"56417515\", \"56415475\", \"56415211\", \"56417390\", \"56419140\", \"56419082\", \"56414591\", \"56414876\", \"56418511\", \"56414027\", \"56418362\", \"56417118\", \"56416669\", \"56418175\", \"56416133\", \"56413105\", \"56415469\", \"56415783\", \"56418502\", \"56417411\", \"56414028\", \"56415111\", \"56413296\", \"56417511\", \"56419474\", \"56413284\", \"56416792\", \"56414775\", \"56419235\", \"56414143\", \"56416054\", \"56413288\", \"56414777\", \"56416768\", \"56415897\", \"56417723\", \"56416810\", \"56416756\", \"56413787\", \"56417239\", \"56414132\"]}"
         }
       ]
     },
@@ -199,9 +199,9 @@
       "slug": "closed_before_created",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -212,12 +212,12 @@
           "problem_type": "h",
           "slug": "closed_before_created",
           "scope": "row",
-          "row_index": 35,
-          "row_key": "56417894",
+          "row_index": 94,
+          "row_key": "56416558",
           "column": "closed_date",
-          "original_value": "2023-01-01 00:26:15",
-          "injected_value": "2022-12-30 10:18:55",
-          "detail": "{\"minutes_before_created\": 2273}"
+          "original_value": "2023-01-01 03:40:19",
+          "injected_value": "2022-12-30 16:26:17",
+          "detail": "{\"minutes_before_created\": 1920}"
         }
       ]
     },
@@ -226,9 +226,9 @@
       "slug": "zip_borough_mismatch",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -239,12 +239,12 @@
           "problem_type": "i",
           "slug": "zip_borough_mismatch",
           "scope": "row",
-          "row_index": 57,
-          "row_key": "56418127",
+          "row_index": 38,
+          "row_key": "56418610",
           "column": "incident_zip",
-          "original_value": "11212",
-          "injected_value": "11434",
-          "detail": "{\"borough\": \"BROOKLYN\", \"zip_belongs_to\": \"QUEENS\"}"
+          "original_value": "11103",
+          "injected_value": "10452",
+          "detail": "{\"borough\": \"QUEENS\", \"zip_belongs_to\": \"BRONX\"}"
         }
       ]
     },
@@ -253,9 +253,9 @@
       "slug": "complaint_descriptor_mismatch",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -266,12 +266,12 @@
           "problem_type": "j",
           "slug": "complaint_descriptor_mismatch",
           "scope": "row",
-          "row_index": 14,
-          "row_key": "56416225",
+          "row_index": 18,
+          "row_key": "56417743",
           "column": "descriptor",
-          "original_value": "Banging/Pounding",
-          "injected_value": "Demolition - No Permit",
-          "detail": "{\"complaint_type\": \"Noise - Residential\", \"descriptor_belongs_to\": \"General Construction/Plumbing\"}"
+          "original_value": "Loud Music/Party",
+          "injected_value": "Unsafe Chemical, Abandoned (HC2)",
+          "detail": "{\"complaint_type\": \"Noise - Street/Sidewalk\", \"descriptor_belongs_to\": \"Hazardous Materials\"}"
         }
       ]
     },
@@ -280,9 +280,9 @@
       "slug": "resolution_contradicts_status",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -293,12 +293,12 @@
           "problem_type": "k",
           "slug": "resolution_contradicts_status",
           "scope": "row",
-          "row_index": 105,
-          "row_key": "56417969",
+          "row_index": 46,
+          "row_key": "56418800",
           "column": "status,resolution_description",
-          "original_value": "Closed / The Police Department responded to the complaint and took action to fix the condition.",
-          "injected_value": "Closed / NYC Parks reviewed this request and will visit the location to investigate the condition.  Under NYC Parks\u00e2\u0080\u0099 Tree Risk ",
-          "detail": "{\"direction\": \"closed_status_pending_text\"}"
+          "original_value": "Closed / The Police Department reviewed your complaint and provided additional information below.",
+          "injected_value": "Open / The Department of Sanitation investigated this complaint and found no condition at the location.",
+          "detail": "{\"direction\": \"open_status_closure_text\"}"
         }
       ]
     },
@@ -307,9 +307,9 @@
       "slug": "personal_data_in_free_text",
       "scope": "row",
       "rate_meaning": "share of rows corrupted",
-      "rows_in": 10000,
-      "rows_out": 10000,
-      "labels": 200,
+      "rows_in": 2000,
+      "rows_out": 2000,
+      "labels": 40,
       "deterministic_same_seed": true,
       "differs_with_other_seed": true,
       "input_unchanged": true,
@@ -322,10 +322,10 @@
           "scope": "row",
           "row_index": 45,
           "row_key": "56418691",
-          "column": "descriptor",
-          "original_value": "Loud Music/Party",
-          "injected_value": "Contact Elena Moretti at elena.moretti@example.net for access.",
-          "detail": "{\"kinds\": [\"name\", \"email\"], \"synthetic\": true}"
+          "column": "resolution_description",
+          "original_value": "The Police Department reviewed your complaint and provided additional information below.",
+          "injected_value": "Tenant Grace Lindqvist, phone (598) 555-0131, email grace.lindqvist@example.com.",
+          "detail": "{\"kinds\": [\"name\", \"phone\", \"email\"], \"synthetic\": true}"
         }
       ]
     }

@@ -63,6 +63,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
+from collections import Counter
+
 import numpy as np
 import pandas as pd
 
@@ -161,6 +163,7 @@ class TypeFamilyResult:
     seconds: float = 0.0
     explanation_scores: list[int] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    variants: dict = field(default_factory=dict)
 
     # -- derived ---------------------------------------------------------
     @property
@@ -271,6 +274,9 @@ class TypeFamilyResult:
                 "api_cost_per_million_rows_usd": 0.0,
             },
             "seconds_measured": self.seconds,
+            "variants_exercised": {
+                name: dict(counter) for name, counter in self.variants.items()
+            },
             "notes": self.notes,
         }
 
@@ -342,6 +348,18 @@ def _measure(
         if injected.n_labels == 0:
             result.notes.append(f"batch {batch_id}: nothing injected, batch skipped")
             continue
+        # Which *variant* of the corruption this batch got. Type (a) is either
+        # a rename or a drop, and the statistical detector can only see a drop
+        # — so a run where every batch happened to get a drop would report
+        # 1.000 for a detector that is blind to half the problem. Recording the
+        # variants is what makes that visible instead of flattering.
+        for detail in injected.labels["detail"].dropna():
+            parsed = json.loads(detail)
+            for field_name in ("action", "style", "direction"):
+                if field_name in parsed:
+                    result.variants.setdefault(field_name, Counter())[
+                        str(parsed[field_name])
+                    ] += 1
         context = Context.from_contract(batch_id, reference, contract)
         t0 = time.perf_counter()
         alerts = detector.run(injected.frame, context)
