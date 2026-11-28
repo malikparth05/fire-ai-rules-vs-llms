@@ -306,3 +306,134 @@ includes employer PF and gratuity, which are not salary income; "in-hand" is net
 and PF. The parser therefore asks a clarifying question whenever a description gives
 only CTC or only in-hand pay, rather than converting with an assumed ratio. No
 conversion factor appears anywhere in the config, by design.
+
+---
+
+# Project B — NYC 311 data-quality layer
+
+Project A's assumptions are about statute. These are about *measurement*: each one is a
+choice that could make a reported detection rate better or worse than the truth, so each
+is written down with the direction of the bias it introduces.
+
+## 12. The extract
+
+### 12.1 Calendar 2023 is the dataset's own wall clock
+Socrata serves `created_date` as a floating timestamp with no zone. "Created in calendar
+year 2023" is therefore interpreted in the dataset's own local time, which is what the
+`$where` filter compares against. No timezone conversion is applied anywhere; applying
+one would move rows across the year boundary for no stated benefit.
+
+### 12.2 Every column is read as text, deliberately
+Three of the twelve problem types are about *representation*: a date format switching, a
+numeric column arriving as strings, coordinates swapped. A loader that parsed those
+columns would repair the defects on the way in, and the raw-data profile would describe
+pandas' parsing rather than the data. So the raw extract is all text, and the clean
+baseline is the first place real types appear.
+
+### 12.3 22 of 34 columns
+The kept columns are the ones the 12 problem types touch. Cross streets, intersections,
+`bbl`, park fields, council and police districts, and the GeoJSON `location` blob are
+dropped as redundant or unused. This is what keeps 3.2 M rows inside 8 GB of RAM, and it
+means no detector in this project can use a signal those columns would have carried.
+
+### 12.4 Date windows, not offset paging
+Measured 2026-11-28: a 50,000-row page at `$offset=0` over the whole-year filter took
+22.7 s, and a 100,000-row page with `$order` over the same filter did not return within
+135 s, while the same request narrowed to one week returned 53,060 rows in 34.1 s. The
+year is therefore fetched as ~53 weekly windows. A window that returns as many rows as
+its `$limit` is treated as an error rather than accepted, because a truncated window
+would look identical to a complete one in every downstream count.
+
+## 13. The clean baseline
+
+### 13.1 "Clean" means free of the 12 problems, not "typical"
+Ground truth requires that the batch the injector starts from does not already contain
+the problem being injected. The raw 2023 data does contain several of them. So clean is
+defined by exclusion, with every check named and the rows failing each check reported.
+
+**Direction of the bias:** the clean baseline is *easier* than production data. A
+false-alarm rate measured only on it would be optimistic. RESULTS_B.md therefore reports
+false-alarm rates on the raw data as well, where a "false alarm" may in fact be a true
+find — the two numbers answer different questions and are never averaged.
+
+### 13.2 Rows carrying an ambiguous ZIP are excluded, not repaired
+A ZIP is accepted as belonging to a borough when at least 98% of its rows agree and it
+has at least 50 rows. ZIPs below that are left ambiguous and every row carrying one is
+excluded. ZIP 10463 genuinely straddles the Bronx and Manhattan, so "repairing" those
+rows would mean inventing a fact the data does not contain.
+
+### 13.3 The ZIP-to-borough reference is derived from the data itself
+The assignment restricts sources to the ones it names, so no external ZIP table is used.
+This makes the raw-data ZIP/borough finding **circular**: it reports rows that disagree
+with their own ZIP's modal borough, which is a disagreement count and not an error
+count. It is still the right baseline, because it is exactly what a detector with no
+external table can know. Stated in the finding itself, not only here.
+
+### 13.4 Whitespace is normalised, not excluded
+Leading, trailing and doubled whitespace in the categorical columns is repaired and the
+number of affected rows is recorded. It is a real defect but a harmless one to fix, and
+leaving it in would add noise to every category-based detector for no measurement value.
+
+### 13.5 A 40/60 reference/benchmark split
+Reference tables are learned from 40% of the clean rows and every measurement is taken on
+the other 60%. The split is `blake2b(unique_key) % 100 < 40`, not Python's `hash()`,
+which is salted per process and would put the same row in different splits on different
+runs.
+
+**Why it matters:** a complaint/descriptor pair that is valid but rare may be missing
+from the allowed-pair table simply because it never appeared in the reference split. When
+a detector flags it, that is a *genuine* false alarm and it is counted as one. A table
+built from all the data would have hidden that cost.
+
+## 14. The injector
+
+### 14.1 Rates are exact counts, not coin flips
+`rate=0.02` on 10,000 rows corrupts exactly 200 rows, sampled without replacement.
+Binomial sampling would add variance to every reported detection rate for no benefit and
+would make small batches unusable.
+
+### 14.2 One generator per (seed, problem type, batch)
+Each corruption's generator is derived from `blake2b(seed | slug | batch_id)` rather than
+drawn from one shared stream, so the rows chosen for type (f) do not depend on whether
+type (d) was applied first. With a shared stream, every measurement would silently depend
+on the order the types happened to be applied in.
+
+### 14.3 Four of the twelve problems are not row-level
+Renamed/dropped column and type change are `column` scope; a date-format switch is
+`segment` scope (the switch point, not a row set); a null spike is `group` scope (an
+agency). Scoring those four as row-level recall would produce a number with no meaning.
+They are measured as "was this batch flagged", with the false-alarm rate measured on
+uncorrupted batches.
+
+### 14.4 The injector and the rules detector share a reference table
+"A descriptor that does not belong to this complaint type" and "a ZIP from another
+borough" are only definable against some notion of what is legitimate, and both the
+injector and the rules detector read that table. For types (i) and (j) the rules
+detection rate is therefore partly tautological and must not be read as evidence that
+rules beat an LLM there.
+
+**What is informative instead:** the false-alarm rate on uncorrupted benchmark batches,
+where the table's gaps cost real precision, and how the statistical and LLM families do
+without the table. RESULTS_B.md reports those.
+
+### 14.5 Type (l) injects reserved values only
+Synthetic personal data uses the 555-0100–555-0199 phone range reserved for fiction, the
+RFC 2606 domains (`example.com`, `example.org`, `example.net`) and invented names.
+Nothing the injector writes can reach a real person, and a test enforces it. The same
+discipline applies in reverse to the profiler: every personal-data example is redacted
+before it is written to a results file, because reporting the problem must not duplicate
+it.
+
+### 14.6 Type (k) is lopsided, and the labels say so
+The clean baseline is overwhelmingly `Closed` rows — an open request with a filled-in
+resolution text is itself close to a defect, so the clean definition excludes most of
+them. The main direction injected is therefore "open status with a closure text". The
+reverse direction is injected only when the reference tables hold enough open-status
+templates, and each label records which direction was used so the two can be scored
+apart rather than averaged into one misleading figure.
+
+### 14.7 Personal-data patterns are tight, and the recall cost is reported
+A loose phone pattern matches NYC house numbers, precinct numbers and the 10-digit
+`unique_key` itself. The patterns therefore require separators or a country code, and a
+bare 10-digit run is not treated as a phone number. Where that costs recall, the
+benchmark reports the recall rather than loosening the rule.
