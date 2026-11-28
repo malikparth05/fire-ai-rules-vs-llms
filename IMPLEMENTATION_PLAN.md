@@ -188,13 +188,29 @@ If the full year proves impractical on this machine, I will use a **seeded, docu
 
 ## 6. Gemini quota check and call budget
 
-### 6.1 What I checked, and what I could not
+### 6.1 Quota: MEASURED, not estimated
 
-**Retrieved 2026-11-28.** `https://ai.google.dev/gemini-api/docs/rate-limits` and `https://ai.google.dev/gemini-api/docs/pricing` both now **301-redirect** to `https://aistudio.google.com/docs/rate-limits` and `https://aistudio.google.com/docs/pricing`.
+**Retrieved 2026-11-28.** `https://ai.google.dev/gemini-api/docs/rate-limits`
+301-redirects to `https://aistudio.google.com/docs/rate-limits`, which **no
+longer publishes a per-model free-tier RPM/TPM/RPD table**. It gives the
+dimensions, says limits are per project rather than per key, that RPD resets at
+midnight Pacific, and that exceeding any one dimension errors.
 
-Honest finding: **the public rate-limits page no longer publishes a per-model free-tier RPM/TPM/RPD table.** It states the limit dimensions (RPM, TPM input, RPD), that limits are **per project, not per API key**, that **RPD resets at midnight Pacific**, that exceeding *any* dimension returns an error, that spend-based limits return `429 RESOURCE_EXHAUSTED`, and that "specified rate limits are not guaranteed". For actual numbers it directs the user to their own signed-in page at `https://aistudio.google.com/rate-limit`. The page says nothing about regional availability of the free tier.
+So the figures below were **measured from the API's own 429 bodies** during the
+Stage 3 live run, not read from documentation:
 
-So: **the concrete free-tier RPM/RPD figures for our chosen model are Not completed.** They require your signed-in AI Studio page. This is open question **Q2** below.
+| Limit | Value | Where it came from |
+|---|---|---|
+| Requests per minute | **5** per model | `quotaId GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, `quotaValue: 5` |
+| Requests per day | **20** per model | `quotaId GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `quotaValue: 20` |
+| Reset | midnight Pacific | docs |
+
+Measured for `gemini-3.6-flash`. Other models carry their own separate daily
+allowance of the same metric.
+
+**This invalidates the original call budget of ~1,600 and the experiment design
+that rested on it.** Twenty calls per model per day is roughly 1% of what was
+planned. Section 6.3 is the replacement.
 
 ### 6.2 Model choice (approved by the candidate 2026-11-28, Q1)
 
@@ -211,25 +227,29 @@ One `common/llm_client.py` with the model name in config, so switching is a one-
 
 Note a pricing caveat for the cost tables: Gemini 3.8 Flash list prices **change on 1 January 2027** (input $0.75 -> $1.50, output $3.75 -> $7.50 per 1M tokens). Any "equivalent paid cost" figure will state which price schedule and which retrieval date it used.
 
-### 6.3 Call budget (Estimated — to be replaced by measured counts)
+### 6.3 Call budget, rebuilt around 20 requests per model per day
 
-| Experiment | Calls | Notes |
-|---|---|---|
-| A: Implementation B over the full 200-case suite, once | ~200 | one call per case |
-| A: Implementation B determinism, 10x on a seeded 20-case subset | 200 | subset IDs listed in `RESULTS_A.md`; never reported as full-suite |
-| A: Implementation C compile pass (FY 2024-25) | ~10 | one call per rule group |
-| A: Implementation C compile pass (FY 2025-26, Stage 4) | ~10 | |
-| A: NL parser over 50 cases | 50 | |
-| A: NL parser determinism, 10x on 20 cases | 200 | |
-| A: clause-support audit for the auditability metric | ~60 | detail cases only |
-| B: LLM detectors, 12 types x corrupted + clean batches, batched rows per call | ~400 | batch ~20 rows/call, sampled not full dataset |
-| B: hybrid pipeline end to end | ~150 | LLM only on flagged/sampled rows |
-| Headroom for retries and failed runs | ~300 | |
-| **Total** | **~1,600 calls** | spread over 2 days |
+Every LLM experiment is now a **declared sample**, sized to one model-day. No
+sampled result is ever reported as a full-suite result, and each one lists the
+case ids it used.
 
-Every one of these is cached on disk keyed by `hash(model ID + system instruction + prompt + source-document hashes + temperature + generation config + output schema)`, the cache is committed, and `run_all.py` replays from it so you and the graders reproduce the numbers with no key. `--live` is the only mode that calls the API. A cached replay is never reported as a live benchmark.
+| Experiment | Calls | Model | Notes |
+|---|---|---|---|
+| A: Implementation C compile | 12 | 3.6-flash | **done**, cached, 12 groups |
+| A: Implementation B accuracy | 20 | one model-day | stratified sample: one case per coverage category plus the sharpest boundaries |
+| A: Implementation B determinism | 20 | the SAME model as its accuracy run | 10 runs x 2 cases, cache key varied so each run is a real call |
+| A: parser | 20 | one model-day | 20 of the 50 NL cases, stratified across English/Hinglish and extract/clarify |
+| B: LLM detectors | 20 | a flash-lite model-day | rows batched per call, sampled not full-dataset |
+| B: hybrid pipeline | 20 | a flash-lite model-day | LLM only on flagged rows |
+| **Total** | **~112** | spread across models and days | |
 
-Contingency if the budget does not fit the real limits: full suite once per implementation where feasible; determinism from the 10x20 seeded subset only; list the sampled case IDs explicitly.
+Everything is cached on disk and committed, so a grader reproduces all of it
+with no key and no quota.
+
+What this costs the submission, stated plainly: Implementation B's accuracy is
+measured on 20 cases, not 207, so its figure carries a far wider error bar than
+Implementation A's. That is a limitation of the free tier, and `RESULTS_A.md`
+will say so beside the number rather than in a footnote.
 
 ### 6.4 Cost reporting
 
