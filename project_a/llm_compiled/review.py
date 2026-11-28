@@ -25,13 +25,15 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parents[1]))
 
 from llm_compiled import assemble as assembler                     # noqa: E402
-from llm_compiled.rule_groups import GROUPS                        # noqa: E402
+from llm_compiled.rule_groups import groups_for                    # noqa: E402
 
 log = logging.getLogger(__name__)
-HAND_CONFIG = HERE.parent / "config" / "fy_2024_25.yaml"
-GROUPS_JSON = HERE / "generated" / "compiled_groups.json"
-REVIEW_MD = HERE / "REVIEW.md"
-APPROVAL = HERE / "approval.json"
+FY = sys.argv[1] if len(sys.argv) > 1 else "2024-25"
+_SFX = "" if FY == "2024-25" else f"_{FY.replace('-', '_')}"
+HAND_CONFIG = HERE.parent / "config" / f"fy_{FY.replace('-', '_')}.yaml"
+GROUPS_JSON = HERE / "generated" / f"compiled_groups{_SFX}.json"
+REVIEW_MD = HERE / f"REVIEW{_SFX}.md"
+APPROVAL = HERE / f"approval{_SFX}.json"
 REVIEW_LOG = HERE / "review_log.jsonl"
 
 # Where each group's values live in the assembled config, so the diff can be
@@ -120,7 +122,7 @@ def _run_test_suite(cfg) -> dict:
     from rules_engine import engine as _engine
     from schema import TaxInput as _TaxInput
 
-    data = HERE.parents[0] / "tests" / "data" / "cases.csv"
+    data = HERE.parents[0] / "tests" / "data" / f"cases{_SFX}.csv"
     int_fields = {
         "age", "gross_salary", "basic_salary", "da_forming_part",
         "hra_received", "rent_paid", "deduction_80c", "deduction_80ccd_1b",
@@ -185,7 +187,7 @@ def _blocked_review(reason: str) -> int:
 
 ## What this document will contain once a compile has run
 
-One section per rule group in `rule_groups.GROUPS` ({len(GROUPS)} groups), each with:
+One section per rule group in `rule_groups.GROUPS` ({len(groups_for(FY))} groups), each with:
 
 - the statutory clause ids the group was given, and nothing else;
 - the rule Gemini generated, verbatim, with its own `derivation` note;
@@ -235,7 +237,7 @@ def main() -> int:
             f"assembled, so no review can be produced.")
 
     try:
-        compiled = assembler.assemble()
+        compiled = assembler.assemble(FY)
     except assembler.AssemblyError as exc:
         return _blocked_review(f"Assembly failed: {exc}")
 
@@ -249,7 +251,7 @@ def main() -> int:
     compiled_cfg = None
     try:
         from rules_engine.config import load_config_from_path
-        compiled_cfg = load_config_from_path(assembler.OUT_YAML, "2024-25")
+        compiled_cfg = load_config_from_path(assembler.out_yaml(FY), FY)
     except Exception as exc:                                   # noqa: BLE001
         structural = f"FAILED: {exc}"
 
@@ -257,7 +259,7 @@ def main() -> int:
 
     by_name = {g["group"]: g for g in payload["groups"]}
     sections, total_diffs = [], 0
-    for group in GROUPS:
+    for group in groups_for(FY):
         record = by_name[group.name]
         rows = diff_group(group.name, compiled, hand)
         total_diffs += len(rows)
@@ -366,7 +368,7 @@ Then edit `approval.json`: set `approved: true` only when every group is
                     "REVIEW.md. Nothing in this repository may set it. "
                     "Implementation C returns config_error while this is false.",
             "groups": {g.name: {"verdict": "unreviewed",
-                                "corrections": []} for g in GROUPS},
+                                "corrections": []} for g in groups_for(FY)},
         }, indent=2) + "\n", encoding="utf-8")
         log.info("wrote %s (approved: false)", APPROVAL.name)
 

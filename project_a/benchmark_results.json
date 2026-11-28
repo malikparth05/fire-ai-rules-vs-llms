@@ -1,31 +1,13 @@
 {
-  "generated_at": "2026-11-28T12:40:24+0530",
-  "mode": "replay",
+  "generated_at": "2026-11-28T15:58:34+0530",
+  "mode": "live",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
-  "llm_sample_size": 20,
+  "llm_sample_size": 2,
   "llm_sample_case_ids": [
     "OSB-002",
-    "OSB-005",
-    "OSB-008",
-    "OSB-011",
-    "OSB-020",
-    "NSB-005",
-    "NSB-011",
-    "RT-003",
-    "RT-005",
-    "RT-009",
-    "RT-015",
-    "ST-002",
-    "ST-004",
-    "ST-017",
-    "DC-011",
-    "DC-014",
-    "HC-002",
-    "HC-004",
-    "HLC-010",
-    "IS-030"
+    "OSB-005"
   ],
   "llm_sample_reasons": {
     "OSB-002": "old regime exactly on the Rs 2,50,000 exemption",
@@ -50,9 +32,13 @@
     "IS-030": "high income with the full relief stack"
   },
   "sampling_note": "Implementation A runs on every case. Implementations B and the parser run on a stratified sample because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure.",
-  "determinism_subset_case_ids": [],
+  "determinism_subset_case_ids": [
+    "OSB-002",
+    "OSB-005"
+  ],
   "phases_run": [
-    "accuracy"
+    "accuracy",
+    "determinism"
   ],
   "implementations": [
     {
@@ -70,14 +56,18 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.046,
-        "median": 0.041,
-        "p95": 0.061
+        "mean": 0.071,
+        "median": 0.064,
+        "p95": 0.094
       },
       "determinism": {
-        "measured": false,
-        "status": "not_run",
-        "reason": "determinism phase not selected"
+        "measured": true,
+        "runs_per_case": 10,
+        "cases": 207,
+        "identical_output_pct": 100.0,
+        "non_deterministic_cases": [],
+        "separate_calls": false,
+        "note": "meta (latency, request id) excluded from the comparison; subset of 207 cases chosen with seed 20241129; no API involved"
       },
       "auditability": {
         "lines": 2831,
@@ -98,93 +88,16 @@
     },
     {
       "implementation": "B_llm_query",
-      "measured": true,
-      "cases_attempted": 20,
-      "cases_answered": 12,
+      "measured": false,
+      "status": "not_completed",
+      "reason": "no case produced a tax figure",
       "status_counts": {
-        "ok": 12,
-        "llm_failure": 8
+        "llm_failure": 2
       },
-      "rupee_exact_accuracy_pct": 100.0,
-      "accuracy_denominator": "cases that produced a tax figure",
-      "answer_rate_pct": 60.0,
-      "wrong_cases": [],
-      "wrong_case_count": 0,
-      "wall_latency_ms": {
-        "n": 20,
-        "mean": 0.491,
-        "median": 0.379,
-        "p95": 0.742
+      "failure_codes": {
+        "LLMError": 2
       },
-      "api_latency_ms_cached_replay": {
-        "n": 12,
-        "mean": 0.0,
-        "median": 0.0,
-        "p95": 0.0
-      },
-      "cached_replay_note": "a cache replay is not a measurement of API latency",
-      "api_latency_ms_live_from_call_log": {
-        "measured": true,
-        "source": "common/logs/api_calls.jsonl",
-        "n": 11,
-        "mean": 23438.152,
-        "median": 22128.83,
-        "p95": 39687.31
-      },
-      "determinism": {
-        "measured": false,
-        "status": "not_run",
-        "reason": "determinism phase not selected"
-      },
-      "auditability": {
-        "lines": 185,
-        "clause_exists_pct": 100.0,
-        "clause_supports_pct": 94.59,
-        "supported_by_figure_pct": 16.76,
-        "supported_by_operation_pct": 77.84,
-        "unsupported_lines": 10,
-        "worst_offenders": [
-          [
-            "FA2025-s20-87A | Rebate u/s 87A",
-            3
-          ],
-          [
-            "ITA-115BAC(1A)(ii) | Income-tax on total income",
-            2
-          ],
-          [
-            "FA2025-s20-87A | Rebate under section 87A",
-            1
-          ],
-          [
-            "FA2025-SCH1-PI-A | Tax on total income (super senior citizen aged 80+, nil up to Rs 5,00,000 assuming resident in India; note: if non-resident, tax would be Rs 12,500 without s.87A rebate, not determinable from fields given so resident status assumed for salaried individual in India and non-applicable fields absent/zero including home loan interest despite home_loan_qualifying being True).",
-            1
-          ],
-          [
-            "ITA-115BAC(1A)(ii) | Tax on total income (5% on Rs 1,75,000 above Rs 3,00,000).",
-            1
-          ],
-          [
-            "FA2025-s20-87A | Rebate u/s 87A (FY 2024-25 limit Rs 7,00,000 / max Rs 25,000 as evidenced by FA 2025 s.20 pre-amendment text read with s.87A).",
-            1
-          ],
-          [
-            "FA2025-SCH1-PI-A | Income-tax on total income",
-            1
-          ]
-        ],
-        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
-      },
-      "cost": {
-        "actual_spend_usd": 0.0,
-        "actual_spend_label": "MEASURED - Gemini free tier",
-        "equivalent_paid_cost_per_1000_requests_usd": 26.0895,
-        "equivalent_paid_cost_label": "ESTIMATED",
-        "model_priced": "gemini-4-hydrogen",
-        "mean_input_tokens_per_request": 11064.2,
-        "mean_output_tokens_per_request": 1265.8,
-        "method": "measured tokens x official paid list price; see common.llm_client.Pricing for the URL and retrieval date"
-      }
+      "cases_attempted": 2
     },
     {
       "implementation": "C_llm_compiled",

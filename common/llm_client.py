@@ -592,6 +592,10 @@ PRICING = {
                                 note=_FLASH_NOTE),
     "gemini-3.5-flash-lite": Pricing("gemini-3.5-flash-lite", 0.30, 2.50),
     "gemini-4-hydrogen": Pricing("gemini-4-hydrogen", 1.50, 7.50),
+    "gemini-3.1-flash-lite": Pricing("gemini-3.1-flash-lite", 0.25, 1.50),
+    "gemini-2.5-flash": Pricing("gemini-2.5-flash", 0.30, 2.50),
+    "gemini-2.5-flash-lite": Pricing("gemini-2.5-flash-lite", 0.10, 0.40),
+    "gemini-3.5-flash": Pricing("gemini-3.5-flash", 0.75, 3.75, note=_FLASH_NOTE),
 }
 
 

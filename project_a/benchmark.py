@@ -77,8 +77,9 @@ def row_to_input(row: dict) -> TaxInput:
     return TaxInput(**kw)
 
 
-def load_cases() -> list[dict]:
-    with (DATA / "cases.csv").open(encoding="utf-8") as fh:
+def load_cases(fy: str = "2024-25") -> list[dict]:
+    suffix = "" if fy == "2024-25" else f"_{fy.replace('-', '_')}"
+    with (DATA / f"cases{suffix}.csv").open(encoding="utf-8") as fh:
         return [r for r in csv.DictReader(fh) if r["category"] != "invalid_input"]
 
 
@@ -465,6 +466,8 @@ def parser_metrics(live: bool, sample: int = LLM_SAMPLE_SIZE,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--fy", default="2024-25",
+                        help="financial year to benchmark")
     parser.add_argument("--skip-llm", action="store_true",
                         help="rules engine only")
     parser.add_argument("--sample", type=int, default=LLM_SAMPLE_SIZE,
@@ -482,8 +485,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
-    cfg = load_config("2024-25")
-    cases = load_cases()
+    cfg = load_config(args.fy)
+    cases = load_cases(args.fy)
     llm_cases = stratified_sample(cases, args.sample)
     subset = determinism_subset(llm_cases)
     registry = cfg.clause_registry
@@ -514,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "mode": "live" if args.live else "replay",
-        "fy": "2024-25",
+        "fy": args.fy,
         "config": cfg.path.name,
         "cases": len(cases),
         "llm_sample_size": len(llm_cases),
@@ -534,7 +537,9 @@ def main(argv: list[str] | None = None) -> int:
                    else parser_metrics(args.live, args.sample,
                                        args.parser_model)),
     }
-    OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out = (OUT_JSON if args.fy == "2024-25" else
+           OUT_JSON.with_name(f"benchmark_results_{args.fy.replace('-', '_')}.json"))
+    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     log.info("")
     log.info("%-16s %-9s %-10s %-9s %-11s %s", "implementation", "answered",
@@ -556,7 +561,7 @@ def main(argv: list[str] | None = None) -> int:
     log.info("")
     log.info("parser: %s", "measured" if p.get("measured")
              else f"NOT COMPLETED - {p.get('reason', p.get('status'))}")
-    log.info("wrote %s", OUT_JSON.name)
+    log.info("wrote %s", out.name)
     return 0
 
 

@@ -1,0 +1,78 @@
+{
+  "key": "fc949d129ba97fd5ca81111eab7a4d19e7711a16abcfa680797bd3e9c363536f",
+  "written_at": "2026-11-28T15:56:43+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. THE FINANCIAL YEAR IS GIVEN IN THE TASK. Where a passage carries an amendment effective from a later date, use the text in force for that year and say in `derivation` which wording you used and why.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Financial year\n\nFY 2025-26.\n\n## Provisions\n\n### clause_id: ITA-87A\n(s.87A - rebate. CAUTION: this is the consolidated 2026 text)\nSource: ita_s87a_rebate.txt\n---\n87A. An assessee, being an individual resident in India, whose total income does not exceed five hundred thousand rupees, shall be entitled to a deduction,\nfrom the amount of income-tax (as computed before allowing the deductions under this Chapter) on his total income with which he is chargeable for any\nassessment year, of an amount equal to hundred per cent of such income-tax or an amount of twelve thousand and five hundred rupees, whichever is less:\nProvided that where the total income of the assessee is chargeable to tax under sub-section (1A) of section 115BAC, and the total income—\n(a)   does not exceed [twelve] hundred thousand rupees, the assessee shall be entitled to a deduction from the amount of income-tax (as computed before\nallowing for the deductions under this Chapter) on his total income with which he is chargeable for any assessment year, of an amount equal to one\nhundred per cent of such income-tax or an amount of [sixty] thousand rupees, whichever is less;\n(b)   exceeds [twelve] hundred thousand rupees and the income-tax payable on such total income exceeds the amount by which the total income is in\nexcess of [twelve] hundred thousand rupees, the assessee shall be entitled to a deduction from the amount of income-tax (as computed before\nallowing the deductions under this Chapter) on his total income, of an amount equal to the amount by which the income-tax payable on such total\nincome is in excess of the amount by which the total income exceeds [twelve] hundred thousand rupees:\n[Provided further that the deduction under the first proviso, shall not exceed the amount of income-tax payable as per the rates provided in sub-section\n(1A) of section 115BAC.]\n2. Sub. for \"seven\" by Act No. 7 of 2025, w.e.f. 1-4-2026.\n3. Sub. for \"twenty-five\" by Act No. 7 of 2025, w.e.f. 1-4-2026.\n4. Sub. for \"seven\" by Act No. 7 of 2025, w.e.f. 1-4-2026 [As amended by Act No. 4 of 2026, w.r.e.f. 1-4-2025].\n5. Ins. by Act No. 7 of 2025, w.e.f. 1-4-2026.\n2\n3\n2\n2\n4\n5\nIncome Tax Department\nMinistry of Finance, Government of India\n\n[--- income_tax_act_1961_consolidated.pdf page 381 ---]\nRebate on life insurance premia, contribution to provident fund, etc.\n88. [Omitted by\n\n### clause_id: FA2025-s20-87A\n(Finance Act 2025 s.20 - for FY 2025-26 this states the figures now IN FORCE: Rs 12,00,000 and Rs 60,000)\nSource: fa_2025_s20_rebate_87a.txt\n---\n20. In section 87A of the Income-tax Act, with effect from the 1st April, 2026,––\n(a) in the proviso,—\n(i) in clause (a),––\n(I) for the words “seven hundred thousand rupees”, the words\n“twelve hundred thousand rupees” shall be substituted; \n(II) for the words “twenty-five thousand rupees”, the words\n“sixty thousand rupees” shall be substituted; \n(ii) in clause (b), for the words “seven hundred thousand rupees”\nat both the places where they occur, the words “twelve hundred thousand \nrupees” shall be substituted; \n(b) after the proviso, the following proviso shall be inserted, namely:––\n“Provided further that the deduction under the first proviso, shall\nnot exceed the amount of income -tax payable as per the rates provided \nin sub-section (1A) of section 115BAC.”. \n21. In section 92CA of the Income-tax Act,––\n(a) with effect from the 1st April, 2026,––\n(i) in sub-section ( 1), the following provisos shall be inserted,\nnamely:–– \n“Provided that no reference for computation of the arm ’s\nlength price in relation to an international transaction or a \nspecified domestic transaction shall be made, if t he Transfer \nPricing Officer has declared that option exercised by the assessee \nin sub-section (3B) in relation to such transaction is valid for such \nprevious year: \nProvided further that if any reference for an international \ntransaction or a specified domes tic transaction, in respe\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"old\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"total_income_limit\": {\n          \"type\": \"integer\"\n        },\n        \"max_rebate\": {\n          \"type\": \"integer\"\n        },\n        \"marginal_relief\": {\n          \"type\": \"boolean\"\n        }\n      },\n      \"required\": [\n        \"total_income_limit\",\n        \"max_rebate\",\n        \"marginal_relief\"\n      ]\n    },\n    \"new\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"total_income_limit\": {\n          \"type\": \"integer\"\n        },\n        \"max_rebate\": {\n          \"type\": \"integer\"\n        },\n        \"marginal_relief\": {\n          \"type\": \"boolean\"\n        }\n      },\n      \"required\": [\n        \"total_income_limit\",\n        \"max_rebate\",\n        \"marginal_relief\"\n      ]\n    }\n  },\n  \"required\": [\n    \"old\",\n    \"new\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `rebate_87a` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "old": {
+          "type": "object",
+          "properties": {
+            "total_income_limit": {
+              "type": "integer"
+            },
+            "max_rebate": {
+              "type": "integer"
+            },
+            "marginal_relief": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "total_income_limit",
+            "max_rebate",
+            "marginal_relief"
+          ]
+        },
+        "new": {
+          "type": "object",
+          "properties": {
+            "total_income_limit": {
+              "type": "integer"
+            },
+            "max_rebate": {
+              "type": "integer"
+            },
+            "marginal_relief": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "total_income_limit",
+            "max_rebate",
+            "marginal_relief"
+          ]
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "old",
+        "new"
+      ]
+    },
+    "source_hashes": {
+      "ITA-87A": "c80b4946c24ca5a9f3e985c48359ce54fd14e0c436a4a6b1a5716aa47d4967dc",
+      "FA2025-s20-87A": "825be19b948e6668398c9e0f524d8d131d1c66ae850160b641ad463bf54f39ca"
+    }
+  },
+  "response": {
+    "text": "{\n  \"old\": {\n    \"total_income_limit\": 500000,\n    \"max_rebate\": 12500,\n    \"marginal_relief\": false\n  },\n  \"new\": {\n    \"total_income_limit\": 1200000,\n    \"max_rebate\": 60000,\n    \"marginal_relief\": true\n  },\n  \"derivation\": {\n    }\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "WqwKa6_hOYKh3LUPs5TJ2Aw",
+    "usage": {
+      "input_tokens": 1783,
+      "output_tokens": 112,
+      "total_tokens": 1895
+    }
+  },
+  "checksum": "6db1898072b362d688b039d25625f1f38541f63ee21f393d3d08b885ebad7fbb"
+}

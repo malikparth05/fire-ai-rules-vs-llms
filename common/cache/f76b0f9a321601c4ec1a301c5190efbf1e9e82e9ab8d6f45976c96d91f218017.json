@@ -1,0 +1,55 @@
+{
+  "key": "f76b0f9a321601c4ec1a301c5190efbf1e9e82e9ab8d6f45976c96d91f218017",
+  "written_at": "2026-11-28T15:56:26+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You convert Indian income-tax statutory text into machine-readable parameters.\n\nYou are given the verbatim text of specific provisions and a JSON schema. Return ONLY JSON matching that schema.\n\nRules:\n1. Every figure must come from the supplied text. If the text does not state a figure you were asked for, return it as null rather than supplying a number from memory.\n2. Rates are fractions: write 0.3 for thirty per cent, not 30.\n3. Slab tables use MARGINAL rates per band. `upto` is the inclusive upper bound of the band; omit `upto` for the open top band. Where the statute states cumulative amounts ('Rs. 12,500 plus 20 per cent of the amount by which the total income exceeds Rs. 5,00,000'), convert to marginal rates and make sure the stated cumulative figures reproduce exactly.\n4. THE FINANCIAL YEAR IS GIVEN IN THE TASK. Where a passage carries an amendment effective from a later date, use the text in force for that year and say in `derivation` which wording you used and why.\n5. Add a `derivation` field: one sentence per figure saying which words in the supplied text it came from. This is read by a human reviewer.",
+    "prompt": "## Financial year\n\nFY 2025-26.\n\n## Provisions\n\n### clause_id: ITA-115BAC(1A)(iii)\n(s.115BAC(1A)(iii) - the new-regime slab table for FY 2025-26, including the 25% band that FY 2024-25 did not have)\nSource: fa_2025_s25_new_regime_slabs_fy2526.txt\n---\n(iii) for any previous year relevant to the assessment year\nbeginning on or after the 1st April, 2026, shall be computed at the rate \nof tax given in the following Table, namely:—  \nTable \nSl. No. Total income Rate of tax \n(1) (2) (3) \n1. Upto Rs. 4,00,000 Nil\n2. From Rs. 4,00,001 to Rs. 8,00,000 5 per cent. \n3. From Rs. 8,00,001 to Rs. 12,00,000 10 per cent. \n4. From Rs. 12,00,001 to Rs. 16,00,000 15 per cent. \n5. From Rs. 16,00,001 to Rs. 20,00,000 20 per cent. \n6. From Rs. 20,00,001 to Rs. 24,00,000 25 per cent. \n7. Above Rs. 24,00,000 30 per cent.”. \n26. In section 115UA of the Income -tax Act, in sub -section ( 2), for the\nwords, figures and letter “section 111A and section 112”, the words, figures and \nletters “sections 111A, 112 and 112A” shall be substituted with effect from the \n1st April, 2026.  \n27. In section 115V of the Income -tax Act, with effect from the\n1st April, 2026, — \n(i) in clauses (a), (b), (f) and (h), for the word “ship”, the words “ship or\ninland vessel, as t\n\n\n## Required output schema\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"all_ages\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"upto\": {\n            \"type\": \"integer\"\n          },\n          \"rate\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"rate\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"all_ages\"\n  ]\n}\n\n## Task\n\nCompile the parameters for `new_regime_slabs` from the provisions above. Return JSON matching the schema, plus a `derivation` object mapping each field to the words it came from.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "all_ages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "upto": {
+                "type": "integer"
+              },
+              "rate": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "rate"
+            ]
+          }
+        },
+        "derivation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "all_ages"
+      ]
+    },
+    "source_hashes": {
+      "ITA-115BAC(1A)(iii)": "9d099e72dd78edf2c9703e6c93d8cfe63ae5c9460b9f47eda1252bc3f930c7f8"
+    }
+  },
+  "response": {
+    "text": "{\n  \"all_ages\": [\n    {\n      \"upto\": 400000,\n      \"rate\": 0.0\n    },\n    {\n      \"upto\": 800000,\n      \"rate\": 0.05\n    },\n    {\n      \"upto\": 1200000,\n      \"rate\": 0.1\n    },\n    {\n      \"upto\": 1600000,\n      \"rate\": 0.15\n    },\n    {\n      \"upto\": 2000000,\n      \"rate\": 0.2\n    },\n    {\n      \"upto\": 2400000,\n      \"rate\": 0.25\n    },\n    {\n      \"rate\": 0.3\n    }\n  ],\n  \"derivation\": {\n    }\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "T6wKa5XoGafeg8UPlYyD4Qw",
+    "usage": {
+      "input_tokens": 1034,
+      "output_tokens": 220,
+      "total_tokens": 1254
+    }
+  },
+  "checksum": "d61751713c6387c2941b9e939ff58faa4e536827c184b591891f7fd66096339f"
+}

@@ -1,0 +1,56 @@
+{
+  "approved": false,
+  "approved_by": "",
+  "approved_on": "",
+  "note": "Set approved to true only after reading every section of REVIEW.md. Nothing in this repository may set it. Implementation C returns config_error while this is false.",
+  "groups": {
+    "rounding": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "old_regime_slabs": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "new_regime_slabs": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "standard_deduction": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "hra": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "chapter_via_caps": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "section_80d": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "home_loan": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "rebate_87a": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "surcharge": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "cess": {
+      "verdict": "unreviewed",
+      "corrections": []
+    },
+    "new_regime_disallowances": {
+      "verdict": "unreviewed",
+      "corrections": []
+    }
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "compiled_at": "2026-11-28T15:56:43+0530",
+  "fy": "2025-26",
+  "mode": "live",
+  "groups_recompiled_this_run": [
+    "new_regime_slabs",
+    "rebate_87a"
+  ],
+  "groups_reused_unchanged": [
+    "rounding",
+    "old_regime_slabs",
+    "standard_deduction",
+    "hra",
+    "chapter_via_caps",
+    "section_80d",
+    "home_loan",
+    "surcharge",
+    "cess",
+    "new_regime_disallowances"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "temperature": 0.0,
+  "total_compile_seconds": 21.342,
+  "groups_total": 12,
+  "groups_compiled": 12,
+  "groups_failed": 0,
+  "groups": [
+    {
+      "group": "rounding",
+      "config_path": "rounding",
+      "clause_ids": [
+        "ITA-288A",
+        "ITA-288B"
+      ],
+      "expected_behaviour": "Total income rounds to the nearest multiple of 10 with 'five or more' rounding up; the amount payable rounds the same way. Nothing else rounds.",
+      "source_hashes": {
+        "ITA-288A": "dbfe97741d362b70fe5ba50bcd754dc65ae536df562ea5fdc49e046e02a17527",
+        "ITA-288B": "e561ae0eea97021a98d5460de07aeec672a2783ffa2df98b6fba1110e235a7df"
+      },
+      "compiled_at": "2026-11-28T11:42:07+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "total_income_multiple": 10,
+        "tax_payable_multiple": 10,
+        "mode": "half_up",
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 890,
+      "output_tokens": 40,
+      "compile_seconds": 4.91,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "old_regime_slabs",
+      "config_path": "regimes.old.slabs",
+      "clause_ids": [
+        "FA2025-SCH1-PI-A"
+      ],
+      "expected_behaviour": "Three separate tables. Below 60: nil to 2,50,000; 5% to 5,00,000; 20% to 10,00,000; 30% above. 60-79: nil to 3,00,000 then the same. 80+: nil to 5,00,000; 20% to 10,00,000; 30% above - note there is NO 5% band for 80+. The Schedule states cumulative amounts; these must be converted to marginal rates per band.",
+      "source_hashes": {
+        "FA2025-SCH1-PI-A": "ffdf025810588f3c9e2229711326703e646908eb2efe53d0926baa01b552ebe6"
+      },
+      "compiled_at": "2026-11-28T11:42:12+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "below_60": [
+          {
+            "upto": 250000,
+            "rate": 0.0
+          },
+          {
+            "upto": 500000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "senior": [
+          {
+            "upto": 300000,
+            "rate": 0.0
+          },
+          {
+            "upto": 500000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "super_senior": [
+          {
+            "upto": 500000,
+            "rate": 0.0
+          },
+          {
+            "upto": 1000000,
+            "rate": 0.2
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1859,
+      "output_tokens": 171,
+      "compile_seconds": 7.019,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "new_regime_slabs",
+      "fy": "2025-26",
+      "config_path": "regimes.new.slabs",
+      "clause_ids": [
+        "ITA-115BAC(1A)(iii)"
+      ],
+      "expected_behaviour": "One table for every age, read from the clause supplied. No age variants. Convert to marginal rates and leave the top band open.",
+      "source_hashes": {
+        "ITA-115BAC(1A)(iii)": "9d099e72dd78edf2c9703e6c93d8cfe63ae5c9460b9f47eda1252bc3f930c7f8"
+      },
+      "compiled_at": "2026-11-28T15:56:22+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "all_ages": [
+          {
+            "upto": 400000,
+            "rate": 0.0
+          },
+          {
+            "upto": 800000,
+            "rate": 0.05
+          },
+          {
+            "upto": 1200000,
+            "rate": 0.1
+          },
+          {
+            "upto": 1600000,
+            "rate": 0.15
+          },
+          {
+            "upto": 2000000,
+            "rate": 0.2
+          },
+          {
+            "upto": 2400000,
+            "rate": 0.25
+          },
+          {
+            "rate": 0.3
+          }
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.1-flash-lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "cache_status": "live",
+      "input_tokens": 1034,
+      "output_tokens": 220,
+      "compile_seconds": 4.161
+    },
+    {
+      "group": "standard_deduction",
+      "config_path": "deductions.standard_deduction",
+      "clause_ids": [
+        "ITA-16(ia)"
+      ],
+      "expected_behaviour": "Rs 50,000 under the old regime and Rs 75,000 under the new, in both cases limited to the amount of the salary.",
+      "source_hashes": {
+        "ITA-16(ia)": "473c7fdfa5306cecb02f123a6c96edc9cf881397256012c500dfe98ed78370a6"
+      },
+      "compiled_at": "2026-11-28T11:42:24+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old_amount": 50000,
+        "new_amount": 75000,
+        "capped_at_salary": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 878,
+      "output_tokens": 44,
+      "compile_seconds": 3.829,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "hra",
+      "config_path": "hra",
+      "clause_ids": [
+        "ITA-10(13A)",
+        "ITR-2A",
+        "ITA-SCH4-PA-r2(h)"
+      ],
+      "expected_behaviour": "Least of: HRA received; rent paid less one-tenth of salary; one-half of salary for Bombay, Calcutta, Delhi or Madras, else two-fifths. 'Salary' is basic plus dearness allowance where the terms of employment so provide, and excludes all other allowances. Only those four cities are metro.",
+      "source_hashes": {
+        "ITA-10(13A)": "ccccd3ec22d734b2ed134f0f7db7595ba23190424d35e85648b4a61c9a2aae4b",
+        "ITR-2A": "081ba6c05ee44affb08b6c2673bf7981ca8d32d15954d82f9589d06698629ad5",
+        "ITA-SCH4-PA-r2(h)": "a9fdd53ba38f2938d7951da3de6e5c7b7f0c35237775d40557ad92c307c938f9"
+      },
+      "compiled_at": "2026-11-28T11:42:28+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "rent_minus_salary_fraction": 0.1,
+        "metro_fraction": 0.5,
+        "non_metro_fraction": 0.4,
+        "metro_cities": [
+          "Bombay",
+          "Calcutta",
+          "Delhi",
+          "Madras"
+        ],
+        "salary_components": [
+          "basic",
+          "dearness allowance"
+        ],
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1230,
+      "output_tokens": 78,
+      "compile_seconds": 5.534,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "chapter_via_caps",
+      "config_path": "deductions.chapter_via",
+      "clause_ids": [
+        "ITA-80C(1)",
+        "ITA-80CCE",
+        "ITA-80CCD(1B)"
+      ],
+      "expected_behaviour": "s.80C is capped at Rs 1,50,000; s.80CCE caps 80C + 80CCC + 80CCD(1) together at Rs 1,50,000; s.80CCD(1B) adds Rs 50,000 and sits OUTSIDE the 80CCE ceiling.",
+      "source_hashes": {
+        "ITA-80C(1)": "91cb36813b8bd402258745f2f346be31c4cc248d22462d13dae900305952e419",
+        "ITA-80CCE": "f831b5c462a5cfd5dbdf32d1566ebccf7d73910372c836367e4a4fd0517ebe39",
+        "ITA-80CCD(1B)": "2f29b8dbe6b14cb6cce73e0f6b251afa5559f4a0274ddf96e41c731f8c90bec0"
+      },
+      "compiled_at": "2026-11-28T11:42:33+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "section_80c_cap": 150000,
+        "section_80cce_cap": 150000,
+        "section_80ccd_1b_cap": 50000,
+        "section_80ccd_1b_outside_80cce": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1105,
+      "output_tokens": 95,
+      "compile_seconds": 4.169,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "section_80d",
+      "config_path": "deductions.section_80d",
+      "clause_ids": [
+        "ITA-80D(2)"
+      ],
+      "expected_behaviour": "Self/family insurance Rs 25,000, or Rs 50,000 where the insured is a senior citizen; same for parents. Medical expenditure Rs 50,000 for a senior citizen only, and only where no insurance is in force. The second proviso caps (a)+(c) at Rs 50,000 and (b)+(d) at Rs 50,000. Preventive check-ups are limited to Rs 5,000 WITHIN those caps. Senior citizen means 60 or more.",
+      "source_hashes": {
+        "ITA-80D(2)": "1b553fdd6fc67c617b2b41b01a5c2a62a1070539387d2ff9f5aee38eb2c4a0fd"
+      },
+      "compiled_at": "2026-11-28T11:42:37+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "self_family_insurance_cap": 25000,
+        "self_family_insurance_cap_if_senior": 50000,
+        "parents_insurance_cap": 25000,
+        "parents_insurance_cap_if_senior": 50000,
+        "self_family_medical_expenditure_cap": 50000,
+        "parents_medical_expenditure_cap": 50000,
+        "self_family_overall_cap": 50000,
+        "parents_overall_cap": 50000,
+        "preventive_health_checkup_cap": 5000,
+        "senior_citizen_age": 18,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1761,
+      "output_tokens": 170,
+      "compile_seconds": 7.911,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "home_loan",
+      "config_path": "deductions.home_loan_interest_self_occupied",
+      "clause_ids": [
+        "ITA-24(b)-proviso2",
+        "ITA-71(3A)"
+      ],
+      "expected_behaviour": "Rs 30,000 for a self-occupied property under the first proviso, raised to Rs 2,00,000 where the capital was borrowed on or after 1 April 1999 and construction completed within five years. The resulting loss can be set against other income only up to Rs 2,00,000 under s.71(3A).",
+      "source_hashes": {
+        "ITA-24(b)-proviso2": "d9efe69e9381236015240b9495ee7c6ff205dda6533c4e48f1cbcef8b639eba4",
+        "ITA-71(3A)": "1a6a5e122d61979f9f8485a13ae557b832e5da5ec8fb320a73b22589007e7854"
+      },
+      "compiled_at": "2026-11-28T11:42:45+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "cap_qualifying": 200000,
+        "cap_non_qualifying": 30000,
+        "qualifying_borrowed_on_or_after": "1999-04-01",
+        "qualifying_completion_years": 5,
+        "set_off_cap": 200000,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1329,
+      "output_tokens": 90,
+      "compile_seconds": 4.982,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "rebate_87a",
+      "fy": "2025-26",
+      "config_path": "regimes.*.rebate_87a",
+      "clause_ids": [
+        "ITA-87A",
+        "FA2025-s20-87A"
+      ],
+      "expected_behaviour": "Old regime: total income up to Rs 5,00,000 gets the lesser of the tax and Rs 12,500, with NO marginal relief - unchanged in both years. New regime: the first proviso clause (a) gives the limit and the cap, and clause (b) gives marginal relief above the limit. Finance Act 2025 s.20 substituted Rs 7,00,000 -> Rs 12,00,000 and Rs 25,000 -> Rs 60,000 with effect from 1 April 2026, so FY 2024-25 uses the PRE-amendment figures and FY 2025-26 the post-amendment ones. Read the effective date carefully; this is the single easiest figure to get wrong in this whole exercise.",
+      "source_hashes": {
+        "ITA-87A": "c80b4946c24ca5a9f3e985c48359ce54fd14e0c436a4a6b1a5716aa47d4967dc",
+        "FA2025-s20-87A": "825be19b948e6668398c9e0f524d8d131d1c66ae850160b641ad463bf54f39ca"
+      },
+      "compiled_at": "2026-11-28T15:56:26+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old": {
+          "total_income_limit": 500000,
+          "max_rebate": 12500,
+          "marginal_relief": false
+        },
+        "new": {
+          "total_income_limit": 1200000,
+          "max_rebate": 60000,
+          "marginal_relief": true
+        },
+        "derivation": {}
+      },
+      "model": "gemini-3.1-flash-lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "cache_status": "live",
+      "input_tokens": 1783,
+      "output_tokens": 112,
+      "compile_seconds": 17.179
+    },
+    {
+      "group": "surcharge",
+      "config_path": "regimes.*.surcharge",
+      "clause_ids": [
+        "FA2025-SCH1-PI-A-surcharge",
+        "FA2025-s2(3)-115BAC-proviso"
+      ],
+      "expected_behaviour": "Old regime: 10% above Rs 50 lakh, 15% above Rs 1 crore, 25% above Rs 2 crore, 37% above Rs 5 crore, with marginal relief at each of those four thresholds. New regime: the same up to 25% above Rs 2 crore and NO 37% band, so three marginal-relief thresholds.",
+      "source_hashes": {
+        "FA2025-SCH1-PI-A-surcharge": "c2f4144f97be348f2084297bec241ac6f75ef3b2d8e6bc9af3c3d885b4052467",
+        "FA2025-s2(3)-115BAC-proviso": "e85a6153861deb13110928c9578cc581b965ac16bfe0989505c3a52fb89d7b4b"
+      },
+      "compiled_at": "2026-11-28T11:44:14+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "old": {
+          "bands": [
+            {
+              "above": 5000000,
+              "rate": 0.1
+            },
+            {
+              "above": 10000000,
+              "rate": 0.15
+            },
+            {
+              "above": 20000000,
+              "rate": 0.25
+            },
+            {
+              "above": 50000000,
+              "rate": 0.37
+            }
+          ],
+          "marginal_relief_thresholds": [
+            5000000,
+            10000000,
+            20000000,
+            50000000
+          ]
+        },
+        "new": {
+          "bands": [
+            {
+              "above": 5000000,
+              "rate": 0.1
+            },
+            {
+              "above": 10000000,
+              "rate": 0.15
+            },
+            {
+              "above": 20000000,
+              "rate": 0.25
+            }
+          ],
+          "max_rate": 0.25,
+          "marginal_relief_thresholds": [
+            5000000,
+            10000000,
+            20000000
+          ]
+        },
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 2557,
+      "output_tokens": 224,
+      "compile_seconds": 8.494,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "cess",
+      "config_path": "cess",
+      "clause_ids": [
+        "FA2025-s2(11)"
+      ],
+      "expected_behaviour": "4% of income-tax plus surcharge, applied after marginal relief.",
+      "source_hashes": {
+        "FA2025-s2(11)": "47449a6d96993446e72e3cce897805794a413525190a51815101960cea0ebcbf"
+      },
+      "compiled_at": "2026-11-28T11:43:06+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "rate": 0.04,
+        "name": "Health and Education Cess on income-tax",
+        "base": "such income-tax and surcharge",
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 726,
+      "output_tokens": 38,
+      "compile_seconds": 5.224,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    },
+    {
+      "group": "new_regime_disallowances",
+      "config_path": "regimes.new.allows",
+      "clause_ids": [
+        "ITA-115BAC(2)(i)"
+      ],
+      "expected_behaviour": "Under s.115BAC the new regime denies the s.10(13A) HRA exemption, s.24(b) interest on a self-occupied property, and all of Chapter VI-A except ss.80CCD(2), 80CCH(2) and 80JJAA - so 80C, 80CCD(1B) and 80D are all unavailable. The s.16(ia) standard deduction IS still available.",
+      "source_hashes": {
+        "ITA-115BAC(2)(i)": "155ce30a3774da3a526de63468db133120c14f3faf97af90f8404281fc60b4d5"
+      },
+      "compiled_at": "2026-11-28T11:43:12+0530",
+      "status": "compiled",
+      "schema_validation": "passed",
+      "generated": {
+        "hra_exemption": false,
+        "section_80c": false,
+        "section_80ccd_1b": false,
+        "section_80d": false,
+        "home_loan_interest_self_occupied": false,
+        "standard_deduction": true,
+        "derivation": {}
+      },
+      "model": "gemini-3.6-flash",
+      "model_version": "gemini-3.6-flash",
+      "cache_status": "live",
+      "input_tokens": 1209,
+      "output_tokens": 59,
+      "compile_seconds": 8.858,
+      "fy": "2025-26",
+      "reused_from_fy": "2024-25",
+      "reused_reason": "the provision is unchanged for FY 2025-26"
+    }
+  ]
+}

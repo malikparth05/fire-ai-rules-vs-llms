@@ -29,7 +29,9 @@ class Passage:
     label: str
 
 
-# Order matters only for readability of the prompt.
+# Passages that are the same whichever year is being computed. Everything
+# year-specific lives in YEAR_PASSAGES below, so adding a financial year is an
+# entry there rather than an edit here.
 PASSAGES: tuple[Passage, ...] = (
     Passage("ITA-15", "ita_s15_salaries_chargeable.txt",
             r"^15\.", 900, "s.15 - what is chargeable as salary"),
@@ -65,23 +67,9 @@ PASSAGES: tuple[Passage, ...] = (
     Passage("ITA-87A", "ita_s87a_rebate.txt",
             r"^87A\. An assessee", 2200,
             "s.87A - rebate. CAUTION: this is the consolidated 2026 text"),
-    Passage("FA2025-s20-87A", "fa_2025_s20_rebate_87a.txt",
-            r"^20\. In section 87A", 1400,
-            "Finance Act 2025 s.20 - the amendment that EVIDENCES the FY 2024-25 "
-            "figures of Rs 7,00,000 and Rs 25,000"),
-    Passage("ITA-115BAC(1A)(ii)", "fa_no2_2024_s37_new_regime_slabs.txt",
-            r"^\(ii\) for any previous year", 900,
-            "s.115BAC(1A)(ii) - the new-regime slab table for FY 2024-25"),
     Passage("ITA-115BAC(2)(i)", "ita_s115bac.txt",
             r"^\(2\) For the purposes of sub-section \(1A\)", 2200,
             "s.115BAC(2) - what the new regime disallows"),
-    Passage("FA2025-SCH1-PI-A", "fa_2025_sch1_part1_para_a.txt",
-            r"^Paragraph A", 3200,
-            "Finance Act 2025 First Schedule Part I Paragraph A - old-regime "
-            "slabs for all three age bands"),
-    Passage("FA2025-SCH1-PI-A-surcharge", "fa_2025_sch1_part1_para_a.txt",
-            r"^Surcharge on income-tax", 3800,
-            "the same Paragraph A - surcharge rates and the marginal-relief provisos"),
     Passage("FA2025-s2(3)-115BAC-proviso", "fa_2025_s2_charging_and_surcharge.txt",
             r"Provided also that in respect of income chargeable to tax under "
             r"sub-section \(1A\)", 2600,
@@ -95,6 +83,55 @@ PASSAGES: tuple[Passage, ...] = (
     Passage("ITA-288B", "ita_s288a_288b_rounding.txt",
             r"^288B\. Any amount", 800, "s.288B - rounding the amount payable"),
 )
+
+# --- year-specific passages ------------------------------------------------
+# The four provisions a Budget actually moves for a salaried taxpayer: the
+# new-regime slab table, the rebate, and which Schedule Part states the
+# old-regime rates and surcharge.
+YEAR_PASSAGES: dict[str, tuple[Passage, ...]] = {
+    "2024-25": (
+        Passage("ITA-115BAC(1A)(ii)", "fa_no2_2024_s37_new_regime_slabs.txt",
+                r"^\(ii\) for any previous year", 900,
+                "s.115BAC(1A)(ii) - the new-regime slab table for FY 2024-25"),
+        Passage("FA2025-s20-87A", "fa_2025_s20_rebate_87a.txt",
+                r"^20\. In section 87A", 1400,
+                "Finance Act 2025 s.20 - the amendment that EVIDENCES the "
+                "FY 2024-25 figures of Rs 7,00,000 and Rs 25,000, because it "
+                "replaced them with effect from 1 April 2026"),
+        Passage("FA2025-SCH1-PI-A", "fa_2025_sch1_part1_para_a.txt",
+                r"^Paragraph A", 3200,
+                "Finance Act 2025 First Schedule Part I Paragraph A - "
+                "old-regime slabs for all three age bands, AY 2025-26"),
+        Passage("FA2025-SCH1-PI-A-surcharge", "fa_2025_sch1_part1_para_a.txt",
+                r"^Surcharge on income-tax", 3800,
+                "the same Paragraph A - surcharge rates and marginal relief"),
+    ),
+    "2025-26": (
+        Passage("ITA-115BAC(1A)(iii)", "fa_2025_s25_new_regime_slabs_fy2526.txt",
+                r"\(iii\) for any previous year", 1000,
+                "s.115BAC(1A)(iii) - the new-regime slab table for FY 2025-26, "
+                "including the 25% band that FY 2024-25 did not have"),
+        Passage("FA2025-s20-87A", "fa_2025_s20_rebate_87a.txt",
+                r"^20\. In section 87A", 1400,
+                "Finance Act 2025 s.20 - for FY 2025-26 this states the "
+                "figures now IN FORCE: Rs 12,00,000 and Rs 60,000"),
+        Passage("FA2025-SCH1-PI-A", "fa_2025_sch1_part3_para_a.txt",
+                r"^Paragraph A", 3200,
+                "Finance Act 2025 First Schedule Part III Paragraph A - "
+                "old-regime slabs for FY 2025-26, unchanged from the prior year"),
+        Passage("FA2025-SCH1-PI-A-surcharge", "fa_2025_sch1_part3_para_a.txt",
+                r"^Surcharge on income-tax", 3800,
+                "the same Part III Paragraph A - surcharge and marginal relief"),
+    ),
+}
+
+
+def passages_for_year(fy: str) -> tuple[Passage, ...]:
+    if fy not in YEAR_PASSAGES:
+        raise KeyError(
+            f"no statutory passages defined for FY {fy}; known: "
+            f"{sorted(YEAR_PASSAGES)}. Refusing to send the wrong year's law.")
+    return PASSAGES + YEAR_PASSAGES[fy]
 
 
 def _slice(passage: Passage) -> str:
@@ -112,15 +149,15 @@ def _slice(passage: Passage) -> str:
     return text[match.start():match.start() + passage.max_chars].rstrip()
 
 
-@lru_cache(maxsize=1)
-def build() -> tuple[str, dict[str, str]]:
+@lru_cache(maxsize=4)
+def build(fy: str = "2024-25") -> tuple[str, dict[str, str]]:
     """Return (prompt text of all passages, {clause_id: sha256 of the slice}).
 
     The hashes go into the LLM cache key, so editing a slice invalidates every
     cached answer that depended on it.
     """
     chunks, hashes = [], {}
-    for passage in PASSAGES:
+    for passage in passages_for_year(fy):
         body = _slice(passage)
         hashes[passage.clause_id] = hashlib.sha256(
             body.encode("utf-8")).hexdigest()
@@ -132,13 +169,14 @@ def build() -> tuple[str, dict[str, str]]:
     return "\n".join(chunks), hashes
 
 
-def passages_for(clause_ids: tuple[str, ...]) -> tuple[str, dict[str, str]]:
+def passages_for(clause_ids: tuple[str, ...], fy: str = "2024-25"
+                 ) -> tuple[str, dict[str, str]]:
     """Only the named passages, for a task that needs a subset.
 
     Raises if a clause id is unknown rather than silently sending less than the
     caller asked for.
     """
-    by_id = {p.clause_id: p for p in PASSAGES}
+    by_id = {p.clause_id: p for p in passages_for_year(fy)}
     unknown = [c for c in clause_ids if c not in by_id]
     if unknown:
         raise KeyError(f"no passage defined for {unknown}")
@@ -152,14 +190,16 @@ def passages_for(clause_ids: tuple[str, ...]) -> tuple[str, dict[str, str]]:
     return "\n".join(chunks), hashes
 
 
-def stats() -> dict:
-    text, hashes = build()
-    return {"passages": len(PASSAGES), "chars": len(text),
+def stats(fy: str = "2024-25") -> dict:
+    text, hashes = build(fy)
+    return {"fy": fy, "passages": len(passages_for_year(fy)),
+            "chars": len(text),
             "approx_tokens": len(text) // 4, "hashed_slices": len(hashes)}
 
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(stats(), indent=2))
+    for year in sorted(YEAR_PASSAGES):
+        print(json.dumps(stats(year), indent=2))
     text, _ = build()
     print(text[:1500])

@@ -18,6 +18,7 @@ class RuleGroup:
     clause_ids: tuple[str, ...]      # passages the model may use
     expected_behaviour: str          # what a correct group must do, for REVIEW.md
     schema: dict
+    year_specific: bool = False      # does a Budget move this group?
 
 
 _SLAB_ARRAY = {
@@ -55,11 +56,12 @@ GROUPS: tuple[RuleGroup, ...] = (
          "required": ["below_60", "senior", "super_senior"]},
     ),
     RuleGroup(
-        "new_regime_slabs", "regimes.new.slabs", ("ITA-115BAC(1A)(ii)",),
-        "One table for every age: nil to 3,00,000; 5% to 7,00,000; 10% to "
-        "10,00,000; 15% to 12,00,000; 20% to 15,00,000; 30% above. No age variants.",
+        "new_regime_slabs", "regimes.new.slabs", ("ITA-115BAC(1A)",),
+        "One table for every age, read from the clause supplied. No age "
+        "variants. Convert to marginal rates and leave the top band open.",
         {"type": "object", "properties": {"all_ages": _SLAB_ARRAY},
          "required": ["all_ages"]},
+        year_specific=True,
     ),
     RuleGroup(
         "standard_deduction", "deductions.standard_deduction",
@@ -148,13 +150,15 @@ GROUPS: tuple[RuleGroup, ...] = (
     RuleGroup(
         "rebate_87a", "regimes.*.rebate_87a",
         ("ITA-87A", "FA2025-s20-87A"),
-        "Old regime: total income up to Rs 5,00,000 gets the lesser of the tax and "
-        "Rs 12,500, with NO marginal relief. New regime for FY 2024-25: up to "
-        "Rs 7,00,000 gets the lesser of the tax and Rs 25,000, AND the first "
-        "proviso clause (b) gives marginal relief above Rs 7,00,000. Beware: the "
-        "consolidated s.87A text shows Rs 12,00,000 and Rs 60,000, which are the "
-        "FY 2025-26 figures substituted by Finance Act 2025 with effect from "
-        "1 April 2026 - not this year's.",
+        "Old regime: total income up to Rs 5,00,000 gets the lesser of the tax "
+        "and Rs 12,500, with NO marginal relief - unchanged in both years. New "
+        "regime: the first proviso clause (a) gives the limit and the cap, and "
+        "clause (b) gives marginal relief above the limit. Finance Act 2025 "
+        "s.20 substituted Rs 7,00,000 -> Rs 12,00,000 and Rs 25,000 -> "
+        "Rs 60,000 with effect from 1 April 2026, so FY 2024-25 uses the "
+        "PRE-amendment figures and FY 2025-26 the post-amendment ones. Read the "
+        "effective date carefully; this is the single easiest figure to get "
+        "wrong in this whole exercise.",
         {"type": "object",
          "properties": {
              "old": {"type": "object",
@@ -170,6 +174,7 @@ GROUPS: tuple[RuleGroup, ...] = (
                      "required": ["total_income_limit", "max_rebate",
                                   "marginal_relief"]}},
          "required": ["old", "new"]},
+        year_specific=True,
     ),
     RuleGroup(
         "surcharge", "regimes.*.surcharge",
@@ -229,3 +234,36 @@ GROUPS: tuple[RuleGroup, ...] = (
                       "section_80d", "home_loan_interest_self_occupied"]},
     ),
 )
+
+
+def groups_for(fy: str) -> tuple[RuleGroup, ...]:
+    """Every group, with the year-specific ones pointed at that year's clause.
+
+    The clause ids differ by year - s.115BAC(1A)(ii) for FY 2024-25 and (iii)
+    for FY 2025-26 - and source_pack resolves them per year, so the group only
+    has to say WHICH provision it wants, not which year's wording.
+    """
+    slab_clause = {"2024-25": "ITA-115BAC(1A)(ii)",
+                   "2025-26": "ITA-115BAC(1A)(iii)"}
+    if fy not in slab_clause:
+        raise KeyError(f"no rule groups defined for FY {fy}")
+    out = []
+    for group in GROUPS:
+        if group.name == "new_regime_slabs":
+            out.append(RuleGroup(group.name, group.config_path,
+                                 (slab_clause[fy],), group.expected_behaviour,
+                                 group.schema, group.year_specific))
+        else:
+            out.append(group)
+    return tuple(out)
+
+
+def changed_groups(fy: str) -> tuple[RuleGroup, ...]:
+    """Only the groups a Budget actually moves.
+
+    Recompiling all twelve for a new year would spend quota re-deriving rules
+    that did not change. For FY 2025-26 the Finance Act touched the new-regime
+    slab table and s.87A, and nothing else in this scope - verified against
+    First Schedule Part III rather than assumed.
+    """
+    return tuple(g for g in groups_for(fy) if g.year_specific)

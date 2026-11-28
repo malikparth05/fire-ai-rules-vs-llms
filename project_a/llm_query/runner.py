@@ -28,10 +28,16 @@ log = logging.getLogger(__name__)
 IMPL = "llm_query"
 
 
-def system_instruction() -> str:
+AY_FOR_FY = {"2024-25": "2025-26", "2025-26": "2026-27"}
+
+
+def system_instruction(fy: str = "2024-25") -> str:
+    ay = AY_FOR_FY.get(fy)
+    if ay is None:
+        raise KeyError(f"no assessment year mapped for FY {fy}")
     return (
-        "You are computing Indian income-tax for a salaried individual for "
-        "financial year 2024-25 (assessment year 2025-26).\n"
+        f"You are computing Indian income-tax for a salaried individual for "
+        f"financial year {fy} (assessment year {ay}).\n"
         "\n"
         "Compute the tax under BOTH the old regime (normal provisions) and the "
         "new regime (section 115BAC(1A)), then say which is cheaper.\n"
@@ -59,7 +65,7 @@ def system_instruction() -> str:
 
 
 def user_prompt(inp: TaxInput) -> str:
-    passages, _ = source_pack.build()
+    passages, _ = source_pack.build(inp.fy)
     facts = "\n".join(
         f"- {key}: {value}" for key, value in sorted(inp.as_dict().items())
         if key not in ("case_id",) and value not in (0, "", False, None)
@@ -101,7 +107,7 @@ def _to_regime_result(regime: str, payload: dict) -> RegimeResult:
 
 
 def compute(inp: TaxInput, client: GeminiClient | None = None,
-            supported_years: tuple[str, ...] = ("2024-25",),
+            supported_years: tuple[str, ...] = ("2024-25", "2025-26"),
             variant: int = 0) -> TaxOutput:
     """Validate deterministically, then ask the model. Failure yields no figure."""
     issues = validate(inp, supported_years=supported_years)
@@ -112,12 +118,12 @@ def compute(inp: TaxInput, client: GeminiClient | None = None,
 
     client = client if client is not None else GeminiClient(
         LLMConfig(model=DEFAULT_MODEL_REASONING))
-    _, source_hashes = source_pack.build()
+    _, source_hashes = source_pack.build(inp.fy)
 
     try:
         response = client.generate_json(
             prompt=user_prompt(inp),
-            system_instruction=system_instruction(),
+            system_instruction=system_instruction(inp.fy),
             output_schema=TAX_OUTPUT_SCHEMA,
             source_hashes=source_hashes,
             case_id=inp.case_id,
