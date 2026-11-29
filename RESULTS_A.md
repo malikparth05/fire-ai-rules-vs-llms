@@ -584,14 +584,12 @@ offline, where those three objections evaporate.
 
 ### 7.4 Scaling to 100,000 users
 
-| | |
-|---|---|
-| Engine throughput | 0.046 ms per calculation = ~21,700/s on one core, MEASURED |
-| 100,000 users, one calculation each | ~5 s of single-core CPU |
-| Infrastructure | a single small instance; the engine is a pure function with no I/O |
-| Parser cost | the only per-request LLM cost; ~$0.0002 per parse at flash-lite rates, ESTIMATED |
-| Parser cache | identical descriptions are common in a filing season; the existing on-disk cache applies unchanged |
-| State | none. The engine holds no data between requests |
+At 0.046 ms per calculation (MEASURED) the engine does ~21,700/s on one core,
+so 100,000 users doing one calculation each is about **5 seconds of
+single-core CPU** on a single small instance. It is a pure function: no I/O, no
+state between requests. The only per-request LLM cost is the parser, ~$0.0002
+per parse at flash-lite rates (ESTIMATED), and identical descriptions are
+common in a filing season so the existing on-disk cache applies unchanged.
 
 The expensive component is the one that reads English, and it is also the one
 that is easy to cache, batch and downgrade. The component that must be exact is

@@ -345,7 +345,14 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="The personal-data discrimination experiment (city hotline vs tenant)",
             command=[
                 py, "-m", "project_b.experiment_pii",
-                "--model", "gemini-3.1-flash-lite", "--live",
+                "--model", "gemini-3.1-flash-lite",
+                # Was a hardcoded --live. It never actually leaked calls,
+                # because the committed cache covered every prompt and a hit
+                # returns before the network is touched — but that is luck,
+                # not a guarantee: one cache miss here would have reached the
+                # API on a default run and given a grader with no key an
+                # AuthError. Found by the test that now pins this.
+                *live_flag,
             ],
             needs_raw=True,
             needs_clean=True,

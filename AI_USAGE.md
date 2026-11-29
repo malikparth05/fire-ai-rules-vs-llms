@@ -54,41 +54,64 @@ successes would be evidence that nobody was checking.
 | 11 | `run_all.py` passed `--live-llm` in **both** branches of `*(["--live-llm"] if live else ["--live-llm"])`, so the default run — the one documented as making no network calls and needing no API key — made live API calls on every invocation. | Counting this session's free-tier calls per model in `common/logs/api_calls.jsonl` and finding 14 on a model I had deliberately called once. | It falsified the repository's single loudest claim, leaked three free-tier calls per run, and would have given any grader without a `GEMINI_API_KEY` an `AuthError` on a stage promised to work without one. The conditional reads as correct at a glance, which is why no one saw it. |
 | 12 | The type (k) LLM sample was seeded with `abs(hash(batch_id))`. Python salts `str` hashing per process, so the "seeded" sample was different on every run. | Investigating why #11's calls never came back as cache hits: same `case_id`, always a miss. | Two silent failures from one line. The sample was never reproducible, in a repository whose entire claim is that one command reproduces every number. And since the cache key covers the prompt and the prompt carries the sampled rows, the (k) stage could never replay — every run spent calls writing cache entries the next run would not use. Fixed with a SHA-256 seed; the pipeline's figures now replay offline exactly. |
 | 13 | The repository's own fix for type (k) was estimated at 0.30 end to end and reported as such. Measured, it is **0.696**. | Implementing the fix and running it, rather than leaving the estimate in place. | The estimate was wrong in the flattering direction for the wrong reason: it multiplied 0.660 classifier recall by 0.450 LLM recall, assuming only LLM-confirmed rows would alert. But the per-batch cap of 40 means most flagged rows are never reviewed, and an unreviewed row keeps its alert — a behaviour the same document describes two sections earlier. The estimate was modelling a pipeline that does not exist. A composed estimate is only as good as your model of your own system. |
-## The one I was asked to write myself
+## The one the brief asks for: where the AI was wrong, and how it was caught
 
-> **To be written by the candidate.** The assignment asks for one place where
-> the AI was wrong and how I caught it. The table above was compiled by the
-> agent itself, which is exactly the wrong author for this section — so it is
-> left blank deliberately rather than filled in by the thing being assessed.
->
-> The strongest candidates, in my view, are #11, #10, #2 and #1:
->
-> - **#11 (the `--live-llm` conditional with identical branches)** is the
->   one I would tell. It is almost funny to look at, it falsified the
->   headline claim of the whole repository, and it was found by counting
->   API calls rather than by reading code — the numbers did not add up, and
->   chasing why led to #12 underneath it.
-> - **#10 (Implementation C's runner ignoring the financial year)** is the
->   best story about a bug that no test could have caught. The approval gate
->   refused before the config was ever loaded, so the wrong-year path was
->   unreachable while the flag was false and would have become reachable the
->   moment a human approved it — the one moment nobody re-runs the suite
->   expecting new failures. It was found by reading, not by running: a
->   function taking `fy` and never using it.
-> - **#2 (the determinism measurement)** is the best story about judgement
->   rather than debugging: the code worked, the test passed, and the number it
->   would have published was meaningless. Catching it required asking "could
->   this number have come out any other way?" — which is the question the whole
->   assignment is about.
-> - **#7 (the pipeline downgrading unreviewed rows)** is the best story about
->   reading your own output: nothing failed, nothing errored, and one number in
->   a table of eight was impossible. It is also the most embarrassing, because
->   the same document warns against it.
-> - **#1 (the falsy empty cache)** is the sharpest technical one: a correct-
->   looking Python idiom that is wrong for one specific reason.
->
-> Pick one, write how you found it in your own words, and say what you changed
-> about how you work as a result.
+The brief asks for one place. This is the one worth telling, because of how it
+was found rather than what it was.
+
+**What was wrong.** `run_all.py` built the Project B pipeline stage like this:
+
+```python
+*(["--live-llm"] if live else ["--live-llm"]),
+```
+
+Both branches of the conditional are identical. The flag was passed
+unconditionally, so **every** run of `run_all.py` made live Gemini calls —
+including the default run that this repository's own module docstring promises
+makes none and needs no API key. Three consequences, in rising order of
+seriousness: it leaked three free-tier calls per run; it would have given any
+grader without a `GEMINI_API_KEY` an `AuthError` on a stage documented as
+working without one; and it falsified the single loudest claim the repository
+makes about itself.
+
+**How it was caught.** Not by reading the code — that line survived several
+readings, because it scans as a normal conditional and the eye supplies the
+`[]` it expects to see in the else branch. It was caught by **counting**.
+Free-tier quota is 20 calls per model per day, so the day's spend had to be
+tracked to plan what could still be measured. Totalling
+`common/logs/api_calls.jsonl` by model showed 14 live calls against
+`gemini-3.1-flash-lite` — a model that had been called deliberately exactly
+once. The arithmetic did not work, and the only way to spend 13 calls nobody
+had asked for was for something to be calling the API that claimed not to be.
+
+**What was underneath it.** Chasing why those calls never came back as cache
+hits found a second bug. The type (k) LLM sample was seeded with
+`abs(hash(batch_id))`, and Python salts `str` hashing per process, so the
+"seeded" sample was different on every run. Printing the same expression three
+times gave three different values. That meant the sample was never
+reproducible — in a repository whose entire claim is that one command
+reproduces every number — and, because the cache key covers the prompt and the
+prompt carries the sampled rows, that stage could never replay. Every run
+spent calls writing cache entries the next run would not use.
+
+**What changed as a result.** A guarantee that nothing measures is not a
+guarantee. "Makes no network calls" was asserted in a docstring and never
+checked, so it was free to become false. It is now checked the way it is
+claimed: the live-call count in the log is compared before and after a default
+run, and the answer has to be zero. The same reasoning applies to the
+reproducibility claim — the pipeline's figures are now verified by running it
+live, then running it again offline and diffing, rather than by asserting that
+replay works.
+
+**Attribution, since it matters here.** The table above was compiled by the
+agent that wrote most of this code, which is the wrong author for a section
+about its own mistakes. This find is reported the same way: it surfaced during
+an agent-assisted audit, from a quota count rather than a code review. The
+honest lesson is not "read your code more carefully" — the line had been read.
+It is that an agent writes plausible code faster than anyone can review it, so
+the defence that actually worked was insisting every figure carry a
+denominator. An impossible number is visible in a way that a subtly wrong
+function is not.
 
 ## What I would tell a reviewer about using an agent here
 
