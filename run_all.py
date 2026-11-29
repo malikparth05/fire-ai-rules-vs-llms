@@ -93,24 +93,26 @@ KNOWN_INCOMPLETE = [
         ),
     },
     {
-        "id": "A2c-compiled-rules-approval",
-        "what": "Human approval of the LLM-compiled rules (Implementation C)",
-        "status": "not_completed",
+        "id": "A2c-compiled-rules-defects",
+        "what": "Implementation C's two accepted defects",
+        "status": "known_weakness",
         "why": (
-            "project_a/llm_compiled/approval.json is false by design. Four of "
-            "the compiler's five errors were silent, so the design gates on a "
-            "human reading project_a/llm_compiled/REVIEW.md. No tool in this "
-            "repository, and no agent working in it, may set that flag."
+            "The compiled rules were approved by a named human on 2026-11-29 "
+            "and Implementation C now answers from them, at 97.58% (FY "
+            "2024-25) and 97.62% (FY 2025-26). Two groups were accepted "
+            "UNCORRECTED: section_80d compiled senior_citizen_age as 18 "
+            "against s.80D(4)'s 'sixty', and hra compiled only the four "
+            "cities Rule 2A names. Both are recorded in approval.json with a "
+            "ruling."
         ),
         "consequence": (
-            "Implementation C returns config_error and no tax figure on every "
-            "case until approved. Its 97.58% accuracy comes from the archived "
-            "compile run, not from this tree. The gate is now per financial "
-            "year: approving FY 2024-25 approves FY 2024-25 only. Before that "
-            "fix runner.py hardcoded the 2024-25 compiled config and ignored "
-            "the requested year, so the first approval would have made the FY "
-            "2025-26 benchmark answer 2025-26 facts with 2024-25 compiled "
-            "rules, silently."
+            "C returns a wrong figure with no error on four cases per year, "
+            "which is the point: patching the compiler's output would delete "
+            "the evidence for why the human-approval gate exists. C is a "
+            "measurement of what an LLM produces from the statute, not a "
+            "second production engine. The approval also records that it was "
+            "given on the basis of the review summary and the named defects, "
+            "not a group-by-group rederivation."
         ),
     },
     {

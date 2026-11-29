@@ -14,22 +14,95 @@ from llm_compiled.runner import APPROVAL                          # noqa: E402
 from schema import Status, TaxInput                               # noqa: E402
 
 
-def test_nothing_in_the_repo_has_approved_the_compiled_rules():
-    """The brief is explicit: I must not mark rules as human-reviewed."""
-    if not APPROVAL.exists():
-        return                     # no compile yet; nothing to approve
-    payload = json.loads(APPROVAL.read_text(encoding="utf-8"))
-    assert payload.get("approved") is not True, (
-        "approval.json says approved: true. If a human really approved it, "
-        "update RESULTS_A.md and relax this test deliberately.")
+def test_an_approval_is_either_absent_or_well_formed():
+    """No agent may approve these rules; a human may, but not vaguely.
+
+    This replaces a test that asserted `approved` stays false outright. That
+    test did its job — it is why nothing in this repository ever marked the
+    compiled rules as reviewed — but it also meant the legitimate act of a
+    human approving them turned the suite red, and a suite that goes red on a
+    correct action teaches people to edit tests rather than read them.
+
+    What is worth pinning is not "never approved". It is that an approval
+    names the human who gave it, the date, the single financial year it
+    covers, and what it was actually based on — so that an approval can never
+    be mistaken for a more thorough review than it was. Setting the flag by
+    hand remains the one thing no tool here does for you.
+    """
+    allowed_bases = {"summary_and_named_defects", "group_by_group_rederivation"}
+    for name, fy in (("approval.json", "2024-25"),
+                     ("approval_2025_26.json", "2025-26")):
+        path = APPROVAL.parent / name
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("approved") is not True:
+            continue                       # unapproved is always acceptable
+        assert str(payload.get("approved_by", "")).strip(), (
+            f"{name}: an approval has to name the human who gave it")
+        assert str(payload.get("approved_on", "")).strip(), (
+            f"{name}: an approval has to carry a date")
+        assert payload.get("financial_year") == fy, (
+            f"{name}: must state financial_year {fy}. An approval of one "
+            f"year is not an approval of another, and runner.py enforces it")
+        assert payload.get("basis_of_approval") in allowed_bases, (
+            f"{name}: an approval has to say what it was based on, so it "
+            f"cannot read as more thorough than it was")
 
 
-def test_unapproved_implementation_c_returns_no_tax_figure():
+def test_an_approval_does_not_bury_the_defects_it_accepts():
+    """Accepting a known-wrong rule is allowed. Hiding it is not."""
+    path = APPROVAL.parent / "approval.json"
+    if not path.exists():
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("approved") is not True:
+        return
+    for group, body in payload["groups"].items():
+        verdict = body.get("verdict", "")
+        if verdict == "accepted":
+            continue
+        assert verdict.startswith("accepted_with_known_"), (
+            f"{group}: unexpected verdict {verdict!r}")
+        assert body.get("defect"), f"{group}: names no defect"
+        assert body.get("ruling"), f"{group}: gives no ruling on its defect"
+    # The s.80D error is the whole justification for this gate existing.
+    assert payload["groups"]["section_80d"]["verdict"] != "accepted", (
+        "section_80d compiled senior_citizen_age as 18 against s.80D(4)'s "
+        "'sixty'. If that is ever recorded as a clean acceptance, the "
+        "approval has stopped meaning anything")
+
+
+def test_unapproved_implementation_c_returns_no_tax_figure(tmp_path, monkeypatch):
+    """The refusal is tested against a withheld approval, not the repo's mood.
+
+    This used to rely on the real approval.json being false, so the day a
+    human approved the rules the test stopped exercising the refusal at all
+    and simply went red. The gate is the thing under test, so the test now
+    withholds approval itself.
+    """
+    unapproved = tmp_path / "approval.json"
+    unapproved.write_text(json.dumps({"approved": False, "approved_by": ""}))
+    monkeypatch.setattr("llm_compiled.runner.APPROVAL", unapproved)
+
     out = compute(TaxInput(case_id="C-1", gross_salary=1_200_000, age=35))
     assert out.status is Status.CONFIG_ERROR
     assert not out.has_tax_figure
     assert out.old is None and out.new is None
     assert out.issues[0].code in ("not_approved", "compiled_config_invalid")
+
+
+def test_approved_implementation_c_computes_and_names_its_config():
+    """The other half: once approved, C answers from the compiled rules."""
+    status = approval_status("2024-25")
+    if not status["approved"]:
+        return                         # unapproved is a valid repository state
+    out = compute(TaxInput(case_id="C-1b", fy="2024-25",
+                           gross_salary=1_050_000, age=35))
+    assert out.has_tax_figure
+    assert out.meta["llm_calls_at_request_time"] == 0
+    assert out.meta["compiled_config"] == "fy_2024_25.compiled.yaml"
+    assert out.meta["approved_by"] == status["approved_by"]
 
 
 def test_approval_requires_a_named_human(tmp_path, monkeypatch):
@@ -81,10 +154,12 @@ def test_an_approval_naming_one_year_does_not_approve_another(tmp_path, monkeypa
     monkeypatch.setattr("llm_compiled.runner.APPROVAL", fake)
     assert approval_status("2024-25")["approved"] is True
 
-    monkeypatch.setattr("llm_compiled.runner.APPROVAL",
-                        tmp_path / "does_not_exist.json")
+    # The same file, read as a 2025-26 approval, must be refused by name.
+    monkeypatch.setattr("llm_compiled.runner.approval_path",
+                        lambda fy: fake)
     status = approval_status("2025-26")
     assert status["approved"] is False
+    assert "2024-25" in status["reason"] and "2025-26" in status["reason"]
 
 
 def test_an_unconfigured_year_is_refused_rather_than_served_by_another_year():
@@ -99,9 +174,10 @@ def test_an_unconfigured_year_is_refused_rather_than_served_by_another_year():
         raise AssertionError("an unconfigured year must raise, not fall back")
 
 
-def test_compute_refuses_an_unapproved_year_by_name():
-    out = compute(TaxInput(case_id="C-2", fy="2025-26",
+def test_compute_refuses_a_year_that_has_no_approval_file():
+    """A year nobody has reviewed is refused, and the refusal names it."""
+    out = compute(TaxInput(case_id="C-2", fy="2031-32",
                            gross_salary=1_200_000, age=35))
     assert out.status is Status.CONFIG_ERROR
     assert not out.has_tax_figure
-    assert "2025-26" in out.issues[0].message
+    assert "2031-32" in out.issues[0].message

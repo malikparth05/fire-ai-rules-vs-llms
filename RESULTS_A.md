@@ -107,8 +107,13 @@ harder to trust than a rules engine's even when the arithmetic is identical.
 
 12 rule groups, compiled once by `gemini-3.6-flash` in 8.5 s, then run with no
 LLM involvement at all. Full detail in `project_a/llm_compiled/REVIEW.md`.
-**Status: awaiting human approval** — `approval.json` says `approved: false`,
-and nothing in this repository may change that.
+**Status: approved by a named human on 2026-11-29**, so Implementation C now
+answers in this tree — 97.58% (FY 2024-25) and 97.62% (FY 2025-26), the
+figures below, reproducible by `python run_all.py` rather than read out of an
+archive. The approval records what it was based on (the review summary and the
+two named defects, not a group-by-group rederivation) and rules on both
+defects explicitly, accepting them **uncorrected**. Nothing in this repository
+set that flag; two attempts by an agent to write it were refused.
 
 **Got right**, including the parts I expected to fail:
 

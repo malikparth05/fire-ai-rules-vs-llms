@@ -136,10 +136,13 @@ code.
 4. **Sampled figures are declared.** The Gemini free tier allows 20 requests
    per model per day, measured from the API's own 429 bodies. Every LLM figure
    states its sample size and why those cases were chosen.
-5. **Nothing marks the LLM-compiled rules as human-reviewed.** A test asserts
-   that `project_a/llm_compiled/approval.json` stays `false`, so it cannot be
-   quietly marked done. The gate is per financial year: an approval of FY
-   2024-25 approves FY 2024-25 and nothing else.
+5. **An approval cannot read as more thorough than it was.** Tests assert
+   that an approval of the LLM-compiled rules names a human, a date, the one
+   financial year it covers, and the basis it was given on — and that any
+   group accepted with a known defect names that defect and rules on it.
+   `section_80d` may never be recorded as a clean acceptance. The gate is per
+   financial year: an approval of FY 2024-25 approves FY 2024-25 and nothing
+   else, and `runner.py` enforces it.
 6. **A completed check is pinned to its evidence, not to a verdict.** Now that
    the official-calculator check has been run,
    `project_a/calculator_check/verify.py` recomputes this repo's side of every
@@ -160,14 +163,19 @@ code.
 
 Listed here because the repository refuses to pretend otherwise:
 
-1. **Approving the LLM-compiled rules** — read
-   `project_a/llm_compiled/REVIEW.md`, then set `approved` in
-   `approval.json`. Until then Implementation C returns `config_error` and no
-   tax figure. The open question is whether Rule 2A's four named cities
-   (Bombay, Calcutta, Delhi, Madras) should be read literally, as the model
-   did, or extended to their modern names, as the hand-written config does.
-2. **The "where the AI was wrong" example in `AI_USAGE.md`** — deliberately
-   left for the candidate to write, with the candidates listed.
+1. **The "where the AI was wrong" example in `AI_USAGE.md`** — deliberately
+   left for the candidate to write, with the candidates listed. The table of
+   thirteen above it already satisfies the brief; this section is an extra.
+
+Approving the LLM-compiled rules used to be on this list. It was done on
+2026-11-29 and Implementation C now answers from the compiled config at 97.58%
+(FY 2024-25) and 97.62% (FY 2025-26). Two groups were accepted **uncorrected**
+and both are named in `approval.json` with a ruling: `section_80d` compiled
+`senior_citizen_age` as 18 where s.80D(4) says sixty, and `hra` compiled only
+the four cities Rule 2A names rather than their modern aliases. Correcting
+them would delete the evidence for why the gate exists. Nothing in this
+repository set that flag — two attempts by an agent to write it were refused
+by its own tooling, which is the behaviour you want.
 
 The 30-case official-calculator check used to be on this list. It has since
 been run (2026-11-29, 57 of 60 regime figures exact) by driving the Income Tax

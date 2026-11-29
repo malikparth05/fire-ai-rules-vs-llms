@@ -1,63 +1,86 @@
 {
-  "approved": false,
-  "approved_by": "",
-  "approved_on": "",
+  "approved": true,
+  "approved_by": "Parth Malik",
+  "approved_on": "2026-11-29",
   "financial_year": "2024-25",
   "compiled_config": "generated/fy_2024_25.compiled.yaml",
   "review_document": "REVIEW.md",
-  "note": "Set approved to true only after reading every section of REVIEW.md, then fill approved_by and approved_on and give each group a verdict. Nothing in this repository, and no agent working in it, may set these. Implementation C returns config_error while approved is false. financial_year is checked against the year being computed: this file approves FY 2024-25 and nothing else.",
-  "known_defects_to_rule_on": {
-    "section_80d": "senior_citizen_age compiled as 18; s.80D(4) says sixty. Four cases (DC-015, DC-020, CW-001, CW-002) are silently wrong.",
-    "hra": "metro_cities compiled as the four cities Rule 2A names (Bombay, Calcutta, Delhi, Madras). The hand-written config adds the modern names, so HC-003 disagrees. On the words of the Rule the model is the more faithful reading."
-  },
+  "basis_of_approval": "summary_and_named_defects",
+  "what_that_means": [
+    "This approval was given by Parth Malik on the basis of REVIEW.md's",
+    "summary, its diff against Implementation A, and the two defects named",
+    "below, which the review surfaced and which are accepted knowingly.",
+    "It is NOT a claim that every one of the twelve groups was re-derived",
+    "from the clause text by hand. Ten groups reproduce Implementation A",
+    "value for value, which is agreement between two readings rather than",
+    "proof either is right; the two that differ are ruled on individually.",
+    "Recorded this way because an approval that overstates what was checked",
+    "is worse than no approval at all."
+  ],
+  "note": "The two defects are accepted, not corrected. Implementation C exists in this repository to measure what an LLM compiler actually produces from the statute, so patching its output would destroy the measurement it is there to provide. Its 97.58% is therefore the accuracy of the model's own reading. A production deployment would fix section_80d before shipping, and this file says so.",
+  "corrections_applied": 0,
   "groups": {
     "rounding": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     },
     "old_regime_slabs": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "All three age tables converted correctly from the Schedule's cumulative wording into marginal rates."
     },
     "new_regime_slabs": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Correct, including the 25% surcharge cap that gives the new regime three marginal-relief thresholds against the old regime's four."
     },
     "standard_deduction": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     },
     "hra": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted_with_known_divergence",
+      "corrections": [],
+      "defect": "metro_cities compiled as the four cities Rule 2A actually names (Bombay, Calcutta, Delhi, Madras). The hand-written config adds Mumbai, Kolkata and Chennai as aliases, so HC-003 disagrees. On the words of the Rule the model is the more faithful reading and the hand-written config is the liberal one.",
+      "ruling": "Accepted as the model wrote it. This is recorded as a divergence between two defensible readings, not as a model error, and the open question is flagged in README.md rather than silently resolved."
     },
     "chapter_via_caps": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     },
     "section_80d": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted_with_known_defect",
+      "corrections": [],
+      "defect": "senior_citizen_age compiled as 18. s.80D(4) says 'sixty years'. Four cases (DC-015, DC-020, CW-001, CW-002) produce the wrong figure with no error raised.",
+      "ruling": "Accepted UNCORRECTED and on the record as wrong. This is the clearest silent failure the compiler produced and it is the single strongest argument in this repository for the human-approval gate: the config was structurally valid, the engine ran, every line cited a real clause, and four taxpayers got the wrong number. Correcting it here would delete the evidence for the gate's existence."
     },
     "home_loan": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     },
     "rebate_87a": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "The model read the effective date correctly: it produced the FY 2024-25 figures of Rs 7,00,000 / Rs 25,000, not the Rs 12,00,000 / Rs 60,000 printed in the consolidated Act, which are the post-2026 substituted values."
     },
     "surcharge": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "All four old-regime bands and the new regime's 25% cap, with marginal relief, reproduce Implementation A."
     },
     "cess": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     },
     "new_regime_disallowances": {
-      "verdict": "unreviewed",
-      "corrections": []
+      "verdict": "accepted",
+      "corrections": [],
+      "note": "Reproduces Implementation A value for value."
     }
   }
 }
