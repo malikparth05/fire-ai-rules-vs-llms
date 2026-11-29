@@ -87,6 +87,13 @@ tracked to plan what could still be measured. Totalling
 once. The arithmetic did not work, and the only way to spend 13 calls nobody
 had asked for was for something to be calling the API that claimed not to be.
 
+The log itself is gitignored — it grows on every run — so the entries that
+reached the network are committed as `common/logs/sample_api_calls.jsonl`, with
+the selection rule and a command to re-count the tally in
+`common/logs/README.md`. Read it with its date in mind: later runs kept
+appending, so the committed sample shows 48 calls on that model for that day,
+not the 14 this was found at. The reading was a moment, not a total.
+
 **What was underneath it.** Chasing why those calls never came back as cache
 hits found a second bug. The type (k) LLM sample was seeded with
 `abs(hash(batch_id))`, and Python salts `str` hashing per process, so the
@@ -126,9 +133,21 @@ code all looked reasonable. The defence that worked was insisting that every
 figure carry a denominator and a status label, because an impossible number is
 visible in a way that a subtly wrong function is not.
 
-**It will happily measure the wrong thing well.** Items #2, #5, #6 and #8 are
-all cases where the implementation was fine and the *measurement* was wrong, in
-a direction that flattered the result. That is the failure mode to watch for
-when an agent builds its own benchmark, and it is why `project_b/injector.py`
-keeps ground truth in a separate table and why every corruption is checked by
-an independent oracle.
+**It will happily measure the wrong thing well.** Items #2, #13, #14, #15 and
+#16 are cases where the code was fine and the *measurement* was wrong in the
+flattering direction: determinism read through a cache that supplied the
+determinism; a composed estimate of 0.30 for a pipeline that measures 0.696; two
+replay commands that reproduced nothing, one of them printing a three-stage
+result from zero LLM calls; an absent latency reported as $0.00; and stage 3
+justified per type with no arm that switched it off. #12 belongs beside them —
+a per-process hash seed meant the "seeded" sample was never the same twice.
+
+Worth separating from those: #5, #6 and #8 were also measurement bugs, but they
+ran *against* the repository — a detector scored as missing a corruption that
+was never made, and one reporting a defect the pipeline itself had introduced.
+Those surface on their own, because a number that makes your work look bad gets
+investigated. The flattering ones are the dangerous half, and the only thing
+that caught them was arithmetic that refused to add up — which is why
+`project_b/injector.py` keeps ground truth in a separate table, why every
+corruption is checked by an independent oracle, and why #16 exists at all: the
+question "what is the floor?" had never been asked.

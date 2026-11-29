@@ -104,12 +104,59 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
             else 0
         )
         rules_cells = measured - llm_cells
+        # Which of the five figures Task 4 asks for each cell actually carries,
+        # counted rather than asserted. An earlier version of this row claimed
+        # "all five metrics each" and was wrong: the single-call LLM probes have
+        # no clean rows, so they have no false-alarm DENOMINATOR, and the honest
+        # report of that is "not measured", never a flattering 0.000. The same
+        # mistake as item #15 in AI_USAGE.md, which is why this is computed.
+        TASK4 = {
+            "detection": ("batch_detection_rate", "recall"),
+            "false-alarm rate": ("clean_batch_false_alarm_rate",
+                                 "clean_row_false_alarm_rate"),
+            "cost/million": ("cost_per_million_rows_usd",),
+            "throughput": ("rows_per_second",),
+            "explanation clarity": ("mean_explanation_score",),
+        }
+        by_cell: dict[tuple[str, str], list[dict]] = {}
+        for cell in benchmark["cells"] + (llm["cells"] if llm else []):
+            by_cell.setdefault((cell["problem_type"], cell["family"]), []).append(cell)
+        gaps: dict[str, list[str]] = {}
+        complete = 0
+        for (ptype, _fam), cs in by_cell.items():
+            absent = [
+                name for name, keys in TASK4.items()
+                if not any(c["metrics"].get(k) is not None for c in cs for k in keys)
+            ]
+            if absent:
+                for name in absent:
+                    gaps.setdefault(name, []).append(ptype)
+            else:
+                complete += 1
+        # Each gap gets its own cause. They are not the same cause, and giving
+        # them one would be a tidier sentence about a thing that is not true.
+        WHY = {
+            "false-alarm rate": "the sample holds no clean rows, so the rate has "
+                                "no denominator",
+            "explanation clarity": "the probe raised no alert, so there is no "
+                                   "explanation to score",
+        }
+        note = ""
+        if gaps:
+            note = " " + " ".join(
+                f"**{name} is not measured on {len(ts)} of them** "
+                f"({', '.join(f'({t})' for t in sorted(set(ts)))}): "
+                f"{WHY.get(name, 'the cell records no value')}, and the cell says "
+                f"so rather than reporting 0.000."
+                for name, ts in sorted(gaps.items())
+            )
         w(
             f"| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
-            f"explanation clarity | **{measured} of 36 cells, all five metrics "
-            f"each**: {rules_cells} on whole batches at {len(rates)} injection "
-            f"rates (section 8), {llm_cells} on declared samples (section 9). "
-            f"Cost/million is in dollars for every family, so the three compare |"
+            f"explanation clarity | **{measured} of 36 cells, {complete} of them "
+            f"carrying all five figures**: {rules_cells} on whole batches at "
+            f"{len(rates)} injection rates (section 8), {llm_cells} on declared "
+            f"samples (section 9). Cost/million is in dollars for every family, so "
+            f"the three compare.{note} |"
         )
     else:
         w(
