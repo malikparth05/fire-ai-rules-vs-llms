@@ -112,7 +112,6 @@ call, so the default offline run never touches it at all.
 | **`DECISION_MATRIX.md`** | One row per component or check, marked rule / statistical / LLM / hybrid, each with the measurement that decided it. **Generated** by `python decision_matrix.py` |
 | **`AI_USAGE.md`** | Which AI tools were used for what, and where they were wrong |
 | **`ASSUMPTIONS.md`** | Every judgement call, with the direction of the bias it introduces. Statute readings for A, measurement choices for B |
-| **`INTERVIEW_PREP.md`** | The questions I expect, and where in the repo the answer is |
 | `IMPLEMENTATION_PLAN.md` | The plan this was built to, kept as written rather than tidied afterwards |
 | `EXPERIMENT_MANIFEST.json` | Written by `run_all.py`: environment, seeds, hashes, per-stage status |
 
@@ -159,12 +158,15 @@ project_b/
 ## Tests
 
 ```bash
-python -m pytest project_a/tests project_b/tests -q
+python -m pytest -q
 ```
 
-474 for Project A, 209 for Project B. They run offline: Project B's fixtures
-need no download, and every test that touches the LLM client uses an injected
-transport, so the suite never spends quota and never writes to the committed
+765 tests — 492 under `project_a/tests`, 233 under `project_b/tests`, and 40
+shared and root tests that the narrower
+`python -m pytest project_a/tests project_b/tests -q` leaves out. They run
+offline: Project B's fixtures need no download, and every test that touches
+the LLM client uses an injected transport, so the suite never spends quota
+and never writes to the committed
 cache (see `conftest.py` — the cache and the call log are evidence, and tests
 must not pollute them).
 
@@ -205,10 +207,11 @@ code.
    figures disagree and the disagreement is documented rather than smoothed
    over. Rule 2A's HRA arithmetic is the one part the calculator's input shape
    could not check, and that is said in both places it matters. The parser is
-   measured on 19 of 50 descriptions. The pipeline's LLM stage is priced on an
-   expensive model because the cheap pools were exhausted, so its $2.93 per
-   million rows is a worst case and the repriced figure is labelled
-   Estimated.
+   measured on 19 of 50 descriptions. The pipeline's LLM stage costs $0.3808
+   per million rows in paid-tier-equivalent terms, priced from cached
+   `gemini-3.1-flash-lite` timings that exclude live-call latency — and the
+   three-arm A/B in section 10 of `RESULTS_B.md` reports that the stage does
+   not clear that cost on the injected benchmark.
 
 ## What only a human can do
 

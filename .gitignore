@@ -36,3 +36,7 @@ common/logs/*.jsonl
 # a single file. The canonical runs the documents quote are committed in
 # project_a/results_archive/ instead.
 project_a/runs/
+
+# --- Interview rehearsal notes: my own preparation, not a deliverable.
+# Kept on disk, deliberately not shared with the panel.
+INTERVIEW_PREP.md
