@@ -487,7 +487,12 @@ def hardware() -> dict:
     return {
         "platform": platform.platform(),
         "machine": platform.machine(),
-        "processor": platform.processor() or "Apple M3",
+        # platform.processor() is routinely empty on macOS. It used to fall
+        # back to the literal "Apple M3", which meant a run on anyone else's
+        # machine recorded a CPU it had never touched - an invented value in
+        # the field that exists so the throughput figures can be read in
+        # context. run_all.py records the same thing without a fallback.
+        "processor": platform.processor() or "unknown",
         "python": platform.python_version(),
     }
 

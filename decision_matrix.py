@@ -42,6 +42,16 @@ def main() -> int:
     pipeline = load(RESULTS_B / "pipeline.json")
     pii = load(RESULTS_B / "experiment_pii.json")
     profile = load(RESULTS_B / "profile_raw.json")
+    # P17's two headline figures, read rather than typed. This document's own
+    # header promises every figure comes from a committed artifact; these two
+    # were literals, so a re-profile would have left the sentence confidently
+    # quoting last week's numbers.
+    _p17 = next((f for f in (profile or {}).get("findings", [])
+                 if f["id"] == "P17"), None)
+    pii_hits = f"{_p17['count']:,}" if _p17 else "an unmeasured number of"
+    pii_recurring = (f"{_p17['detail']['rows_in_recurring_templates']:,}"
+                     if _p17 else "an unmeasured number of")
+
     archive_b = load(
         ROOT / "project_a" / "results_archive"
         / "benchmark_fy2024_25_B_gemini-4-hydrogen.json"
@@ -417,8 +427,9 @@ def main() -> int:
                     if pii and pii["llm"].get("status") == "measured"
                     else "false alarms on institutional contact details (not measured)"
                 )
-                + ". 112,123 of the raw year's 113,339 regex hits are the city's "
-                "own 311 number. The regex finds candidates; only a reader can "
+                + f". {pii_recurring} of the raw year's {pii_hits} regex hits "
+                "are the city's own 311 number. The regex finds candidates; "
+                "only a reader can "
                 "tell a hotline from a tenant's mobile. **That one 50-row "
                 "experiment is the whole case for the LLM here**, because the "
                 "injected benchmark disagrees: switching stage 3 off "
