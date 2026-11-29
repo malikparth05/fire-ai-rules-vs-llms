@@ -225,6 +225,22 @@ def main() -> int:
         )
         w("")
         w(
+            "**\"Contested\" means the measurements disagree and both are "
+            "published.** Two rows carry it. For (j) and (l) the case for the "
+            "LLM rests on raw-data evidence — the regexes raise a false alarm "
+            "on 40 of 40 rows carrying the city's own phone numbers, the model "
+            "on 0 — while the end-to-end A/B on injected batches says stage 3 "
+            "*lowers* both catch rates and clears no false alarm at all. The "
+            "reason is that the clean baseline was built by excluding the rows "
+            "where the cheap checks are wrong, so the injected benchmark "
+            "cannot contain the cases adjudication exists for. The label is "
+            "there rather than a confident tick because the honest answer is "
+            "that one of the two measurements is testing the wrong thing, and "
+            "the benchmark that would settle it has not been built. "
+            "`RESULTS_B.md` §10."
+        )
+        w("")
+        w(
             "| Type | Problem | Choice | rules recall | stats recall | LLM recall* "
             "| clean FAR (winner) | Measurement that decided it |"
         )
@@ -314,36 +330,81 @@ def main() -> int:
                 f"10463 because it genuinely straddles two boroughs.",
             ),
             (
-                "j", "Complaint type vs descriptor", "**Hybrid: rule then LLM**", "rules",
+                "j", "Complaint type vs descriptor",
+                "**Hybrid: rule then LLM** — contested", "rules",
                 f"The table recalls {num(b('j', 'rules', 'recall'))} but raises "
                 f"false alarms on "
                 f"{num(b('j', 'rules', 'clean_batch_false_alarm_rate'))} of clean "
                 f"batches, because 173 of 922 pairs fell below the frequency "
-                f"threshold. The LLM has no table and reached precision "
-                f"{num(l('j', 'precision'))} at recall {num(l('j', 'recall'))}, so "
-                f"it adjudicates what the table flags.",
+                f"threshold — so an adjudicator has something to do. The LLM has "
+                f"no table and reached precision {num(l('j', 'precision'))} at "
+                f"recall {num(l('j', 'recall'))} on a sample. **But the "
+                f"end-to-end A/B contradicts this:** switching stage 3 off "
+                + (
+                    (lambda c: (
+                        f"RAISES (j)'s pipeline catch rate from "
+                        f"{num(c['shipped']['catch_rate_per_type']['j'])} to "
+                        f"{num(c['no_llm']['catch_rate_per_type']['j'])} and "
+                        f"changes its false positives not at all "
+                        f"({c['shipped']['false_positives_per_type']['j']} either "
+                        f"way), because of the "
+                        f"{c['shipped']['llm_contribution']['j']['llm_rejected']} "
+                        f"alerts the model cleared, "
+                        f"{c['shipped']['llm_contribution']['j']['rejections_by_what_the_row_was']['nothing_injected']} "
+                        f"were genuine false alarms"
+                    ))(pipeline["routing_comparison"])
+                    if pipeline and pipeline.get("routing_comparison", {}).get("no_llm")
+                    else "raises its catch rate (see RESULTS_B.md §10)"
+                )
+                + ". The clean baseline excluded the rows the table gets wrong, "
+                "so the benchmark cannot see what adjudication is for. Kept, but "
+                "on one 50-row raw-data experiment rather than on this table. "
+                "`RESULTS_B.md` §10.",
             ),
             (
-                "k", "Resolution contradicts status", "**Hybrid: statistics route, LLM adjudicates**", "llm",
+                "k", "Resolution contradicts status",
+                "**Statistical** (an LLM was measured here and removed)",
+                "stats_ml",
                 f"Nobody is good here: phrase rule recall "
                 f"{num(b('k', 'rules', 'recall'))}, text classifier "
                 f"{num(b('k', 'stats_ml', 'recall'))}, LLM "
-                f"{num(l('k', 'recall'))} on a flash-lite model. No single "
-                f"family is good enough alone. But the classifier is good "
-                f"enough to CHOOSE the rows the model reads: using it as the "
-                f"trigger instead of a 25-row random sample took the pipeline "
-                f"from 0.000 to "
+                f"{num(l('k', 'recall'))} on a flash-lite model. The classifier "
+                f"wins on being able to ACT: routing the type to it instead of "
+                f"a 25-row random sample took the pipeline from 0.000 to "
                 + (
                     f"{num(pipeline['per_type']['k']['catch_rate'])}"
                     if pipeline and pipeline["per_type"].get("k")
                     else "n/a"
                 )
-                + " end to end for about 30% more spend at a fixed model. "
-                "A mediocre detector can be an excellent router. "
+                + ". Adding an LLM review on top was then measured both ways on "
+                "the same batches, and changed nothing: "
+                + (
+                    (lambda c: (
+                        f"catch rate "
+                        f"{num(c['shipped']['catch_rate_per_type']['k'])} either "
+                        f"way, the same "
+                        f"{c['shipped']['false_positives_per_type']['k']} false "
+                        f"positives, "
+                        f"{c['compared']['llm_contribution']['k']['rows_new_to_the_model']} "
+                        f"rows new to the model, at "
+                        f"${c['compared']['estimated_paid_llm_cost_per_million_rows_usd']:.4f} "
+                        f"against "
+                        f"${c['shipped']['estimated_paid_llm_cost_per_million_rows_usd']:.4f} "
+                        f"per million rows"
+                    ))(pipeline["routing_comparison"])
+                    if pipeline and pipeline.get("routing_comparison")
+                    else "see RESULTS_B.md §10; the comparison is not in this run"
+                )
+                + ". Stage 3 only ever sees rows a cheap stage flagged, so on "
+                "(k) the model cannot reach a row the classifier missed, and "
+                "sampling wide enough to change that means reviewing ~70% of "
+                "every batch. A mediocre detector can be an excellent router — "
+                "and a capable model can still be the wrong purchase. "
                 "`RESULTS_B.md` §10.",
             ),
             (
-                "l", "Personal data in free text", "**Hybrid: rule then LLM**", "rules",
+                "l", "Personal data in free text",
+                "**Hybrid: rule then LLM** — contested", "rules",
                 "On injected data both families score recall 1.000 and precision "
                 "1.000, which makes the LLM look pointless. On the raw year's own "
                 "boilerplate the regexes raise "
@@ -358,7 +419,25 @@ def main() -> int:
                 )
                 + ". 112,123 of the raw year's 113,339 regex hits are the city's "
                 "own 311 number. The regex finds candidates; only a reader can "
-                "tell a hotline from a tenant's mobile.",
+                "tell a hotline from a tenant's mobile. **That one 50-row "
+                "experiment is the whole case for the LLM here**, because the "
+                "injected benchmark disagrees: switching stage 3 off "
+                + (
+                    (lambda c: (
+                        f"raises (l)'s pipeline catch rate from "
+                        f"{num(c['shipped']['catch_rate_per_type']['l'])} to "
+                        f"{num(c['no_llm']['catch_rate_per_type']['l'])} at the "
+                        f"same {c['shipped']['false_positives_per_type']['l']} "
+                        f"false positives, and all "
+                        f"{c['shipped']['llm_contribution']['l']['llm_rejected']} "
+                        f"of the alerts the model cleared were real defects"
+                    ))(pipeline["routing_comparison"])
+                    if pipeline and pipeline.get("routing_comparison", {}).get("no_llm")
+                    else "raises its catch rate (see RESULTS_B.md §10)"
+                )
+                + ". The clean baseline excluded every institutional-hotline "
+                "row, so the benchmark contains none of the cases the model "
+                "wins. `RESULTS_B.md` §10 and §9b.",
             ),
         ]
         for letter, problem, choice, winner, measurement in decisions:
@@ -477,17 +556,32 @@ def main() -> int:
             if pipeline
             else "an unmeasured LLM cost"
         )
-        + " — and the Project B figure is small only because 1% of rows reach the "
-        "model. The cost discipline is in the routing, not in the model choice."
+        + (
+            f" — and the Project B figure is small only because "
+            f"{pipeline['end_to_end']['llm_rows_reviewed_share']:.2%} of rows "
+            f"reach the model. Section 9 of RESULTS_B.md prices an LLM pass over "
+            f"EVERY row at $21-$43 per million; the routing, not the model "
+            f"choice, is where the four orders of magnitude come from."
+            if pipeline
+            else " — and the Project B figure is small only because a fraction "
+            "of rows reach the model."
+        )
     )
     w("")
     w(
-        "**What would change my mind.** If a model's cost fell far enough that "
-        "reviewing every row became affordable, type (f) and type (k) would both "
-        "go to the LLM — the measurements already favour reading over matching "
-        "there. The rules for (d), (e) and (h) would stay rules at any price, "
-        "because they are decided facts and a model cannot be more right than a "
-        "correct comparison."
+        "**What would change my mind.** The binding constraint on type (k) is "
+        "not the model's accuracy, it is that stage 3 only sees rows a cheap "
+        "check already flagged — so the model cannot reach the rows that were "
+        "missed, and widening the sample enough to reach them means reviewing "
+        "~70% of every batch. If a model's cost fell to where reviewing every "
+        "row were affordable, that constraint disappears and (k) goes to the "
+        "LLM, because reading the sentence is what the type actually requires; "
+        "(f) would follow for the same reason. Either change should be made by "
+        "re-running `python -m project_b.pipeline`, which measures both "
+        "routings, rather than by arguing from the per-type recall figures. The "
+        "rules for (d), (e) and (h) would stay rules at any price, because they "
+        "are decided facts and a model cannot be more right than a correct "
+        "comparison."
     )
     w("")
 

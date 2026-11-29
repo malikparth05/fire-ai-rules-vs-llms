@@ -15,6 +15,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from project_b import benchmark as benchmark_mod
 from project_b import clean, injector, reference as reference_mod  # noqa: F401
 from project_b.clean import RESULTS_DIR
 from project_b.keys import NEAR_DUP_WINDOW_SECONDS
@@ -105,9 +106,10 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         rules_cells = measured - llm_cells
         w(
             f"| 4 | Detection rate, false-alarm rate, cost/million, throughput, "
-            f"explanation clarity | **{measured} of 36 cells measured**: "
-            f"{rules_cells} on whole batches at {len(rates)} injection rates "
-            f"(sections 8), {llm_cells} on declared samples (section 9) |"
+            f"explanation clarity | **{measured} of 36 cells, all five metrics "
+            f"each**: {rules_cells} on whole batches at {len(rates)} injection "
+            f"rates (section 8), {llm_cells} on declared samples (section 9). "
+            f"Cost/million is in dollars for every family, so the three compare |"
         )
     else:
         w(
@@ -116,7 +118,13 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
         )
     w(
         "| 5 | Hybrid pipeline, end to end | "
-        + ("**Measured** — section 10" if pipeline_report else "Not completed")
+        + (
+            "**Measured, and its LLM stage measured against having none** — "
+            "section 10, three routings on the same batches"
+            if pipeline_report and pipeline_report.get("routing_comparison")
+            else "**Measured** — section 10" if pipeline_report
+            else "Not completed"
+        )
         + " |"
     )
     w(
@@ -162,9 +170,43 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     w("```")
     w("")
     w(
+        "Or `python run_all.py`, which runs all of it in order and verifies that "
+        "each step wrote what it claimed to."
+    )
+    w("")
+    w(
         "Only the first command touches the network. The rest are deterministic: "
         "fixed seeds, a split rule that does not depend on process state, and "
         "batch ids derived from the data rather than from iteration order."
+    )
+    w("")
+    w(
+        "**Two replays used to be broken, and the fix is worth naming** because "
+        "it is the submission rule the brief is strictest about. The cache key "
+        "covers the model id, so replaying on a different model is a total miss "
+        "rather than a near one. Both `benchmark_llm` and `pipeline` had been "
+        "measured on whichever model still had free-tier quota that day, which "
+        "is not the module default — so the commands above reproduced *nothing*: "
+        "`benchmark_llm` failed all 28 cells, and `pipeline` printed a complete "
+        "result having made zero LLM calls, quietly reporting a two-stage "
+        "pipeline as the three-stage one. Both now read the model back out of "
+        "the committed artifact (`plan.deep_model`, `configuration.llm_model`), "
+        "so the command in this document reproduces the numbers in this "
+        "document. A run that made no calls is never inherited, so one bad "
+        "replay cannot poison the next."
+    )
+    w("")
+    w(
+        "LLM **latency** is likewise recorded in each cache entry when the call "
+        "is made live — beside the response, never inside it, so no checksum "
+        "changes — and replayed from there. Without that every cached LLM cell "
+        "measured zero seconds and no LLM throughput could be reported at all, "
+        "which is one of the five figures Task 4 asks for. Entries written "
+        "before the field existed were filled by joining "
+        "`common/logs/api_calls.jsonl` on `request_id` "
+        "(`python -m common.backfill_cache_latency`): a join of two recorded "
+        "facts, not an estimate. 184 of 186 entries joined; the 2 that did not "
+        "carry no latency rather than a zero."
     )
     w("")
 
@@ -213,12 +255,56 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
             )
         w("")
         w(
-            "Method, reading and redacted examples for each finding are in "
+            "Method, reading and the full example set for each finding are in "
             "`project_b/results/profile_raw.md`; the machine-readable form, "
             "including the per-agency and per-column detail, is in "
             "`profile_raw.json`."
         )
         w("")
+
+        # Task 1 asks for counts AND examples. A pointer to another file is not
+        # an example, so one real row per defect is printed here, redacted.
+        defects = [
+            f for f in profile["findings"]
+            if f["kind"] == "defect" and f["count"] and f.get("examples")
+        ]
+        if defects:
+            w("### One real example of each defect")
+            w("")
+            w(
+                "Taken from the 2023 extract, not constructed. Personal data is "
+                "redacted by `pii.redact` before it is written to any artifact, "
+                "which is why the personal-data row below shows placeholders — "
+                "the detector found real contact details and the reporting layer "
+                "refused to print them."
+            )
+            w("")
+            w("| ID | Finding | A row from the data |")
+            w("|---|---|---|")
+            for finding in defects:
+                example = finding["examples"][0]
+                rendered = ", ".join(
+                    f"`{key}`={json.dumps(value, ensure_ascii=False)}"
+                    for key, value in list(example.items())[:5]
+                )
+                rendered = rendered.replace("|", "\\|")
+                if len(rendered) > 430:
+                    rendered = rendered[:430].rstrip() + " …"
+                w(f"| {finding['id']} | {finding['title']} | {rendered} |")
+            w("")
+            missing = [
+                f["id"] for f in profile["findings"]
+                if f["kind"] == "defect" and f["count"] and not f.get("examples")
+            ]
+            if missing:
+                w(
+                    f"No example is stored for {', '.join(missing)}: the "
+                    f"profiler counts "
+                    f"{'it' if len(missing) == 1 else 'them'} without retaining "
+                    f"a row. The count stands; the example is absent rather "
+                    f"than invented."
+                )
+                w("")
         by_id = {f["id"]: f for f in profile["findings"]}
         w("### The findings that shaped the design")
         w("")
@@ -513,8 +599,8 @@ def render(results_dir: Path = RESULTS_DIR) -> str:
     if pii_experiment:
         _pii_experiment_section(w, pii_experiment)
     if pipeline_report:
-        _pipeline_section(w, pipeline_report)
-        _pipeline_weak_link(w, pipeline_report)
+        _pipeline_section(w, pipeline_report, benchmark)
+        _pipeline_weak_link(w, pipeline_report, benchmark, llm)
         _scale_section(w, pipeline_report, benchmark)
 
     missing = []
@@ -604,36 +690,51 @@ def _benchmark_section(w, benchmark: dict) -> None:
         "`score_explanation`, which no detector can influence."
     )
     w(
-        "- **$/M rows** is zero for both families: neither makes an API call. "
-        "It is reported as zero rather than converted into dollars with an "
-        "invented instance price."
+        "- **$/M rows** — cost per million rows, the figure Task 4 asks for. "
+        "Both families here make no API call, so this is compute only: the "
+        "measured `s/M rows` priced at "
+        f"**${benchmark_mod.COMPUTE_PRICE_USD_PER_CORE_HOUR:.4f} per "
+        "core-hour**. That rate is a *declared parameter*, not a measurement "
+        "— the on-demand price of an AWS c7g.medium (1 vCPU, arm64, the same "
+        "architecture these timings were taken on), retrieved 2026-11-29. "
+        "Every figure in the column is linear in it, so a reader who prefers "
+        "another rate can rescale by eye. It is priced rather than left at "
+        "zero because the LLM family's $/M rows in section 9 is in the same "
+        "unit, and a cost comparison needs both sides in dollars."
     )
     w("")
     w(f"### Results at injection rate {base_rate}")
     w("")
-    w(
-        "| Type | Problem | Family | Detector | detect | recall | precision | F1 "
-        "| clean FAR (batch) | clean FAR (row) | raw alarm | rows/s | s/M rows | expl |"
-    )
-    w("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     titles = {c.letter: c.title for c in injector.CORRUPTIONS}
-    for cell in sorted(
-        (c for c in cells if c["injection_rate"] == base_rate),
-        key=lambda c: (c["problem_type"], c["family"]),
-    ):
-        m = cell["metrics"]
+
+    def rate_table(rate: float) -> None:
         w(
-            f"| ({cell['problem_type']}) | {titles[cell['problem_type']]} "
-            f"| {cell['family']} | `{cell['detector']}` "
-            f"| {_num(m['batch_detection_rate'])} "
-            f"| {_num(m['recall'])} | {_num(m['precision'])} | {_num(m['f1'])} "
-            f"| {_num(m['clean_batch_false_alarm_rate'])} "
-            f"| {_num(m['clean_row_false_alarm_rate'], 5)} "
-            f"| {_num(m['raw_batch_alarm_rate'])} "
-            f"| {_int(m['rows_per_second'])} | {_num(m['seconds_per_million_rows'], 1)} "
-            f"| {_num(m['mean_explanation_score'], 2)} |"
+            "| Type | Problem | Family | Detector | detect | recall | precision "
+            "| F1 | clean FAR (batch) | clean FAR (row) | raw alarm | rows/s "
+            "| s/M rows | $/M rows | expl |"
         )
-    w("")
+        w("|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for cell in sorted(
+            (c for c in cells if c["injection_rate"] == rate),
+            key=lambda c: (c["problem_type"], c["family"]),
+        ):
+            m = cell["metrics"]
+            w(
+                f"| ({cell['problem_type']}) | {titles[cell['problem_type']]} "
+                f"| {cell['family']} | `{cell['detector']}` "
+                f"| {_num(m['batch_detection_rate'])} "
+                f"| {_num(m['recall'])} | {_num(m['precision'])} | {_num(m['f1'])} "
+                f"| {_num(m['clean_batch_false_alarm_rate'])} "
+                f"| {_num(m['clean_row_false_alarm_rate'], 5)} "
+                f"| {_num(m['raw_batch_alarm_rate'])} "
+                f"| {_int(m['rows_per_second'])} "
+                f"| {_num(m['seconds_per_million_rows'], 1)} "
+                f"| {_usd(m.get('cost_per_million_rows_usd'))} "
+                f"| {_num(m['mean_explanation_score'], 2)} |"
+            )
+        w("")
+
+    rate_table(base_rate)
 
     # --- rate sensitivity -------------------------------------------------
     if len(rates) > 1:
@@ -652,13 +753,26 @@ def _benchmark_section(w, benchmark: dict) -> None:
                 if a is None or b is None or abs(a - b) < 0.1:
                     continue
                 moved.append((letter, family, cell["detector"], metric, a, b))
+        w(f"### Results at injection rate {other}")
+        w("")
+        w(
+            "The same 24 cells with a tenth of the batch corrupted instead of a "
+            "fiftieth. Both rates are printed in full rather than averaged: a "
+            "detector that only notices a problem once a fifth of the batch is "
+            "affected is a different proposition from one that catches 2%, and a "
+            "mean of the two describes neither."
+        )
+        w("")
+        rate_table(other)
+
         if moved:
-            w(f"### What changes when the corruption is larger ({base_rate} → {other})")
+            w(f"### What actually moved ({base_rate} → {other})")
             w("")
             w(
-                "A detector that only notices a problem once a fifth of the batch "
-                "is affected is a different proposition from one that catches 2%, "
-                "and averaging the two would hide it."
+                "Cells whose detection rate or recall changed by more than 0.1 "
+                "between the two rates. Everything else in the two tables above "
+                "is within 0.1 at both rates, which is itself the result worth "
+                "having: these detectors are mostly not rate-sensitive."
             )
             w("")
             w(f"| Type | Family | Detector | Metric | at {base_rate} | at {other} |")
@@ -668,6 +782,12 @@ def _benchmark_section(w, benchmark: dict) -> None:
                     f"| ({letter}) | {family} | `{detector}` | {metric} "
                     f"| {_num(a)} | {_num(b)} |"
                 )
+            w("")
+        else:
+            w(
+                f"No cell's detection rate or recall moved by more than 0.1 "
+                f"between rate {base_rate} and rate {other}."
+            )
             w("")
 
     # --- the findings -----------------------------------------------------
@@ -764,6 +884,25 @@ def _num(value, digits: int = 3) -> str:
     return "n/a" if value is None else f"{value:.{digits}f}"
 
 
+def _usd(value) -> str:
+    """Dollars at a precision that does not round a real cost to zero.
+
+    The three families' costs per million rows span seven orders of magnitude
+    - a rule at a thousandth of a cent, an LLM at tens of dollars - so a fixed
+    number of decimal places would print either "0.00" for every cheap check
+    or absurd precision for the expensive ones.
+    """
+    if value is None:
+        return "n/a"
+    if value == 0:
+        return "$0"
+    if value >= 1:
+        return f"${value:,.2f}"
+    if value >= 0.01:
+        return f"${value:.4f}"
+    return f"${value:.6f}"
+
+
 def _int(value) -> str:
     return "n/a" if value is None else f"{value:,.0f}"
 
@@ -785,7 +924,14 @@ def _llm_section(w, llm: dict) -> None:
     w("")
     w(f"- Deep types (5 calls each): {', '.join('(' + t + ')' for t in plan['deep_types'])} on `{plan['deep_model']}`")
     w(f"- Probe types (1 call each): {', '.join('(' + t + ')' for t in plan['probe_types'])} on `{plan['probe_model']}`")
-    w(f"- Calls actually made: **{llm['calls_made']}**; failures: {len(llm['failures'])}")
+    if llm.get("live"):
+        w(f"- Calls made live in this run: **{llm['calls_made']}**; "
+          f"failures: {len(llm['failures'])}")
+    else:
+        w(f"- Calls these figures rest on: **{llm['calls_made']}**, every one a "
+          f"cached answer from an earlier live call "
+          f"(`calls_live_this_run: {llm.get('calls_live_this_run', 0)}`); "
+          f"failures: {len(llm['failures'])}")
     w(f"- Actual spend: **$0** (free tier). Equivalent paid-tier cost is reported per cell below.")
     w("")
     w(f"*Why this split:* {plan['why_this_split']}")
@@ -802,8 +948,21 @@ def _llm_section(w, llm: dict) -> None:
         f"it that way would have measured the sampler."
     )
     w("")
-    w("| Type | Detector | Calls | Rows shown | Injected in sample | recall* | precision* | Clean rows flagged | Est. paid cost | expl |")
-    w("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    w(
+        "**Throughput and cost per million rows, for the first time in the same "
+        "unit as the cheap families.** Latency is the wall clock measured around "
+        "each live call and recorded in its cache entry, so a replay reports the "
+        "figure that was measured rather than zero; `latency` below says "
+        "`replayed_live` when that is what it is. `$/M rows` extrapolates the "
+        "tokens actually spent to a million rows at the same rows-per-call — "
+        "that is, what an LLM pass over *every* row would cost, which is the "
+        "number section 10's hybrid design exists to avoid paying."
+    )
+    w("")
+    w("| Type | Detector | Calls | Rows shown | Injected in sample | recall* "
+      "| precision* | Clean rows flagged | rows/s | s/M rows | $/M rows "
+      "| Est. paid cost | expl |")
+    w("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for cell in sorted(llm["cells"], key=lambda c: c["problem_type"]):
         info = cell["llm"]
         m = cell["metrics"]
@@ -818,9 +977,91 @@ def _llm_section(w, llm: dict) -> None:
             f"| {info.get('calls', 0)} | {shown} | {injected_in_sample} "
             f"| {_num(m['recall'])} | {_num(m['precision'])} "
             f"| {counts['clean_rows_flagged']}/{counts['clean_rows']} "
+            f"| {_int(m.get('rows_per_second'))} "
+            f"| {_num(m.get('seconds_per_million_rows'), 0)} "
+            f"| {_usd(m.get('cost_per_million_rows_usd'))} "
             f"| ${cost:.6f} | {_num(m['mean_explanation_score'], 2)} |"
         )
     w("")
+
+    # --- the cross-family cost comparison, which is the point of Task 4 ---
+    sources = sorted({
+        source
+        for cell in llm["cells"]
+        for source in (cell["llm"].get("latency_sources") or [])
+    })
+    if sources:
+        w(f"Latency source for every cell above: {', '.join('`' + x + '`' for x in sources)}.")
+        w("")
+    w("### What a row costs, by family")
+    w("")
+    w(
+        "The same unit across all three families, which is what makes the "
+        "routing in section 10 an argument rather than a preference:"
+    )
+    w("")
+    cheap = _load(RESULTS_DIR / "benchmark.json") or {}
+    cheap_cells = cheap.get("cells") or []
+    lowest_rate = min((c["injection_rate"] for c in cheap_cells), default=None)
+    cheap_by_type: dict[str, tuple[str, float]] = {}
+    for cell in cheap_cells:
+        if cell["injection_rate"] != lowest_rate:
+            continue
+        cost = cell["metrics"].get("cost_per_million_rows_usd")
+        if cost is None:
+            continue
+        existing = cheap_by_type.get(cell["problem_type"])
+        if existing is None or cost < existing[1]:
+            cheap_by_type[cell["problem_type"]] = (cell["detector"], cost)
+
+    # The two column-scope checks read column names, not rows. Their wall clock
+    # is independent of batch size, so a per-row cost — and any ratio built on
+    # one — is an artefact of dividing a constant by the row count. They are
+    # listed, with the ratio withheld, rather than quietly dropped.
+    not_per_row = {
+        c.letter for c in injector.CORRUPTIONS if c.scope == "column"
+    }
+    w("| Type | Cheapest rule or statistic | $/M rows | LLM | $/M rows | Ratio |")
+    w("|---|---|---:|---|---:|---:|")
+    ratios: list[float] = []
+    for cell in sorted(llm["cells"], key=lambda c: c["problem_type"]):
+        letter = cell["problem_type"]
+        llm_cost = cell["metrics"].get("cost_per_million_rows_usd")
+        pair = cheap_by_type.get(letter)
+        if not pair or not llm_cost:
+            continue
+        name, cheap_cost = pair
+        if letter in not_per_row:
+            ratio = "n/a — not a per-row check"
+        elif cheap_cost:
+            value = llm_cost / cheap_cost
+            ratios.append(value)
+            ratio = f"**{value:,.0f}x**"
+        else:
+            ratio = "n/a"
+        w(
+            f"| ({letter}) | `{name}` | {_usd(cheap_cost)} "
+            f"| `{cell['detector']}` | {_usd(llm_cost)} | {ratio} |"
+        )
+    w("")
+    if ratios:
+        import math
+
+        low = math.floor(math.log10(min(ratios)))
+        high = math.floor(math.log10(max(ratios)))
+        w(
+            f"Across the {len(ratios)} row-level problem types, an LLM pass over "
+            f"every row costs between **10^{low} and 10^{high}** times the "
+            f"cheapest rule or statistic for the same problem — "
+            f"{min(ratios):,.0f}x at the narrowest and {max(ratios):,.0f}x at the "
+            f"widest. That is why stage 3 of the pipeline reviews a fraction of "
+            f"a percent of rows rather than all of them: a model can only earn "
+            f"that multiple where the cheap check is *wrong*, not merely where "
+            f"it is simple. Section 9b is the one place in this project where "
+            f"that test is passed outright, and section 10's (k) comparison is "
+            f"the clearest place where it is failed."
+        )
+        w("")
     w(
         "\\* **recall and precision are conditional on the sample**, not "
         "batch-level rates. A cell with one call is a probe: enough to show "
@@ -838,7 +1079,8 @@ def _llm_section(w, llm: dict) -> None:
         w("")
 
 
-def _pipeline_section(w, pipeline_report: dict) -> None:
+def _pipeline_section(w, pipeline_report: dict,
+                      benchmark: dict | None = None) -> None:
     """Section 10: the hybrid pipeline, end to end."""
     config = pipeline_report["configuration"]
     routing = pipeline_report["routing"]
@@ -859,14 +1101,30 @@ def _pipeline_section(w, pipeline_report: dict) -> None:
     )
     w(
         f"| 2 | every batch | {', '.join('(' + t + ')' for t in routing['stage_2_statistics_per_batch'])} "
-        "| the one type where statistics clearly beat the rule: near-duplicate "
-        "recall 0.550 → 1.000 |"
+        f"| the two types where a statistic beats the rule: near-duplicate "
+        f"recall {_num(_cheap_metric(benchmark, 'f', 'rules', 'recall'))} → "
+        f"{_num(_cheap_metric(benchmark, 'f', 'stats_ml', 'recall'))}, and "
+        f"status-contradiction recall "
+        f"{_num(_cheap_metric(benchmark, 'k', 'rules', 'recall'))} → "
+        f"{_num(_cheap_metric(benchmark, 'k', 'stats_ml', 'recall'))} where the "
+        f"classifier is the best available answer rather than a good one |"
     )
     w(
-        f"| 3 | flagged or sampled rows only | {', '.join('(' + t + ')' for t in routing['stage_3_llm_flagged_or_sampled'])} "
-        "| (k) because both cheap families measured under 0.7 recall; (j) and (l) "
-        "to adjudicate what a cheap check flagged, since the regex cannot tell a "
-        "311 hotline from a tenant's mobile |"
+        f"| 3 | flagged rows only | {', '.join('(' + t + ')' for t in routing['stage_3_llm_flagged_or_sampled'])} "
+        "| to **adjudicate** what a cheap check flagged: both share a reference "
+        "table or a regex set with the injector, so they are strong on recall "
+        "and weak on precision — a regex cannot tell a 311 hotline from a "
+        "tenant's mobile. A rejection here removes the alert |"
+    )
+    w("")
+    w(
+        f"Stage 3 reviews {len(routing['stage_3_llm_flagged_or_sampled'])} of the "
+        f"12 problem types. Two things about it are measured rather than "
+        f"asserted, and both are uncomfortable: **(k) is deliberately excluded** "
+        f"because the model reached no row a cheap stage had missed, and **the "
+        f"stage as a whole lowers this benchmark's catch rate** while clearing "
+        f"no false alarm the benchmark contains. Both are below, before the "
+        f"end-to-end figures."
     )
     w("")
     w(
@@ -1096,6 +1354,35 @@ def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
         "data."
     )
     w("")
+    comparison = (pipeline_report or {}).get("routing_comparison")
+    if comparison:
+        shipped = comparison["shipped"]
+        compared = comparison["compared"]
+        saving = (compared["estimated_paid_llm_cost_per_million_rows_usd"]
+                  - shipped["estimated_paid_llm_cost_per_million_rows_usd"])
+        w(
+            f"**8. The cheapest LLM saving is the call that is not made, and it "
+            f"needs an A/B to find.** Type (k) was routed to the model because "
+            f"both cheap families measured under 0.7 recall — the most defensible "
+            f"reason in this project to spend a call. Measuring both routings on "
+            f"the same batches showed it changed nothing: identical catch rate, "
+            f"identical false positives, "
+            f"{compared['llm_contribution']['k']['rows_new_to_the_model']} rows "
+            f"the model reached that a cheap stage had not, and "
+            f"{_usd(saving)} per million rows of waste "
+            f"({saving / shipped['estimated_paid_llm_cost_per_million_rows_usd']:.0%} "
+            f"of the whole LLM bill). At 50 M rows/day that one deletion is "
+            f"{_usd(saving * 50)}/day, "
+            f"{_usd(saving * 50 * 365)}/year, for no loss of detection. The "
+            f"lesson generalises past this type: **a hybrid pipeline needs its "
+            f"routing re-measured, not just its detectors.** A per-type arm that "
+            f"can be switched off and re-scored — `--no-compare-routings` is the "
+            f"switch here — is what turns 'the LLM helps' into a number. At 120 "
+            f"tenants this becomes a standing job: re-run each tenant's routing "
+            f"comparison when a detector, threshold or model changes, and delete "
+            f"the stage that stops paying."
+        )
+        w("")
     w("### What I would not change")
     w("")
     w(
@@ -1188,67 +1475,321 @@ def _pii_experiment_section(w, experiment: dict) -> None:
         w("")
 
 
-def _pipeline_weak_link(w, pipeline_report: dict) -> None:
-    """The pipeline's worst number, stated plainly with its cause and its fix."""
+def _cheap_metric(benchmark: dict | None, letter: str, family: str, name: str):
+    """One measured metric for a (type, family) cell at the lowest rate."""
+    if not benchmark:
+        return None
+    cells = benchmark.get("cells") or []
+    rates = [c["injection_rate"] for c in cells]
+    if not rates:
+        return None
+    base = min(rates)
+    for cell in cells:
+        if (cell["problem_type"] == letter and cell["family"] == family
+                and cell["injection_rate"] == base):
+            return cell["metrics"].get(name)
+    return None
+
+
+def _llm_metric(llm: dict | None, letter: str, name: str):
+    if not llm:
+        return None
+    for cell in llm.get("cells") or []:
+        if cell["problem_type"] == letter:
+            return cell["metrics"].get(name)
+    return None
+
+
+def _pipeline_weak_link(w, pipeline_report: dict, benchmark: dict | None = None,
+                        llm: dict | None = None) -> None:
+    """Section 10's hardest decision: the one place an LLM was taken OUT.
+
+    Every figure here is read from results/pipeline.json, including both arms
+    of the comparison, so the argument cannot drift away from the measurement
+    the way a hand-written paragraph does.
+    """
     per_type = pipeline_report["per_type"]
     k = per_type.get("k")
     if not k or k["catch_rate"] is None:
         return
-    config = pipeline_report["configuration"]
-    sampled = config["llm_sample_rows_for_k"]
-    batch_size = config["batch_size"]
-    rate = config["injection_rate"]
-    expected_hits = sampled * rate
-    w("### The type (k) routing fix, measured")
+    comparison = pipeline_report.get("routing_comparison")
+    arms = [(key, comparison[key]) for key in ("no_llm", "shipped", "wider")
+            if comparison and key in comparison]
+    if len(arms) == 3:
+        w("### What stage 3 buys, measured three ways")
+        w("")
+        w(
+            "Stage 3 is the only place money is spent, so it was measured with "
+            "the model deleted, with the shipped routing, and with (k) added "
+            "back — three arms on the same three batches, the same statistical "
+            "fit and the same injected labels, in one process. `no_llm` is the "
+            "floor the other two have to clear."
+        )
+        w("")
+        header = " | ".join(
+            f"{'**' if key == 'shipped' else ''}{label}"
+            f"{'**' if key == 'shipped' else ''}"
+            for key, label in (
+                ("no_llm", "stage 3 off"),
+                ("shipped", "shipped: (j), (l)"),
+                ("wider", "wider: (j), (k), (l)"),
+            )
+        )
+        w(f"| | {header} |")
+        w("|---|---:|---:|---:|")
+        for letter in ("j", "k", "l"):
+            cells = " | ".join(
+                f"{arm['catch_rate_per_type'][letter]:.3f}" for _, arm in arms
+            )
+            w(f"| ({letter}) catch rate | {cells} |")
+        for letter in ("j", "k", "l"):
+            cells = " | ".join(
+                f"{arm['false_positives_per_type'][letter]}" for _, arm in arms
+            )
+            w(f"| ({letter}) false positives | {cells} |")
+        w("| Alerts in total | "
+          + " | ".join(f"{arm['alerts']:,}" for _, arm in arms) + " |")
+        w("| LLM calls per million rows | "
+          + " | ".join(f"{arm['llm_calls_per_million_rows']:.0f}" for _, arm in arms)
+          + " |")
+        w("| Rows the model sees | "
+          + " | ".join(f"{arm['llm_rows_reviewed_share']:.2%}" for _, arm in arms)
+          + " |")
+        w("| LLM cost per million rows | "
+          + " | ".join(
+              _usd(arm["estimated_paid_llm_cost_per_million_rows_usd"])
+              for _, arm in arms)
+          + " |")
+        w("")
+        no_llm = dict(arms)["no_llm"]
+        shipped_arm = dict(arms)["shipped"]
+        wider_arm = dict(arms)["wider"]
+        w(
+            "**On this benchmark, stage 3 makes the pipeline worse.** Turning "
+            "the model off raises (j) from "
+            f"{shipped_arm['catch_rate_per_type']['j']:.3f} to "
+            f"{no_llm['catch_rate_per_type']['j']:.3f} and (l) from "
+            f"{shipped_arm['catch_rate_per_type']['l']:.3f} to "
+            f"{no_llm['catch_rate_per_type']['l']:.3f}, leaves every false-positive "
+            "count unchanged, and saves "
+            f"{_usd(shipped_arm['estimated_paid_llm_cost_per_million_rows_usd'])} "
+            "per million rows. That is the measurement, and it is reported "
+            "before the argument for keeping stage 3 anyway."
+        )
+        w("")
+        rejections = {
+            letter: contribution.get("rejections_by_what_the_row_was")
+            for letter, contribution in shipped_arm["llm_contribution"].items()
+        }
+        if rejections.get("j"):
+            j_cost = rejections["j"]
+            l_cost = rejections.get("l") or {}
+            w(
+                "**Where it goes wrong, exactly.** The model cleared "
+                f"{shipped_arm['llm_contribution']['j']['llm_rejected']} (j) "
+                f"alerts and "
+                f"{shipped_arm['llm_contribution']['l']['llm_rejected']} (l) "
+                f"alerts across the three batches. Classifying each rejected row "
+                f"against the labels:"
+            )
+            w("")
+            w("| What the rejected row actually was | (j) | (l) |")
+            w("|---|---:|---:|")
+            for field, label in (
+                ("injected_for_this_type",
+                 "**a real defect of this type — a detection thrown away**"),
+                ("injected_for_another_type",
+                 "broken, but in a different way (scored as neither caught nor false)"),
+                ("nothing_injected",
+                 "**nothing wrong with it — a false alarm correctly cleared**"),
+            ):
+                w(f"| {label} | {j_cost.get(field, 0)} | {l_cost.get(field, 0)} |")
+            w("")
+            w(
+                f"**Zero.** Across {shipped_arm['llm_contribution']['j']['rows_shown_to_model'] + shipped_arm['llm_contribution']['l']['rows_shown_to_model']} "
+                f"rows reviewed, the model cleared not one genuine false alarm, "
+                f"and threw away "
+                f"{j_cost.get('injected_for_this_type', 0) + l_cost.get('injected_for_this_type', 0)} "
+                f"real detections. (That is also why "
+                f"{shipped_arm['llm_contribution']['j']['llm_rejected']} cleared "
+                f"(j) alerts cost only "
+                f"{j_cost.get('injected_for_this_type', 0)} catches: most of the "
+                f"rejected rows were genuinely broken in some other way, which "
+                f"the scoring counts as neither a catch nor a false alarm.)"
+            )
+            w("")
+        w(
+            "**And the reason is a flaw in the benchmark, not in the model.** "
+            "Adjudication exists to clear false alarms. This benchmark contains "
+            "almost none, *by construction*: the clean baseline in section 4 was "
+            "built by excluding every row the 12 checks would fire on, so the "
+            "rows where a cheap check is wrong were removed before any "
+            "corruption was injected. The pair table's measured clean-batch "
+            "false-alarm rate of 1.000 in section 8 and the regexes' 40-of-40 "
+            "in section 9b both say the false alarms are real — they are just "
+            "not in here. **A benchmark cannot measure a detector whose job is "
+            "to fix the thing the benchmark removed.**"
+        )
+        w("")
+        w(
+            "**So what is stage 3 doing in the shipped pipeline?** It is kept "
+            "on the strength of section 9b and nothing else: on the raw 2023 "
+            "data the type (l) regexes raise a false alarm on 40 of 40 rows "
+            "carrying the city's own phone numbers, 112,123 rows of the real "
+            "year, and the model raises 0. That is a measurement on raw data, "
+            "where the alerts actually land. The three-arm table above is a "
+            "measurement on injected data, where they do not. **Both are "
+            "reported, and they disagree** — which is the honest state of the "
+            "evidence, and is why the conclusion is stated as a trade rather "
+            "than a win: stage 3 costs "
+            f"{_usd(shipped_arm['estimated_paid_llm_cost_per_million_rows_usd'])} "
+            f"per million rows and about "
+            f"{(no_llm['catch_rate_per_type']['j'] - shipped_arm['catch_rate_per_type']['j']):.3f} "
+            f"of (j)'s recall to avoid an alert storm that the benchmark has no "
+            f"way to show."
+        )
+        w("")
+        w(
+            "**What I would do next, and it is the first thing.** Build a second "
+            "baseline that *keeps* the hard cases — rows carrying institutional "
+            "phone numbers, complaint/descriptor pairs that are rare but valid, "
+            "ZIPs that genuinely straddle two boroughs — and re-run these three "
+            "arms against it. That is the benchmark on which adjudication can "
+            "either justify itself or be deleted, and this project does not have "
+            "it. Until then the three-arm table is the honest ceiling on what "
+            "can be claimed for stage 3, and it does not clear "
+            f"{_usd(shipped_arm['estimated_paid_llm_cost_per_million_rows_usd'])} "
+            "per million rows."
+        )
+        w("")
+
+    w("### The type (k) decision: where an LLM was measured and then removed")
     w("")
     w(
         f"**Type (k) catch rate: {k['catch_rate']:.3f}** — {k['caught']} of "
         f"{k['injected']} injected rows, at {k['false_positives']} false "
-        f"positives. This was **0.000** one revision ago, and the change was "
-        f"routing, not detection."
+        f"positives, with **no LLM involved**. Getting here took two "
+        f"corrections, and the second one deleted an LLM call."
     )
     w("")
+    config = pipeline_report["configuration"]
+    sampled = config["llm_sample_rows_for_k"]
+    rate = config["injection_rate"]
+    batch_size = config["batch_size"]
+    rule_recall = _cheap_metric(benchmark, "k", "rules", "recall")
+    clf_recall = _cheap_metric(benchmark, "k", "stats_ml", "recall")
+    clf_precision = _cheap_metric(benchmark, "k", "stats_ml", "precision")
+    llm_recall = _llm_metric(llm, "k", "recall")
+    expected_hits = sampled * rate
+    ceiling = expected_hits / (rate * batch_size) if rate and batch_size else None
     w(
-        f"(k) has no RULE trigger worth using: the phrase rule measured 0.470 "
-        f"recall. The pipeline used to accept that and send a random sample of "
-        f"{sampled} rows per batch to the model instead. At a {rate:.0%} "
-        f"corruption rate that sample holds about {expected_hits:.1f} corrupted "
-        f"rows, so the arithmetic capped the catch rate near "
-        f"{expected_hits / (rate * batch_size):.3f} before the model saw "
-        f"anything. The LLM could not fix a sampling problem."
+        f"**Correction 1 — routing, worth {k['catch_rate']:.3f}.** (k) has no "
+        f"rule trigger worth using: the phrase rule measures "
+        f"{_num(rule_recall)} recall. The pipeline used to accept that and send "
+        f"a *random* sample of {sampled} rows per batch to the model. At "
+        f"{rate:.0%} corruption such a sample holds about {expected_hits:.1f} "
+        f"corrupted rows, so the arithmetic capped the catch rate near "
+        f"{_num(ceiling)} before the model saw anything, and the measured rate "
+        f"was 0.000. Routing the type to the statistical text classifier "
+        f"instead — {_num(clf_recall)} recall, {_num(clf_precision)} precision, "
+        f"not good enough to be the final word but far better than chance at "
+        f"choosing which rows deserve a look — took it to "
+        f"{k['catch_rate']:.3f}. **The LLM could not fix a sampling problem; a "
+        f"cheaper detector could.**"
     )
     w("")
+    if not comparison:
+        w(
+            "The second correction is measured in `results/pipeline.json` under "
+            "`routing_comparison`, which this run did not produce."
+        )
+        w("")
+        return
+
+    shipped = comparison["shipped"]
+    compared = comparison["compared"]
+    k_contribution = compared["llm_contribution"]["k"]
     w(
-        "The statistical text classifier now does the triggering. At 0.660 "
-        "recall and 0.971 precision it is not good enough to be the final "
-        "answer on (k) — which is why it was passed over — but it is far "
-        "better than chance at choosing which 40 rows deserve a model. It "
-        "flagged 141, 142 and 160 rows across the three batches instead of the "
-        "sample's 25 random ones."
+        "**Correction 2 — the LLM on (k) was doing nothing, so it is gone.** "
+        "Once (k) was routed through the classifier, stage 3 was still "
+        "reviewing the rows it flagged. Both routings were then measured on the "
+        "same three batches, the same statistical fit and the same injected "
+        "labels, in one process:"
     )
     w("")
+    w("| | Shipped: stage 3 on "
+      f"{', '.join('(' + t + ')' for t in shipped['stage_3_types'])}"
+      " | Compared: stage 3 on "
+      f"{', '.join('(' + t + ')' for t in compared['stage_3_types'])} |")
+    w("|---|---:|---:|")
+    w(f"| (k) catch rate | **{shipped['catch_rate_per_type']['k']:.3f}** "
+      f"| {compared['catch_rate_per_type']['k']:.3f} |")
+    w(f"| (k) false positives | **{shipped['false_positives_per_type']['k']}** "
+      f"| {compared['false_positives_per_type']['k']} |")
+    w(f"| Alerts in total | **{shipped['alerts']:,}** | {compared['alerts']:,} |")
+    w(f"| LLM calls per million rows | **{shipped['llm_calls_per_million_rows']:.0f}** "
+      f"| {compared['llm_calls_per_million_rows']:.0f} |")
+    w(f"| Rows the model sees | **{shipped['llm_rows_reviewed_share']:.2%}** "
+      f"| {compared['llm_rows_reviewed_share']:.2%} |")
+    w(f"| LLM cost per million rows | "
+      f"**{_usd(shipped['estimated_paid_llm_cost_per_million_rows_usd'])}** "
+      f"| {_usd(compared['estimated_paid_llm_cost_per_million_rows_usd'])} |")
+    w("")
+    extra_cost = (compared["estimated_paid_llm_cost_per_million_rows_usd"]
+                  - shipped["estimated_paid_llm_cost_per_million_rows_usd"])
     w(
-        f"**This was predicted at 0.30 and measured at {k['catch_rate']:.3f}.** "
-        f"The estimate composed two measured numbers (0.660 classifier recall x "
-        f"0.450 LLM recall on reviewed rows) and was too pessimistic, because "
-        f"it assumed only LLM-confirmed rows would alert. In fact the "
-        f"classifier's own alerts stand on rows the LLM never reaches — the "
-        f"per-batch cap of 40 means most flagged rows are never reviewed — and "
-        f"an unreviewed row keeps its alert rather than being downgraded. The "
-        f"estimate was measuring a stricter pipeline than the one that exists."
+        f"**Identical detection, "
+        f"{extra_cost / shipped['estimated_paid_llm_cost_per_million_rows_usd']:.0%} "
+        f"more money.** The reason is structural, and it is recorded per type "
+        f"in `llm_contribution`: stage 3 is only ever handed rows a cheap stage "
+        f"already flagged. On (k) the model reviewed "
+        f"{k_contribution['rows_shown_to_model']} rows across three batches and "
+        f"alerted on {k_contribution['rows_the_model_alerted']} of them, of "
+        f"which **{k_contribution['rows_new_to_the_model']} were rows no cheaper "
+        f"stage had flagged**. It cannot reach a row the classifier missed, so "
+        f"it cannot move the catch rate. Its verdict is also not allowed to "
+        f"*clear* an alert on (k) — the classifier's weakness there is recall, "
+        f"not precision, so a rejection carries almost no information. A "
+        f"detector that can neither add nor subtract is an invoice."
     )
     w("")
+    maths = comparison.get("k_sampling_arithmetic")
+    if maths:
+        w(
+            f"**And sampling cannot rescue it.** The obvious repair is to show "
+            f"the model unflagged rows as well. Composing two measured numbers "
+            f"— the classifier's {maths['inputs']['classifier_recall_measured']:.3f} "
+            f"recall and the LLM's "
+            f"{maths['inputs']['llm_recall_on_reviewed_rows_measured']:.3f} recall "
+            f"on rows it reviews — the rows the classifier misses are only "
+            f"**{maths['injected_share_of_unflagged_rows']:.3%} of the unflagged "
+            f"rows**. To add {maths['inputs']['target_catch_rate_gain']:.2f} to "
+            f"(k)'s catch rate the model would have to be shown about "
+            f"{maths['rows_the_model_must_be_shown']:.0f} of those misses, which "
+            f"means sampling roughly "
+            f"**{maths['share_of_batch_the_model_would_review']:.0%} of every "
+            f"batch** — Estimated, from measured inputs. At that point \"an LLM "
+            f"on sampled rows\" has become \"an LLM on every row\", at the "
+            f"per-row cost section 9 measures at "
+            f"{_usd(_llm_metric(llm, 'k', 'cost_per_million_rows_usd'))} per "
+            f"million rows against the classifier's "
+            f"{_usd(_cheap_metric(benchmark, 'k', 'stats_ml', 'cost_per_million_rows_usd'))}."
+        )
+        w("")
     w(
-        "**What it costs.** Two things changed at once and they should not be "
-        "read as one number. Holding the model fixed, the routing change moved "
-        "the bill from $0.4242 to roughly $0.5495 per million rows — about 30% "
-        "more, for a type that went from 0.000 to 0.696. That is the cheapest "
-        "improvement in this document. The published figure is higher than "
-        "either because this run also moved the LLM stage onto "
-        "`gemini-4-hydrogen`; at flash-lite prices the same token counts come "
-        "to about **$0.55-$0.83 per million rows — Estimated**, by repricing "
-        "the measured tokens. The model upgrade, not the routing, is what the "
-        "cost difference buys."
+        "**What this is evidence for.** The brief asks for LLM calls only where "
+        "they clearly beat cheaper checks. (k) is the type where an LLM *looked* "
+        "most justified — both cheap families measured under 0.7 recall, and "
+        "reading a sentence is exactly what a model is for. It is also the type "
+        "where measurement said no. The LLM reads the sentence well enough "
+        f"({_num(llm_recall)} recall on a sample, section 9) but it is only "
+        "ever handed rows a "
+        "cheap check already found, and widening what it is handed costs more "
+        "than the whole pipeline. (k) therefore ships as a statistical detector "
+        "at 0.696, with its shortfall visible rather than papered over by a call "
+        "that changes nothing. **This is the project's clearest negative result "
+        "about LLMs, and it was only available because both arms were measured "
+        "rather than one being argued for.**"
     )
     w("")
 

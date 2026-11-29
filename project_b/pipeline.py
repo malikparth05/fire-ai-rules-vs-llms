@@ -19,25 +19,50 @@ that justifies it rather than at an intuition:
 | (g) null spike | rules | the per-agency margin raises no clean false alarms; the z-test alarms on 0.667 of clean batches |
 | (h) closed before created | rules | recall 1.000, precision 1.000, 6.5 M rows/s. An ordering fact, not a distributional one |
 | (i) ZIP vs borough | rules | recall 1.000 vs 0.917 for the smoothed probability, both at zero clean false alarms |
-| (j) complaint/descriptor | rules **then LLM** | the table recalls 1.000 but raises false alarms on 0.333 of clean batches, because 173 of 922 pairs fall below the frequency threshold. The LLM adjudicates what the table flags |
-| (k) status vs resolution | **LLM**, rules as pre-filter | the phrase rule recalls 0.470 and the classifier 0.660. Neither reads the sentence |
+| (j) complaint/descriptor | rules **then LLM** | the table recalls 1.000 but raises false alarms on 0.333 of clean batches, because 173 of 922 pairs fall below the frequency threshold. The LLM adjudicates what the table flags — see the caveat below |
+| (k) status vs resolution | **statistics**, no LLM | the phrase rule recalls 0.470 and the classifier 0.660; neither reads the sentence. An LLM review was added, measured and REMOVED - it reached 0 rows the classifier had missed. See `SHIPPED_LLM_TYPES` |
 | (l) personal data | rules **then LLM** | the regexes recall 1.000 on injected data but the raw-year profile shows 112,123 of 113,339 hits are the city's own 311 number in agency boilerplate. The regex finds candidates; only a reader can tell a hotline from a tenant's mobile |
 
-So the LLM touches three types out of twelve, and inside those three it sees
-only rows a cheap check already flagged. That is the whole cost argument: the
-LLM's bill scales with the *flag rate*, not with the row count.
+So the LLM touches two types out of twelve, and inside those two it sees only
+rows a cheap check already flagged. That is the whole cost argument: the LLM's
+bill scales with the *flag rate*, not with the row count. Section 9 of
+RESULTS_B.md prices a per-row LLM pass at $21-$43 per million rows; this
+pipeline's stage 3 costs $0.38.
+
+The caveat the measurements force, stated here and not only in the write-up
+------------------------------------------------------------------------------
+`measure()` runs three arms on the same batches: stage 3 off, the shipped
+(j)+(l), and the wider (j)+(k)+(l). **On this benchmark the shipped arm is
+worse than having no LLM at all** - (j) 1.000 -> 0.981, (l) 1.000 -> 0.995,
+every false-positive count unchanged. Classifying the 70 rejected rows against
+the labels: 15 were real defects the model threw away and 0 were genuine false
+alarms.
+
+The cause is the benchmark, not the model. `clean.py` builds the baseline by
+EXCLUDING every row the 12 checks fire on, so the rows adjudication exists for
+were removed before any corruption was injected. The raw-data experiment in
+`experiment_pii.py` says those rows are 112,123 of the real year, and there the
+regexes raise 40 of 40 false alarms against the model's 0.
+
+Two measurements that disagree, both published. Stage 3 is kept on the strength
+of the raw-data one. What is missing - and it is the first thing to build next -
+is a baseline that KEEPS the hard cases, on which these three arms could settle
+it either way.
 
 The stages
 ----------
 
 1.  **Rules, every row.** Nine types. Microseconds per row, no API cost, and
     an explanation that names the field, the value and the rule.
-2.  **Statistics, per batch.** One type, (f), plus the fitted models that
-    already exist. Blocked TF-IDF similarity at ~24 k rows/s.
-3.  **LLM, on flagged or sampled rows only.** Types (j), (k) and (l). Rows
-    come from stage 1's flags, capped per batch, plus a small random sample
-    for (k) because (k) has no cheap trigger with usable recall — which is
-    itself a measured finding, not an oversight.
+2.  **Statistics, per batch.** Two types: (f), where TF-IDF cosine clearly
+    beats the rule, and (k), where the text classifier is the best available
+    answer rather than a good one. Blocked TF-IDF similarity at ~15 k rows/s.
+3.  **LLM, on flagged rows only.** Types (j) and (l) — `SHIPPED_LLM_TYPES`.
+    Rows come from stage 1's flags, capped at `LLM_ROWS_PER_TYPE` per batch.
+    A rejection may clear an alert for these two (`ADJUDICATED_TYPES`) because
+    their cheap checks are strong on recall and weak on precision. A flagged
+    row the model never reached keeps its alert, marked unreviewed — never
+    downgraded to clean.
 
 The LLM stage is **replay-only by default**: with `live=False` a cache miss
 raises rather than reaching the network, so the end-to-end numbers can be
@@ -75,7 +100,47 @@ RULES_TYPES = ("a", "b", "c", "d", "e", "g", "h", "i", "j", "l")
 # sample at deciding which rows deserve a look. See the (k) note in stage 3.
 STATS_TYPES = ("f", "k")
 # Stage 3: LLM, on flagged or sampled rows only.
-LLM_TYPES = ("j", "k", "l")
+#
+# SHIPPED_LLM_TYPES is the routing this project would ship. COMPARED_LLM_TYPES
+# is the routing it was chosen over, and both are measured on the same batches
+# in the same run so the choice is evidence rather than assertion.
+#
+# (k) is in the compared arm and not the shipped one. The measurement that
+# decides it, in results/pipeline.json -> llm_contribution:
+#   * the LLM reviewed 120 (k) rows across 3 batches and alerted on 57,
+#   * of which rows_new_to_the_model = 0, because stage 3 is only ever shown
+#     rows a cheap stage already flagged,
+#   * so (k)'s catch rate is 0.696 with the LLM and 0.696 without it.
+# Sampling cannot rescue it either, and the arithmetic is in
+# `k_sampling_arithmetic` below: at 2% corruption the classifier's misses are
+# 0.61% of the unflagged rows, so adding 0.10 to (k)'s catch rate would mean
+# putting ~73% of every batch in front of the model. That is the opposite of a
+# hybrid design.
+SHIPPED_LLM_TYPES = ("j", "l")
+COMPARED_LLM_TYPES = ("j", "k", "l")
+# Kept as the union so a detector exists for every type either arm may route.
+LLM_TYPES = COMPARED_LLM_TYPES
+# Of those, the types where the model's verdict is allowed to CLEAR an alert.
+#
+# The split is not cosmetic, and it follows from Task 4 rather than from taste.
+# For (j) and (l) the cheap check shares a reference table or a regex set with
+# the injector, so it is near-perfect on recall and its weakness is precision -
+# it cannot tell a 311 hotline from a tenant's mobile, and it treats a pair
+# missing from the table as wrong. There the model is an ADJUDICATOR: a
+# rejection removes the alert.
+#
+# For (k) the cheap checks measured 0.499 (phrase rule) and 0.699 (classifier)
+# recall at ~0.999 precision. The weakness is recall, not precision, so a
+# rejection carries almost no information and letting it clear an alert would
+# trade a measured strength for an unmeasured one. There the model is a SECOND
+# OPINION: additive only.
+#
+# The consequence is reported rather than hidden. Because stage 3 is only ever
+# shown rows a cheap stage flagged, a second opinion on (k) CANNOT raise the
+# catch rate - every row it could alert on is already alerted. That is the
+# measured negative result in `llm_contribution`, and it is an argument against
+# spending the call, not for it.
+ADJUDICATED_TYPES = ("j", "l")
 
 # At most this many rows per type go to the LLM in one batch. The cap is what
 # turns "an LLM reviews flagged rows" into a bounded bill: without it, one
@@ -126,6 +191,11 @@ class PipelineResult:
     alerts: list[Alert] = field(default_factory=list)
     stages: dict[str, StageCost] = field(default_factory=dict)
     llm_inputs: dict[str, list[int]] = field(default_factory=dict)
+    # What stage 3 actually changed, per problem type. Without this the LLM's
+    # contribution is invisible: its alerts are simply appended, so a model
+    # that re-flags rows a cheap stage had already flagged looks identical in
+    # the totals to one that found something new. See `llm_contribution`.
+    llm_contribution: dict[str, dict] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
 
     def by_type(self) -> dict[str, list[Alert]]:
@@ -147,6 +217,7 @@ class HybridPipeline:
         live_llm: bool = False,
         llm_rows_per_type: int = LLM_ROWS_PER_TYPE,
         llm_model: str | None = None,
+        llm_types: tuple[str, ...] = SHIPPED_LLM_TYPES,
     ) -> None:
         self.reference = reference
         self.contract = contract
@@ -163,8 +234,9 @@ class HybridPipeline:
                 # than one that runs on the cheaper model and says so.
                 model=llm_model or llm_client.DEFAULT_MODEL_BULK,
             )
-            for letter in LLM_TYPES
+            for letter in llm_types
         }
+        self.llm_types = tuple(llm_types)
         self.llm_rows_per_type = llm_rows_per_type
         self.llm_model = llm_model or llm_client.DEFAULT_MODEL_BULK
 
@@ -195,7 +267,7 @@ class HybridPipeline:
         stage3 = StageCost()
         flagged_by_type: dict[str, list[int]] = {}
         for alert in result.alerts:
-            if alert.problem_type in LLM_TYPES and alert.row_index is not None:
+            if alert.problem_type in self.llm_types and alert.row_index is not None:
                 flagged_by_type.setdefault(alert.problem_type, []).append(
                     alert.row_index
                 )
@@ -209,7 +281,7 @@ class HybridPipeline:
         # cache every single run - so it could never replay, and each run
         # spent free-tier calls writing entries the next run would not use.
         rng = np.random.default_rng([SAMPLE_SEED, _stable_seed(batch_id)])
-        for letter in LLM_TYPES:
+        for letter in self.llm_types:
             rows = sorted(set(flagged_by_type.get(letter, [])))
             if letter == "k" and not rows:
                 # The classifier found nothing in this batch. Fall back to a
@@ -253,6 +325,24 @@ class HybridPipeline:
             stage3.estimated_paid_cost_usd += usage.get("estimated_paid_cost_usd", 0.0)
             stage3.alerts += len(alerts)
             result.llm_inputs[letter] = rows
+            # Rows the model alerted on that no cheap stage had alerted on for
+            # this type. This is the whole question "did the LLM add anything?"
+            # reduced to a number, and for type (k) the answer is 0 by
+            # construction: the model is only shown rows the classifier
+            # flagged, so it cannot reach a row the classifier missed.
+            already_flagged = set(flagged_by_type.get(letter, []))
+            model_rows = {
+                a.row_index for a in alerts
+                if a.problem_type == letter and a.row_index is not None
+            }
+            contribution = {
+                "rows_flagged_by_cheap_stage": len(already_flagged),
+                "rows_shown_to_model": len(rows),
+                "rows_the_model_alerted": len(model_rows),
+                "rows_new_to_the_model": len(model_rows - already_flagged),
+                "role": ("adjudicator" if letter in ADJUDICATED_TYPES
+                         else "second_opinion"),
+            }
             # The LLM adjudicates only the rows it actually saw. A row the
             # cheap stage flagged and the model never reviewed KEEPS its
             # alert, marked unreviewed.
@@ -264,7 +354,7 @@ class HybridPipeline:
             # silently downgraded to clean. That is the exact failure mode the
             # scale design in RESULTS_B.md calls untrustworthy, so it is
             # written down here as well as fixed.
-            if letter in ("j", "l"):
+            if letter in ADJUDICATED_TYPES:
                 reviewed = set(rows)
                 confirmed = {a.row_index for a in alerts}
                 rejected = reviewed - confirmed
@@ -287,11 +377,32 @@ class HybridPipeline:
                         )
                     kept_alerts.append(existing)
                 result.alerts = kept_alerts
+                contribution["llm_confirmed"] = len(confirmed)
+                contribution["llm_rejected"] = len(rejected)
+                contribution["alerts_removed_by_rejection"] = len(rejected)
+                # The row indices, so the scoring loop can say what each
+                # rejection actually cost. Without this the headline reads as
+                # a contradiction: 67 (j) alerts cleared but only 12 catches
+                # lost, which needs the labels to explain.
+                contribution["rejected_row_indices"] = sorted(rejected)
                 result.notes.append(
                     f"({letter}) {len(reviewed)} rows reviewed, "
                     f"{len(confirmed)} confirmed, {len(rejected)} rejected by the "
                     f"model; rows flagged but not reviewed keep their alert"
                 )
+            else:
+                # Not adjudicated: the model's verdict is additive, so say
+                # plainly how much it added rather than letting the alert
+                # count imply it added something.
+                result.notes.append(
+                    f"({letter}) {len(rows)} rows reviewed, "
+                    f"{contribution['rows_the_model_alerted']} alerted by the "
+                    f"model, {contribution['rows_new_to_the_model']} of them on "
+                    f"rows no cheaper stage had flagged. Not adjudicated: this "
+                    f"type's cheap check is weak on recall, not precision, so a "
+                    f"rejection is not trusted to clear an alert"
+                )
+            result.llm_contribution[letter] = contribution
             result.alerts.extend(
                 a for a in alerts if a.problem_type == letter and a.row_index is not None
             )
@@ -308,33 +419,64 @@ class HybridPipeline:
 MIXED_TYPES = ("d", "e", "f", "h", "i", "j", "k", "l")
 
 
-def measure(
-    batches: int = 3,
-    rate: float = 0.02,
-    seed: int = injector.DEFAULT_SEED,
-    batch_size: int = 10_000,
-    live_llm: bool = False,
-    clean_dir: Path = CLEAN_DIR,
-    out_dir: Path = RESULTS_DIR,
-    llm_model: str | None = None,
-) -> dict:
-    started = datetime.now(timezone.utc)
-    reference = Reference.load()
-    contract = load_contract()
-    print("Fitting the statistical stage on the clean reference split")
-    reference_frame = clean_mod.load_split("reference", clean_dir=clean_dir, max_parts=2)
-    models = stats_family.StatsModels.fit(reference_frame)
-    del reference_frame
+def model_from_committed_run(out_dir: Path = RESULTS_DIR) -> str | None:
+    """The stage-3 model the committed pipeline result was measured on.
 
+    The cache key covers the model id, so replaying on a different model is a
+    total miss. The committed run used whichever model had free-tier quota
+    left that day, which is not the module default - so `python -m
+    project_b.pipeline` with no flags used to replay with ZERO LLM calls and
+    still print a pipeline result, quietly reporting a two-stage pipeline as
+    the three-stage one.
+
+    Reading the model back out of the artifact makes the committed result
+    reproducible by the command the write-up actually gives. A run that made
+    no calls is not a record of which model worked, so it is not inherited.
+    """
+    path = out_dir / "pipeline.json"
+    if not path.exists():
+        return None
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    if not (previous.get("totals") or {}).get("llm_calls"):
+        return None
+    return (previous.get("configuration") or {}).get("llm_model")
+
+
+def _measure_arm(
+    *,
+    reference: Reference,
+    contract: dict,
+    models: stats_family.StatsModels,
+    batch_set: list,
+    llm_types: tuple[str, ...],
+    batches: int,
+    rate: float,
+    seed: int,
+    batch_size: int,
+    live_llm: bool,
+    llm_model: str | None,
+    started: datetime,
+) -> dict:
+    """Measure the pipeline end to end with one stage-3 routing.
+
+    Factored out so the shipped routing and the arm it was chosen over are
+    measured on identical batches, identical fits and identical labels in the
+    same process. A routing decision justified against a differently-seeded
+    run is not justified at all.
+    """
     pipeline = HybridPipeline(
-        reference, contract, models, live_llm=live_llm, llm_model=llm_model
+        reference, contract, models, live_llm=live_llm, llm_model=llm_model,
+        llm_types=llm_types,
     )
-    batch_set = clean_batches(batches, batch_size=batch_size, clean_dir=clean_dir)
 
     per_type = {
         letter: {"injected": 0, "caught": 0, "false_positives": 0}
         for letter in MIXED_TYPES
     }
+    llm_contribution: dict[str, dict] = {}
     totals = {
         "rows": 0,
         "batches": 0,
@@ -421,6 +563,44 @@ def measure(
             totals["input_tokens"] += stage3.input_tokens
             totals["output_tokens"] += stage3.output_tokens
             totals["estimated_paid_cost_usd"] += stage3.estimated_paid_cost_usd
+        for letter, contribution in result.llm_contribution.items():
+            running = llm_contribution.setdefault(
+                letter, {"batches": 0, "role": contribution["role"]})
+            running["batches"] += 1
+            rejected_rows = contribution.pop("rejected_row_indices", None)
+            if rejected_rows is not None:
+                # What each rejection cost, against the labels. Three buckets,
+                # because they mean three different things:
+                #   * injected_for_this_type - a real detection the model
+                #     threw away. This is the only bucket that lowers the
+                #     catch rate.
+                #   * injected_for_another_type - the row is genuinely broken,
+                #     just not in this way. Clearing it is arguably right and
+                #     the scoring counts it as neither caught nor false.
+                #   * nothing_injected - a true false alarm the model cleared,
+                #     which is what adjudication is *for*.
+                this_type = {
+                    int(i) for i in truth[
+                        (truth["problem_type"] == letter)
+                        & (truth["scope"] == "row")
+                    ]["row_index"]
+                }
+                cost = running.setdefault("rejections_by_what_the_row_was", {
+                    "injected_for_this_type": 0,
+                    "injected_for_another_type": 0,
+                    "nothing_injected": 0,
+                })
+                for row in rejected_rows:
+                    if row in this_type:
+                        cost["injected_for_this_type"] += 1
+                    elif row in all_injected_rows:
+                        cost["injected_for_another_type"] += 1
+                    else:
+                        cost["nothing_injected"] += 1
+            for field_name, value in contribution.items():
+                if field_name == "role":
+                    continue
+                running[field_name] = running.get(field_name, 0) + value
         notes.extend(f"{batch_id}: {n}" for n in result.notes)
         print(
             f"  {batch_id}: {len(result.alerts):>4} alerts, "
@@ -446,7 +626,24 @@ def measure(
         "routing": {
             "stage_1_rules_every_row": list(RULES_TYPES),
             "stage_2_statistics_per_batch": list(STATS_TYPES),
-            "stage_3_llm_flagged_or_sampled": list(LLM_TYPES),
+            "stage_3_llm_flagged_or_sampled": list(llm_types),
+            "stage_3_adjudicated": [
+                letter for letter in llm_types if letter in ADJUDICATED_TYPES
+            ],
+            "stage_3_second_opinion_only": [
+                letter for letter in llm_types if letter not in ADJUDICATED_TYPES
+            ],
+        },
+        "llm_contribution": {
+            "what_this_answers": (
+                "Did stage 3 change the outcome, per problem type? An "
+                "adjudicated type can clear a cheap stage's alert; a "
+                "second-opinion type can only add. Because stage 3 sees only "
+                "rows a cheap stage already flagged, rows_new_to_the_model is "
+                "the ceiling on what the LLM can add to the catch rate - and "
+                "for a second-opinion type it is structurally 0."
+            ),
+            "per_type": llm_contribution,
         },
         "per_type": {
             letter: {
@@ -479,6 +676,226 @@ def measure(
         },
         "notes": notes,
     }
+    return report
+
+
+def _arm_summary(report: dict) -> dict:
+    """The few numbers on which the two routings are compared."""
+    e2e = report["end_to_end"]
+    return {
+        "stage_3_types": report["routing"]["stage_3_llm_flagged_or_sampled"],
+        "catch_rate_per_type": {
+            letter: counts["catch_rate"]
+            for letter, counts in report["per_type"].items()
+        },
+        "false_positives_per_type": {
+            letter: counts["false_positives"]
+            for letter, counts in report["per_type"].items()
+        },
+        "alerts": e2e["alerts"],
+        "alerts_per_1000_rows": e2e["alerts_per_1000_rows"],
+        "llm_calls_per_million_rows": e2e["llm_calls_per_million_rows"],
+        "llm_rows_reviewed_share": e2e["llm_rows_reviewed_share"],
+        "estimated_paid_llm_cost_per_million_rows_usd":
+            e2e["estimated_paid_llm_cost_per_million_rows_usd"],
+        "llm_contribution": report["llm_contribution"]["per_type"],
+    }
+
+
+def _measured(path: Path, pick) -> float | None:
+    """Read one measured figure out of a committed artifact, or None.
+
+    Used so the (k) arithmetic below composes numbers this project actually
+    measured rather than numbers typed into a default argument, which is how
+    a derived figure quietly stops matching the table above it.
+    """
+    try:
+        return pick(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError,
+            StopIteration):
+        return None
+
+
+def measured_classifier_recall_for_k(results_dir: Path = RESULTS_DIR
+                                    ) -> float | None:
+    def pick(report):
+        cells = report["cells"]
+        base = min(c["injection_rate"] for c in cells)
+        return next(
+            c["metrics"]["recall"] for c in cells
+            if c["problem_type"] == "k" and c["family"] == "stats_ml"
+            and c["injection_rate"] == base
+        )
+    return _measured(results_dir / "benchmark.json", pick)
+
+
+def measured_llm_recall_for_k(results_dir: Path = RESULTS_DIR) -> float | None:
+    def pick(report):
+        return next(
+            c["metrics"]["recall"] for c in report["cells"]
+            if c["problem_type"] == "k"
+        )
+    return _measured(results_dir / "benchmark_llm.json", pick)
+
+
+def k_sampling_arithmetic(
+    batch_size: int = 10_000,
+    rate: float = 0.02,
+    classifier_recall: float | None = None,
+    classifier_rows_flagged: int | None = None,
+    llm_recall_on_reviewed: float | None = None,
+    target_catch_rate_gain: float = 0.10,
+    results_dir: Path = RESULTS_DIR,
+) -> dict:
+    """Could a SAMPLE of unflagged rows let the LLM add recall on (k)?
+
+    Stage 3 only sees rows a cheap stage flagged, so on (k) it cannot reach a
+    row the classifier missed - measured as rows_new_to_the_model = 0. The
+    obvious repair is to show the model some unflagged rows too. This says what
+    that would cost, from measured inputs only (the classifier's recall and
+    flag count from benchmark.json, the LLM's recall on reviewed rows from
+    benchmark_llm.json).
+
+    The answer is the argument: the classifier's misses are a fraction of a
+    percent of the unflagged rows, so a sample big enough to matter is most of
+    the batch, at which point "an LLM on sampled rows" has become "an LLM on
+    every row" with extra steps.
+    """
+    # Fall back to the committed measurements, then to figures that are
+    # labelled as such, so this never silently invents an input.
+    sources = {}
+    if classifier_recall is None:
+        classifier_recall = measured_classifier_recall_for_k(results_dir)
+        sources["classifier_recall"] = "results/benchmark.json"
+    if llm_recall_on_reviewed is None:
+        llm_recall_on_reviewed = measured_llm_recall_for_k(results_dir)
+        sources["llm_recall_on_reviewed"] = "results/benchmark_llm.json"
+    if classifier_recall is None or llm_recall_on_reviewed is None:
+        return {
+            "not_computed": (
+                "needs the measured (k) recall from benchmark.json and "
+                "benchmark_llm.json; run both before this arithmetic means "
+                "anything"
+            )
+        }
+
+    injected = batch_size * rate
+    missed = injected * (1 - classifier_recall)
+    if classifier_rows_flagged is None:
+        # The classifier's own flag count on a batch this size, from its
+        # measured recall and precision rather than a remembered number.
+        classifier_rows_flagged = int(round(injected * classifier_recall))
+        sources["classifier_rows_flagged"] = (
+            "derived: injected x measured classifier recall"
+        )
+    unflagged = batch_size - classifier_rows_flagged
+    needle = missed / unflagged if unflagged else 0.0
+    must_find = target_catch_rate_gain * injected
+    must_be_shown = must_find / llm_recall_on_reviewed
+    sample_needed = must_be_shown / needle if needle else float("inf")
+    return {
+        "inputs": {
+            "batch_size": batch_size,
+            "injection_rate": rate,
+            "classifier_recall_measured": classifier_recall,
+            "classifier_rows_flagged_measured": classifier_rows_flagged,
+            "llm_recall_on_reviewed_rows_measured": llm_recall_on_reviewed,
+            "target_catch_rate_gain": target_catch_rate_gain,
+            "where_each_input_came_from": sources,
+        },
+        "injected_rows_per_batch": injected,
+        "rows_the_classifier_misses": missed,
+        "unflagged_rows": unflagged,
+        "injected_share_of_unflagged_rows": needle,
+        "rows_the_model_must_find": must_find,
+        "rows_the_model_must_be_shown": must_be_shown,
+        "unflagged_rows_that_must_be_sampled": sample_needed,
+        "share_of_batch_the_model_would_review": min(sample_needed / batch_size, 1.0),
+        "conclusion": (
+            "Estimated, composed from measured inputs: adding "
+            f"{target_catch_rate_gain:.2f} to (k)'s catch rate by sampling "
+            f"unflagged rows means reviewing about "
+            f"{min(sample_needed / batch_size, 1.0):.0%} of every batch. The "
+            "LLM is therefore dropped from (k) in the shipped routing; the "
+            "statistical classifier keeps the type at its measured 0.696."
+        ),
+    }
+
+
+def measure(
+    batches: int = 3,
+    rate: float = 0.02,
+    seed: int = injector.DEFAULT_SEED,
+    batch_size: int = 10_000,
+    live_llm: bool = False,
+    clean_dir: Path = CLEAN_DIR,
+    out_dir: Path = RESULTS_DIR,
+    llm_model: str | None = None,
+    compare_routings: bool = True,
+) -> dict:
+    """Measure the shipped pipeline, and the routing it was chosen over.
+
+    Both arms run on the same batches, the same statistical fit and the same
+    injected labels, in this one process, so the difference between them is the
+    routing and nothing else.
+    """
+    started = datetime.now(timezone.utc)
+    inherited_model = None
+    if llm_model is None:
+        inherited_model = model_from_committed_run(out_dir)
+        if inherited_model:
+            llm_model = inherited_model
+            print(f"Stage-3 model read back from the committed "
+                  f"results/pipeline.json: {inherited_model}")
+    reference = Reference.load()
+    contract = load_contract()
+    print("Fitting the statistical stage on the clean reference split")
+    reference_frame = clean_mod.load_split("reference", clean_dir=clean_dir, max_parts=2)
+    models = stats_family.StatsModels.fit(reference_frame)
+    del reference_frame
+    batch_set = clean_batches(batches, batch_size=batch_size, clean_dir=clean_dir)
+
+    common = dict(
+        reference=reference, contract=contract, models=models,
+        batch_set=batch_set, batches=batches, rate=rate, seed=seed,
+        batch_size=batch_size, live_llm=live_llm, llm_model=llm_model,
+        started=started,
+    )
+
+    print(f"\nShipped routing, stage 3 on {list(SHIPPED_LLM_TYPES)}")
+    report = _measure_arm(llm_types=SHIPPED_LLM_TYPES, **common)
+
+    if compare_routings:
+        print(f"\nWider routing, stage 3 on {list(COMPARED_LLM_TYPES)}")
+        wider = _measure_arm(llm_types=COMPARED_LLM_TYPES, **common)
+        print("\nNo-LLM routing, stage 3 switched off entirely")
+        no_llm = _measure_arm(llm_types=(), **common)
+        report["routing_comparison"] = {
+            "what_this_answers": (
+                "What does stage 3 buy, per type? Three arms ran on the same "
+                "batches, the same statistical fit and the same injected "
+                "labels in one process, so the only difference between them is "
+                "which types the LLM reviews. `no_llm` is the floor the other "
+                "two have to beat: it is the pipeline with the model deleted."
+            ),
+            "how_to_read_it": (
+                "Compare a type's catch rate and false positives across the "
+                "three arms. (j) and (l) are reviewed in both LLM arms, so "
+                "`no_llm` is what their cheap checks manage alone and the "
+                "difference is what adjudication is worth. (k) is reviewed "
+                "only in `wider`, so `shipped` vs `wider` isolates it."
+            ),
+            "no_llm": _arm_summary(no_llm),
+            "shipped": _arm_summary(report),
+            "wider": _arm_summary(wider),
+            # Kept under the old key as well: the tests and the write-up refer
+            # to the (j)+(k)+(l) arm as `compared`, and renaming a published
+            # field silently is how a document stops matching its data.
+            "compared": _arm_summary(wider),
+            "k_sampling_arithmetic": k_sampling_arithmetic(
+                batch_size=batch_size, rate=rate),
+        }
+
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "pipeline.json").write_text(json.dumps(report, indent=2) + "\n")
     e2e = report["end_to_end"]
@@ -511,6 +928,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="model for stage 3; quota is per model per day, so this gets overridden",
     )
+    ap.add_argument(
+        "--no-compare-routings",
+        action="store_true",
+        help="measure only the shipped routing, not the one it was chosen over",
+    )
     a = ap.parse_args(argv)
     measure(
         batches=a.batches,
@@ -521,6 +943,7 @@ def main(argv: list[str] | None = None) -> int:
         clean_dir=a.clean,
         out_dir=a.out,
         llm_model=a.llm_model,
+        compare_routings=not a.no_compare_routings,
     )
     return 0
 

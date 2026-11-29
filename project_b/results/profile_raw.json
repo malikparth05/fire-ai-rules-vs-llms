@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T18:31:31.425283+00:00",
+  "generated_at_utc": "2026-11-29T06:47:34.513986+00:00",
   "extract": {
     "rows": 3224723,
     "parts": 53,
@@ -261,7 +261,38 @@
       "rate_pct": 0.798363,
       "method": "crosstab of status against closed_date being non-empty",
       "note": "A non-terminal status with a closed_date, or Closed with none. Counted separately from P06, which reads the resolution text.",
-      "examples": [],
+      "examples": [
+        {
+          "unique_key": "56420192",
+          "status": "Open",
+          "closed_date": "2023-01-02T18:03:44.000",
+          "reading": "open status that carries a closed_date"
+        },
+        {
+          "unique_key": "56426495",
+          "status": "Pending",
+          "closed_date": "2022-12-30T09:34:00.000",
+          "reading": "open status that carries a closed_date"
+        },
+        {
+          "unique_key": "56426498",
+          "status": "Pending",
+          "closed_date": "2022-12-30T09:37:00.000",
+          "reading": "open status that carries a closed_date"
+        },
+        {
+          "unique_key": "56426894",
+          "status": "Pending",
+          "closed_date": "2022-12-30T09:42:00.000",
+          "reading": "open status that carries a closed_date"
+        },
+        {
+          "unique_key": "56426901",
+          "status": "Pending",
+          "closed_date": "2022-12-30T09:39:00.000",
+          "reading": "open status that carries a closed_date"
+        }
+      ],
       "detail": {
         "Assigned": {
           "closed_date_present": 905,

@@ -169,6 +169,7 @@ class RawProfiler:
 
         self.closed_before_created = 0
         self.closed_before_created_examples: list[dict] = []
+        self.status_closed_disagreement_examples: list[dict] = []
         self.resolution_contradiction = 0
         self.resolution_contradiction_examples: list[dict] = []
         self.created_outside_2023 = 0
@@ -255,6 +256,30 @@ class RawProfiler:
         closed_present = text["closed_date"] != ""
         for st, cp in zip(text["status"], closed_present):
             self.status_closed[(st, bool(cp))] += 1
+        # P05 was only ever a crosstab, so the finding carried a count with no
+        # example and the write-up had to say so. Task 1 asks for counts AND
+        # examples, so the same two conditions the crosstab sums are also used
+        # to keep a few rows: a terminal status with no closed_date, or a
+        # non-terminal status that has one.
+        disagrees = (
+            text["status"].isin(list(schema.TERMINAL_STATUSES)) & ~closed_present
+        ) | (
+            text["status"].isin(list(schema.OPEN_STATUSES)) & closed_present
+        )
+        for i in np.flatnonzero(disagrees.to_numpy())[:MAX_EXAMPLES]:
+            self._add_example(
+                self.status_closed_disagreement_examples,
+                {
+                    "unique_key": uk.iat[i],
+                    "status": text["status"].iat[i],
+                    "closed_date": text["closed_date"].iat[i] or "(empty)",
+                    "reading": (
+                        "terminal status with no closed_date"
+                        if text["status"].iat[i] in schema.TERMINAL_STATUSES
+                        else "open status that carries a closed_date"
+                    ),
+                },
+            )
 
         # --- resolution text vs status ---
         res_lower = text["resolution_description"].str.lower()
@@ -667,6 +692,7 @@ def build_findings(
             count=contradictory,
             denominator=n,
             method="crosstab of status against closed_date being non-empty",
+            examples=p.status_closed_disagreement_examples,
             detail={k: dict(v) for k, v in sorted(status_rows.items())},
             note="A non-terminal status with a closed_date, or Closed with none. Counted separately from P06, which reads the resolution text.",
         )

@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T05:54:46.832768+00:00",
-  "finished_at_utc": "2026-11-29T05:55:03.387109+00:00",
+  "generated_at_utc": "2026-11-29T06:52:05.392761+00:00",
+  "finished_at_utc": "2026-11-29T06:52:21.444046+00:00",
   "configuration": {
     "batches": 3,
     "batch_size": 10000,
@@ -40,9 +40,50 @@
     ],
     "stage_3_llm_flagged_or_sampled": [
       "j",
-      "k",
       "l"
-    ]
+    ],
+    "stage_3_adjudicated": [
+      "j",
+      "l"
+    ],
+    "stage_3_second_opinion_only": []
+  },
+  "llm_contribution": {
+    "what_this_answers": "Did stage 3 change the outcome, per problem type? An adjudicated type can clear a cheap stage's alert; a second-opinion type can only add. Because stage 3 sees only rows a cheap stage already flagged, rows_new_to_the_model is the ceiling on what the LLM can add to the catch rate - and for a second-opinion type it is structurally 0.",
+    "per_type": {
+      "j": {
+        "batches": 3,
+        "role": "adjudicator",
+        "rejections_by_what_the_row_was": {
+          "injected_for_this_type": 12,
+          "injected_for_another_type": 55,
+          "nothing_injected": 0
+        },
+        "rows_flagged_by_cheap_stage": 1365,
+        "rows_shown_to_model": 120,
+        "rows_the_model_alerted": 53,
+        "rows_new_to_the_model": 0,
+        "llm_confirmed": 53,
+        "llm_rejected": 67,
+        "alerts_removed_by_rejection": 67
+      },
+      "l": {
+        "batches": 3,
+        "role": "adjudicator",
+        "rejections_by_what_the_row_was": {
+          "injected_for_this_type": 3,
+          "injected_for_another_type": 0,
+          "nothing_injected": 0
+        },
+        "rows_flagged_by_cheap_stage": 624,
+        "rows_shown_to_model": 120,
+        "rows_the_model_alerted": 117,
+        "rows_new_to_the_model": 0,
+        "llm_confirmed": 117,
+        "llm_rejected": 3,
+        "alerts_removed_by_rejection": 3
+      }
+    }
   },
   "per_type": {
     "d": {
@@ -108,14 +149,14 @@
     "alerts": 6811,
     "llm_calls": 6,
     "llm_rows": 240,
-    "seconds": 3.082957497012103,
+    "seconds": 3.018172917989432,
     "input_tokens": 14773,
     "output_tokens": 5461,
     "estimated_paid_cost_usd": 0.01188475
   },
   "stages": {
     "1_rules_every_row": {
-      "seconds": 0.9569,
+      "seconds": 0.9457,
       "rows": 31212,
       "alerts": 5007,
       "llm_calls": 0,
@@ -123,10 +164,10 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 32619.03574109366
+      "rows_per_second": 33005.36432623806
     },
     "2_statistics_per_batch": {
-      "seconds": 2.1194,
+      "seconds": 2.0651,
       "rows": 31212,
       "alerts": 1705,
       "llm_calls": 0,
@@ -134,10 +175,10 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 14726.528646200606
+      "rows_per_second": 15113.795322666301
     },
     "3_llm_flagged_rows": {
-      "seconds": 0.0067,
+      "seconds": 0.0074,
       "rows": 240,
       "alerts": 170,
       "llm_calls": 6,
@@ -145,14 +186,14 @@
       "output_tokens": 5461,
       "estimated_paid_cost_usd": 0.01188475,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 36076.66827384145
+      "rows_per_second": 32541.08454021022
     }
   },
   "end_to_end": {
     "rows": 31212,
     "alerts": 6811,
     "alerts_per_1000_rows": 218.2173523003973,
-    "seconds_per_million_rows": 98.77475000038777,
+    "seconds_per_million_rows": 96.69911950497988,
     "llm_calls_per_million_rows": 192.23375624759709,
     "llm_rows_reviewed_share": 0.007689350249903883,
     "estimated_paid_llm_cost_per_million_rows_usd": 0.38077502242727157,
@@ -162,21 +203,285 @@
   "notes": [
     "benchmark:2023-01-01:000: (j) 466 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-01:000: (j) 40 rows reviewed, 19 confirmed, 21 rejected by the model; rows flagged but not reviewed keep their alert",
-    "benchmark:2023-01-01:000: (k) 141 rows flagged, capped at 40 for the LLM stage",
-    "benchmark:2023-01-01:000: (k) LLM stage not completed: CacheMiss: no cached response for case benchmark:2023-01-01:000:k:pipeline (key c97abaa71bfe...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
     "benchmark:2023-01-01:000: (l) 208 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-01:000: (l) 40 rows reviewed, 39 confirmed, 1 rejected by the model; rows flagged but not reviewed keep their alert",
     "benchmark:2023-01-01:001: (j) 452 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-01:001: (j) 40 rows reviewed, 17 confirmed, 23 rejected by the model; rows flagged but not reviewed keep their alert",
-    "benchmark:2023-01-01:001: (k) 142 rows flagged, capped at 40 for the LLM stage",
-    "benchmark:2023-01-01:001: (k) LLM stage not completed: CacheMiss: no cached response for case benchmark:2023-01-01:001:k:pipeline (key f598c386987d...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
     "benchmark:2023-01-01:001: (l) 208 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-01:001: (l) 40 rows reviewed, 40 confirmed, 0 rejected by the model; rows flagged but not reviewed keep their alert",
     "benchmark:2023-01-08:000: (j) 447 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-08:000: (j) 40 rows reviewed, 17 confirmed, 23 rejected by the model; rows flagged but not reviewed keep their alert",
-    "benchmark:2023-01-08:000: (k) 160 rows flagged, capped at 40 for the LLM stage",
-    "benchmark:2023-01-08:000: (k) LLM stage not completed: CacheMiss: no cached response for case benchmark:2023-01-08:000:k:pipeline (key 1b088440c80f...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.",
     "benchmark:2023-01-08:000: (l) 208 rows flagged, capped at 40 for the LLM stage",
     "benchmark:2023-01-08:000: (l) 40 rows reviewed, 38 confirmed, 2 rejected by the model; rows flagged but not reviewed keep their alert"
-  ]
+  ],
+  "routing_comparison": {
+    "what_this_answers": "What does stage 3 buy, per type? Three arms ran on the same batches, the same statistical fit and the same injected labels in one process, so the only difference between them is which types the LLM reviews. `no_llm` is the floor the other two have to beat: it is the pipeline with the model deleted.",
+    "how_to_read_it": "Compare a type's catch rate and false positives across the three arms. (j) and (l) are reviewed in both LLM arms, so `no_llm` is what their cheap checks manage alone and the difference is what adjudication is worth. (k) is reviewed only in `wider`, so `shipped` vs `wider` isolates it.",
+    "no_llm": {
+      "stage_3_types": [],
+      "catch_rate_per_type": {
+        "d": 1.0,
+        "e": 0.82,
+        "f": 0.9166666666666666,
+        "h": 1.0,
+        "i": 1.0,
+        "j": 1.0,
+        "k": 0.6955128205128205,
+        "l": 1.0
+      },
+      "false_positives_per_type": {
+        "d": 0,
+        "e": 0,
+        "f": 486,
+        "h": 0,
+        "i": 0,
+        "j": 12,
+        "k": 9,
+        "l": 0
+      },
+      "alerts": 6712,
+      "alerts_per_1000_rows": 215.04549532231192,
+      "llm_calls_per_million_rows": 0.0,
+      "llm_rows_reviewed_share": 0.0,
+      "estimated_paid_llm_cost_per_million_rows_usd": 0.0,
+      "llm_contribution": {}
+    },
+    "shipped": {
+      "stage_3_types": [
+        "j",
+        "l"
+      ],
+      "catch_rate_per_type": {
+        "d": 1.0,
+        "e": 0.82,
+        "f": 0.9166666666666666,
+        "h": 1.0,
+        "i": 1.0,
+        "j": 0.9807692307692307,
+        "k": 0.6955128205128205,
+        "l": 0.9951923076923077
+      },
+      "false_positives_per_type": {
+        "d": 0,
+        "e": 0,
+        "f": 486,
+        "h": 0,
+        "i": 0,
+        "j": 12,
+        "k": 9,
+        "l": 0
+      },
+      "alerts": 6811,
+      "alerts_per_1000_rows": 218.2173523003973,
+      "llm_calls_per_million_rows": 192.23375624759709,
+      "llm_rows_reviewed_share": 0.007689350249903883,
+      "estimated_paid_llm_cost_per_million_rows_usd": 0.38077502242727157,
+      "llm_contribution": {
+        "j": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 12,
+            "injected_for_another_type": 55,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 1365,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 53,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 53,
+          "llm_rejected": 67,
+          "alerts_removed_by_rejection": 67
+        },
+        "l": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 3,
+            "injected_for_another_type": 0,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 624,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 117,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 117,
+          "llm_rejected": 3,
+          "alerts_removed_by_rejection": 3
+        }
+      }
+    },
+    "wider": {
+      "stage_3_types": [
+        "j",
+        "k",
+        "l"
+      ],
+      "catch_rate_per_type": {
+        "d": 1.0,
+        "e": 0.82,
+        "f": 0.9166666666666666,
+        "h": 1.0,
+        "i": 1.0,
+        "j": 0.9807692307692307,
+        "k": 0.6955128205128205,
+        "l": 0.9951923076923077
+      },
+      "false_positives_per_type": {
+        "d": 0,
+        "e": 0,
+        "f": 486,
+        "h": 0,
+        "i": 0,
+        "j": 12,
+        "k": 9,
+        "l": 0
+      },
+      "alerts": 6868,
+      "alerts_per_1000_rows": 220.04357298474946,
+      "llm_calls_per_million_rows": 288.35063437139564,
+      "llm_rows_reviewed_share": 0.011534025374855825,
+      "estimated_paid_llm_cost_per_million_rows_usd": 0.5398244265026273,
+      "llm_contribution": {
+        "j": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 12,
+            "injected_for_another_type": 55,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 1365,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 53,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 53,
+          "llm_rejected": 67,
+          "alerts_removed_by_rejection": 67
+        },
+        "k": {
+          "batches": 3,
+          "role": "second_opinion",
+          "rows_flagged_by_cheap_stage": 443,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 57,
+          "rows_new_to_the_model": 0
+        },
+        "l": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 3,
+            "injected_for_another_type": 0,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 624,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 117,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 117,
+          "llm_rejected": 3,
+          "alerts_removed_by_rejection": 3
+        }
+      }
+    },
+    "compared": {
+      "stage_3_types": [
+        "j",
+        "k",
+        "l"
+      ],
+      "catch_rate_per_type": {
+        "d": 1.0,
+        "e": 0.82,
+        "f": 0.9166666666666666,
+        "h": 1.0,
+        "i": 1.0,
+        "j": 0.9807692307692307,
+        "k": 0.6955128205128205,
+        "l": 0.9951923076923077
+      },
+      "false_positives_per_type": {
+        "d": 0,
+        "e": 0,
+        "f": 486,
+        "h": 0,
+        "i": 0,
+        "j": 12,
+        "k": 9,
+        "l": 0
+      },
+      "alerts": 6868,
+      "alerts_per_1000_rows": 220.04357298474946,
+      "llm_calls_per_million_rows": 288.35063437139564,
+      "llm_rows_reviewed_share": 0.011534025374855825,
+      "estimated_paid_llm_cost_per_million_rows_usd": 0.5398244265026273,
+      "llm_contribution": {
+        "j": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 12,
+            "injected_for_another_type": 55,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 1365,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 53,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 53,
+          "llm_rejected": 67,
+          "alerts_removed_by_rejection": 67
+        },
+        "k": {
+          "batches": 3,
+          "role": "second_opinion",
+          "rows_flagged_by_cheap_stage": 443,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 57,
+          "rows_new_to_the_model": 0
+        },
+        "l": {
+          "batches": 3,
+          "role": "adjudicator",
+          "rejections_by_what_the_row_was": {
+            "injected_for_this_type": 3,
+            "injected_for_another_type": 0,
+            "nothing_injected": 0
+          },
+          "rows_flagged_by_cheap_stage": 624,
+          "rows_shown_to_model": 120,
+          "rows_the_model_alerted": 117,
+          "rows_new_to_the_model": 0,
+          "llm_confirmed": 117,
+          "llm_rejected": 3,
+          "alerts_removed_by_rejection": 3
+        }
+      }
+    },
+    "k_sampling_arithmetic": {
+      "inputs": {
+        "batch_size": 10000,
+        "injection_rate": 0.02,
+        "classifier_recall_measured": 0.66,
+        "classifier_rows_flagged_measured": 132,
+        "llm_recall_on_reviewed_rows_measured": 0.45,
+        "target_catch_rate_gain": 0.1,
+        "where_each_input_came_from": {
+          "classifier_recall": "results/benchmark.json",
+          "llm_recall_on_reviewed": "results/benchmark_llm.json",
+          "classifier_rows_flagged": "derived: injected x measured classifier recall"
+        }
+      },
+      "injected_rows_per_batch": 200.0,
+      "rows_the_classifier_misses": 68.0,
+      "unflagged_rows": 9868,
+      "injected_share_of_unflagged_rows": 0.006890960680989056,
+      "rows_the_model_must_find": 20.0,
+      "rows_the_model_must_be_shown": 44.44444444444444,
+      "unflagged_rows_that_must_be_sampled": 6449.673202614379,
+      "share_of_batch_the_model_would_review": 0.6449673202614379,
+      "conclusion": "Estimated, composed from measured inputs: adding 0.10 to (k)'s catch rate by sampling unflagged rows means reviewing about 64% of every batch. The LLM is therefore dropped from (k) in the shipped routing; the statistical classifier keeps the type at its measured 0.696."
+    }
+  }
 }

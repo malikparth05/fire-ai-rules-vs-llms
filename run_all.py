@@ -153,23 +153,55 @@ KNOWN_INCOMPLETE = [
         ),
     },
     {
-        "id": "B5-pipeline-llm-model",
+        "id": "B5-pipeline-llm-stage-model",
         "status": "known_weakness",
-        "what": "The hybrid pipeline's LLM stage, priced on the model it would ship with",
+        "what": "The hybrid pipeline's stage 3, measured on one flash-lite model only",
         "why": (
-            "The type (k) routing fix landed and is measured — the statistical "
-            "classifier now triggers the LLM instead of a 25-row random "
-            "sample, and (k) went from 0.000 to 0.696 end to end. But the run "
-            "that measured it used gemini-4-hydrogen, because the flash-lite "
-            "pools were exhausted that day, and that model is roughly five "
-            "times the price."
+            "Stage 3's two remaining types, (j) and (l), were measured on "
+            "gemini-3.1-flash-lite - the model that still had free-tier quota "
+            "when the run was made, not one chosen for the task. The reasoning "
+            "models were exhausted by Project A. A stronger model would "
+            "adjudicate better and cost more; neither direction is measured."
         ),
         "consequence": (
-            "The published $2.93 per million rows is a worst case for this "
-            "routing, not the figure a deployment would see. Repricing the "
-            "same measured token counts at flash-lite rates gives $0.55-$0.83 "
-            "per million - ESTIMATED, not measured. The detection figures are "
-            "unaffected and are if anything a best case for the same reason."
+            "The published LLM cost of $0.3808 per million rows and the "
+            "adjudication quality behind (j)'s 0.981 and (l)'s 0.995 catch "
+            "rates both belong to this one model. The cost scales with the "
+            "model's token price - RESULTS_B.md section 9 gives the per-model "
+            "rates - and the detection figures are a lower bound. The "
+            "ROUTING conclusions do not depend on the model: (k) was dropped "
+            "from stage 3 because it reached 0 rows no cheap stage had already "
+            "flagged, which is structural and holds for any model."
+        ),
+    },
+    {
+        "id": "B6-adjudication-has-no-benchmark",
+        "status": "known_weakness",
+        "what": "A benchmark on which stage 3's adjudication could justify itself",
+        "why": (
+            "results/pipeline.json now measures three stage-3 routings on the "
+            "same batches - off, the shipped (j)+(l), and the wider "
+            "(j)+(k)+(l) - and the measurement says stage 3 makes the "
+            "pipeline WORSE: (j) 1.000 -> 0.981, (l) 1.000 -> 0.995, every "
+            "false-positive count unchanged, $0.3808 per million rows spent. "
+            "Classifying the 70 rejected rows against the labels shows why: "
+            "15 were real defects the model threw away and ZERO were genuine "
+            "false alarms. The cause is the benchmark, not the model - the "
+            "clean baseline is built by EXCLUDING every row the 12 checks "
+            "fire on, so the rows adjudication exists for were removed before "
+            "any corruption was injected."
+        ),
+        "consequence": (
+            "Stage 3 ships on the strength of the section 9b raw-data "
+            "experiment alone (regexes 40/40 false alarms on the city's own "
+            "phone numbers against the model's 0/40, over 112,123 real rows), "
+            "and the injected benchmark contradicts it. Both are published. "
+            "What is MISSING is a second baseline that keeps the hard cases - "
+            "institutional phone numbers, rare-but-valid complaint/descriptor "
+            "pairs, ZIPs that straddle two boroughs - on which the three arms "
+            "could be re-run and adjudication either justified or deleted. "
+            "Until that exists, $0.3808 per million rows is a bet backed by "
+            "one 50-row experiment, and RESULTS_B.md section 10 says so."
         ),
     },
     {
@@ -328,8 +360,16 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="Project B Task 4: the 12 LLM cells, replayed from the committed cache",
             command=[
                 py, "-m", "project_b.benchmark_llm",
-                "--deep-model", "gemini-3.5-flash-lite",
-                "--probe-model", "gemini-3.1-flash-lite",
+                # No --deep-model / --probe-model here on purpose. They used to
+                # be pinned in this file, which made run_all.py a SECOND place
+                # the models were recorded: the module default said one thing,
+                # the committed artifact another, and this file a third. A
+                # replay that disagrees with the artifact it is replaying
+                # misses the cache entirely, and the per-module command printed
+                # in RESULTS_B.md did exactly that - all 28 cells failed.
+                # The module now reads the models back out of
+                # results/benchmark_llm.json, so the artifact is the single
+                # source of truth and both commands reproduce it.
                 *live_flag,
             ],
             needs_clean=True,
@@ -340,7 +380,13 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="Project B Task 5: the hybrid pipeline end to end",
             command=[
                 py, "-m", "project_b.pipeline", "--batches", "3",
-                "--llm-model", "gemini-3.1-flash-lite",
+                # --llm-model is likewise not pinned here; the module reads it
+                # from results/pipeline.json. Pinned, this stage and the
+                # documented per-module command could disagree, and the
+                # pipeline's failure mode was the worse of the two: a cache
+                # miss there does not fail the run, it prints a complete
+                # three-stage result that made zero LLM calls.
+                #
                 # Both branches of this used to pass --live-llm, so a DEFAULT
                 # run made live API calls while the module docstring promised
                 # it made none. It also leaked three free-tier calls per run

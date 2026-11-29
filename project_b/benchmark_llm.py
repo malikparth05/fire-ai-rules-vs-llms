@@ -205,6 +205,38 @@ def plan(
     }
 
 
+def models_from_committed_run(out_dir: Path = RESULTS_DIR
+                              ) -> tuple[str | None, str | None]:
+    """The models the committed results were measured on, read back from them.
+
+    Why this exists: the cache key covers the model id, so replaying with a
+    different model is a total cache miss, not a near miss. The committed
+    results were measured on whatever had free-tier quota left that day, which
+    is not the module default — so `python -m project_b.benchmark_llm` with no
+    flags used to fail all 28 cells while reporting it as a result.
+
+    A measurement that cannot be replayed by the command the write-up gives is
+    not reproducible, so the artifact is made to describe itself: the models
+    live in `plan` and the replay reads them from there.
+
+    Precedence: an explicit flag wins; otherwise the committed artifact;
+    otherwise the module default (which is what a first live run uses).
+    """
+    path = out_dir / "benchmark_llm.json"
+    if not path.exists():
+        return None, None
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None, None
+    budget = previous.get("plan") or {}
+    if not previous.get("calls_made"):
+        # A run that made no calls is a failed replay, not a record of which
+        # models worked. Do not inherit its models.
+        return None, None
+    return budget.get("deep_model"), budget.get("probe_model")
+
+
 def run(
     live: bool = False,
     dry_run: bool = False,
@@ -215,13 +247,24 @@ def run(
     probe_model: str | None = None,
 ) -> dict:
     started = datetime.now(timezone.utc)
+    inherited: tuple[str | None, str | None] = (None, None)
+    if not live and (deep_model is None or probe_model is None):
+        inherited = models_from_committed_run(out_dir)
+        deep_model = deep_model or inherited[0]
+        probe_model = probe_model or inherited[1]
     budget = plan(deep_model=deep_model, probe_model=probe_model)
+    budget["models_inherited_from_committed_run"] = (
+        not live and any(inherited)
+    )
     print(
         f"Plan: {budget['calls_on_reasoning_model']} calls on "
         f"{budget['deep_model']} and {budget['calls_on_bulk_model']} on "
         f"{budget['probe_model']}, against a measured 20 per model per day. "
         f"live={live}"
     )
+    if budget.get("models_inherited_from_committed_run"):
+        print("  models read back from the committed results/benchmark_llm.json, "
+              "so this replay reproduces them rather than missing the cache")
     if budget["model_substitution"]:
         print(f"  ! {budget['model_substitution']}")
 
@@ -294,6 +337,8 @@ def run(
             result.corrupted_batches += 1
             result.rows_processed += len(positions)
             result.seconds += detector.last_usage.get("latency_ms", 0) / 1000
+            result.api_cost_usd += detector.last_usage.get(
+                "estimated_paid_cost_usd", 0.0)
             score_batch(result, injected.frame, alerts, sample_labels)
             samples.append(composition)
 
@@ -323,6 +368,9 @@ def run(
             result.clean_batches += 1
             result.clean_rows += len(positions)
             result.rows_processed += len(positions)
+            result.seconds += detector.last_usage.get("latency_ms", 0) / 1000
+            result.api_cost_usd += detector.last_usage.get(
+                "estimated_paid_cost_usd", 0.0)
             result.clean_batches_flagged += 1 if alerts else 0
             result.clean_rows_flagged += len(
                 {a.row_index for a in alerts if a.row_index is not None}
@@ -343,6 +391,12 @@ def run(
             ),
             "actual_spend_usd": 0.0,
             "cache_statuses": [u.get("cache_status") for u in usage],
+            "latency_sources": sorted(
+                {u.get("latency_source", "none") for u in usage}),
+            "mean_latency_ms": (
+                sum(u.get("latency_ms", 0.0) for u in usage) / len(usage)
+                if usage else None
+            ),
             "sample_conditional": True,
         }
         cells.append(cell)
@@ -408,6 +462,8 @@ def run(
         result.corrupted_batches += 1
         result.rows_processed += len(positions)
         result.seconds += detector.last_usage.get("latency_ms", 0) / 1000
+        result.api_cost_usd += detector.last_usage.get(
+            "estimated_paid_cost_usd", 0.0)
         score_batch(
             result, injected.frame, alerts,
             sample_labels if corruption.scope == "row" else injected.labels,
@@ -422,6 +478,8 @@ def run(
                 "estimated_paid_cost_usd", 0.0
             ),
             "actual_spend_usd": 0.0,
+            "latency_sources": [detector.last_usage.get("latency_source", "none")],
+            "mean_latency_ms": detector.last_usage.get("latency_ms"),
             "sample_conditional": True,
             "note": (
                 "One call. Enough to show whether an LLM is the right shape of "
@@ -442,7 +500,13 @@ def run(
         "live": live,
         "dry_run": dry_run,
         "plan": budget,
+        # `calls_made` counts the calls this report's numbers rest on. In
+        # replay every one of them is a cached answer from an earlier live
+        # call, so the split is spelled out rather than left to be inferred
+        # from `live` - a replay must never read as fresh API spend.
         "calls_made": calls_made,
+        "calls_live_this_run": calls_made if live else 0,
+        "calls_replayed_from_cache": 0 if live else calls_made,
         "failures": failures,
         "protocol": {
             "rows_per_sample": ROWS_PER_SAMPLE,

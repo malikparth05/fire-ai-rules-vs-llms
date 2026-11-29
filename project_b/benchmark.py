@@ -36,11 +36,25 @@ and are never averaged:
 3.  *Clean rows within clean batches* — the per-row rate, which is what
     decides whether a team drowns in alerts.
 
-**Cost.** For the rules and statistical families the cost is compute, so it is
-reported as measured wall-clock seconds per million rows on this laptop, with
-the hardware recorded, and the monetary API cost stated as zero rather than
-converted into dollars with an invented instance price. The LLM family's
-monetary cost is reported separately, from tokens actually spent.
+**Cost per million rows** is reported in three columns, never collapsed into
+one, because the three families spend money in different ways and a single
+number would hide which:
+
+1.  `api_cost_per_million_rows_usd` — tokens actually spent, priced at the
+    paid-tier list rates in `llm_client.PRICING`, extrapolated from the rows
+    the model actually saw. Zero for rules and statistics, which make no call.
+    Actual spend on the free tier is $0; this is the paid-tier equivalent.
+2.  `compute_cost_per_million_rows_usd` — the measured wall clock multiplied
+    by `COMPUTE_PRICE_USD_PER_CORE_HOUR`. That rate is a **declared
+    parameter**, not a measurement: it is stated with its source so it can be
+    substituted, which is the honest alternative to either inventing a price
+    silently or reporting $0 and leaving the three families incomparable.
+3.  `cost_per_million_rows_usd` — the sum, which is the figure the brief asks
+    for and the only one on which an LLM can be said to beat a cheaper check.
+
+The LLM family's compute cost is its wall-clock wait, which is latency rather
+than CPU and is dominated by the API's own time; it is still included, because
+a row waiting on a queue occupies a worker either way.
 
 **Throughput** is rows/second of the frame the detector was handed, measured
 with `time.perf_counter` around the `run` call only — fitting happens once,
@@ -130,6 +144,38 @@ def _group_ids(frame: pd.DataFrame) -> np.ndarray:
     return keys.content_hash(frame)
 
 
+# ---------------------------------------------------------------------------
+# The one price in this file that is not measured here.
+# ---------------------------------------------------------------------------
+# A DECLARED PARAMETER, not a measurement. $0.0363/hour is the on-demand rate
+# for an AWS c7g.medium (1 vCPU, 2 GiB, Graviton3) in us-east-1 — chosen
+# because arm64 is the architecture these numbers were measured on, so the
+# multiplication is at least like for like. Retrieved 2026-11-29 from
+# third-party price aggregators (doit.com, holori.com, economize.cloud, which
+# agree on $0.0363; vantage.sh and devzero.io round it to $0.036), because
+# AWS's own price list is not one of the sources this assignment names.
+#
+# Treat it as a dial. Every compute-cost figure in results/benchmark.json is
+# linear in it, and `COMPUTE_PRICE_NOTE` travels with the number so a reader
+# can substitute their own rate without re-running anything.
+COMPUTE_PRICE_USD_PER_CORE_HOUR = 0.0363
+COMPUTE_PRICE_NOTE = (
+    "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, "
+    "us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party "
+    "price aggregators. Every compute cost is linear in this rate."
+)
+
+
+def compute_cost_per_million_rows_usd(
+    seconds_per_million_rows: float | None,
+    price_per_core_hour: float = COMPUTE_PRICE_USD_PER_CORE_HOUR,
+) -> float | None:
+    """Measured wall clock -> dollars, on one core, at the declared rate."""
+    if not seconds_per_million_rows:
+        return None
+    return seconds_per_million_rows / 3600 * price_per_core_hour
+
+
 @dataclass
 class TypeFamilyResult:
     """Every measurement for one (problem type, family, injection rate) cell."""
@@ -161,6 +207,9 @@ class TypeFamilyResult:
 
     rows_processed: int = 0
     seconds: float = 0.0
+    # Paid-tier equivalent of the tokens this cell actually spent. Stays 0.0
+    # for the rules and statistical families, which never call an API.
+    api_cost_usd: float = 0.0
     explanation_scores: list[int] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     variants: dict = field(default_factory=dict)
@@ -226,6 +275,31 @@ class TypeFamilyResult:
         return 1_000_000 / rps if rps else None
 
     @property
+    def api_cost_per_million_rows_usd(self) -> float:
+        """Extrapolated from the rows the detector was actually given.
+
+        For the LLM family those are sampled rows, so this is what a full pass
+        at the same rows-per-call would cost — not what the sampled pipeline
+        costs. The hybrid pipeline's own figure, which is the one that matters
+        for a shipping design, is measured separately in `pipeline.py` against
+        the flag rate.
+        """
+        if not self.rows_processed:
+            return 0.0
+        return self.api_cost_usd / self.rows_processed * 1_000_000
+
+    @property
+    def compute_cost_per_million_rows_usd(self) -> float | None:
+        return compute_cost_per_million_rows_usd(self.seconds_per_million_rows)
+
+    @property
+    def cost_per_million_rows_usd(self) -> float | None:
+        compute = self.compute_cost_per_million_rows_usd
+        if compute is None:
+            return self.api_cost_per_million_rows_usd or None
+        return self.api_cost_per_million_rows_usd + compute
+
+    @property
     def mean_explanation_score(self) -> float | None:
         return (
             sum(self.explanation_scores) / len(self.explanation_scores)
@@ -271,7 +345,18 @@ class TypeFamilyResult:
                 "rows_per_second": self.rows_per_second,
                 "seconds_per_million_rows": self.seconds_per_million_rows,
                 "mean_explanation_score": self.mean_explanation_score,
-                "api_cost_per_million_rows_usd": 0.0,
+                "api_cost_per_million_rows_usd":
+                    self.api_cost_per_million_rows_usd,
+                "compute_cost_per_million_rows_usd":
+                    self.compute_cost_per_million_rows_usd,
+                "cost_per_million_rows_usd": self.cost_per_million_rows_usd,
+            },
+            "cost_basis": {
+                "api_cost_usd_measured": self.api_cost_usd,
+                "compute_price_usd_per_core_hour":
+                    COMPUTE_PRICE_USD_PER_CORE_HOUR,
+                "compute_price_note": COMPUTE_PRICE_NOTE,
+                "actual_spend_usd": 0.0,
             },
             "seconds_measured": self.seconds,
             "variants_exercised": {

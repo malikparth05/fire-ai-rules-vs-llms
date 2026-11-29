@@ -320,7 +320,11 @@ def test_pipeline_sends_the_llm_only_flagged_or_sampled_rows(clean, ref, tmp_pat
         "dtypes": {c: str(clean[c].dtype) for c in clean.columns},
         "rows_per_batch": len(clean),
     }
-    hybrid = pipeline.HybridPipeline(ref, contract, models, live_llm=False)
+    # The COMPARED routing, so the (k) fallback this test asserts on is live.
+    hybrid = pipeline.HybridPipeline(
+        ref, contract, models, live_llm=False,
+        llm_types=pipeline.COMPARED_LLM_TYPES,
+    )
     # Replace the LLM stage with a fake that records what it was given.
     seen: dict[str, list[int]] = {}
 
@@ -334,7 +338,7 @@ def test_pipeline_sends_the_llm_only_flagged_or_sampled_rows(clean, ref, tmp_pat
             seen[self.letter] = list(positions or [])
             return []
 
-    hybrid.llm = {letter: Recorder(letter) for letter in pipeline.LLM_TYPES}
+    hybrid.llm = {letter: Recorder(letter) for letter in hybrid.llm_types}
 
     injected = injector.inject(
         clean, BATCH_ID, ["complaint_descriptor_mismatch", "personal_data_in_free_text"],
@@ -362,13 +366,19 @@ def test_pipeline_records_a_cache_miss_rather_than_failing(clean, ref):
         "rows_per_batch": len(clean),
     }
     hybrid = pipeline.HybridPipeline(ref, contract, models, live_llm=False)
+    # (l) is in the shipped stage-3 routing, so injecting it guarantees the
+    # LLM stage is reached rather than skipped for want of a flagged row.
+    # Injecting (d) as well keeps the original assertion about the cheap
+    # stages still doing their job while stage 3 degrades.
     injected = injector.inject(
-        clean, BATCH_ID, ["latlon_swap"], rate=0.05, seed=3, reference=ref
+        clean, BATCH_ID, ["latlon_swap", "personal_data_in_free_text"],
+        rate=0.05, seed=3, reference=ref,
     )
     result = hybrid.run(BATCH_ID, injected.frame)
-    assert any("not completed" in note for note in result.notes)
+    assert any("not completed" in note for note in result.notes), result.notes
     # The cheap stages still produced their alerts.
     assert any(a.problem_type == "d" for a in result.alerts)
+    assert any(a.problem_type == "l" for a in result.alerts)
 
 
 def test_pipeline_never_downgrades_an_unreviewed_row_to_clean(clean, ref):

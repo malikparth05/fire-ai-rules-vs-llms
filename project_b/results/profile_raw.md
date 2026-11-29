@@ -262,6 +262,43 @@ Examples:
 }
 ```
 
+Examples:
+
+```json
+[
+  {
+    "unique_key": "56420192",
+    "status": "Open",
+    "closed_date": "2023-01-02T18:03:44.000",
+    "reading": "open status that carries a closed_date"
+  },
+  {
+    "unique_key": "56426495",
+    "status": "Pending",
+    "closed_date": "2022-12-30T09:34:00.000",
+    "reading": "open status that carries a closed_date"
+  },
+  {
+    "unique_key": "56426498",
+    "status": "Pending",
+    "closed_date": "2022-12-30T09:37:00.000",
+    "reading": "open status that carries a closed_date"
+  },
+  {
+    "unique_key": "56426894",
+    "status": "Pending",
+    "closed_date": "2022-12-30T09:42:00.000",
+    "reading": "open status that carries a closed_date"
+  },
+  {
+    "unique_key": "56426901",
+    "status": "Pending",
+    "closed_date": "2022-12-30T09:39:00.000",
+    "reading": "open status that carries a closed_date"
+  }
+]
+```
+
 ### P06 — resolution_description contradicts status
 
 *Method:* phrase lists: an open status whose resolution text asserts closure, or a Closed status whose text asserts the work is still to come
