@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T05:38:26.303028+00:00",
-  "finished_at_utc": "2026-11-29T05:39:52.442120+00:00",
+  "generated_at_utc": "2026-11-29T05:45:36.147473+00:00",
+  "finished_at_utc": "2026-11-29T05:47:02.963676+00:00",
   "invocation": {
     "argv": [
       "run_all.py",
@@ -11,12 +11,12 @@
     "network_calls_made": false
   },
   "git": {
-    "commit": "c3d5f92a789bc012e83df41356c0f765c02b6ea9",
+    "commit": "559d03376d744c3d763139f6e630e4972d2c1cc8",
     "branch": "main",
     "dirty": true,
     "dirty_paths": [
-      "I_USAGE.md",
-      "DECISION_MATRIX.md",
+      "ECISION_MATRIX.md",
+      "EXPERIMENT_MANIFEST.json",
       "RESULTS_A.md",
       "RESULTS_B.md",
       "project_a/law_change_results.json",
@@ -26,10 +26,7 @@
       "project_b/results/experiment_pii.json",
       "project_b/results/injector_self_check.json",
       "project_b/results/pipeline.json",
-      "run_all.py",
-      "common/cache/2acb7162bdf0d9b352e2625c76470ec0eeec407713656dce1e0281036a22ca69.json",
-      "common/cache/a678256b97047675c8518b7eddc91029204e447e8c5851bc252c562608dd2f69.json",
-      "common/tests/test_offline_guarantee.py"
+      "run_all.py"
     ]
   },
   "environment": {
@@ -99,7 +96,7 @@
     "project_a_sources_metadata_sha256": "23dd76d7c10aebc3dd030ef0e144fb625db59588ecd98f4ef0a1205bf1fcdd38",
     "config/fy_2024_25.yaml": "7b8e6448ce6d8eb35309b9cfbd9e7b318862d5d795a0ff0d32e8905ecb6648ff",
     "config/fy_2025_26.yaml": "43fe6d37ea0a4382290983b0ec66f3ddfcdb1e7224ee014b866a252ad6c6795b",
-    "project_b/reference/reference_tables.json": "a3c5db3bfe0283badcd0aecb36ec0edf975d573d6d27d5d39ce9021ec1fc05a9",
+    "project_b/reference/reference_tables.json": "3704e3dc5e27111f1935aa0fd1838d7845dbc8474297a600030b83fd6c22f00e",
     "project_b/reference/schema_contract.json": "f7a7304ab8a6753380eded006fd11778cfc9b4ca282818938ebfeef906c631dd",
     "project_b/data/clean/zip_to_borough.json": "3e69c7a5756b9f496a2a94761b1e6c84ecbadf24d61fcaa90e6d8e57aae7eb84"
   },
@@ -114,9 +111,9 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_a/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 0.73,
+      "seconds": 0.94,
       "writes": [],
-      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 44%]\n........................................................................ [ 59%]\n........................................................................ [ 74%]\n........................................................................ [ 89%]\n..................................................                       [100%]\n482 passed in 0.56s\n"
+      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 44%]\n........................................................................ [ 59%]\n........................................................................ [ 74%]\n........................................................................ [ 89%]\n..................................................                       [100%]\n482 passed in 0.60s\n"
     },
     {
       "id": "B-tests",
@@ -124,33 +121,33 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_b/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 3.67,
+      "seconds": 4.18,
       "writes": [],
-      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n210 passed, 6 warnings in 3.35s\n"
+      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n210 passed, 6 warnings in 3.87s\n"
     },
     {
       "id": "A-benchmark-2024-25",
       "what": "Project A benchmark, FY 2024-25 (A on all cases, B and C from cache)",
-      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2024-25 --parser-sample 19 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2024_25_20261129T053826Z.json",
+      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2024-25 --sample 10 --llm-model gemini-4-hydrogen --parser-sample 19 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2024_25_20261129T054536Z.json",
       "status": "passed",
       "reason": "",
-      "seconds": 2.49,
+      "seconds": 2.52,
       "writes": [
-        "project_a/runs/benchmark_2024_25_20261129T053826Z.json"
+        "project_a/runs/benchmark_2024_25_20261129T054536Z.json"
       ],
-      "output_tail": "heMiss: no cached response for case IS-030 (key e1727325c915...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\ncase CW-003 computed with warnings: contradiction_non_senior_parent_medical\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          207       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      0         NOT COMPLETED - no case produced a tax figure (CacheMiss)\nC_llm_compiled   207       97.58%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2024_25_20261129T053826Z.json\n"
+      "output_tail": "003: CacheMiss: no cached response for case RT-003 (key 5df3dd643760...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\ncase CW-003 computed with warnings: contradiction_non_senior_parent_medical\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          207       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      3         100.0%     50.0/50.0% 95.83%      $27.9615 (est.)\nC_llm_compiled   207       97.58%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2024_25_20261129T054536Z.json\n"
     },
     {
       "id": "A-benchmark-2025-26",
       "what": "Project A benchmark, FY 2025-26 (the law-change year)",
-      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2025-26 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2025_26_20261129T053826Z.json",
+      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2025-26 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2025_26_20261129T054536Z.json",
       "status": "passed",
       "reason": "",
       "seconds": 2.57,
       "writes": [
-        "project_a/runs/benchmark_2025_26_20261129T053826Z.json"
+        "project_a/runs/benchmark_2025_26_20261129T054536Z.json"
       ],
-      "output_tail": "nings: contradiction_non_senior_parent_medical\ncase NL-032 parse failed: CacheMiss: no cached response for case NL-032 (key 62238f62ab7a...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          210       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      0         NOT COMPLETED - no case produced a tax figure (CacheMiss)\nC_llm_compiled   210       97.62%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2025_26_20261129T053826Z.json\n"
+      "output_tail": "nings: contradiction_non_senior_parent_medical\ncase NL-032 parse failed: CacheMiss: no cached response for case NL-032 (key 62238f62ab7a...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          210       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      0         NOT COMPLETED - no case produced a tax figure (CacheMiss)\nC_llm_compiled   210       97.62%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2025_26_20261129T054536Z.json\n"
     },
     {
       "id": "A-law-change",
@@ -206,7 +203,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.reference",
       "status": "passed",
       "reason": "",
-      "seconds": 3.26,
+      "seconds": 3.25,
       "writes": [
         "project_b/reference/reference_tables.json"
       ],
@@ -230,11 +227,11 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark --batches 3 --batch-size 5000 --rates 0.02,0.20",
       "status": "passed",
       "reason": "",
-      "seconds": 48.13,
+      "seconds": 48.27,
       "writes": [
         "project_b/results/benchmark.json"
       ],
-      "output_tail": "=0.000 raw_alarm=1.000 391,852 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 89,651 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 61,156 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,834 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
+      "output_tail": "=0.000 raw_alarm=1.000 390,991 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 90,204 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 60,935 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,768 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
     },
     {
       "id": "B-benchmark-llm",
@@ -242,7 +239,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark_llm --deep-model gemini-3.5-flash-lite --probe-model gemini-3.1-flash-lite",
       "status": "passed",
       "reason": "",
-      "seconds": 3.54,
+      "seconds": 3.45,
       "writes": [
         "project_b/results/benchmark_llm.json"
       ],
@@ -254,7 +251,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.pipeline --batches 3 --llm-model gemini-3.1-flash-lite",
       "status": "passed",
       "reason": "",
-      "seconds": 17.71,
+      "seconds": 17.63,
       "writes": [
         "project_b/results/pipeline.json"
       ],
@@ -266,7 +263,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.experiment_pii --model gemini-3.1-flash-lite",
       "status": "passed",
       "reason": "",
-      "seconds": 1.9,
+      "seconds": 1.88,
       "writes": [
         "project_b/results/experiment_pii.json"
       ],
@@ -278,7 +275,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.report",
       "status": "passed",
       "reason": "",
-      "seconds": 1.24,
+      "seconds": 1.22,
       "writes": [
         "RESULTS_B.md"
       ],
@@ -313,11 +310,11 @@
       "consequence": "C returns a wrong figure with no error on four cases per year, which is the point: patching the compiler's output would delete the evidence for why the human-approval gate exists. C is a measurement of what an LLM produces from the statute, not a second production engine. The approval also records that it was given on the basis of the review summary and the named defects, not a group-by-group rederivation."
     },
     {
-      "id": "A4-B-fy2024-25-replay",
-      "what": "Implementation B's FY 2024-25 benchmark, replayed in the current tree",
-      "status": "not_completed",
-      "why": "Making the prompt pack year-aware changed the prompt text, and the cache key covers the prompt. Every cached FY 2024-25 response for Implementation B was invalidated \u2014 correctly, since a changed prompt is a different experiment.",
-      "consequence": "Reproducible from commit 24856fc, or by spending 20 calls of quota on --live. The run behind the published figures is archived at project_a/results_archive/benchmark_fy2024_25_B_gemini-4-hydrogen.json."
+      "id": "A4-B-fy2024-25-sample-size",
+      "what": "Implementation B's FY 2024-25 figures, at full sample size",
+      "status": "known_weakness",
+      "why": "B's FY 2024-25 run now replays in this tree rather than only from an archive, but on a thin sample. The re-run was cut short by the free tier: 10 cases attempted, 3 answered before the daily cap. The cap counts failed attempts too, so 503s and read timeouts earlier in the day had already spent most of it.",
+      "consequence": "The in-tree figure is 100% rupee-exact over 3 answered cases at a 30% answer rate - directionally the same as the archived 20-case run (100% over 12, 60% answer rate) but with a far wider error bar. RESULTS_A.md section 1 quotes the archived run as the better-powered measurement and names both. The fuller run is at project_a/results_archive/benchmark_fy2024_25_B_gemini-4-hydrogen.json."
     },
     {
       "id": "A3-parser-sample-size",

@@ -116,19 +116,24 @@ KNOWN_INCOMPLETE = [
         ),
     },
     {
-        "id": "A4-B-fy2024-25-replay",
-        "what": "Implementation B's FY 2024-25 benchmark, replayed in the current tree",
-        "status": "not_completed",
+        "id": "A4-B-fy2024-25-sample-size",
+        "what": "Implementation B's FY 2024-25 figures, at full sample size",
+        "status": "known_weakness",
         "why": (
-            "Making the prompt pack year-aware changed the prompt text, and the "
-            "cache key covers the prompt. Every cached FY 2024-25 response for "
-            "Implementation B was invalidated — correctly, since a changed "
-            "prompt is a different experiment."
+            "B's FY 2024-25 run now replays in this tree rather than only "
+            "from an archive, but on a thin sample. The re-run was cut short "
+            "by the free tier: 10 cases attempted, 3 answered before the "
+            "daily cap. The cap counts failed attempts too, so 503s and read "
+            "timeouts earlier in the day had already spent most of it."
         ),
         "consequence": (
-            "Reproducible from commit 24856fc, or by spending 20 calls of quota "
-            "on --live. The run behind the published figures is archived at "
-            "project_a/results_archive/benchmark_fy2024_25_B_gemini-4-hydrogen.json."
+            "The in-tree figure is 100% rupee-exact over 3 answered cases at "
+            "a 30% answer rate - directionally the same as the archived "
+            "20-case run (100% over 12, 60% answer rate) but with a far wider "
+            "error bar. RESULTS_A.md section 1 quotes the archived run as the "
+            "better-powered measurement and names both. The fuller run is at "
+            "project_a/results_archive/"
+            "benchmark_fy2024_25_B_gemini-4-hydrogen.json."
         ),
     },
     {
@@ -238,6 +243,15 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="Project A benchmark, FY 2024-25 (A on all cases, B and C from cache)",
             command=[
                 py, "project_a/benchmark.py", "--fy", "2024-25",
+                # Implementation B's cached FY 2024-25 experiment is a 10-case
+                # sample: the free tier ran out partway through, so 3 of the
+                # 10 produced a figure. Asking for 20 here would attempt ten
+                # cases no model has ever seen and report them as failures.
+                "--sample", "10",
+                # The cache key covers the model id, so the model that
+                # produced the cached responses has to be named here or every
+                # one of them is a miss and B reports not_completed.
+                "--llm-model", "gemini-4-hydrogen",
                 # The parser's cached experiment is 19 descriptions, not 20:
                 # one of the day's 20 free-tier calls went on probing which
                 # models still answer. Asking for 20 here would add a case no

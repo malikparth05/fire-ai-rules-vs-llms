@@ -60,6 +60,31 @@ FY 2024-25, identical inputs to all three. **Benchmarked** unless marked.
 Models: B on `gemini-4-hydrogen`; C compiled by `gemini-3.6-flash`. A touches no
 model. The latency ratio between A and B is roughly 500,000 to 1.
 
+**Which run each column comes from.** A and C are computed from the current
+tree on every `run_all.py`. B's column is the fuller of two runs on the same
+model, archived at
+`results_archive/benchmark_fy2024_25_B_gemini-4-hydrogen.json`. A second,
+smaller run of the same experiment **does replay in this tree** and is what
+`run_all.py` reports:
+
+| | archived run | in-tree replay |
+|---|---|---|
+| Cases attempted | 20 | 10 |
+| Cases answered | 12 (**60%**) | 3 (**30%**) |
+| Rupee-exact, of those answered | **100%** | **100%** |
+| Clause ids that support the line | 94.59% | 95.83% |
+| Equivalent paid cost / 1,000 | $26.09 | $27.96 |
+
+The second run was cut short by the free tier — the daily cap counts failed
+attempts, and a run of 503s and read timeouts earlier that day had already
+spent most of it. Three answered cases is too thin to headline, which is why
+the archived run is quoted above and this one is named rather than hidden.
+
+Two independent runs, same model, same prompt, hours apart: **both rupee-exact
+on every case they answered, and neither answered even two-thirds of them.**
+That is the shape of the argument in §7.3 — the problem with a request-path
+LLM here was never the arithmetic.
+
 ### What the accuracy column does and does not say
 
 B got **every case it answered right to the rupee** — on the hardest twenty in
