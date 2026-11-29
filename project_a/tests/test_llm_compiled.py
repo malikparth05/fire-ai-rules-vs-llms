@@ -115,9 +115,14 @@ def test_approval_requires_a_named_human(tmp_path, monkeypatch):
 
 
 def test_a_named_approval_is_accepted(tmp_path, monkeypatch):
+    from llm_compiled import runner
     fake = tmp_path / "approval.json"
-    fake.write_text(json.dumps({"approved": True, "approved_by": "A Human",
-                                "approved_on": "2026-11-28"}))
+    # the digest is part of a well-formed approval now: it names the file the
+    # human reviewed, so the gate can refuse rules that changed afterwards
+    fake.write_text(json.dumps({
+        "approved": True, "approved_by": "A Human", "approved_on": "2026-11-28",
+        "compiled_config_sha256": runner.compiled_config_digest(),
+    }))
     monkeypatch.setattr("llm_compiled.runner.APPROVAL", fake)
     assert approval_status()["approved"] is True
 
@@ -148,9 +153,13 @@ def test_each_year_has_its_own_approval_file():
 
 def test_an_approval_naming_one_year_does_not_approve_another(tmp_path, monkeypatch):
     """A 2024-25 approval must not be readable as a 2025-26 approval."""
+    from llm_compiled import runner
     fake = tmp_path / "approval.json"
-    fake.write_text(json.dumps({"approved": True, "approved_by": "A Human",
-                                "financial_year": "2024-25"}))
+    fake.write_text(json.dumps({
+        "approved": True, "approved_by": "A Human",
+        "financial_year": "2024-25",
+        "compiled_config_sha256": runner.compiled_config_digest("2024-25"),
+    }))
     monkeypatch.setattr("llm_compiled.runner.APPROVAL", fake)
     assert approval_status("2024-25")["approved"] is True
 
@@ -181,3 +190,62 @@ def test_compute_refuses_a_year_that_has_no_approval_file():
     assert out.status is Status.CONFIG_ERROR
     assert not out.has_tax_figure
     assert "2031-32" in out.issues[0].message
+
+def test_an_approval_must_name_the_file_it_approves(tmp_path, monkeypatch):
+    """An approval that identifies no file is not evidence of a review.
+
+    Before this, the gate checked who signed and which year. Nothing tied the
+    signature to the rules being run, so editing one value in the compiled
+    yaml changed the tax a taxpayer is told and Implementation C still
+    answered, stamped with the approver's name. An external audit demonstrated
+    exactly that: standard_deduction_new 75,000 -> 0 moved the new-regime tax
+    on a Rs 15L salary from 130,000 to 145,600, approved.
+    """
+    from llm_compiled import runner
+    approval = tmp_path / "approval.json"
+    approval.write_text(json.dumps({
+        "approved": True, "approved_by": "Someone", "approved_on": "2026-01-01",
+        "financial_year": "2024-25",
+    }))
+    monkeypatch.setattr(runner, "APPROVAL", approval)
+    status = runner.approval_status("2024-25")
+    assert status["approved"] is False
+    assert "compiled_config_sha256" in status["reason"]
+    # the refusal tells the human the digest to record, rather than making
+    # them go and compute it
+    assert runner.compiled_config_digest("2024-25") in status["reason"]
+
+
+def test_editing_the_compiled_config_after_approval_refuses_to_answer(monkeypatch):
+    """The audit's attack, pinned. A tampered config yields no tax figure."""
+    from llm_compiled import runner
+    config = runner.compiled_config_path("2024-25")
+    original = config.read_bytes()
+    try:
+        config.write_text(original.decode().replace("75000", "0", 1))
+        status = runner.approval_status("2024-25")
+        assert status["approved"] is False
+        assert "has changed since it was approved" in status["reason"]
+
+        out = runner.compute(TaxInput(fy="2024-25", age=35, gross_salary=1500000))
+        assert out.status is Status.CONFIG_ERROR
+        assert out.has_tax_figure is False, (
+            "a tampered compiled config must never produce a tax figure")
+        # and the refusal names its real cause, not a generic "not approved yet"
+        assert "has changed since it was approved" in out.issues[0].message
+    finally:
+        config.write_bytes(original)
+    assert runner.approval_status("2024-25")["approved"] is True, (
+        "the fixture must leave the real approval intact")
+
+
+def test_the_recorded_digest_matches_the_committed_compiled_config():
+    """The approvals in the repo name the files actually committed here."""
+    from llm_compiled import runner
+    for fy, name in (("2024-25", "approval.json"),
+                     ("2025-26", "approval_2025_26.json")):
+        payload = json.loads((runner.APPROVAL.parent / name).read_text())
+        if payload.get("approved") is not True:
+            continue
+        assert payload.get("compiled_config_sha256") == runner.compiled_config_digest(fy), (
+            f"{name} records a digest that is not the committed config for FY {fy}")

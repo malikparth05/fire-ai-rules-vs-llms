@@ -498,9 +498,18 @@ The check was driven by an agent through a browser, not typed by a human, and
   influence it.
 - It is **not** independent of the agent that built the engine. The inputs came
   from the same worksheet the engine was tested against, so a transcription
-  error in both directions is unlikely but not impossible. The screenshot and
-  the per-case readings exist so the whole thing can be re-typed by hand and
-  disproved.
+  error in both directions is unlikely but not impossible.
+- **29 of the 30 readings cannot be re-checked from this repository.** There is
+  one screenshot, CC-12, for thirty cases. `results.csv` carries the figures an
+  agent read off the screen, and for the other 29 that record is the only
+  evidence the calculator ever said so. `verify.py` re-derives *this repo's*
+  side of every row on each run, which catches an engine change — it cannot
+  re-verify the Department's side. Re-typing those 29 by hand is the only way
+  to confirm them, and it is worth doing before anyone leans on this section.
+- **The scope is 30 cases, all FY 2024-25 (AY 2025-26).** FY 2025-26 has no
+  third-party check at all; its 210/210 is engine-versus-oracle only.
+- `verify.py` reports `status: passed` with divergences present (3 here), so
+  read its per-row output rather than its verdict.
 - No expected value anywhere in the test suite was changed as a result.
 
 ---

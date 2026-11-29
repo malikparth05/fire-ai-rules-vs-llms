@@ -4,6 +4,13 @@
 # 2026-11-28 and is pinned exactly for the same reason.
 
 google-genai==3.6.1     # the only Gemini SDK; used solely by common/llm_client.py
+#   NOTE: this release declares Requires-Python >=3.11, so `pip install -r
+#   requirements.txt` FAILS on Python 3.10 even though the assignment says
+#   3.10+. It is imported lazily and only on a live call, so the default
+#   offline `python run_all.py` never needs it. On 3.10, either install the
+#   rest of this file and skip this line (every offline figure still
+#   reproduces), or use google-genai==2.33.0, which installs on 3.10 and
+#   exposes the same symbols llm_client.py uses.
 PyYAML==6.0.1           # financial-year config files
 pandas==2.2.2           # NYC 311 profiling and test-case tables
 pyarrow==16.1.0         # Parquet, to keep 311 data inside 8 GB of RAM

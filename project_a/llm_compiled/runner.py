@@ -21,6 +21,7 @@ approval of one year is now exactly an approval of one year.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -92,9 +93,53 @@ def approval_status(fy: str = DEFAULT_FY) -> dict:
     if approved_fy is not None and approved_fy != fy:
         return {"approved": False, "fy": fy,
                 "reason": f"{path.name} approves FY {approved_fy}, not FY {fy}"}
+
+    # The approval has to name the FILE it approves, not just the year.
+    # Without this the gate checked who signed and for which year, but
+    # nothing tied the signature to the rules being run: editing one value in
+    # the compiled yaml changed the tax a taxpayer is told and Implementation
+    # C still answered, still stamped with the approver's name. The assignment
+    # asks that an LLM compile the rules, that they be reviewed, and that they
+    # then run - so the approval is the evidence of that review, and evidence
+    # that does not identify its subject is not evidence.
+    config_path = compiled_config_path(fy)
+    recorded = str(payload.get("compiled_config_sha256", "")).strip()
+    if not recorded:
+        return {"approved": False, "fy": fy,
+                "reason": f"{path.name} records no compiled_config_sha256, so "
+                          f"nothing ties it to the rules it approves. Add the "
+                          f"digest of the file that was reviewed: "
+                          f"{compiled_config_digest(fy) or '<config missing>'}"}
+    actual = compiled_config_digest(fy)
+    if actual is None:
+        return {"approved": False, "fy": fy,
+                "reason": f"{path.name} approves a compiled config that is not "
+                          f"here: {config_path.name} is missing"}
+    if actual != recorded:
+        return {"approved": False, "fy": fy,
+                "reason": f"{config_path.name} has changed since it was "
+                          f"approved. {path.name} records "
+                          f"{recorded[:12]}..., the file on disk is "
+                          f"{actual[:12]}.... Re-review it and record the new "
+                          f"digest, or restore the approved file; this gate "
+                          f"will not run rules nobody reviewed."}
     return {"approved": True, "fy": fy,
             "approved_by": payload["approved_by"],
-            "approved_on": payload.get("approved_on", "")}
+            "approved_on": payload.get("approved_on", ""),
+            "compiled_config_sha256": actual}
+
+
+def compiled_config_digest(fy: str = DEFAULT_FY) -> str | None:
+    """SHA-256 of the compiled config for `fy`, or None if it is not there.
+
+    Over the file's exact bytes, so reformatting it counts as a change: the
+    question this answers is "is this the file that was reviewed", and a
+    reviewer read bytes, not a parsed structure.
+    """
+    path = compiled_config_path(fy)
+    if not path.exists():
+        return None
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def load_compiled_config(fy: str = DEFAULT_FY) -> FYConfig:
@@ -111,10 +156,15 @@ def compute(inp: TaxInput, cfg: FYConfig | None = None) -> TaxOutput:
     fy = inp.fy or DEFAULT_FY
     status = approval_status(fy)
     if not status["approved"]:
+        # Say WHY, rather than the generic "nobody has approved this yet".
+        # A digest mismatch and a missing approval are different situations
+        # and want different actions from the reader, and a refusal that
+        # misdescribes its own cause sends people to the wrong file.
+        reason = str(status.get("reason", "")).strip()
         return failure(inp.case_id, fy, IMPL, Status.CONFIG_ERROR,
                        [ValidationIssue(
                            "not_approved",
-                           _UNAPPROVED.format(fy=fy, sfx=_suffix(fy)))],
+                           reason or _UNAPPROVED.format(fy=fy, sfx=_suffix(fy)))],
                        meta=status)
     try:
         cfg = cfg if cfg is not None else load_compiled_config(fy)

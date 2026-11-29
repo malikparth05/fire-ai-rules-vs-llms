@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T10:01:07.921615+00:00",
-  "finished_at_utc": "2026-11-29T10:06:22.621129+00:00",
+  "generated_at_utc": "2026-11-29T13:06:00.416897+00:00",
+  "finished_at_utc": "2026-11-29T13:11:15.738643+00:00",
   "invocation": {
     "argv": [
       "run_all.py"
@@ -10,26 +10,30 @@
     "network_calls_made": false
   },
   "git": {
-    "commit": "9dea8971cfdc11e62e88619ecaa4279cee18b423",
+    "commit": "c5db0895283616ab37ee857ce1d1db6058652274",
     "branch": "main",
     "dirty": true,
     "dirty_paths": [
-      "I_USAGE.md",
-      "ASSUMPTIONS.md",
+      "SSUMPTIONS.md",
       "DECISION_MATRIX.md",
+      "EXPERIMENT_MANIFEST.json",
       "README.md",
       "RESULTS_A.md",
       "RESULTS_B.md",
+      "project_a/benchmark.py",
+      "project_a/benchmark_results.json",
+      "project_a/benchmark_results_2025_26.json",
       "project_a/law_change_results.json",
+      "project_a/llm_compiled/approval.json",
+      "project_a/llm_compiled/approval_2025_26.json",
+      "project_a/llm_compiled/runner.py",
+      "project_a/tests/test_llm_compiled.py",
+      "project_b/profile.py",
       "project_b/reference/reference_tables.json",
       "project_b/report.py",
       "project_b/results/benchmark.json",
       "project_b/results/benchmark_llm.json",
-      "project_b/results/clean_report.json",
-      "project_b/results/experiment_pii.json",
-      "project_b/results/injector_self_check.json",
-      "project_b/results/pipeline.json",
-      "project_b/results/profile_raw.json"
+      "project_b/results/clean_report.json"
     ]
   },
   "environment": {
@@ -99,7 +103,7 @@
     "project_a_sources_metadata_sha256": "23dd76d7c10aebc3dd030ef0e144fb625db59588ecd98f4ef0a1205bf1fcdd38",
     "config/fy_2024_25.yaml": "7b8e6448ce6d8eb35309b9cfbd9e7b318862d5d795a0ff0d32e8905ecb6648ff",
     "config/fy_2025_26.yaml": "43fe6d37ea0a4382290983b0ec66f3ddfcdb1e7224ee014b866a252ad6c6795b",
-    "project_b/reference/reference_tables.json": "91fbce98f4e0c17ec90e3d34b7a1203a5729dcd0c9f9eb566cb03ff72c00adc4",
+    "project_b/reference/reference_tables.json": "8edbd258b52c3d9b704b521c10679158f54f3dcc6425d862753fed69bc60d147",
     "project_b/reference/schema_contract.json": "f7a7304ab8a6753380eded006fd11778cfc9b4ca282818938ebfeef906c631dd",
     "project_b/data/clean/zip_to_borough.json": "3e69c7a5756b9f496a2a94761b1e6c84ecbadf24d61fcaa90e6d8e57aae7eb84"
   },
@@ -114,9 +118,9 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_a/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 0.99,
+      "seconds": 0.86,
       "writes": [],
-      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 44%]\n........................................................................ [ 58%]\n........................................................................ [ 73%]\n........................................................................ [ 88%]\n.........................................................                [100%]\n489 passed in 0.60s\n"
+      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 43%]\n........................................................................ [ 58%]\n........................................................................ [ 73%]\n........................................................................ [ 87%]\n............................................................             [100%]\n492 passed in 0.62s\n"
     },
     {
       "id": "B-tests",
@@ -124,33 +128,33 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_b/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 4.56,
+      "seconds": 3.94,
       "writes": [],
-      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n233 passed, 6 warnings in 4.23s\n"
+      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n233 passed, 6 warnings in 3.68s\n"
     },
     {
       "id": "A-benchmark-2024-25",
       "what": "Project A benchmark, FY 2024-25 (A on all cases, B and C from cache)",
-      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2024-25 --sample 10 --llm-model gemini-4-hydrogen --parser-sample 19 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2024_25_20261129T100107Z.json",
+      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2024-25 --sample 10 --llm-model gemini-4-hydrogen --parser-sample 19 --out project_a/benchmark_results.json",
       "status": "passed",
       "reason": "",
-      "seconds": 2.49,
+      "seconds": 2.57,
       "writes": [
-        "project_a/runs/benchmark_2024_25_20261129T100107Z.json"
+        "project_a/benchmark_results.json"
       ],
-      "output_tail": "003: CacheMiss: no cached response for case RT-003 (key 5df3dd643760...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\ncase CW-003 computed with warnings: contradiction_non_senior_parent_medical\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          207       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      3         100.0%     50.0/50.0% 95.83%      $27.9615 (est.)\nC_llm_compiled   207       97.58%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2024_25_20261129T100107Z.json\n"
+      "output_tail": "the API.\ncase RT-003: CacheMiss: no cached response for case RT-003 (key 5df3dd643760...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\ncase CW-003 computed with warnings: contradiction_non_senior_parent_medical\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          207       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      3         100.0%     50.0/50.0% 95.83%      $27.9615 (est.)\nC_llm_compiled   207       97.58%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_results.json\n"
     },
     {
       "id": "A-benchmark-2025-26",
       "what": "Project A benchmark, FY 2025-26 (the law-change year)",
-      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2025-26 --out /Users/parthmalik/Desktop/fire ai assignment/project_a/runs/benchmark_2025_26_20261129T100107Z.json",
+      "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2025-26 --sample 20 --llm-model gemini-3.1-flash-lite --parser-sample 19 --out project_a/benchmark_results_2025_26.json",
       "status": "passed",
       "reason": "",
-      "seconds": 2.62,
+      "seconds": 2.64,
       "writes": [
-        "project_a/runs/benchmark_2025_26_20261129T100107Z.json"
+        "project_a/benchmark_results_2025_26.json"
       ],
-      "output_tail": "nings: contradiction_non_senior_parent_medical\ncase NL-032 parse failed: CacheMiss: no cached response for case NL-032 (key 62238f62ab7a...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          210       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      0         NOT COMPLETED - no case produced a tax figure (CacheMiss)\nC_llm_compiled   210       97.62%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_2025_26_20261129T100107Z.json\n"
+      "output_tail": "se HLC-010: CacheMiss: no cached response for case HLC-010 (key c621a5fc4cfb...). Run with --live and a GEMINI_API_KEY to create it; replay mode never calls the API.\ncase CW-003 computed with warnings: contradiction_non_senior_parent_medical\n\nimplementation   answered  accuracy   fig/out   clause_sup  cost/1k\nA_rules          210       100.0%     100.0/100.0% 100.0%      $0.00 (no LLM)\nB_llm_query      20        35.0%      100.0/100.0% 97.92%      $3.5416 (est.)\nC_llm_compiled   210       97.62%     100.0/100.0% 100.0%      $0.00 (no LLM)\n\nparser: measured\nwrote benchmark_results_2025_26.json\n"
     },
     {
       "id": "A-law-change",
@@ -180,7 +184,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.profile",
       "status": "passed",
       "reason": "",
-      "seconds": 104.15,
+      "seconds": 105.02,
       "writes": [
         "project_b/results/profile_raw.json",
         "project_b/results/profile_raw.md"
@@ -193,7 +197,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.clean",
       "status": "passed",
       "reason": "",
-      "seconds": 113.48,
+      "seconds": 114.08,
       "writes": [
         "project_b/results/clean_report.json",
         "project_b/data/clean/"
@@ -206,7 +210,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.reference",
       "status": "passed",
       "reason": "",
-      "seconds": 3.47,
+      "seconds": 3.54,
       "writes": [
         "project_b/reference/reference_tables.json"
       ],
@@ -218,7 +222,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.injector --self-check",
       "status": "passed",
       "reason": "",
-      "seconds": 0.81,
+      "seconds": 0.75,
       "writes": [
         "project_b/results/injector_self_check.json"
       ],
@@ -230,11 +234,11 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark --batches 3 --batch-size 5000 --rates 0.02,0.20",
       "status": "passed",
       "reason": "",
-      "seconds": 48.48,
+      "seconds": 48.41,
       "writes": [
         "project_b/results/benchmark.json"
       ],
-      "output_tail": "=0.000 raw_alarm=1.000 398,944 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 90,635 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 61,084 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,741 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
+      "output_tail": "=0.000 raw_alarm=1.000 396,042 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 90,422 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 61,201 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,760 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
     },
     {
       "id": "B-benchmark-llm",
@@ -242,7 +246,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark_llm",
       "status": "passed",
       "reason": "",
-      "seconds": 3.56,
+      "seconds": 3.63,
       "writes": [
         "project_b/results/benchmark_llm.json"
       ],
@@ -254,7 +258,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.pipeline --batches 3",
       "status": "passed",
       "reason": "",
-      "seconds": 26.82,
+      "seconds": 26.66,
       "writes": [
         "project_b/results/pipeline.json"
       ],
@@ -266,7 +270,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.experiment_pii --model gemini-3.1-flash-lite",
       "status": "passed",
       "reason": "",
-      "seconds": 1.92,
+      "seconds": 1.86,
       "writes": [
         "project_b/results/experiment_pii.json"
       ],

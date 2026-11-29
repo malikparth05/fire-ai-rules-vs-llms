@@ -530,7 +530,10 @@ def main(argv: list[str] | None = None) -> int:
             "benchmark_results.json for FY 2024-25, which is why "
             "project_a/results_archive exists: the figures in RESULTS_A.md come "
             "from several runs, because no single run fits inside a 20-request "
-            "daily quota. run_all.py passes a per-run path instead."
+            "daily quota. run_all.py passes the canonical committed path, so "
+            "that the artifact DECISION_MATRIX cites is refreshed by the one "
+            "command; it used to pass a per-run path under runs/, which is "
+            "gitignored, and the committed file went stale unnoticed."
         ))
     parser.add_argument("--phases", default="accuracy,parser,determinism",
                         help="comma-separated: accuracy, parser, determinism. "
@@ -578,10 +581,15 @@ def main(argv: list[str] | None = None) -> int:
         "llm_sample_case_ids": [c["case_id"] for c in llm_cases],
         "llm_sample_reasons": sample_reasons(),
         "sampling_note": (
-            "Implementation A runs on every case. Implementations B and the "
-            "parser run on a stratified sample because the Gemini free tier "
-            "allows 20 requests per model per day (measured). A sampled figure "
-            "is never a full-suite figure."),
+            "Implementation A and C run on every case. Implementation B runs on "
+            "a FIXED, HAND-PICKED list of the hardest boundary cases - not a "
+            "stratified or random sample - listed in llm_sample_case_ids with a "
+            "reason each; the parser's sample is stratified to preserve the "
+            "extract/clarify and English/Hinglish proportions. Both are sampled "
+            "because the Gemini free tier allows 20 requests per model per day "
+            "(measured). A sampled figure is never a full-suite figure, and B's "
+            "accuracy is NOT like-for-like with A's or C's: B is scored on the "
+            "twenty cases chosen to be hardest, they are scored on all of them."),
         "determinism_subset_case_ids": ([c["case_id"] for c in subset]
                                         if "determinism" in phases else []),
         "phases_run": sorted(phases),

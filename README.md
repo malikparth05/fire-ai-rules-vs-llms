@@ -96,7 +96,13 @@ pip install -r requirements.txt
 cp .env.example .env     # then put a Gemini API key in it, only needed for --live
 ```
 
-Python 3.10+; built and measured on 3.12.7.
+**Python 3.11+ to install `requirements.txt`; 3.10 runs the code.** Built and
+measured on 3.12.7. The assignment says 3.10+, and every line here runs on
+3.10 — but the pinned `google-genai==3.6.1` declares `Requires-Python >=3.11`,
+so `pip install -r requirements.txt` fails there. The SDK is imported lazily
+and only on a live call, so the default offline run never touches it: on 3.10,
+install the rest and skip that one line, or use `google-genai==2.33.0`.
+`requirements.txt` says the same beside the pin.
 
 ## What to read, in order
 

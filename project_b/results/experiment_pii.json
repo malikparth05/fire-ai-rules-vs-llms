@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T10:06:19.932581+00:00",
+  "generated_at_utc": "2026-11-29T13:11:13.059662+00:00",
   "question": "Can the LLM tell personal data from an agency's own contact details? The regexes cannot: they are the same shape.",
   "live": false,
   "sample": {

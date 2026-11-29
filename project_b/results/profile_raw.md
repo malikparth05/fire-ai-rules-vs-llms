@@ -19,14 +19,14 @@ the data, not a defect, but it bounds what a detector may assume).
 | P06 | resolution_description contradicts status | defect | 77,028 | 3,224,723 | 2.3887% |
 | P07 | Repeated unique_key | defect | 0 | 3,224,723 | 0.0000% |
 | P08 | Exact duplicate rows (identical in all 21 non-key columns) | defect | 38,588 | 3,224,723 | 1.1966% |
-| P09 | Near-duplicate candidate pairs | defect | 301,866 | 3,224,723 | 9.3610% |
+| P09 | Near-duplicate candidate pairs | defect | 301,866 | 3,224,723 | — |
 | P10 | Coordinate problems | defect | 0 | 3,224,723 | 0.0000% |
 | P11 | ZIP code and borough disagree | defect | 1,614 | 3,186,200 | 0.0507% |
 | P12 | incident_zip is not five digits | defect | 3 | 3,224,723 | 0.0001% |
 | P13 | borough is 'Unspecified' | known_unknown | 5,994 | 3,224,723 | 0.1859% |
 | P14 | complaint_type / descriptor pairs seen exactly once | shape | 84 | 1,226 | 6.8515% |
 | P15 | Leading/trailing or doubled whitespace in categorical fields | defect | 1,084 | 32,247,230 | 0.0034% |
-| P16 | Empty-value rate per agency, per field (the null-spike baseline) | shape | 14 | 14 | 100.0000% |
+| P16 | Empty-value rate per agency, per field (the null-spike baseline) | shape | 14 | 14 | — |
 | P17 | Personal data in free-text fields | defect | 113,339 | 3,224,723 | 3.5147% |
 | P18 | Numeric columns holding values that are not numbers | defect | 0 | 16,123,615 | 0.0000% |
 

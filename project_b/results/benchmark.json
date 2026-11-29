@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T10:05:01.965457+00:00",
-  "finished_at_utc": "2026-11-29T10:05:48.951545+00:00",
+  "generated_at_utc": "2026-11-29T13:09:55.241157+00:00",
+  "finished_at_utc": "2026-11-29T13:10:42.216221+00:00",
   "configuration": {
     "batches_per_condition": 3,
     "batch_size": 5000,
@@ -24,7 +24,7 @@
       "raw:2023-01-01:002"
     ],
     "fit_seconds": {
-      "stats_ml": 11.786481167000602
+      "stats_ml": 12.09852937499818
     }
   },
   "hardware": {
@@ -72,12 +72,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 885931181.1302441,
-        "seconds_per_million_rows": 0.0011287558461642927,
+        "rows_per_second": 755769421.8798918,
+        "seconds_per_million_rows": 0.0013231548817000457,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.1381621448823284e-08,
-        "cost_per_million_rows_usd": 1.1381621448823284e-08
+        "compute_cost_per_million_rows_usd": 1.3341811723808793e-08,
+        "cost_per_million_rows_usd": 1.3341811723808793e-08
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -85,7 +85,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 5.0794013077393174e-05,
+      "seconds_measured": 5.954196967650205e-05,
       "variants_exercised": {
         "action": {
           "dropped": 3
@@ -127,12 +127,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 2842168951.632026,
-        "seconds_per_million_rows": 0.00035184396741290885,
+        "rows_per_second": 2577616189.593433,
+        "seconds_per_million_rows": 0.00038795535349183617,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 3.547760004746831e-09,
-        "cost_per_million_rows_usd": 3.547760004746831e-09
+        "compute_cost_per_million_rows_usd": 3.911883147709348e-09,
+        "cost_per_million_rows_usd": 3.911883147709348e-09
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -140,7 +140,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 1.58329785335809e-05,
+      "seconds_measured": 1.7457990907132626e-05,
       "variants_exercised": {
         "action": {
           "dropped": 3
@@ -182,12 +182,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 25151945.60345255,
-        "seconds_per_million_rows": 0.03975835570599884,
+        "rows_per_second": 21859707.291172713,
+        "seconds_per_million_rows": 0.04574626671253807,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 4.0089675336882157e-07,
-        "cost_per_million_rows_usd": 4.0089675336882157e-07
+        "compute_cost_per_million_rows_usd": 4.612748560180922e-07,
+        "cost_per_million_rows_usd": 4.612748560180922e-07
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -195,7 +195,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.0017891260067699477,
+      "seconds_measured": 0.002058582002064213,
       "variants_exercised": {
         "style": {
           "thousands_separator": 2,
@@ -238,12 +238,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 245547.85184620816,
-        "seconds_per_million_rows": 4.072525955659027,
+        "rows_per_second": 245473.2911603568,
+        "seconds_per_million_rows": 4.073762955118178,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 4.106463671956185e-05,
-        "cost_per_million_rows_usd": 4.106463671956185e-05
+        "compute_cost_per_million_rows_usd": 4.107710979744162e-05,
+        "cost_per_million_rows_usd": 4.107710979744162e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -251,7 +251,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.1832636680046562,
+      "seconds_measured": 0.183319332980318,
       "variants_exercised": {
         "style": {
           "thousands_separator": 2,
@@ -294,12 +294,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 13955651.896439014,
-        "seconds_per_million_rows": 0.07165555628792693,
+        "rows_per_second": 14292515.590868829,
+        "seconds_per_million_rows": 0.06996668946360134,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 7.225268592365964e-07,
-        "cost_per_million_rows_usd": 7.225268592365964e-07
+        "compute_cost_per_million_rows_usd": 7.054974520913135e-07,
+        "cost_per_million_rows_usd": 7.054974520913135e-07
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -307,7 +307,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.003224500032956712,
+      "seconds_measured": 0.0031485010258620605,
       "variants_exercised": {},
       "notes": []
     },
@@ -345,12 +345,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 3690818.6474257843,
-        "seconds_per_million_rows": 0.27094259987481767,
+        "rows_per_second": 3749206.419351752,
+        "seconds_per_million_rows": 0.2667231110131575,
         "mean_explanation_score": null,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.7320045487377448e-06,
-        "cost_per_million_rows_usd": 2.7320045487377448e-06
+        "compute_cost_per_million_rows_usd": 2.6894580360493376e-06,
+        "cost_per_million_rows_usd": 2.6894580360493376e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -358,7 +358,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.012192416994366795,
+      "seconds_measured": 0.012002539995592088,
       "variants_exercised": {},
       "notes": []
     },
@@ -396,12 +396,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 13906404.852632944,
-        "seconds_per_million_rows": 0.07190931161555152,
+        "rows_per_second": 13744999.162266057,
+        "seconds_per_million_rows": 0.07275373306280623,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 7.250855587901444e-07,
-        "cost_per_million_rows_usd": 7.250855587901444e-07
+        "compute_cost_per_million_rows_usd": 7.336001417166295e-07,
+        "cost_per_million_rows_usd": 7.336001417166295e-07
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -409,7 +409,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.003235919022699818,
+      "seconds_measured": 0.0032739179878262803,
       "variants_exercised": {},
       "notes": []
     },
@@ -447,12 +447,12 @@
         "clean_row_false_alarm_rate": 0.0118,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.009533333333333333,
-        "rows_per_second": 152938.93368498795,
-        "seconds_per_million_rows": 6.538557422269756,
+        "rows_per_second": 136086.46287834758,
+        "seconds_per_million_rows": 7.348269466698791,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 6.59304540078867e-05,
-        "cost_per_million_rows_usd": 6.59304540078867e-05
+        "compute_cost_per_million_rows_usd": 7.409505045587947e-05,
+        "cost_per_million_rows_usd": 7.409505045587947e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -460,7 +460,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.29423508400213905,
+      "seconds_measured": 0.3306721260014456,
       "variants_exercised": {},
       "notes": []
     },
@@ -498,12 +498,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.002533333333333333,
-        "rows_per_second": 484601.2446650904,
-        "seconds_per_million_rows": 2.063552273150069,
+        "rows_per_second": 471104.34197935567,
+        "seconds_per_million_rows": 2.1226720089194617,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.080748542092986e-05,
-        "cost_per_million_rows_usd": 2.080748542092986e-05
+        "compute_cost_per_million_rows_usd": 2.1403609423271238e-05,
+        "cost_per_million_rows_usd": 2.1403609423271238e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -511,7 +511,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.09347891797369812,
+      "seconds_measured": 0.09615704200405162,
       "variants_exercised": {},
       "notes": []
     },
@@ -549,12 +549,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 503069.4509677197,
-        "seconds_per_million_rows": 1.9877971084834698,
+        "rows_per_second": 479794.9400210899,
+        "seconds_per_million_rows": 2.0842237309881675,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.0043620843874985e-05,
-        "cost_per_million_rows_usd": 2.0043620843874985e-05
+        "compute_cost_per_million_rows_usd": 2.1015922620797355e-05,
+        "cost_per_million_rows_usd": 2.1015922620797355e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -562,7 +562,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.09004720901430119,
+      "seconds_measured": 0.09441533501376398,
       "variants_exercised": {},
       "notes": []
     },
@@ -600,12 +600,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.059866666666666665,
-        "rows_per_second": 635279.0214805137,
-        "seconds_per_million_rows": 1.5741114788734978,
+        "rows_per_second": 644497.3520240692,
+        "seconds_per_million_rows": 1.5515967549896998,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.587229074530777e-05,
-        "cost_per_million_rows_usd": 1.587229074530777e-05
+        "compute_cost_per_million_rows_usd": 1.5645267279479474e-05,
+        "cost_per_million_rows_usd": 1.5645267279479474e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -613,7 +613,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.07130724999296945,
+      "seconds_measured": 0.0702873330010334,
       "variants_exercised": {},
       "notes": []
     },
@@ -651,12 +651,12 @@
         "clean_row_false_alarm_rate": 0.0054,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0532,
-        "rows_per_second": 24422.79853436601,
-        "seconds_per_million_rows": 40.94534860912322,
+        "rows_per_second": 24197.69677215081,
+        "seconds_per_million_rows": 41.32624726295862,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00041286559847532583,
-        "cost_per_million_rows_usd": 0.00041286559847532583
+        "compute_cost_per_million_rows_usd": 0.00041670632656816604,
+        "cost_per_million_rows_usd": 0.00041670632656816604
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -664,7 +664,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 1.8548242919932818,
+      "seconds_measured": 1.8720790010120254,
       "variants_exercised": {},
       "notes": []
     },
@@ -702,12 +702,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 75726.19324022942,
-        "seconds_per_million_rows": 13.205470355913146,
+        "rows_per_second": 79711.17403606062,
+        "seconds_per_million_rows": 12.545292577770953,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00013315515942212422,
-        "cost_per_million_rows_usd": 0.00013315515942212422
+        "compute_cost_per_million_rows_usd": 0.0001264983668258571,
+        "cost_per_million_rows_usd": 0.0001264983668258571
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -715,7 +715,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.5942461660160916,
+      "seconds_measured": 0.5645381659996929,
       "variants_exercised": {},
       "notes": []
     },
@@ -753,12 +753,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 88112.13839854776,
-        "seconds_per_million_rows": 11.349174111253685,
+        "rows_per_second": 87864.23294734086,
+        "seconds_per_million_rows": 11.381195356241532,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00011443750562180799,
-        "cost_per_million_rows_usd": 0.00011443750562180799
+        "compute_cost_per_million_rows_usd": 0.00011476038650876878,
+        "cost_per_million_rows_usd": 0.00011476038650876878
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -766,7 +766,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.5107128350064158,
+      "seconds_measured": 0.5121537910308689,
       "variants_exercised": {},
       "notes": []
     },
@@ -804,12 +804,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 0.0012,
-        "rows_per_second": 6602679.360783774,
-        "seconds_per_million_rows": 0.15145366681584466,
+        "rows_per_second": 6460642.9840305075,
+        "seconds_per_million_rows": 0.15478335553780198,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.527157807059767e-06,
-        "cost_per_million_rows_usd": 1.527157807059767e-06
+        "compute_cost_per_million_rows_usd": 1.5607321683395035e-06,
+        "cost_per_million_rows_usd": 1.5607321683395035e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -817,7 +817,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.00681541500671301,
+      "seconds_measured": 0.006965250999201089,
       "variants_exercised": {},
       "notes": []
     },
@@ -855,12 +855,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 0.0012,
-        "rows_per_second": 8981363.70301994,
-        "seconds_per_million_rows": 0.11134166626207943,
+        "rows_per_second": 8951146.471361376,
+        "seconds_per_million_rows": 0.11171753285452722,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.1226951348093008e-06,
-        "cost_per_million_rows_usd": 1.1226951348093008e-06
+        "compute_cost_per_million_rows_usd": 1.1264851229498161e-06,
+        "cost_per_million_rows_usd": 1.1264851229498161e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -868,7 +868,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.005010374981793575,
+      "seconds_measured": 0.005027288978453726,
       "variants_exercised": {},
       "notes": []
     },
@@ -906,12 +906,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 6.666666666666667e-05,
-        "rows_per_second": 869034.1074012798,
-        "seconds_per_million_rows": 1.1507028222291005,
+        "rows_per_second": 899550.2070201235,
+        "seconds_per_million_rows": 1.1116666887472901,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.1602920124143429e-05,
-        "cost_per_million_rows_usd": 1.1602920124143429e-05
+        "compute_cost_per_million_rows_usd": 1.120930577820184e-05,
+        "cost_per_million_rows_usd": 1.120930577820184e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -919,7 +919,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.05178162700030953,
+      "seconds_measured": 0.050025000993628055,
       "variants_exercised": {},
       "notes": []
     },
@@ -957,12 +957,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 6.666666666666667e-05,
-        "rows_per_second": 771665.5789519489,
-        "seconds_per_million_rows": 1.295898154947079,
+        "rows_per_second": 778747.1256903778,
+        "seconds_per_million_rows": 1.2841138888486765,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.3066973062383045e-05,
-        "cost_per_million_rows_usd": 1.3066973062383045e-05
+        "compute_cost_per_million_rows_usd": 1.2948148379224155e-05,
+        "cost_per_million_rows_usd": 1.2948148379224155e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -970,7 +970,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.05831541697261855,
+      "seconds_measured": 0.05778512499819044,
       "variants_exercised": {},
       "notes": []
     },
@@ -1008,12 +1008,12 @@
         "clean_row_false_alarm_rate": 0.0005333333333333334,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.009266666666666666,
-        "rows_per_second": 843212.4261868638,
-        "seconds_per_million_rows": 1.1859407771327015,
+        "rows_per_second": 840562.4347845122,
+        "seconds_per_million_rows": 1.1896796223785107,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.1958236169421406e-05,
-        "cost_per_million_rows_usd": 1.1958236169421406e-05
+        "compute_cost_per_million_rows_usd": 1.1995936192316649e-05,
+        "cost_per_million_rows_usd": 1.1995936192316649e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1021,7 +1021,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.05336733497097157,
+      "seconds_measured": 0.05353558300703298,
       "variants_exercised": {},
       "notes": []
     },
@@ -1059,12 +1059,12 @@
         "clean_row_false_alarm_rate": 0.006466666666666667,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.011666666666666667,
-        "rows_per_second": 91077.96859873933,
-        "seconds_per_million_rows": 10.979603688853482,
+        "rows_per_second": 91528.20841787619,
+        "seconds_per_million_rows": 10.925593511395467,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00011071100386260595,
-        "cost_per_million_rows_usd": 0.00011071100386260595
+        "compute_cost_per_million_rows_usd": 0.00011016640123990429,
+        "cost_per_million_rows_usd": 0.00011016640123990429
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1072,7 +1072,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.4940821659984067,
+      "seconds_measured": 0.491651708012796,
       "variants_exercised": {},
       "notes": []
     },
@@ -1110,12 +1110,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.03673333333333333,
-        "rows_per_second": 416924.99805851135,
-        "seconds_per_million_rows": 2.398512933157488,
+        "rows_per_second": 422205.6769462408,
+        "seconds_per_million_rows": 2.368513865642146,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.4185005409338003e-05,
-        "cost_per_million_rows_usd": 2.4185005409338003e-05
+        "compute_cost_per_million_rows_usd": 2.388251481189164e-05,
+        "cost_per_million_rows_usd": 2.388251481189164e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1123,7 +1123,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.10793308199208695,
+      "seconds_measured": 0.10658312395389657,
       "variants_exercised": {
         "direction": {
           "open_status_closure_text": 198,
@@ -1166,12 +1166,12 @@
         "clean_row_false_alarm_rate": 0.0004,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.002533333333333333,
-        "rows_per_second": 93493.40461627596,
-        "seconds_per_million_rows": 10.695941645341614,
+        "rows_per_second": 93836.3098623882,
+        "seconds_per_million_rows": 10.656855554811449,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00010785074492386128,
-        "cost_per_million_rows_usd": 0.00010785074492386128
+        "compute_cost_per_million_rows_usd": 0.00010745662684434876,
+        "cost_per_million_rows_usd": 0.00010745662684434876
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1179,7 +1179,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.48131737404037267,
+      "seconds_measured": 0.47955849996651523,
       "variants_exercised": {
         "direction": {
           "open_status_closure_text": 198,
@@ -1222,12 +1222,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.022866666666666667,
-        "rows_per_second": 72279.88227519608,
-        "seconds_per_million_rows": 13.83510831122597,
+        "rows_per_second": 73145.90872349503,
+        "seconds_per_million_rows": 13.671304621837207,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00013950400880486185,
-        "cost_per_million_rows_usd": 0.00013950400880486185
+        "compute_cost_per_million_rows_usd": 0.00013785232160352516,
+        "cost_per_million_rows_usd": 0.00013785232160352516
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1235,7 +1235,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.6225798740051687,
+      "seconds_measured": 0.6152087079826742,
       "variants_exercised": {},
       "notes": []
     },
@@ -1273,12 +1273,12 @@
         "clean_row_false_alarm_rate": 0.007266666666666667,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.07433333333333333,
-        "rows_per_second": 10897.777032430813,
-        "seconds_per_million_rows": 91.76183335593022,
+        "rows_per_second": 11005.972375049105,
+        "seconds_per_million_rows": 90.85975922191412,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.0009252651530056297,
-        "cost_per_million_rows_usd": 0.0009252651530056297
+        "compute_cost_per_million_rows_usd": 0.0009161692388209672,
+        "cost_per_million_rows_usd": 0.0009161692388209672
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1286,7 +1286,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 4.12928250101686,
+      "seconds_measured": 4.088689164986135,
       "variants_exercised": {},
       "notes": []
     },
@@ -1324,12 +1324,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 1067236498.7446313,
-        "seconds_per_million_rows": 0.0009369994384340114,
+        "rows_per_second": 1217664720.3413455,
+        "seconds_per_million_rows": 0.0008212441268066566,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 9.44807767087628e-09,
-        "cost_per_million_rows_usd": 9.44807767087628e-09
+        "compute_cost_per_million_rows_usd": 8.280878278633787e-09,
+        "cost_per_million_rows_usd": 8.280878278633787e-09
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1337,7 +1337,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 4.216497472953051e-05,
+      "seconds_measured": 3.695598570629954e-05,
       "variants_exercised": {
         "action": {
           "dropped": 3
@@ -1379,12 +1379,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 1978020833.9298017,
-        "seconds_per_million_rows": 0.0005055558479701479,
+        "rows_per_second": 2565416761.5473256,
+        "seconds_per_million_rows": 0.00038980021296689904,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 5.097688133698991e-09,
-        "cost_per_million_rows_usd": 5.097688133698991e-09
+        "compute_cost_per_million_rows_usd": 3.930485480749565e-09,
+        "cost_per_million_rows_usd": 3.930485480749565e-09
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1392,7 +1392,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 2.2750013158656657e-05,
+      "seconds_measured": 1.754100958351046e-05,
       "variants_exercised": {
         "action": {
           "dropped": 3
@@ -1434,12 +1434,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 39143232.285245605,
-        "seconds_per_million_rows": 0.025547200412903395,
+        "rows_per_second": 39165955.527025364,
+        "seconds_per_million_rows": 0.025532378478803568,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.5760093749677586e-07,
-        "cost_per_million_rows_usd": 2.5760093749677586e-07
+        "compute_cost_per_million_rows_usd": 2.5745148299460265e-07,
+        "cost_per_million_rows_usd": 2.5745148299460265e-07
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1447,7 +1447,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.0011496240185806528,
+      "seconds_measured": 0.0011489570315461606,
       "variants_exercised": {
         "style": {
           "thousands_separator": 2,
@@ -1490,12 +1490,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 244458.65332652983,
-        "seconds_per_million_rows": 4.090671311455986,
+        "rows_per_second": 245506.77051154026,
+        "seconds_per_million_rows": 4.073207422819299,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 4.1247602390514525e-05,
-        "cost_per_million_rows_usd": 4.1247602390514525e-05
+        "compute_cost_per_million_rows_usd": 4.107150818009459e-05,
+        "cost_per_million_rows_usd": 4.107150818009459e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1503,7 +1503,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.18408020901551936,
+      "seconds_measured": 0.18329433402686846,
       "variants_exercised": {
         "style": {
           "thousands_separator": 2,
@@ -1546,12 +1546,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 6389134.943962414,
-        "seconds_per_million_rows": 0.15651571124585137,
+        "rows_per_second": 6561560.198632441,
+        "seconds_per_million_rows": 0.15240277765163532,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.5782000883956678e-06,
-        "cost_per_million_rows_usd": 1.5782000883956678e-06
+        "compute_cost_per_million_rows_usd": 1.5367280079873229e-06,
+        "cost_per_million_rows_usd": 1.5367280079873229e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1559,7 +1559,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.007043207006063312,
+      "seconds_measured": 0.006858124994323589,
       "variants_exercised": {},
       "notes": []
     },
@@ -1597,12 +1597,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 434620.93810700235,
-        "seconds_per_million_rows": 2.3008555555457457,
+        "rows_per_second": 433526.70479415584,
+        "seconds_per_million_rows": 2.30666297817758,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.3200293518419603e-05,
-        "cost_per_million_rows_usd": 2.3200293518419603e-05
+        "compute_cost_per_million_rows_usd": 2.325885169662393e-05,
+        "cost_per_million_rows_usd": 2.325885169662393e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1610,7 +1610,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.10353849999955855,
+      "seconds_measured": 0.10379983401799109,
       "variants_exercised": {},
       "notes": []
     },
@@ -1648,12 +1648,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 2034151.0440639951,
-        "seconds_per_million_rows": 0.4916055781197631,
+        "rows_per_second": 2081201.451669391,
+        "seconds_per_million_rows": 0.48049168868197334,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 4.957022912707611e-06,
-        "cost_per_million_rows_usd": 4.957022912707611e-06
+        "compute_cost_per_million_rows_usd": 4.844957860876564e-06,
+        "cost_per_million_rows_usd": 4.844957860876564e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1661,7 +1661,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.022122251015389338,
+      "seconds_measured": 0.0216221259906888,
       "variants_exercised": {},
       "notes": []
     },
@@ -1699,12 +1699,12 @@
         "clean_row_false_alarm_rate": 0.0118,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.009533333333333333,
-        "rows_per_second": 145650.33385886604,
-        "seconds_per_million_rows": 6.8657583783432425,
+        "rows_per_second": 143913.1340276054,
+        "seconds_per_million_rows": 6.948636111337691,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 6.922973031496102e-05,
-        "cost_per_million_rows_usd": 6.922973031496102e-05
+        "compute_cost_per_million_rows_usd": 7.006541412265505e-05,
+        "cost_per_million_rows_usd": 7.006541412265505e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1712,7 +1712,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.3089591270254459,
+      "seconds_measured": 0.3126886250101961,
       "variants_exercised": {},
       "notes": []
     },
@@ -1750,12 +1750,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.002533333333333333,
-        "rows_per_second": 435359.66532351496,
-        "seconds_per_million_rows": 2.296951416610682,
+        "rows_per_second": 441227.333287262,
+        "seconds_per_million_rows": 2.2664053755458253,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.3160926784157707e-05,
-        "cost_per_million_rows_usd": 2.3160926784157707e-05
+        "compute_cost_per_million_rows_usd": 2.2852920870087074e-05,
+        "cost_per_million_rows_usd": 2.2852920870087074e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1763,7 +1763,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.11025366799731273,
+      "seconds_measured": 0.1087874580261996,
       "variants_exercised": {},
       "notes": []
     },
@@ -1801,12 +1801,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 498137.39680716867,
-        "seconds_per_million_rows": 2.007478270873738,
+        "rows_per_second": 502385.46221428824,
+        "seconds_per_million_rows": 1.990503458425034,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.0242072564643524e-05,
-        "cost_per_million_rows_usd": 2.0242072564643524e-05
+        "compute_cost_per_million_rows_usd": 2.0070909872452425e-05,
+        "cost_per_million_rows_usd": 2.0070909872452425e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1814,7 +1814,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.09635895700193942,
+      "seconds_measured": 0.09554416600440163,
       "variants_exercised": {},
       "notes": []
     },
@@ -1852,12 +1852,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.059866666666666665,
-        "rows_per_second": 597255.1051740532,
-        "seconds_per_million_rows": 1.674326416529463,
+        "rows_per_second": 619839.0489161832,
+        "seconds_per_million_rows": 1.6133220418244794,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.6882791366672085e-05,
-        "cost_per_million_rows_usd": 1.6882791366672085e-05
+        "compute_cost_per_million_rows_usd": 1.6267663921730166e-05,
+        "cost_per_million_rows_usd": 1.6267663921730166e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1865,7 +1865,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.08036766799341422,
+      "seconds_measured": 0.07743945800757501,
       "variants_exercised": {},
       "notes": []
     },
@@ -1903,12 +1903,12 @@
         "clean_row_false_alarm_rate": 0.0054,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0532,
-        "rows_per_second": 15633.919186541978,
-        "seconds_per_million_rows": 63.96348785407705,
+        "rows_per_second": 15635.939314415342,
+        "seconds_per_million_rows": 63.955223916612645,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.000644965169195277,
-        "cost_per_million_rows_usd": 0.000644965169195277
+        "compute_cost_per_million_rows_usd": 0.0006448818411591775,
+        "cost_per_million_rows_usd": 0.0006448818411591775
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1916,7 +1916,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 3.0702474169956986,
+      "seconds_measured": 3.069850747997407,
       "variants_exercised": {},
       "notes": []
     },
@@ -1954,12 +1954,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 75066.47561637401,
-        "seconds_per_million_rows": 13.321525911386644,
+        "rows_per_second": 79294.82820338108,
+        "seconds_per_million_rows": 12.611162955484664,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00013432538627314867,
-        "cost_per_million_rows_usd": 0.00013432538627314867
+        "compute_cost_per_million_rows_usd": 0.00012716255980113703,
+        "cost_per_million_rows_usd": 0.00012716255980113703
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -1967,7 +1967,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.5994686660123989,
+      "seconds_measured": 0.5675023329968099,
       "variants_exercised": {},
       "notes": []
     },
@@ -2005,12 +2005,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.0,
-        "rows_per_second": 83266.63012727468,
-        "seconds_per_million_rows": 12.009612956252468,
+        "rows_per_second": 87699.55319655077,
+        "seconds_per_million_rows": 11.402566644311365,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00012109693064221238,
-        "cost_per_million_rows_usd": 0.00012109693064221238
+        "compute_cost_per_million_rows_usd": 0.0001149758803301396,
+        "cost_per_million_rows_usd": 0.0001149758803301396
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2018,7 +2018,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.540432583031361,
+      "seconds_measured": 0.5131154989940114,
       "variants_exercised": {},
       "notes": []
     },
@@ -2056,12 +2056,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 0.0012,
-        "rows_per_second": 827373.1823416363,
-        "seconds_per_million_rows": 1.2086444440582353,
+        "rows_per_second": 807545.48954584,
+        "seconds_per_million_rows": 1.2383203335856605,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.2187164810920538e-05,
-        "cost_per_million_rows_usd": 1.2187164810920538e-05
+        "compute_cost_per_million_rows_usd": 1.2486396696988744e-05,
+        "cost_per_million_rows_usd": 1.2486396696988744e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2069,7 +2069,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.05438899998262059,
+      "seconds_measured": 0.05572441501135472,
       "variants_exercised": {},
       "notes": []
     },
@@ -2107,12 +2107,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 0.0012,
-        "rows_per_second": 1522003.6075008546,
-        "seconds_per_million_rows": 0.6570286660765609,
+        "rows_per_second": 1533589.807759513,
+        "seconds_per_million_rows": 0.6520648448107144,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 6.6250390496053225e-06,
-        "cost_per_million_rows_usd": 6.6250390496053225e-06
+        "compute_cost_per_million_rows_usd": 6.574987185174703e-06,
+        "cost_per_million_rows_usd": 6.574987185174703e-06
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2120,7 +2120,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.029566289973445237,
+      "seconds_measured": 0.029342918016482145,
       "variants_exercised": {},
       "notes": []
     },
@@ -2158,12 +2158,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 6.666666666666667e-05,
-        "rows_per_second": 798697.2361444035,
-        "seconds_per_million_rows": 1.2520388887626015,
+        "rows_per_second": 790455.4022371679,
+        "seconds_per_million_rows": 1.2650935108669932,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.2624725461689565e-05,
-        "cost_per_million_rows_usd": 1.2624725461689565e-05
+        "compute_cost_per_million_rows_usd": 1.2756359567908848e-05,
+        "cost_per_million_rows_usd": 1.2756359567908848e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2171,7 +2171,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.05634174999431707,
+      "seconds_measured": 0.056929207989014685,
       "variants_exercised": {},
       "notes": []
     },
@@ -2209,12 +2209,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 0.3333333333333333,
         "raw_row_alarm_rate": 6.666666666666667e-05,
-        "rows_per_second": 706376.3507656646,
-        "seconds_per_million_rows": 1.4156759338220584,
+        "rows_per_second": 703092.9543122887,
+        "seconds_per_million_rows": 1.4222870445034155,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.4274732332705754e-05,
-        "cost_per_million_rows_usd": 1.4274732332705754e-05
+        "compute_cost_per_million_rows_usd": 1.4341394365409439e-05,
+        "cost_per_million_rows_usd": 1.4341394365409439e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2222,7 +2222,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.06370541702199262,
+      "seconds_measured": 0.0640029170026537,
       "variants_exercised": {},
       "notes": []
     },
@@ -2260,12 +2260,12 @@
         "clean_row_false_alarm_rate": 0.0005333333333333334,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.009266666666666666,
-        "rows_per_second": 705393.6451666963,
-        "seconds_per_million_rows": 1.4176481555397105,
+        "rows_per_second": 746466.6995859926,
+        "seconds_per_million_rows": 1.3396444885681071,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 1.4294618901692081e-05,
-        "cost_per_million_rows_usd": 1.4294618901692081e-05
+        "compute_cost_per_million_rows_usd": 1.350808192639508e-05,
+        "cost_per_million_rows_usd": 1.350808192639508e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2273,7 +2273,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.06379416699928697,
+      "seconds_measured": 0.06028400198556483,
       "variants_exercised": {},
       "notes": []
     },
@@ -2311,12 +2311,12 @@
         "clean_row_false_alarm_rate": 0.006466666666666667,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.011666666666666667,
-        "rows_per_second": 86278.36809480247,
-        "seconds_per_million_rows": 11.590390755898424,
+        "rows_per_second": 87955.43234613352,
+        "seconds_per_million_rows": 11.369394400389865,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00011686977345530911,
-        "cost_per_million_rows_usd": 0.00011686977345530911
+        "compute_cost_per_million_rows_usd": 0.00011464139353726448,
+        "cost_per_million_rows_usd": 0.00011464139353726448
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2324,7 +2324,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.521567584015429,
+      "seconds_measured": 0.5116227480175439,
       "variants_exercised": {},
       "notes": []
     },
@@ -2362,12 +2362,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.03673333333333333,
-        "rows_per_second": 398943.68577076035,
-        "seconds_per_million_rows": 2.506619444466196,
+        "rows_per_second": 396042.36105959956,
+        "seconds_per_million_rows": 2.524982421891764,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 2.5275079398367476e-05,
-        "cost_per_million_rows_usd": 2.5275079398367476e-05
+        "compute_cost_per_million_rows_usd": 2.546023942074195e-05,
+        "cost_per_million_rows_usd": 2.546023942074195e-05
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2375,7 +2375,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.11279787500097882,
+      "seconds_measured": 0.11362420898512937,
       "variants_exercised": {
         "direction": {
           "open_status_closure_text": 2113,
@@ -2418,12 +2418,12 @@
         "clean_row_false_alarm_rate": 0.0004,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.002533333333333333,
-        "rows_per_second": 90635.08000627776,
-        "seconds_per_million_rows": 11.033255555472957,
+        "rows_per_second": 90421.50708853613,
+        "seconds_per_million_rows": 11.05931577783647,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00011125199351768564,
-        "cost_per_million_rows_usd": 0.00011125199351768564
+        "compute_cost_per_million_rows_usd": 0.00011151476742651774,
+        "cost_per_million_rows_usd": 0.00011151476742651774
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2431,7 +2431,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.4964964999962831,
+      "seconds_measured": 0.4976692100026412,
       "variants_exercised": {
         "direction": {
           "open_status_closure_text": 2113,
@@ -2474,12 +2474,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.022866666666666667,
-        "rows_per_second": 61083.537079700196,
-        "seconds_per_million_rows": 16.371023156292114,
+        "rows_per_second": 61201.10905589983,
+        "seconds_per_million_rows": 16.339573178104022,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.00016507448349261213,
-        "cost_per_million_rows_usd": 0.00016507448349261213
+        "compute_cost_per_million_rows_usd": 0.00016475736287921555,
+        "cost_per_million_rows_usd": 0.00016475736287921555
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2487,7 +2487,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 0.7366960420331452,
+      "seconds_measured": 0.735280793014681,
       "variants_exercised": {},
       "notes": []
     },
@@ -2525,12 +2525,12 @@
         "clean_row_false_alarm_rate": 0.007266666666666667,
         "raw_batch_alarm_rate": 1.0,
         "raw_row_alarm_rate": 0.07433333333333333,
-        "rows_per_second": 10741.11752201157,
-        "seconds_per_million_rows": 93.10018235539448,
+        "rows_per_second": 10759.881030313767,
+        "seconds_per_million_rows": 92.93783055618405,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0,
-        "compute_cost_per_million_rows_usd": 0.0009387601720835609,
-        "cost_per_million_rows_usd": 0.0009387601720835609
+        "compute_cost_per_million_rows_usd": 0.0009371231247748558,
+        "cost_per_million_rows_usd": 0.0009371231247748558
       },
       "cost_basis": {
         "api_cost_usd_measured": 0.0,
@@ -2538,7 +2538,7 @@
         "compute_price_note": "declared parameter, not measured: AWS c7g.medium on-demand, 1 vCPU, us-east-1, $0.0363/core-hour, retrieved 2026-11-29 from third-party price aggregators. Every compute cost is linear in this rate.",
         "actual_spend_usd": 0.0
       },
-      "seconds_measured": 4.189508205992752,
+      "seconds_measured": 4.182202375028282,
       "variants_exercised": {},
       "notes": []
     }

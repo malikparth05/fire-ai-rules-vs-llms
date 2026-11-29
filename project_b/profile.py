@@ -123,9 +123,16 @@ class Finding:
     examples: list[dict] = field(default_factory=list)
     note: str = ""
     detail: dict = field(default_factory=dict)
+    count_unit: str = "rows"
+    # What `count` counts. When it is not the same unit as `denominator`
+    # (which is rows), count/denominator is not a rate and no percentage is
+    # published for it. P09 counted candidate PAIRS over rows and printed
+    # "9.3610%", which is a number with no meaning; P16 counted 14
+    # agency-field pairs over 14 and printed "100%", which is vacuous.
 
     def to_dict(self) -> dict:
-        rate = (self.count / self.denominator) if self.denominator else None
+        comparable = self.count_unit == "rows"
+        rate = (self.count / self.denominator) if (self.denominator and comparable) else None
         return {
             "id": self.id,
             "title": self.title,
@@ -772,6 +779,7 @@ def build_findings(
             scope="row",
             count=nd_pairs_total,
             denominator=n,
+            count_unit="candidate pairs",
             method=(
                 "same (agency, complaint_type, descriptor, address, borough) and "
                 f"created_date within {NEAR_DUP_WINDOW_SECONDS}s; rows with an empty "
@@ -967,6 +975,7 @@ def build_findings(
             scope="group",
             count=len(p.agency_rows),
             denominator=len(p.agency_rows),
+            count_unit="agencies profiled",
             method="emptiness by (agency, column) for agencies with at least 1,000 rows; the eight highest per column are shown",
             detail=agency_detail,
             note=(

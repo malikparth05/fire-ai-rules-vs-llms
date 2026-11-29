@@ -81,5 +81,7 @@
       "corrections": [],
       "note": "Reused unchanged."
     }
-  }
+  },
+  "compiled_config_sha256": "d71228e7fa3fb74875420a89a844c0a70a58141e343f99ffbee3c794da9e31ce",
+  "compiled_config_sha256_note": "This digest is the SHA-256 of fy_2025_26.compiled.yaml as committed on 2026-11-28, which is the file this approval was given on: the config has not been modified since (git log shows it last changed the day before the approval). It was recorded afterwards, by tooling, so it is a record of WHICH file was approved and not evidence that the approver checked a hash. Its purpose is the reverse: if the compiled rules are edited after review, runner.py refuses to answer rather than running rules nobody read under a name that implies somebody did."
 }

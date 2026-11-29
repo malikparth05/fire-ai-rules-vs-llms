@@ -289,20 +289,39 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
                 # models still answer. Asking for 20 here would add a case no
                 # model has ever seen and report it as a failed parse.
                 "--parser-sample", "19",
-                "--out", str(RUNS_DIR / f"benchmark_2024_25_{stamp}.json"),
+                # Write the CANONICAL artifact, not only a stamped per-run
+                # copy. DECISION_MATRIX row A3 and RESULTS_A section 0 both
+                # cite project_a/benchmark_results.json, and RESULTS_A line 4
+                # promises `python run_all.py` regenerates its figures. While
+                # this stage wrote only to runs/ (gitignored), the committed
+                # file was never refreshed: it still recorded C as
+                # not_completed, from before the approval, and contradicted
+                # the 97.58% the documents report.
+                "--out", "project_a/benchmark_results.json",
                 *live_flag,
             ],
-            writes=(f"project_a/runs/benchmark_2024_25_{stamp}.json",),
+            writes=("project_a/benchmark_results.json",),
         ),
         Stage(
             id="A-benchmark-2025-26",
             what="Project A benchmark, FY 2025-26 (the law-change year)",
             command=[
                 py, "project_a/benchmark.py", "--fy", "2025-26",
-                "--out", str(RUNS_DIR / f"benchmark_2025_26_{stamp}.json"),
+                # The same three arguments the FY 2024-25 stage above explains,
+                # and for the same reasons. Without them this stage ran the
+                # default model against a cache keyed on another one, so B
+                # reported not_completed and the parser raised CacheMiss on
+                # NL-032 - while the stage still exited 0 and the
+                # INCOMPLETE EXPERIMENTS list, being hand-written, said
+                # nothing about it. RESULTS_A's FY 2025-26 figures were
+                # therefore not reproducible by the one command.
+                "--sample", "20",
+                "--llm-model", "gemini-3.1-flash-lite",
+                "--parser-sample", "19",
+                "--out", "project_a/benchmark_results_2025_26.json",
                 *live_flag,
             ],
-            writes=(f"project_a/runs/benchmark_2025_26_{stamp}.json",),
+            writes=("project_a/benchmark_results_2025_26.json",),
         ),
         Stage(
             id="A-law-change",

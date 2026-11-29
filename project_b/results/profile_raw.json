@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T10:01:19.114598+00:00",
+  "generated_at_utc": "2026-11-29T13:06:10.902843+00:00",
   "extract": {
     "rows": 3224723,
     "parts": 53,
@@ -465,8 +465,8 @@
       "scope": "row",
       "count": 301866,
       "denominator": 3224723,
-      "rate": 0.09360990075736737,
-      "rate_pct": 9.36099,
+      "rate": null,
+      "rate_pct": null,
       "method": "same (agency, complaint_type, descriptor, address, borough) and created_date within 3600s; rows with an empty address are excluded from grouping (project_b/keys.py)",
       "note": "Candidates, not confirmed defects: two genuine complaints about the same address within an hour are indistinguishable from one filed twice without reading the text. That ambiguity is the reason an LLM is worth measuring on type (f).",
       "examples": [
@@ -783,8 +783,8 @@
       "scope": "group",
       "count": 14,
       "denominator": 14,
-      "rate": 1.0,
-      "rate_pct": 100.0,
+      "rate": null,
+      "rate_pct": null,
       "method": "emptiness by (agency, column) for agencies with at least 1,000 rows; the eight highest per column are shown",
       "note": "Problem type (g) is a null spike *in one agency's records*, so the detector's threshold has to clear this natural spread. Agencies that legitimately never set a field are the reason a global null rate is the wrong baseline.",
       "examples": [],

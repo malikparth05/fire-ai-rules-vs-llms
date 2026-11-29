@@ -170,6 +170,15 @@ Assumptions inside this:
 - **If rent paid is nil or does not exceed one-tenth of salary, limb (b) is zero or
   negative, so the exemption is nil.** A negative limb is floored at zero, not allowed
   to reduce the other limbs.
+- **One-tenth of salary is truncated to whole rupees** - `engine.py` computes limb (b)
+  as `rent_paid - int(0.10 * salary)`. No source I have prescribes this; s.288A rounds
+  *total income* and s.288B the *amount payable*, and neither speaks to an intermediate
+  limb, so this is an implementation choice and not a reading of the statute. It differs
+  from exact arithmetic by at most Re 1 in the exemption, which moves the final tax by
+  Rs 10 in roughly 0.2% of old-regime cases through s.288B. `tests/oracle.py` uses the
+  same truncation, so the suite cannot see it: agreement there is agreement between two
+  copies of one decision. **Decision needed:** keep the truncation, or carry the limb
+  exactly and round only where the statute says to?
 
 ## 8. Deduction caps
 

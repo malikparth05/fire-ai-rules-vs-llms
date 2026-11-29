@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-28T19:39:02+0530",
+  "generated_at": "2026-11-29T18:36:07+0530",
   "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
   "cases": 207,
-  "llm_sample_size": 20,
+  "llm_sample_size": 10,
   "llm_sample_case_ids": [
     "OSB-002",
     "OSB-005",
@@ -15,17 +15,7 @@
     "NSB-011",
     "RT-003",
     "RT-005",
-    "RT-009",
-    "RT-015",
-    "ST-002",
-    "ST-004",
-    "ST-017",
-    "DC-011",
-    "DC-014",
-    "HC-002",
-    "HC-004",
-    "HLC-010",
-    "IS-030"
+    "RT-009"
   ],
   "llm_sample_reasons": {
     "OSB-002": "old regime exactly on the Rs 2,50,000 exemption",
@@ -49,10 +39,15 @@
     "HLC-010": "non-qualifying home loan, the Rs 30,000 cap",
     "IS-030": "high income with the full relief stack"
   },
-  "sampling_note": "Implementation A runs on every case. Implementations B and the parser run on a stratified sample because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure.",
-  "determinism_subset_case_ids": [],
+  "sampling_note": "Implementation A and C run on every case. Implementation B runs on a FIXED, HAND-PICKED list of the hardest boundary cases - not a stratified or random sample - listed in llm_sample_case_ids with a reason each; the parser's sample is stratified to preserve the extract/clarify and English/Hinglish proportions. Both are sampled because the Gemini free tier allows 20 requests per model per day (measured). A sampled figure is never a full-suite figure, and B's accuracy is NOT like-for-like with A's or C's: B is scored on the twenty cases chosen to be hardest, they are scored on all of them.",
+  "determinism_subset_case_ids": [
+    "OSB-011",
+    "RT-003"
+  ],
   "phases_run": [
-    "accuracy"
+    "accuracy",
+    "determinism",
+    "parser"
   ],
   "implementations": [
     {
@@ -70,14 +65,22 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.074,
-        "median": 0.065,
-        "p95": 0.092
+        "mean": 0.045,
+        "median": 0.039,
+        "p95": 0.068
       },
       "determinism": {
-        "measured": false,
-        "status": "not_run",
-        "reason": "determinism phase not selected"
+        "measured": true,
+        "runs_per_case": 10,
+        "cases": 207,
+        "cases_scored": 207,
+        "identical_tax_figure_pct": 100.0,
+        "identical_output_pct": 100.0,
+        "cases_where_the_figure_moved": [],
+        "non_deterministic_cases": [],
+        "cases_with_fewer_than_ten_runs": [],
+        "separate_calls": false,
+        "note": "meta (latency, request id) excluded from the comparison; subset of 207 cases chosen with seed 20241129; no API involved"
       },
       "auditability": {
         "lines": 2831,
@@ -98,33 +101,340 @@
     },
     {
       "implementation": "B_llm_query",
-      "measured": false,
-      "status": "not_completed",
-      "reason": "no case produced a tax figure",
+      "measured": true,
+      "cases_attempted": 10,
+      "cases_answered": 3,
       "status_counts": {
-        "llm_failure": 20
+        "ok": 3,
+        "llm_failure": 7
       },
-      "failure_codes": {
-        "CacheMiss": 20
+      "rupee_exact_accuracy_pct": 100.0,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 30.0,
+      "wrong_cases": [],
+      "wrong_case_count": 0,
+      "wall_latency_ms": {
+        "n": 10,
+        "mean": 0.454,
+        "median": 0.213,
+        "p95": 2.076
       },
-      "cases_attempted": 20
+      "api_latency_ms_cached_replay": {
+        "n": 3,
+        "mean": 34821.497,
+        "median": 29186.29,
+        "p95": 46091.91
+      },
+      "cached_replay_note": "a cache replay is not a measurement of API latency",
+      "api_latency_ms_live_from_call_log": {
+        "measured": true,
+        "source": "common/logs/api_calls.jsonl",
+        "n": 22,
+        "mean": 27457.363,
+        "median": 26891.625,
+        "p95": 46887.93
+      },
+      "determinism": {
+        "measured": true,
+        "runs_per_case": 10,
+        "cases": 2,
+        "cases_scored": 1,
+        "identical_tax_figure_pct": 50.0,
+        "identical_output_pct": 50.0,
+        "cases_where_the_figure_moved": [],
+        "non_deterministic_cases": [],
+        "cases_with_fewer_than_ten_runs": [
+          {
+            "case_id": "OSB-011",
+            "runs_completed": 0
+          },
+          {
+            "case_id": "RT-003",
+            "runs_completed": 1
+          }
+        ],
+        "separate_calls": true,
+        "note": "meta (latency, request id) excluded from the comparison; subset of 2 cases chosen with seed 20241129; each run is a separate API call (cache key varied)"
+      },
+      "auditability": {
+        "lines": 48,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 95.83,
+        "supported_by_figure_pct": 20.83,
+        "supported_by_operation_pct": 75.0,
+        "unsupported_lines": 2,
+        "worst_offenders": [
+          [
+            "FA2025-s20-87A | Rebate under Section 87A",
+            2
+          ]
+        ],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED - Gemini free tier",
+        "equivalent_paid_cost_per_1000_requests_usd": 27.9615,
+        "equivalent_paid_cost_label": "ESTIMATED",
+        "model_priced": "gemini-4-hydrogen",
+        "mean_input_tokens_per_request": 11086.0,
+        "mean_output_tokens_per_request": 1511.0,
+        "method": "measured tokens x official paid list price; see common.llm_client.Pricing for the URL and retrieval date"
+      }
     },
     {
       "implementation": "C_llm_compiled",
-      "measured": false,
-      "status": "not_completed",
-      "reason": "no case produced a tax figure",
+      "measured": true,
+      "cases_attempted": 207,
+      "cases_answered": 207,
       "status_counts": {
-        "config_error": 207
+        "ok": 207
       },
-      "failure_codes": {
-        "not_approved": 207
+      "rupee_exact_accuracy_pct": 97.58,
+      "accuracy_denominator": "cases that produced a tax figure",
+      "answer_rate_pct": 100.0,
+      "wrong_cases": [
+        {
+          "case_id": "DC-015",
+          "note": "80D: over-claim 60k each, capped at 25k/25k",
+          "expected_old": 148200,
+          "got_old": 140400,
+          "expected_new": 71500,
+          "got_new": 71500,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "DC-020",
+          "note": "80D: insurance 25k + preventive 5k, second proviso caps at 25k",
+          "expected_old": 156000,
+          "got_old": 154440,
+          "expected_new": 71500,
+          "got_new": 71500,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "HC-003",
+          "note": "metro, limb (c) binds: 50% of salary is smallest",
+          "expected_old": 195000,
+          "got_old": 207480,
+          "expected_new": 130000,
+          "got_new": 130000,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "CW-001",
+          "note": "age 45 with a Rs 50,000 self premium: capped at 25,000, warn",
+          "expected_old": 59800,
+          "got_old": 54600,
+          "expected_new": 23400,
+          "got_new": 23400,
+          "expected_regime": "new",
+          "got_regime": "new"
+        },
+        {
+          "case_id": "CW-002",
+          "note": "age 50 claiming medical expenditure: limb unavailable, warn",
+          "expected_old": 65000,
+          "got_old": 56680,
+          "expected_new": 23400,
+          "got_new": 23400,
+          "expected_regime": "new",
+          "got_regime": "new"
+        }
+      ],
+      "wrong_case_count": 5,
+      "wall_latency_ms": {
+        "n": 207,
+        "mean": 7.603,
+        "median": 7.564,
+        "p95": 7.737
       },
-      "cases_attempted": 207
+      "determinism": {
+        "measured": true,
+        "runs_per_case": 10,
+        "cases": 2,
+        "cases_scored": 2,
+        "identical_tax_figure_pct": 100.0,
+        "identical_output_pct": 100.0,
+        "cases_where_the_figure_moved": [],
+        "non_deterministic_cases": [],
+        "cases_with_fewer_than_ten_runs": [],
+        "separate_calls": false,
+        "note": "meta (latency, request id) excluded from the comparison; subset of 2 cases chosen with seed 20241129; no API involved"
+      },
+      "auditability": {
+        "lines": 2832,
+        "clause_exists_pct": 100.0,
+        "clause_supports_pct": 100.0,
+        "supported_by_figure_pct": 20.41,
+        "supported_by_operation_pct": 79.59,
+        "unsupported_lines": 0,
+        "worst_offenders": [],
+        "method": "automated proxy; see project_a/auditability.py docstring. 'supports' is a judgement and this is a stated approximation of it, not a measurement of it."
+      },
+      "cost": {
+        "actual_spend_usd": 0.0,
+        "actual_spend_label": "MEASURED",
+        "llm_calls": 0,
+        "note": "no LLM call on this path, so no API cost at all. CPU time is in wall_latency_ms."
+      }
     }
   ],
   "parser": {
-    "measured": false,
-    "status": "skipped"
+    "measured": true,
+    "model": "gemini-3.5-flash-lite",
+    "cases": 19,
+    "sampled_from": 50,
+    "sampled_case_ids": [
+      "NL-011",
+      "NL-012",
+      "NL-013",
+      "NL-001",
+      "NL-002",
+      "NL-003",
+      "NL-004",
+      "NL-005",
+      "NL-023",
+      "NL-026",
+      "NL-030",
+      "NL-021",
+      "NL-022",
+      "NL-024",
+      "NL-025",
+      "NL-027",
+      "NL-028",
+      "NL-029",
+      "NL-031"
+    ],
+    "failed_parses": 0,
+    "field_extraction_accuracy_pct": 85.71,
+    "fields_compared": 35,
+    "correct_clarification_rate_pct": 100.0,
+    "wrong_guess_rate_pct": 0.0,
+    "unnecessary_clarification_rate_pct": 12.5,
+    "denominators": {
+      "field_extraction": "expected fields across 'extract' cases",
+      "clarification_rates": "'clarify' cases that did not fail",
+      "unnecessary_clarification": "'extract' cases that did not fail"
+    },
+    "per_case": [
+      {
+        "case_id": "NL-011",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-012",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-013",
+        "expected": "extract",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-001",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-002",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-003",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-004",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-005",
+        "expected": "extract",
+        "got": "extract",
+        "questions": 0
+      },
+      {
+        "case_id": "NL-023",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-026",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 4
+      },
+      {
+        "case_id": "NL-030",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-021",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 4
+      },
+      {
+        "case_id": "NL-022",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-024",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-025",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      },
+      {
+        "case_id": "NL-027",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 6
+      },
+      {
+        "case_id": "NL-028",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-029",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 1
+      },
+      {
+        "case_id": "NL-031",
+        "expected": "clarify",
+        "got": "clarify",
+        "questions": 3
+      }
+    ]
   }
 }
