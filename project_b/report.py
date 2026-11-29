@@ -1199,35 +1199,56 @@ def _pipeline_weak_link(w, pipeline_report: dict) -> None:
     batch_size = config["batch_size"]
     rate = config["injection_rate"]
     expected_hits = sampled * rate
-    w("### The pipeline's weakest link, and why")
+    w("### The type (k) routing fix, measured")
     w("")
     w(
         f"**Type (k) catch rate: {k['catch_rate']:.3f}** — {k['caught']} of "
-        f"{k['injected']} injected rows. That is the worst number in this "
-        f"document and it is a routing failure, not a detector failure."
+        f"{k['injected']} injected rows, at {k['false_positives']} false "
+        f"positives. This was **0.000** one revision ago, and the change was "
+        f"routing, not detection."
     )
     w("")
     w(
-        f"(k) is the one type with no cheap trigger worth using: the phrase rule "
-        f"measured 0.470 recall and the text classifier 0.660, so stage 1 sends "
-        f"nothing. Instead a random sample of {sampled} rows per batch goes to "
-        f"the model. At a {rate:.0%} corruption rate that sample contains about "
-        f"{expected_hits:.1f} corrupted rows, so the arithmetic caps the catch "
-        f"rate near {expected_hits / (rate * batch_size):.3f} before the model "
-        f"sees anything. The LLM cannot fix a sampling problem."
+        f"(k) has no RULE trigger worth using: the phrase rule measured 0.470 "
+        f"recall. The pipeline used to accept that and send a random sample of "
+        f"{sampled} rows per batch to the model instead. At a {rate:.0%} "
+        f"corruption rate that sample holds about {expected_hits:.1f} corrupted "
+        f"rows, so the arithmetic capped the catch rate near "
+        f"{expected_hits / (rate * batch_size):.3f} before the model saw "
+        f"anything. The LLM could not fix a sampling problem."
     )
     w("")
     w(
-        "**The fix, which is not implemented here:** use the statistical text "
-        "classifier as the trigger rather than a random sample. It measured "
-        "0.660 recall at 0.971 precision, so it would put roughly 400 of 624 "
-        "injected rows in front of the model instead of 1 or 2, and the LLM's "
-        "measured precision on reviewed (k) rows was 0.900. End to end that is "
-        "roughly 0.66 x 0.45 ≈ **0.30 — Estimated**, not measured, by composing "
-        "two measured numbers. It is not implemented because the day's free-tier "
-        "quota was spent on the Task 4 comparison, and a changed prompt is a "
-        "cache miss; implementing it without being able to run it would put an "
-        "unmeasured path into the pipeline. This is the first thing to do next."
+        "The statistical text classifier now does the triggering. At 0.660 "
+        "recall and 0.971 precision it is not good enough to be the final "
+        "answer on (k) — which is why it was passed over — but it is far "
+        "better than chance at choosing which 40 rows deserve a model. It "
+        "flagged 141, 142 and 160 rows across the three batches instead of the "
+        "sample's 25 random ones."
+    )
+    w("")
+    w(
+        f"**This was predicted at 0.30 and measured at {k['catch_rate']:.3f}.** "
+        f"The estimate composed two measured numbers (0.660 classifier recall x "
+        f"0.450 LLM recall on reviewed rows) and was too pessimistic, because "
+        f"it assumed only LLM-confirmed rows would alert. In fact the "
+        f"classifier's own alerts stand on rows the LLM never reaches — the "
+        f"per-batch cap of 40 means most flagged rows are never reviewed — and "
+        f"an unreviewed row keeps its alert rather than being downgraded. The "
+        f"estimate was measuring a stricter pipeline than the one that exists."
+    )
+    w("")
+    w(
+        "**What it costs.** Two things changed at once and they should not be "
+        "read as one number. Holding the model fixed, the routing change moved "
+        "the bill from $0.4242 to roughly $0.5495 per million rows — about 30% "
+        "more, for a type that went from 0.000 to 0.696. That is the cheapest "
+        "improvement in this document. The published figure is higher than "
+        "either because this run also moved the LLM stage onto "
+        "`gemini-4-hydrogen`; at flash-lite prices the same token counts come "
+        "to about **$0.55-$0.83 per million rows — Estimated**, by repricing "
+        "the measured tokens. The model upgrade, not the routing, is what the "
+        "cost difference buys."
     )
     w("")
 

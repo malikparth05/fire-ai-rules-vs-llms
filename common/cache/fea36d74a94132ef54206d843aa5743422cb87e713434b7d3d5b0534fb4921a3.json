@@ -1,0 +1,54 @@
+{
+  "key": "fea36d74a94132ef54206d843aa5743422cb87e713434b7d3d5b0534fb4921a3",
+  "written_at": "2026-11-29T02:09:18+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-06-07 17:22:13\nrow 1: status=Closed | resolution_description=The request submitted did not have sufficient information for the Department of Transportation to respond. | closed_date=2023-01-19 16:44:22\nrow 2: status=Closed | resolution_description=The Police Department visited the location and no Encampment was found. | closed_date=2023-01-04 12:33:37\nrow 3: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-04 14:38:41\nrow 4: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and issued a Notice of Violation. | closed_date=2023-01-06 13:36:07\nrow 5: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-05 16:28:59\nrow 6: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-14 14:15:59\nrow 7: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-04 21:42:24\nrow 8: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-04 23:04:58\nrow 9: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-05 02:07:08\nrow 10: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 05:04:27\nrow 11: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-05 05:24:44\nrow 12: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-06-01 09:58:19\nrow 13: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 21:29:02\nrow 14: status=Closed | resolution_description=The Department of Buildings reviewed this complaint and determined that no further action was necessary. | closed_date=2023-01-05 13:57:02\nrow 15: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 20:28:31\nrow 16: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted a tenant in the building and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-06 13:35:42\nrow 17: status=In Progress | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-26 13:51:44\nrow 18: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 05:06:00\nrow 19: status=Closed | resolution_description=The Department of Sanitation collected the requested items. | closed_date=2023-01-10 14:52:48\nrow 20: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 14:30:03\nrow 21: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-24 10:34:27\nrow 22: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-06 17:44:42\nrow 23: status=Closed | resolution_description=In an effort to more fully and efficiently service each city block, NYC Parks is shifting their street tree planting program to a neighborhood approach.  If the site that you requested meets the criteria for planting, NYC Parks will plant a tree through their new Neighborhood Tree Planting Program. … | closed_date=2025-05-13 16:21:57\nrow 24: status=Closed | resolution_description=In an effort to more fully and efficiently service each city block, NYC Parks is shifting their street tree planting program to a neighborhood approach.  If the site that you requested meets the criteria for planting, NYC Parks will plant a tree through their new Neighborhood Tree Planting Program. … | closed_date=2025-05-13 16:22:38",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 17,\n      \"reason\": \"Status is In Progress but the resolution description indicates the issue was addressed and the case is effectively resolved.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "9TsLa5WNGei5694P9LmwiA0",
+    "usage": {
+      "input_tokens": 1679,
+      "output_tokens": 54,
+      "total_tokens": 1733
+    }
+  },
+  "checksum": "c277ec08309b4b4dfc918629037acdd23d98bd435cd90bc2c7d6623097e2bb0d"
+}

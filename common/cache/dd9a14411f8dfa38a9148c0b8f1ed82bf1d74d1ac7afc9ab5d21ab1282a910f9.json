@@ -1,0 +1,54 @@
+{
+  "key": "dd9a14411f8dfa38a9148c0b8f1ed82bf1d74d1ac7afc9ab5d21ab1282a910f9",
+  "written_at": "2026-11-29T02:09:08+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted an occupant of the apartment and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-04 11:56:25\nrow 1: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-01 17:46:29\nrow 2: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 01:26:24\nrow 3: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-02 01:02:16\nrow 4: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-02 15:48:30\nrow 5: status=Assigned | resolution_description=In an effort to more fully and efficiently service each city block, NYC Parks is shifting their street tree planting program to a neighborhood approach.  If the site that you requested meets the criteria for planting, NYC Parks will plant a tree through their new Neighborhood Tree Planting Program. … | closed_date=2023-01-02 01:27:10\nrow 6: status=Closed | resolution_description=The Department of Housing Preservation and Development contacted a tenant in the building and verified that the following conditions were corrected. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-03 15:32:48\nrow 7: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-17 11:10:06\nrow 8: status=Closed | resolution_description=NYC Parks created a work order for the tree condition.  Please note that addressing this work can take up to a year or more depending on the higher priority work identified during this period and resources available to address this work.    NYC Parks work priority categories range from Category A th… | closed_date=2023-01-04 09:55:36\nrow 9: status=Closed | resolution_description=The Department of Transportation inspected and has requested the Department of Environmental Protection address the issue. The condition will be re-inspected in 60 days. | closed_date=2023-01-04 14:17:17\nrow 10: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-02 12:51:11\nrow 11: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-02 12:43:22\nrow 12: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-19 07:34:48\nrow 13: status=Closed | resolution_description=The Department of Buildings investigated this complaint and determined that no further action was necessary. | closed_date=2023-01-05 00:00:00\nrow 14: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-02 23:20:18\nrow 15: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-02 21:27:35\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-03 00:32:40\nrow 17: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-03 06:11:01\nrow 18: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-03 08:14:03\nrow 19: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-03 20:12:28\nrow 20: status=Closed | resolution_description=The Department of Environmental Protection has investigated this complaint and found that debris was obstructing the catch basin. | closed_date=2023-01-03 14:15:00\nrow 21: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-03 19:27:53\nrow 22: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-07 18:36:18\nrow 23: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-03 22:59:45\nrow 24: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-04 09:21:03",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 5,\n      \"reason\": \"Status is Assigned, but the resolution description implies a long-term process or future action, and it has a closed_date, suggesting a contradiction between status and the actual state of the request.\"\n    },\n    {\n      \"row\": 8,\n      \"reason\": \"Status is Closed, but the resolution description states that work can take up to a year or more, implying the issue is not actually resolved.\"\n    },\n    {\n      \"row\": 9,\n      \"reason\": \"Status is Closed, but the resolution description states the condition will be re-inspected in 60 days, implying the case is not fully resolved.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "6TsLa8CtE_3dg8UPk9TE2AU",
+    "usage": {
+      "input_tokens": 1680,
+      "output_tokens": 171,
+      "total_tokens": 1851
+    }
+  },
+  "checksum": "b9367edf4022064f62d106a4e941b7f47502371f4db3da25bafa3bfd8c72b923"
+}

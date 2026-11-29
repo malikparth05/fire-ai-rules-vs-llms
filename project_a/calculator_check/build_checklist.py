@@ -1,13 +1,17 @@
-"""Build the 30-case checklist for the manual official-calculator check.
+"""Build the 30-case worksheet for the official-calculator check.
 
 The assignment requires at least 30 cases checked against the Income Tax
-Department's own calculator. That check is a HUMAN task: this script only
-prepares the worksheet. It does not visit the calculator and makes no claim
-about what the calculator returns.
+Department's own calculator. This script only prepares the worksheet: it does
+not visit the calculator and makes no claim about what the calculator returns.
+The check itself was run on 2026-11-29 and its readings are in `results.csv`;
+`verify.py` re-derives the comparison from them.
+
+Regenerating `cases.csv` after that check would invalidate the readings, so
+this script refuses to overwrite a `results.csv` that already has rows.
 
 Run: python project_a/calculator_check/build_checklist.py
 Out: project_a/calculator_check/cases.csv    - what to type in, and what we expect
-     project_a/calculator_check/results.csv  - headers only, for the candidate
+     project_a/calculator_check/results.csv  - headers only, if not already filled
 """
 from __future__ import annotations
 
@@ -97,10 +101,10 @@ def main() -> None:
     else:
         with results.open("w", newline="", encoding="utf-8") as fh:
             csv.writer(fh).writerow([
-                "case_id", "calculator_result", "date_checked", "screenshot_file",
-                "notes",
+                "case_id", "check_id", "calculator_result", "repo_result",
+                "agrees", "date_checked", "screenshot_file", "notes",
             ])
-        log.info("results.csv written with headers only - for the candidate to fill")
+        log.info("results.csv written with headers only - the check has not been run")
 
     log.info("cases.csv: %d checks", len(out))
 

@@ -284,12 +284,31 @@ def test_pipeline_routes_each_type_to_exactly_one_cheap_stage():
 
     assert set(pipeline.RULES_TYPES) | set(pipeline.STATS_TYPES) == {
         c.letter for c in injector.CORRUPTIONS
-    } - {"k"}
+    }
     assert not set(pipeline.RULES_TYPES) & set(pipeline.STATS_TYPES)
-    # (k) reaches no cheap stage on purpose: both cheap families measured
-    # under 0.7 recall on it, so it goes straight to the LLM.
+    # (k) used to reach no cheap stage at all: the phrase rule recalls 0.470
+    # and the text classifier 0.660, so neither was good enough to ALERT on
+    # and a random 25-row sample went to the LLM instead. At a 2% corruption
+    # rate that sample held about half a corrupted row and the pipeline
+    # caught 0.000 of the type end to end.
+    #
+    # The classifier is now the stage-2 detector AND the LLM trigger. 0.660
+    # recall is poor as a final answer and excellent as a way of choosing
+    # which 40 rows deserve a model. End to end (k) went 0.000 -> 0.696.
     assert "k" not in pipeline.RULES_TYPES
+    assert "k" in pipeline.STATS_TYPES
     assert "k" in pipeline.LLM_TYPES
+
+
+def test_type_k_falls_back_to_a_sample_when_the_classifier_is_silent():
+    """A silent trigger and a clean batch are not the same finding."""
+    import inspect
+
+    from project_b import pipeline
+
+    src = inspect.getsource(pipeline.HybridPipeline.run)
+    assert 'letter == "k" and not rows' in src
+    assert "LLM_SAMPLE_ROWS_FOR_K" in src
 
 
 def test_pipeline_sends_the_llm_only_flagged_or_sampled_rows(clean, ref, tmp_path):

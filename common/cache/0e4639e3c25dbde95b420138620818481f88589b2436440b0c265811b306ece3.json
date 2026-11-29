@@ -1,0 +1,54 @@
+{
+  "key": "0e4639e3c25dbde95b420138620818481f88589b2436440b0c265811b306ece3",
+  "written_at": "2026-11-29T03:44:15+0530",
+  "request": {
+    "model": "gemini-4-hydrogen",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Pending | resolution_description=The Department of Environmental Protection (DEP) mailed you the free lead test kit you requested. The kit includes instructions for collecting a water sample and contact information for DEP's Lead Program Unit if you have any questions. Please use the included pre-paid label to mail the sample to th… | closed_date=2023-01-01 02:13:53\nrow 1: status=Open | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-01 03:18:04\nrow 2: status=Pending | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-01 01:47:29\nrow 3: status=Assigned | resolution_description=The Department of Housing Preservation and Development was not able to gain access to your apartment or others in the building to inspect for a lack of heat or hot water. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-01 08:09:47\nrow 4: status=Started | resolution_description=This service request was closed because the Department of Health and Mental Hygiene received an earlier complaint about the same location.  You can find inspection results for this address by going to the online Rat Portal at www.nyc.gov/rats. | closed_date=2023-01-01 02:19:29\nrow 5: status=Pending | resolution_description=The Department of Sanitation investigated this complaint and issued a Notice of Violation. | closed_date=2023-01-01 03:00:50\nrow 6: status=Assigned | resolution_description=The Department of Housing Preservation and Development was not able to gain access to your apartment or others in the building to inspect for a lack of heat or hot water. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-01 03:04:48\nrow 7: status=Assigned | resolution_description=The Police Department responded to the complaint but officers were unable to gain entry into the premises. | closed_date=2023-01-01 03:10:29\nrow 8: status=Started | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-01 04:30:00\nrow 9: status=In Progress | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-01-01 04:08:19\nrow 10: status=Pending | resolution_description=The Police Department visited the location and no Encampment was found. | closed_date=2023-01-01 05:58:23\nrow 11: status=Started | resolution_description=N/A | closed_date=2023-01-05 10:54:32\nrow 12: status=Started | resolution_description=Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below. | closed_date=2023-01-01 07:15:20\nrow 13: status=Started | resolution_description=The Department of Housing Preservation and Development was not able to gain access to your apartment or others in the building to inspect for a lack of heat or hot water. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-01-01 09:24:19\nrow 14: status=In Progress | resolution_description=The Department of Sanitation cleaned the location. | closed_date=2023-01-04 00:00:00\nrow 15: status=Pending | resolution_description=The Department of Buildings investigated this complaint and determined that no further action was necessary. | closed_date=2023-01-17 13:58:50\nrow 16: status=Open | resolution_description=The Department of Health and Mental Hygiene inspected the property you reported and did not find any violations at the time of the inspection. The property passed inspection. | closed_date=2023-01-01 12:03:17\nrow 17: status=Open | resolution_description=The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field. | closed_date=2023-01-09 14:21:44\nrow 18: status=Started | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-04 14:48:41\nrow 19: status=Pending | resolution_description=The Department of Transportation inspected the condition you reported. You can find additional information in the \"Notes to Customer\" field. | closed_date=2023-01-01 15:11:45\nrow 20: status=Assigned | resolution_description=The Department of Sanitation investigated this complaint and issued a Notice of Violation. | closed_date=2023-01-01 12:50:12\nrow 21: status=Started | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-01 16:06:05\nrow 22: status=In Progress | resolution_description=The Department of Sanitation removed the items. | closed_date=2023-01-01 14:13:35\nrow 23: status=Open | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-16 15:04:05\nrow 24: status=Open | resolution_description=Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below. | closed_date=2023-01-01 13:30:00\nrow 25: status=Pending | resolution_description=The Department of Sanitation collected the requested items. | closed_date=2023-01-03 06:52:11\nrow 26: status=In Progress | resolution_description=The Department of Sanitation investigated this complaint and issued a Notice of Violation. | closed_date=2023-01-01 16:57:24\nrow 27: status=In Progress | resolution_description=NYC Parks has completed the requested work order and corrected the problem. | closed_date=2023-01-02 18:42:55\nrow 28: status=Assigned | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-01 15:16:48\nrow 29: status=In Progress | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-19 15:59:17\nrow 30: status=Open | resolution_description=The Department of Sanitation (DSNY) couldn't find the condition. Please file a new Service Request with more details about the location. | closed_date=2023-01-04 12:55:00\nrow 31: status=Open | resolution_description=The Department of Sanitation collected the requested items. | closed_date=2023-01-01 23:29:50\nrow 32: status=Pending | resolution_description=Service Request status for this request is available on the Department of Transportationâs website. Please click the âLearn Moreâ link below. | closed_date=2023-01-03 10:17:08\nrow 33: status=Assigned | resolution_description=N/A | closed_date=2023-01-01 16:49:32\nrow 34: status=Open | resolution_description=The Department of Health and Mental Hygiene found violations on the property you reported. Follow-up inspections will be scheduled. | closed_date=2023-01-01 19:05:55\nrow 35: status=Started | resolution_description=NYC Parks has completed the requested work order and corrected the problem. | closed_date=2023-01-01 18:15:20\nrow 36: status=Assigned | resolution_description=The Department of Buildings investigated this complaint and issued an Office of Administrative Trials and Hearings (OATH) summons. | closed_date=2023-01-01 17:28:35\nrow 37: status=Started | resolution_description=This service request was closed because the Department of Health and Mental Hygiene received an earlier complaint about the same location.  You can find inspection results for this address by going to the online Rat Portal at www.nyc.gov/rats. | closed_date=2023-04-22 15:34:51\nrow 38: status=Started | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-01 21:52:30\nrow 39: status=Pending | resolution_description=The Department of Sanitation investigated this complaint and issued a Notice of Violation. | closed_date=2023-01-01 22:43:33",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "",
+    "model_version": "gemini-4-hydrogen",
+    "request_id": "-FELa-meLd2k694PwN-HiQc",
+    "usage": {
+      "input_tokens": 2907,
+      "output_tokens": 3,
+      "total_tokens": 11099
+    }
+  },
+  "checksum": "c4cb67604429a21cb84444a6ef3f9c625bd7a6ae7dd1137cc6f378b269be8fc4"
+}

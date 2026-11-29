@@ -114,10 +114,14 @@ def main() -> int:
     rows_a = [
         (
             "A1", "Plain-language input parser", "**LLM**",
-            "88.57% field extraction over 50 descriptions, 0 failed parses, "
-            "including Hinglish and monthly/LPA forms. It refused every "
-            "CTC-only and in-hand-only description rather than converting with "
-            "an assumed ratio. No rule set reads \"mera package 11 lakh ka hai\".",
+            "**0% wrong guesses** and 100% correct clarification over 11 "
+            "clarify cases, 85.71% field extraction, 0 failed parses, on 19 of "
+            "50 descriptions including Hinglish and monthly/LPA forms. The "
+            "rate that decides this is the wrong-guess rate, not extraction: a "
+            "clarifying question costs a round trip, a guess costs a wrong tax "
+            "figure. It refused every CTC-only and in-hand-only description "
+            "rather than converting with an assumed ratio. No rule set reads "
+            "\"mera package 11 lakh ka hai\".",
             "`RESULTS_A.md` §3",
         ),
         (
@@ -129,7 +133,7 @@ def main() -> int:
         ),
         (
             "A3", "Tax engine", "**Rule**",
-            "207/207 and 210/210 rupee-exact, 100% deterministic over 10 runs, "
+            "207/207 and 210/210 rupee-exact against the oracle AND **57 of 60 regime figures exact against the Income Tax Department's own calculator** (the 3 that differ are one s.288B rounding difference, where the statute favours this repo), 100% deterministic over 10 runs, "
             "0.046 ms mean, $0, 100% of clause ids support their line. The LLM "
             "alternative measured 23,438 ms, $26.09 per 1,000 requests, and a "
             "60% answer rate under a real quota.",
@@ -320,18 +324,22 @@ def main() -> int:
                 f"it adjudicates what the table flags.",
             ),
             (
-                "k", "Resolution contradicts status", "**LLM** (weakest cell)", "llm",
+                "k", "Resolution contradicts status", "**Hybrid: statistics route, LLM adjudicates**", "llm",
                 f"Nobody is good here: phrase rule recall "
                 f"{num(b('k', 'rules', 'recall'))}, text classifier "
                 f"{num(b('k', 'stats_ml', 'recall'))}, LLM "
-                f"{num(l('k', 'recall'))} on a flash-lite model. Neither cheap "
-                f"family reads the sentence. The pipeline currently catches "
+                f"{num(l('k', 'recall'))} on a flash-lite model. No single "
+                f"family is good enough alone. But the classifier is good "
+                f"enough to CHOOSE the rows the model reads: using it as the "
+                f"trigger instead of a 25-row random sample took the pipeline "
+                f"from 0.000 to "
                 + (
                     f"{num(pipeline['per_type']['k']['catch_rate'])}"
                     if pipeline and pipeline["per_type"].get("k")
                     else "n/a"
                 )
-                + " of these end to end — a routing failure documented in "
+                + " end to end for about 30% more spend at a fixed model. "
+                "A mediocre detector can be an excellent router. "
                 "`RESULTS_B.md` §10.",
             ),
             (

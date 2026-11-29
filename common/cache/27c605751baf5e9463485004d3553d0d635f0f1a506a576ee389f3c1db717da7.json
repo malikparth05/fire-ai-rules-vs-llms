@@ -1,0 +1,149 @@
+{
+  "key": "27c605751baf5e9463485004d3553d0d635f0f1a506a576ee389f3c1db717da7",
+  "written_at": "2026-11-29T01:51:07+0530",
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "system_instruction": "You extract structured facts from a person's description of their salary, for an Indian income-tax calculation for FY 2024-25.\n\nYou EXTRACT. You do not compute tax, and you do not fill gaps.\n\nRules:\n1. Report amounts as whole annual rupees. Convert a monthly figure by multiplying by 12, and 'LPA'/'lakh' by 100000 - that is arithmetic on a figure the person gave you, which is fine.\n2. NEVER convert CTC or in-hand pay into gross salary. There is no reliable ratio. Set salary_basis to 'ctc' or 'in_hand', leave gross_salary out of `fields`, and put a question in uncertain_fields.\n3. If the description does not say whether a figure is gross or net, set salary_basis to 'unclear' and ask.\n4. Omit any field the text does not state. Do not infer a city from a name, a rent from a salary, or an age from a job title. Omitting is always better than guessing.\n4a. BUT if the text says a relief IS being claimed and gives no figure - 'I claim 80D for my parents', 'I have a home loan', 'I invested in tax-saving things' - that is an uncertain field, not an absent one. Put it in uncertain_fields with a question asking for the amount. Silently dropping a relief the person told you about is as wrong as inventing one.\n5. If two statements disagree - an annual figure that does not match a monthly one, a basic salary above the gross, an age that contradicts a claimed senior-citizen relief - list it in `contradictions` with a question. Do not pick one.\n6. Hinglish is common: 'lakh', 'hazaar' (thousand), 'saal' (year), 'mahina' (month), 'umar' (age), 'mediclaim' (health insurance).\n7. Mention anything outside salary income - capital gains, business income, let-out property - in `out_of_scope`.\n8. Reply with JSON matching the schema and nothing else.",
+    "prompt": "## Description\n\nI'm 29 and earn 9.5 LPA gross. No investments, no rent, I live with my parents.\n\n## Task\n\nExtract the fields.",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "salary_basis": {
+          "type": "string",
+          "enum": [
+            "gross_annual",
+            "gross_monthly",
+            "ctc",
+            "in_hand",
+            "taxable",
+            "unclear"
+          ]
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "age": {
+              "type": "integer"
+            },
+            "gross_salary": {
+              "type": "integer"
+            },
+            "basic_salary": {
+              "type": "integer"
+            },
+            "da_forming_part": {
+              "type": "integer"
+            },
+            "hra_received": {
+              "type": "integer"
+            },
+            "rent_paid": {
+              "type": "integer"
+            },
+            "deduction_80c": {
+              "type": "integer"
+            },
+            "deduction_80ccd_1b": {
+              "type": "integer"
+            },
+            "premium_80d_self": {
+              "type": "integer"
+            },
+            "premium_80d_parents": {
+              "type": "integer"
+            },
+            "medical_80d_self": {
+              "type": "integer"
+            },
+            "medical_80d_parents": {
+              "type": "integer"
+            },
+            "preventive_80d": {
+              "type": "integer"
+            },
+            "home_loan_interest": {
+              "type": "integer"
+            },
+            "city": {
+              "type": "string"
+            },
+            "parents_are_senior": {
+              "type": "boolean"
+            },
+            "home_loan_qualifying": {
+              "type": "boolean"
+            }
+          }
+        },
+        "uncertain_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "field",
+              "why",
+              "question"
+            ]
+          }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "what": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "what",
+              "question"
+            ]
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "salary_basis",
+        "fields",
+        "uncertain_fields",
+        "contradictions"
+      ]
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"salary_basis\": \"gross_annual\",\n  \"fields\": {\n    \"age\": 29,\n    \"gross_salary\": 950000\n  },\n  \"uncertain_fields\": [],\n  \"contradictions\": [],\n  \"out_of_scope\": []\n}",
+    "model_version": "gemini-3.5-flash-lite",
+    "request_id": "sjcLa4PsGYvu694PxPDbsAU",
+    "usage": {
+      "input_tokens": 505,
+      "output_tokens": 72,
+      "total_tokens": 577
+    }
+  },
+  "checksum": "20356b110abaa9ff754bebc2220437cba8afb193baa7a37d16890a6e7c4274f1"
+}

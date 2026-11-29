@@ -1,0 +1,54 @@
+{
+  "key": "793785788310e7adacb0d3f7df2be307325e3bf18f3954011a8eb677f6e83117",
+  "written_at": "2026-11-29T03:47:05+0530",
+  "request": {
+    "model": "gemini-4-hydrogen",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `complaint_type` and a `descriptor` that is supposed to describe that complaint in more detail. List the rows where the descriptor does not belong to the complaint type at all — for example a drainage descriptor attached to a noise complaint. A descriptor that is merely unusual for the complaint type is not a defect.\n\nrow 0: complaint_type=PAINT/PLASTER | descriptor=WIRING | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 1: complaint_type=Blocked Driveway | descriptor=Boiler - Defective/Inoperative/No Permit | agency=NYPD | location_type=Street/Sidewalk\nrow 2: complaint_type=Illegal Parking | descriptor=Gift, Novelty, or Souvenir Store | agency=NYPD | location_type=Street/Sidewalk\nrow 3: complaint_type=Illegal Parking | descriptor=Posted  Parking Sign Violation | agency=NYPD | location_type=Street/Sidewalk\nrow 4: complaint_type=Illegal Parking | descriptor=Blocked  Sidewalk | agency=NYPD | location_type=Street/Sidewalk\nrow 5: complaint_type=WATER LEAK | descriptor=Sports Equipment Follow up with Dana Whitfield ((888) 555-0114). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 6: complaint_type=Urinating in Public | descriptor=Electronics or Appliance Repair | agency=NYPD | location_type=Residential Building/House\nrow 7: complaint_type=Noise - Vehicle | descriptor=Car/Truck Music. Follow up with Elena Moretti ((678) 555-0166). | agency=NYPD | location_type=Street/Sidewalk\nrow 8: complaint_type=OUTSIDE BUILDING | descriptor=DAMP SPOT | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 9: complaint_type=Illegal Parking | descriptor=Unsafe Driving | agency=NYPD | location_type=Street/Sidewalk\nrow 10: complaint_type=New Tree Request | descriptor=For One Address Follow up with Thomas Beaumont ((913) 555-0121). | agency=DPR | location_type=Street\nrow 11: complaint_type=Blocked Driveway | descriptor=Wasting Faucets,Sinks,Flushometer,Urinal,Etc. - Private Residence (CWR) | agency=NYPD | location_type=Street/Sidewalk\nrow 12: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 13: complaint_type=WATER LEAK | descriptor=HEAVY FLOW Contact Nadia Petrova at nadia.petrova@example.org for access. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 14: complaint_type=Noise - Helicopter | descriptor=Pet/Animal | agency=EDC | location_type=Above Address\nrow 15: complaint_type=Blocked Driveway | descriptor=No Access. | agency=NYPD | location_type=Street/Sidewalk\nrow 16: complaint_type=For Hire Vehicle Complaint | descriptor=Driver Complaint - Passenger Caller Thomas Beaumont can be reached on (222) 555-0120. | agency=TLC | location_type=Street\nrow 17: complaint_type=UNSANITARY CONDITION | descriptor=Odor In Sewer/Catch Basin (ICB) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 18: complaint_type=PLUMBING | descriptor=Newspaper Box Complaint | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 19: complaint_type=WATER LEAK | descriptor=Plants- Noise Related Problems (PN1) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 20: complaint_type=Noise - Residential | descriptor=banging/pounding | agency=NYPD | location_type=Residential Building/House\nrow 21: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 22: complaint_type=UNSANITARY CONDITION | descriptor=MOLD Caller Marcus Oyelaran can be reached on (582) 555-0127. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 23: complaint_type=Missed Collection | descriptor=Trash Tenant Dana Whitfield, phone (840) 555-0100, email dana.whitfield@example.net. | agency=DSNY | location_type=Street\nrow 24: complaint_type=Food Establishment | descriptor=Domestic Worker Employment Agency | agency=DOHMH | location_type=Restaurant/Bar/Deli/Bakery\nrow 25: complaint_type=WATER LEAK | descriptor=Vehicle Complaint | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 26: complaint_type=Noise - Residential | descriptor=Other Store (Non-Food) | agency=NYPD | location_type=Residential Building/House\nrow 27: complaint_type=Illegal Dumping | descriptor=Lamppost Leaning | agency=DSNY | location_type=Street\nrow 28: complaint_type=APPLIANCE | descriptor=ELECTRIC/GAS RANGE Caller Priya Raghunathan can be reached on (895) 555-0172. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 29: complaint_type=Residential Disposal Complaint | descriptor=Waste  Left in Front of Other Residence | agency=DSNY | location_type=Street\nrow 30: complaint_type=Water System | descriptor=Sidewalk Display | agency=DEP | location_type=\nrow 31: complaint_type=UNSANITARY CONDITION | descriptor=GARBAGE/RECYCLING STORAGE Follow up with Samuel Okonkwo ((320) 555-0112). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 32: complaint_type=Noise - Helicopter | descriptor=Air: Smoke, Chimney or vent (AS1) | agency=EDC | location_type=Above Address\nrow 33: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY Follow up with Dana Whitfield ((457) 555-0181). | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 34: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT  ONLY | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 35: complaint_type=APPLIANCE | descriptor=REFRIGERATOR Contact Priya Raghunathan at priya.raghunathan@example.com for access. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 36: complaint_type=Illegal Parking | descriptor=Blocked Hydrant Contact Priya Raghunathan at priya.raghunathan@example.com for access. | agency=NYPD | location_type=Street/Sidewalk\nrow 37: complaint_type=Street Sign - Damaged | descriptor=Bodega, Deli, or Convenience Store | agency=DOT | location_type=Street\nrow 38: complaint_type=PLUMBING | descriptor=Planted Less Than 2 Years Ago | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 39: complaint_type=Noise - Street/Sidewalk | descriptor=Compost | agency=NYPD | location_type=Street/Sidewalk",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\"flagged\": [{\"row\": 0, \"reason\": \"WIRING describes an electrical issue and does not belong to PAINT/PLASTER.\"}, {\"row\": 1, \"reason\": \"Boiler - Defective/Inoperative/No Permit is a heating/boiler issue and does not belong to Blocked Driveway.\"}, {\"row\": 2, \"reason\": \"Gift, Novelty, or Souvenir Store is a retail business category and does not belong to Illegal Parking.\"}, {\"row\": 5, \"reason\": \"Sports Equipment is a retail/consumer item category and does not belong to WATER LEAK.\"}, {\"row\": 6, \"reason\": \"Electronics or Appliance Repair is a business service category and does not belong to Urinating in Public.\"}, {\"row\": 8, \"reason\": \"DAMP SPOT is a water leak descriptor and does not belong to OUTSIDE BUILDING.\"}, {\"row\": 9, \"reason\": \"Unsafe Driving describes moving-vehicle behavior and does not belong to Illegal Parking.\"}, {\"row\": 11, \"reason\": \"Wasting Faucets,Sinks,Flushometer,Urinal,Etc. - Private Residence (CWR) is a water conservation descriptor and does not belong to Blocked Driveway.\"}, {\"row\": 14, \"reason\": \"Pet/Animal does not belong to Noise - Helicopter.\"}, {\"row\": 17, \"reason\": \"Odor In Sewer/Catch Basin (ICB) is a street sewer infrastructure descriptor and does not belong to HPD residential UNSANITARY CONDITION.\"}, {\"row\": 18, \"reason\": \"Newspaper Box Complaint is a street furniture descriptor and does not belong to PLUMBING.\"}, {\"row\": 19, \"reason\": \"Plants- Noise Related Problems (PN1) is a noise descriptor and does not belong to WATER LEAK.\"}, {\"row\": 24, \"reason\": \"Domestic Worker Employment Agency is an employment business category and does not belong to Food Establishment.\"}, {\"row\": 25, \"reason\": \"Vehicle Complaint does not belong to WATER LEAK.\"}, {\"row\": 26, \"reason\": \"Other Store (Non-Food) is a retail business category and does not belong to Noise - Residential.\"}, {\"row\": 27, \"reason\": \"Lamppost Leaning is a street lighting issue and does not belong to Illegal Dumping.\"}, {\"row\": 30, \"reason\": \"Sidewalk Display is a street/business display issue and does not belong to Water System.\"}, {\"row\": 32, \"reason\": \"Air: Smoke, Chimney or vent (AS1) is an air quality descriptor and does not belong to Noise - Helicopter.\"}, {\"row\": 37, \"reason\": \"Bodega, Deli, or Convenience Store is a store category and does not belong to Street Sign - Damaged.\"}, {\"row\": 38, \"reason\": \"Planted Less Than 2 Years Ago is a tree/forestry descriptor and does not belong to PLUMBING.\"}, {\"row\": 39, \"reason\": \"Compost is a sanitation/organics descriptor and does not belong to Noise - Street/Sidewalk.\"}]}",
+    "model_version": "gemini-4-hydrogen",
+    "request_id": "xFILa4POA5PEg8UPkPLDiQs",
+    "usage": {
+      "input_tokens": 2029,
+      "output_tokens": 665,
+      "total_tokens": 8126
+    }
+  },
+  "checksum": "7344e9ad975948a4152f2c3175af8cc1acc8aa143709747e9f1617d84e0e23d8"
+}

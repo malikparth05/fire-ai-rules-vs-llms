@@ -1,0 +1,54 @@
+{
+  "key": "e97cff4b72e938184cc167e4fb92f9d0f8283966aa8b1408947897640b46024b",
+  "written_at": "2026-11-29T01:45:20+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-04 09:36:15\nrow 1: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-04 11:57:50\nrow 2: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-04 13:08:56\nrow 3: status=Closed | resolution_description=This complaint does not fall under the Police Department's jurisdiction. | closed_date=2023-01-04 14:44:53\nrow 4: status=Started | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-04 17:03:54\nrow 5: status=Closed | resolution_description=The Department of Environmental Protection has investigated this complaint. Upon investigation, there was no indication of a city sewer issue and there is a suspected sewer backup due to an internal plumbing issue. | closed_date=2023-01-04 20:45:00\nrow 6: status=Closed | resolution_description=The Department of Housing Preservation and Development was not able to gain access to inspect the following conditions. The complaint has been closed. If the condition still exists, please file a new complaint. | closed_date=2023-04-24 09:04:39\nrow 7: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-04 18:10:10\nrow 8: status=Closed | resolution_description=The reported condition was inspected and a work order has been filed to correct it. | closed_date=2023-01-06 16:42:17\nrow 9: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-04 20:20:44\nrow 10: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-09 12:18:03\nrow 11: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 11:17:05\nrow 12: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-05 13:05:20\nrow 13: status=Closed | resolution_description=The Taxi and Limousine Commission (TLC) has received your complaint. Within 30 days, the TLC representative who will be handling your case will contact you. | closed_date=2023-01-13 16:38:11\nrow 14: status=Closed | resolution_description=The Department of Health and Mental Hygiene found violations on the property you reported. Follow-up inspections will be scheduled. | closed_date=2023-01-05 10:57:08\nrow 15: status=Closed | resolution_description=The Department of Sanitation collected the E-waste. | closed_date=2023-01-09 13:12:00\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-05 18:43:14\nrow 17: status=Closed | resolution_description=This complaint does not fall under the Police Department's jurisdiction. | closed_date=2023-01-05 21:10:00\nrow 18: status=Closed | resolution_description=The Police Department responded to the complaint but officers were unable to gain entry into the premises. | closed_date=2023-01-06 02:57:26\nrow 19: status=Closed | resolution_description=The Police Department responded and upon arrival those responsible for the condition were gone. | closed_date=2023-01-06 01:55:38\nrow 20: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. Violations were issued. Information about specific violations is available at www.nyc.gov/hpd | closed_date=2023-01-08 17:48:55\nrow 21: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-06 18:04:13\nrow 22: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no condition at the location. | closed_date=2023-01-09 14:40:57\nrow 23: status=Closed | resolution_description=The Department of Housing Preservation and Development conducted or attempted to conduct an inspection.  More information about inspection results can be found through HPD's website at www.nyc.gov/hpd by using HPDONLINE (enter your address on the home page) and entering your SR number under the comp… | closed_date=2023-01-06 19:08:26\nrow 24: status=Closed | resolution_description=The Department of Sanitation investigated this complaint and found no violation at the location. | closed_date=2023-01-10 11:45:03",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 4,\n      \"reason\": \"Status is Started but the resolution description indicates the case is closed and action was taken.\"\n    },\n    {\n      \"row\": 8,\n      \"reason\": \"Status is Closed but the resolution description indicates that a work order has been filed to correct the condition, implying the work is not yet complete.\"\n    },\n    {\n      \"row\": 13,\n      \"reason\": \"Status is Closed but the resolution description indicates that a representative will contact the user within 30 days, implying the case is still active.\"\n    },\n    {\n      \"row\": 14,\n      \"reason\": \"Status is Closed but the resolution description indicates that follow-up inspections are still to be scheduled.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "VzYLa-eCCY7m694P153zwAE",
+    "usage": {
+      "input_tokens": 1604,
+      "output_tokens": 187,
+      "total_tokens": 1791
+    }
+  },
+  "checksum": "5fb7e26130d911c8099286f90324804de4bfaf1d040257927172f4baae835d7a"
+}

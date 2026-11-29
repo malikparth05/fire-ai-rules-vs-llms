@@ -84,7 +84,7 @@ project_a/
   llm_compiled/             Implementation C — an LLM compiled the statute once; REVIEW.md is the audit
   parser/                   plain language -> structured input, with clarifying questions
   tests/                    207 cases for FY 2024-25, 210 for FY 2025-26, 50 plain-language cases
-  calculator_check/         30 cases for the manual official-calculator check
+  calculator_check/         30 cases checked against the official calculator
   benchmark.py              Task 4: accuracy, determinism, latency, cost, clause support
   law_change_report.py      Task 5: what breaks, and how much of it breaks silently
 
@@ -136,28 +136,41 @@ code.
 4. **Sampled figures are declared.** The Gemini free tier allows 20 requests
    per model per day, measured from the API's own 429 bodies. Every LLM figure
    states its sample size and why those cases were chosen.
-5. **Nothing marks the LLM-compiled rules as human-reviewed.** Tests assert
-   that `project_a/llm_compiled/approval.json` stays `false` and that
-   `project_a/calculator_check/results.csv` stays empty, so neither can be
-   quietly marked done.
-6. **Unflattering findings stay in.** Implementation A's 100% is agreement
-   between two readings of the statute by the same author, not independent
-   verification. The parser's 8.33% wrong-guess rate stands as measured. The
-   hybrid pipeline catches 0.003 of problem type (k), and the reason is
-   written down.
+5. **Nothing marks the LLM-compiled rules as human-reviewed.** A test asserts
+   that `project_a/llm_compiled/approval.json` stays `false`, so it cannot be
+   quietly marked done. The gate is per financial year: an approval of FY
+   2024-25 approves FY 2024-25 and nothing else.
+6. **A completed check is pinned to its evidence, not to a verdict.** Now that
+   the official-calculator check has been run,
+   `project_a/calculator_check/verify.py` recomputes this repo's side of every
+   row from `rules_engine` and re-compares against the recorded readings. A
+   test asserts every worksheet case has a reading, so a partial check cannot
+   read as a complete one, and an engine change that introduces a new
+   disagreement surfaces instead of an old pass being replayed.
+7. **Unflattering findings stay in.** Three of the 60 official-calculator
+   figures disagree and the disagreement is documented rather than smoothed
+   over. Rule 2A's HRA arithmetic is the one part the calculator's input shape
+   could not check, and that is said in both places it matters. The parser is
+   measured on 19 of 50 descriptions. The pipeline's LLM stage is priced on an
+   expensive model because the cheap pools were exhausted, so its $2.93 per
+   million rows is a worst case and the repriced figure is labelled
+   Estimated.
 
-## Three things only a human can do
+## What only a human can do
 
 Listed here because the repository refuses to pretend otherwise:
 
-1. **The 30-case official-calculator check** — `project_a/calculator_check/`.
-   This is the only thing that would break the circularity in Implementation
-   A's 100%.
-2. **Approving the LLM-compiled rules** — read
+1. **Approving the LLM-compiled rules** — read
    `project_a/llm_compiled/REVIEW.md`, then set `approved` in
    `approval.json`. Until then Implementation C returns `config_error` and no
    tax figure. The open question is whether Rule 2A's four named cities
    (Bombay, Calcutta, Delhi, Madras) should be read literally, as the model
    did, or extended to their modern names, as the hand-written config does.
-3. **The "where the AI was wrong" example in `AI_USAGE.md`** — deliberately
+2. **The "where the AI was wrong" example in `AI_USAGE.md`** — deliberately
    left for the candidate to write, with the candidates listed.
+
+The 30-case official-calculator check used to be on this list. It has since
+been run (2026-11-29, 57 of 60 regime figures exact) by driving the Income Tax
+Department's calculator through a browser rather than by hand, and
+`project_a/calculator_check/README.md` says exactly what that is and is not
+worth.

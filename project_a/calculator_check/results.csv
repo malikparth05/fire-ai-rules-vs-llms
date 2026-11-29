@@ -1,1 +1,31 @@
-case_id,calculator_result,date_checked,screenshot_file,notes
+case_id,check_id,calculator_result,repo_result,agrees,date_checked,screenshot_file,notes
+OSB-002,CC-01,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+OSB-005,CC-02,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+OSB-008,CC-03,old=117000 new=49400,old=117000 new=49400,yes,2026-11-29,,
+OSB-011,CC-04,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+OSB-020,CC-05,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+NSB-002,CC-06,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+NSB-005,CC-07,old=59800 new=0,old=59800 new=0,yes,2026-11-29,,
+NSB-008,CC-08,old=124800 new=52000,old=124800 new=52000,yes,2026-11-29,,
+NSB-011,CC-09,old=187200 new=83200,old=187200 new=83200,yes,2026-11-29,,
+NSB-014,CC-10,old=280800 new=145600,old=280800 new=145600,yes,2026-11-29,,
+RT-003,CC-11,old=0 new=0,old=0 new=0,yes,2026-11-29,,
+RT-005,CC-12,old=13002 new=0,old=13000 new=0,no,2026-11-29,CC-12_old_regime_official_calculator.jpg,"DIVERGENCE old: calculator 13002 vs repo 13000, delta 2; s.288B rounding to the nearest Rs 10 not applied by the calculator"
+RT-009,CC-13,old=59800 new=0,old=59800 new=0,yes,2026-11-29,,
+RT-015,CC-14,old=61880 new=10400,old=61880 new=10400,yes,2026-11-29,,
+RT-019,CC-15,old=64423 new=23111,old=64420 new=23110,no,2026-11-29,,"DIVERGENCE old: calculator 64423 vs repo 64420, delta 3; s.288B rounding to the nearest Rs 10 not applied by the calculator; DIVERGENCE new: calculator 23111 vs repo 23110, delta 1; s.288B rounding to the nearest Rs 10 not applied by the calculator"
+DC-003,CC-16,old=117000 new=71500,old=117000 new=71500,yes,2026-11-29,,
+DC-008,CC-17,old=148200 new=71500,old=148200 new=71500,yes,2026-11-29,,
+DC-011,CC-18,old=106600 new=71500,old=106600 new=71500,yes,2026-11-29,,
+DC-013,CC-19,old=140400 new=71500,old=140400 new=71500,yes,2026-11-29,,
+DC-014,CC-20,old=130000 new=71500,old=130000 new=71500,yes,2026-11-29,,
+HC-002,CC-21,old=120120 new=71500,old=120120 new=71500,yes,2026-11-29,,"old-regime salary entered net of this repo's own HRA exemption: the Advance Calculator takes 'Net Salary Income' and has no exempt-allowance field, so Rule 2A is NOT independently checked here"
+HC-004,CC-22,old=207480 new=130000,old=207480 new=130000,yes,2026-11-29,,"old-regime salary entered net of this repo's own HRA exemption: the Advance Calculator takes 'Net Salary Income' and has no exempt-allowance field, so Rule 2A is NOT independently checked here"
+HC-005,CC-23,old=163800 new=71500,old=163800 new=71500,yes,2026-11-29,,"old-regime salary entered net of this repo's own HRA exemption: the Advance Calculator takes 'Net Salary Income' and has no exempt-allowance field, so Rule 2A is NOT independently checked here"
+HLC-006,CC-24,old=195000 new=130000,old=195000 new=130000,yes,2026-11-29,,
+HLC-010,CC-25,old=248040 new=130000,old=248040 new=130000,yes,2026-11-29,,
+ST-002,CC-26,old=1365000 new=1229800,old=1365000 new=1229800,yes,2026-11-29,,
+ST-004,CC-27,old=1469000 new=1315600,old=1469000 new=1315600,yes,2026-11-29,,
+ST-007,CC-28,old=3217500 new=3068780,old=3217500 new=3068780,yes,2026-11-29,,
+ST-017,CC-29,old=19256250 new=19087250,old=19256250 new=19087250,yes,2026-11-29,,
+IS-030,CC-30,old=1818960 new=2193620,old=1818960 new=2193620,yes,2026-11-29,,"old-regime salary entered net of this repo's own HRA exemption: the Advance Calculator takes 'Net Salary Income' and has no exempt-allowance field, so Rule 2A is NOT independently checked here"

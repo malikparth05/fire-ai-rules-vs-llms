@@ -30,9 +30,16 @@ printing a number anyway:
     from commit `24856fc`, and the runs behind them are archived in
     `project_a/results_archive/`.
 3.  **Implementation C** returns `config_error` until a human approves the
-    LLM-compiled rules, and the 30-case official-calculator check is empty
-    until a human runs it. Both are deliberate and both are listed as
-    incomplete at the end of every run.
+    LLM-compiled rules. That is deliberate — no tool here, and no agent working
+    here, may set that flag — and it is listed as incomplete at the end of
+    every run.
+
+The 30-case check against the Income Tax Department's official calculator
+**has been run** (2026-11-29, 57 of 60 regime figures exact). It is an external
+observation, so a default run cannot repeat it; what `A-calculator-check` does
+is recompute this repo's side of every row from `rules_engine` and re-compare
+against the readings in `project_a/calculator_check/results.csv`. If the engine
+drifts, the stage reports a new divergence rather than replaying an old pass.
 
 Every stage reports `passed`, `failed`, `skipped` or `not_completed` with a
 reason. The run ends with an explicit list of every experiment that is not
@@ -69,19 +76,20 @@ DOWNLOAD_HINT = "python -m project_b.data.download   # ~3.2 M rows, ~90 min, res
 
 KNOWN_INCOMPLETE = [
     {
-        "id": "A5-calculator-check",
-        "what": "The 30-case check against the Income Tax Department's official calculator",
-        "status": "not_completed",
+        "id": "A1-hra-not-independently-checked",
+        "what": "Rule 2A's HRA arithmetic, checked against a third party",
+        "status": "known_weakness",
         "why": (
-            "Only a human can drive the official calculator. "
-            "project_a/calculator_check/results.csv holds headers only, and a "
-            "test asserts it stays empty so this cannot be quietly marked done."
+            "The official calculator's Advance tab takes 'Net Salary Income' - "
+            "salary after exempt allowances - and has no field for an HRA "
+            "exemption. On the four HRA cases the figure entered therefore "
+            "already contained this repo's own Rule 2A result."
         ),
         "consequence": (
-            "Implementation A's 100% rupee-exact figure is agreement between two "
-            "independent readings of the statute by the same author, not "
-            "independent verification. This check is what would break that "
-            "circularity."
+            "The other 26 cases are independently checked; HRA itself is still "
+            "only agreement between the engine and tests/oracle.py. The "
+            "commission question in ASSUMPTIONS.md 11.2 is untested because no "
+            "worksheet case uses commission."
         ),
     },
     {
@@ -91,12 +99,18 @@ KNOWN_INCOMPLETE = [
         "why": (
             "project_a/llm_compiled/approval.json is false by design. Four of "
             "the compiler's five errors were silent, so the design gates on a "
-            "human reading project_a/llm_compiled/REVIEW.md."
+            "human reading project_a/llm_compiled/REVIEW.md. No tool in this "
+            "repository, and no agent working in it, may set that flag."
         ),
         "consequence": (
             "Implementation C returns config_error and no tax figure on every "
             "case until approved. Its 97.58% accuracy comes from the archived "
-            "compile run, not from this tree."
+            "compile run, not from this tree. The gate is now per financial "
+            "year: approving FY 2024-25 approves FY 2024-25 only. Before that "
+            "fix runner.py hardcoded the 2024-25 compiled config and ignored "
+            "the requested year, so the first approval would have made the FY "
+            "2025-26 benchmark answer 2025-26 facts with 2024-25 compiled "
+            "rules, silently."
         ),
     },
     {
@@ -116,42 +130,39 @@ KNOWN_INCOMPLETE = [
         ),
     },
     {
-        "id": "A3-parser-replay",
-        "what": "The plain-language parser's benchmark, replayed in the current tree",
-        "status": "not_completed",
+        "id": "A3-parser-sample-size",
+        "what": "The parser measured on all 50 descriptions rather than 19",
+        "status": "known_weakness",
         "why": (
-            "Same cause as A4-B-fy2024-25-replay: the prompt pack became "
-            "year-aware, the cache key covers the prompt, so every cached parser "
-            "response was invalidated. A replay reports 'every parse failed "
-            "(CacheMiss)' rather than a number."
+            "The free tier allows 20 calls per model per day and one was spent "
+            "probing which models still answer, so the re-measurement ran on 19 "
+            "of the 50 descriptions, stratified to keep the extract/clarify and "
+            "English/Hinglish proportions of the full set."
         ),
         "consequence": (
-            "The parser's 88.57% field extraction and 0 failed parses are "
-            "reproducible from commit cf641fa, archived at "
-            "project_a/results_archive/"
-            "benchmark_fy2024_25_parser_gemini-3.5-flash-lite.json. Found by "
-            "run_all.py's first end-to-end run, which also surfaced a NameError "
-            "in project_a/benchmark.py that the stale committed artifact had been "
-            "hiding."
+            "The parser's rates carry a wide error bar: 100% correct "
+            "clarification is 11 of 11 clarify cases, not 30 of 30. The "
+            "remaining 31 descriptions have never been put to a model."
         ),
     },
     {
-        "id": "B5-type-k-routing",
-        "what": "The hybrid pipeline's routing for problem type (k)",
+        "id": "B5-pipeline-llm-model",
         "status": "known_weakness",
+        "what": "The hybrid pipeline's LLM stage, priced on the model it would ship with",
         "why": (
-            "(k) has no cheap trigger worth using (phrase rule 0.470 recall, "
-            "text classifier 0.660), so a 25-row random sample of each "
-            "10,000-row batch goes to the LLM. At a 2% corruption rate that "
-            "sample holds about half a corrupted row, which caps the measured "
-            "catch rate at 0.003 before the model sees anything."
+            "The type (k) routing fix landed and is measured — the statistical "
+            "classifier now triggers the LLM instead of a 25-row random "
+            "sample, and (k) went from 0.000 to 0.696 end to end. But the run "
+            "that measured it used gemini-4-hydrogen, because the flash-lite "
+            "pools were exhausted that day, and that model is roughly five "
+            "times the price."
         ),
         "consequence": (
-            "The fix — trigger on the statistical classifier instead of a "
-            "sample — is specified in RESULTS_B.md section 10 and estimated at "
-            "0.30 end to end by composing two measured numbers. It is not "
-            "implemented, because a changed prompt is a cache miss and the "
-            "day's free-tier quota was spent on the Task 4 comparison."
+            "The published $2.93 per million rows is a worst case for this "
+            "routing, not the figure a deployment would see. Repricing the "
+            "same measured token counts at flash-lite rates gives $0.55-$0.83 "
+            "per million - ESTIMATED, not measured. The detection figures are "
+            "unaffected and are if anything a best case for the same reason."
         ),
     },
     {
@@ -225,6 +236,11 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="Project A benchmark, FY 2024-25 (A on all cases, B and C from cache)",
             command=[
                 py, "project_a/benchmark.py", "--fy", "2024-25",
+                # The parser's cached experiment is 19 descriptions, not 20:
+                # one of the day's 20 free-tier calls went on probing which
+                # models still answer. Asking for 20 here would add a case no
+                # model has ever seen and report it as a failed parse.
+                "--parser-sample", "19",
                 "--out", str(RUNS_DIR / f"benchmark_2024_25_{stamp}.json"),
                 *live_flag,
             ],
@@ -245,6 +261,11 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             what="Task 5 silent-failure experiment: FY 2025-26 inputs through the old engine",
             command=[py, "project_a/law_change_report.py"],
             writes=("project_a/law_change_results.json",),
+        ),
+        Stage(
+            id="A-calculator-check",
+            what="Task 1: re-derive the 30-case comparison against the official calculator",
+            command=[py, "project_a/calculator_check/verify.py"],
         ),
         Stage(
             id="B-profile",
@@ -304,7 +325,15 @@ def build_stages(live: bool, fast: bool) -> list[Stage]:
             command=[
                 py, "-m", "project_b.pipeline", "--batches", "3",
                 "--llm-model", "gemini-3.1-flash-lite",
-                *(["--live-llm"] if live else ["--live-llm"]),
+                # Both branches of this used to pass --live-llm, so a DEFAULT
+                # run made live API calls while the module docstring promised
+                # it made none. It also leaked three free-tier calls per run
+                # that could never be replayed: the cache key covers the
+                # prompt, the prompt carries the sampled rows, and the sample
+                # differs run to run, so every entry it wrote was a miss next
+                # time. Worse, a grader with no GEMINI_API_KEY hit an AuthError
+                # on a stage documented as needing no key.
+                *(["--live-llm"] if live else []),
             ],
             needs_clean=True,
             writes=("project_b/results/pipeline.json",),

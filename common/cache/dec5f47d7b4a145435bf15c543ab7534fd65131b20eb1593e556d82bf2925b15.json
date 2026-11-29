@@ -1,0 +1,36 @@
+{
+  "key": "dec5f47d7b4a145435bf15c543ab7534fd65131b20eb1593e556d82bf2925b15",
+  "written_at": "2026-11-29T01:41:16+0530",
+  "request": {
+    "model": "gemini-4-hydrogen",
+    "system_instruction": "JSON only.",
+    "prompt": "Return {\"ok\":true}",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ok"
+      ]
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\"ok\":true}",
+    "model_version": "gemini-4-hydrogen",
+    "request_id": "WDULa5fcCOHr694P-LWCmA0",
+    "usage": {
+      "input_tokens": 195,
+      "output_tokens": 24,
+      "total_tokens": 267
+    }
+  },
+  "checksum": "091eea88e33e7f13e4a48efce9f89757a69ee29b966dd13076444d0ba11106b1"
+}

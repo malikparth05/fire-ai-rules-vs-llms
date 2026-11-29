@@ -513,6 +513,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--parser-model", default=None,
                         help="override the model for the parser")
     parser.add_argument(
+        "--parser-sample", type=int, default=None,
+        help=(
+            "how many plain-language descriptions the parser runs on, when "
+            "that differs from --sample. It does: the parser's cached run is "
+            "19 cases, not 20, because one of the day's 20 free-tier calls "
+            "went on finding out which models still answer. Passing 20 here "
+            "adds a 20th case with no cached response, which replays as a "
+            "failed parse - correctly, since nothing has ever asked a model "
+            "that one."
+        ))
+    parser.add_argument(
         "--out", type=Path, default=None,
         help=(
             "where to write the results JSON. Default overwrites "
@@ -577,7 +588,8 @@ def main(argv: list[str] | None = None) -> int:
         "implementations": reports,
         "parser": ({"measured": False, "status": "skipped"}
                    if args.skip_llm or "parser" not in phases
-                   else parser_metrics(args.live, args.sample,
+                   else parser_metrics(args.live,
+                                       args.parser_sample or args.sample,
                                        args.parser_model)),
     }
     out = args.out or (

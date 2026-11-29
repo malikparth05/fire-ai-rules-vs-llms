@@ -46,6 +46,7 @@ reproduced without a key and without spending quota.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from dataclasses import dataclass, field, replace
@@ -68,8 +69,11 @@ from project_b.reference import Reference
 
 # Stage 1: every row, every batch.
 RULES_TYPES = ("a", "b", "c", "d", "e", "g", "h", "i", "j", "l")
-# Stage 2: per batch, statistical.
-STATS_TYPES = ("f",)
+# Stage 2: per batch, statistical. (k) is here as a TRIGGER as much as a
+# detector: the text classifier measured 0.660 recall at 0.971 precision,
+# which is not good enough to alert on alone but is far better than a random
+# sample at deciding which rows deserve a look. See the (k) note in stage 3.
+STATS_TYPES = ("f", "k")
 # Stage 3: LLM, on flagged or sampled rows only.
 LLM_TYPES = ("j", "k", "l")
 
@@ -77,10 +81,19 @@ LLM_TYPES = ("j", "k", "l")
 # turns "an LLM reviews flagged rows" into a bounded bill: without it, one
 # pathological batch could put every row in front of the model.
 LLM_ROWS_PER_TYPE = 40
-# Type (k) has no cheap trigger with usable recall, so a small random sample
-# goes to the model regardless of what the rules found.
+# Type (k) has no RULE trigger worth using (the phrase rule recalls 0.470), so
+# the statistical text classifier triggers it instead. The sample below is now
+# only a fallback for a batch where the classifier flags nothing, so that (k)
+# is never completely unwatched.
 LLM_SAMPLE_ROWS_FOR_K = 25
 SAMPLE_SEED = 5150
+
+
+
+def _stable_seed(text: str) -> int:
+    """A process-independent 31-bit seed for a batch id."""
+    return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:4],
+                          "big") % (2**31)
 
 
 @dataclass
@@ -187,16 +200,30 @@ class HybridPipeline:
                     alert.row_index
                 )
 
-        rng = np.random.default_rng([SAMPLE_SEED, abs(hash(batch_id)) % (2**31)])
+        # NOT `hash(batch_id)`: Python salts str hashing per process unless
+        # PYTHONHASHSEED is pinned, so the "seeded" sample came out different
+        # on every run. Two things broke quietly. The type (k) sample was never
+        # reproducible, which a repo whose whole claim is reproducibility
+        # cannot have. And because the cache key covers the prompt, and the
+        # prompt carries the sampled rows, the LLM stage for (k) missed the
+        # cache every single run - so it could never replay, and each run
+        # spent free-tier calls writing entries the next run would not use.
+        rng = np.random.default_rng([SAMPLE_SEED, _stable_seed(batch_id)])
         for letter in LLM_TYPES:
             rows = sorted(set(flagged_by_type.get(letter, [])))
-            if letter == "k":
-                # No cheap trigger worth using: the phrase rule recalls 0.470,
-                # so a sample is added rather than relying on it.
+            if letter == "k" and not rows:
+                # The classifier found nothing in this batch. Fall back to a
+                # random sample rather than skipping the type entirely: a
+                # trigger that is silent is indistinguishable from a clean
+                # batch, and those are not the same finding.
                 sample = rng.choice(
                     len(frame), size=min(LLM_SAMPLE_ROWS_FOR_K, len(frame)), replace=False
                 )
-                rows = sorted(set(rows) | {int(p) for p in sample})
+                rows = sorted({int(p) for p in sample})
+                result.notes.append(
+                    f"({letter}) classifier flagged nothing; fell back to a "
+                    f"{len(rows)}-row random sample"
+                )
             if not rows:
                 result.notes.append(f"({letter}) nothing flagged, no LLM call made")
                 continue

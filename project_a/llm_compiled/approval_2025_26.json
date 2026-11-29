@@ -2,7 +2,14 @@
   "approved": false,
   "approved_by": "",
   "approved_on": "",
-  "note": "Set approved to true only after reading every section of REVIEW.md. Nothing in this repository may set it. Implementation C returns config_error while this is false.",
+  "financial_year": "2025-26",
+  "compiled_config": "generated/fy_2025_26.compiled.yaml",
+  "review_document": "REVIEW_2025_26.md",
+  "note": "Set approved to true only after reading every section of REVIEW_2025_26.md, then fill approved_by and approved_on and give each group a verdict. Nothing in this repository, and no agent working in it, may set these. Implementation C returns config_error while approved is false. financial_year is checked against the year being computed: this file approves FY 2025-26 and nothing else.",
+  "known_defects_to_rule_on": {
+    "section_80d": "senior_citizen_age compiled as 18; s.80D(4) says sixty. Four cases (DC-015, DC-020, CW-001, CW-002) are silently wrong.",
+    "hra": "metro_cities compiled as the four cities Rule 2A names (Bombay, Calcutta, Delhi, Madras). The hand-written config adds the modern names, so HC-003 disagrees. On the words of the Rule the model is the more faithful reading."
+  },
   "groups": {
     "rounding": {
       "verdict": "unreviewed",

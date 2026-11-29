@@ -1,0 +1,54 @@
+{
+  "key": "9b44b7db4487d42d1ffd295dde025f515e81ca930636d0c94db0a126428b2c38",
+  "written_at": "2026-11-29T03:48:53+0530",
+  "request": {
+    "model": "gemini-4-hydrogen",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `complaint_type` and a `descriptor` that is supposed to describe that complaint in more detail. List the rows where the descriptor does not belong to the complaint type at all — for example a drainage descriptor attached to a noise complaint. A descriptor that is merely unusual for the complaint type is not a defect.\n\nrow 0: complaint_type=Food Poisoning | descriptor=Hydrant Locking Device Request (Use Comments) (WC5) | agency=DOHMH | location_type=Restaurant/Bar/Deli/Bakery\nrow 1: complaint_type=Illegal Parking | descriptor=Commercial Overnight Parking Contact Priya Raghunathan at priya.raghunathan@example.com for access. | agency=NYPD | location_type=Street/Sidewalk\nrow 2: complaint_type=Noise - Residential | descriptor=Oil Spill Into Basin/Sewer - Small (IABS) Tenant Priya Raghunathan, phone (817) 555-0125, email priya.raghunathan@example.org. | agency=NYPD | location_type=Residential Building/House\nrow 3: complaint_type=Food Poisoning | descriptor=3  or More | agency=DOHMH | location_type=Restaurant/Bar/Deli/Bakery\nrow 4: complaint_type=Noise - Residential | descriptor=Booting Company | agency=NYPD | location_type=Residential Building/House\nrow 5: complaint_type=Illegal Parking | descriptor=Noise | agency=NYPD | location_type=Street/Sidewalk\nrow 6: complaint_type=Illegal Parking | descriptor=No Sampling Required, Requested Information (QG2) | agency=NYPD | location_type=Street/Sidewalk\nrow 7: complaint_type=Noise - Street/Sidewalk | descriptor=Loud Talking Contact Elena Moretti at elena.moretti@example.org for access. | agency=NYPD | location_type=Street/Sidewalk\nrow 8: complaint_type=Noise - Residential | descriptor=Air: Odor/Fumes, Restaurant (AD2) | agency=NYPD | location_type=Residential Building/House\nrow 9: complaint_type=Noise - Residential | descriptor=loud music/party | agency=NYPD | location_type=Residential Building/House\nrow 10: complaint_type=Noise - Residential | descriptor=Multiple Street Lights Out | agency=NYPD | location_type=Residential Building/House\nrow 11: complaint_type=Noise - Residential | descriptor=Loud Music/Party Caller Samuel Okonkwo can be reached on (830) 555-0159. | agency=NYPD | location_type=Residential Building/House\nrow 12: complaint_type=Noise - Residential | descriptor=Loud Music/Party Tenant Marcus Oyelaran, phone (696) 555-0118, email marcus.oyelaran@example.org. | agency=NYPD | location_type=Residential Building/House\nrow 13: complaint_type=Illegal Parking | descriptor=In Public | agency=NYPD | location_type=Street/Sidewalk\nrow 14: complaint_type=HEAT/HOT WATER | descriptor=Possible Water Main Break (Use Comments) (WA1) | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 15: complaint_type=HEAT/HOT WATER | descriptor=Loft Building | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 16: complaint_type=Noise - Residential | descriptor=Loud Music/Party. | agency=NYPD | location_type=Residential Building/House\nrow 17: complaint_type=HEAT/HOT WATER | descriptor=APARTMENT ONLY Caller Nadia Petrova can be reached on (652) 555-0175. | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 18: complaint_type=Blocked Driveway | descriptor=Noise: Construction Before/After Hours (NM1) | agency=NYPD | location_type=Street/Sidewalk\nrow 19: complaint_type=Illegal Parking | descriptor=Safety Netting/Guard Rails - Damaged/Inadequate/None (Over 6 Stories/75 Feet) | agency=NYPD | location_type=Street/Sidewalk\nrow 20: complaint_type=Noise - Residential | descriptor=loud music/party | agency=NYPD | location_type=Residential Building/House\nrow 21: complaint_type=Blocked Driveway | descriptor=No  Access | agency=NYPD | location_type=Street/Sidewalk\nrow 22: complaint_type=Street Condition | descriptor=cave-in | agency=DOT | location_type=Street\nrow 23: complaint_type=Consumer Complaint | descriptor=Broken Fence | agency=DCWP | location_type=Business\nrow 24: complaint_type=HEAT/HOT WATER | descriptor=Dishwashing/Utensils | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 25: complaint_type=Blocked Driveway | descriptor=Partial Access Caller Nadia Petrova can be reached on (944) 555-0118. | agency=NYPD | location_type=Street/Sidewalk\nrow 26: complaint_type=HEAT/HOT WATER | descriptor=apartment only | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 27: complaint_type=HEAT/HOT WATER | descriptor=Rodents/Insects/Garbage | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 28: complaint_type=Blocked Driveway | descriptor=No Access Follow up with Nadia Petrova ((746) 555-0122). | agency=NYPD | location_type=Street/Sidewalk\nrow 29: complaint_type=Dirty Condition | descriptor=Highway Flooding (SH) | agency=DSNY | location_type=Sidewalk\nrow 30: complaint_type=Illegal Parking | descriptor=Tax Preparer | agency=NYPD | location_type=Street/Sidewalk\nrow 31: complaint_type=Illegal Parking | descriptor=blocked sidewalk | agency=NYPD | location_type=Street/Sidewalk\nrow 32: complaint_type=UNSANITARY CONDITION | descriptor=Building Foundation | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 33: complaint_type=Noise - Residential | descriptor=Technician Unlicensed | agency=NYPD | location_type=Residential Building/House\nrow 34: complaint_type=Missed Collection | descriptor=Trash. | agency=DSNY | location_type=Street\nrow 35: complaint_type=HEAT/HOT WATER | descriptor=Merchandise | agency=HPD | location_type=RESIDENTIAL BUILDING\nrow 36: complaint_type=Dumpster Complaint | descriptor=Blocking Sidewalk or Street. | agency=DSNY | location_type=Street\nrow 37: complaint_type=Illegal Parking | descriptor=blocked hydrant | agency=NYPD | location_type=Street/Sidewalk\nrow 38: complaint_type=Dead Animal | descriptor=Cat Contact Thomas Beaumont at thomas.beaumont@example.net for access. | agency=DSNY | location_type=Street\nrow 39: complaint_type=For Hire Vehicle Complaint | descriptor=driver complaint - non passenger | agency=TLC | location_type=Street",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 0,\n      \"reason\": \"Hydrant locking device request is a water/hydrant issue, not related to Food Poisoning.\"\n    },\n    {\n      \"row\": 2,\n      \"reason\": \"Oil spill into a basin or sewer is a hazardous materials/sewer issue, not Noise - Residential.\"\n    },\n    {\n      \"row\": 4,\n      \"reason\": \"Booting Company is a consumer/vehicle booting descriptor, not Noise - Residential.\"\n    },\n    {\n      \"row\": 5,\n      \"reason\": \"Noise does not belong to Illegal Parking.\"\n    },\n    {\n      \"row\": 6,\n      \"reason\": \"Water quality sampling information is unrelated to Illegal Parking.\"\n    },\n    {\n      \"row\": 8,\n      \"reason\": \"Air odor/fumes from a restaurant is an air quality issue, not Noise - Residential.\"\n    },\n    {\n      \"row\": 10,\n      \"reason\": \"Multiple street lights out is a street lighting issue, not Noise - Residential.\"\n    },\n    {\n      \"row\": 13,\n      \"reason\": \"In Public is a descriptor for public conduct complaints such as drinking, not Illegal Parking.\"\n    },\n    {\n      \"row\": 14,\n      \"reason\": \"Possible water main break is a municipal water system issue, not residential HEAT/HOT WATER.\"\n    },\n    {\n      \"row\": 15,\n      \"reason\": \"Loft Building is a building/land-use descriptor rather than a HEAT/HOT WATER issue.\"\n    },\n    {\n      \"row\": 18,\n      \"reason\": \"Construction noise before/after hours is a noise complaint, not Blocked Driveway.\"\n    },\n    {\n      \"row\": 19,\n      \"reason\": \"Damaged or inadequate safety netting/guard rails is a building construction safety issue, not Illegal Parking.\"\n    },\n    {\n      \"row\": 23,\n      \"reason\": \"Broken Fence is a property or maintenance issue, not a Consumer Complaint.\"\n    },\n    {\n      \"row\": 24,\n      \"reason\": \"Dishwashing/Utensils is a food establishment sanitation descriptor, not HEAT/HOT WATER.\"\n    },\n    {\n      \"row\": 27,\n      \"reason\": \"Rodents/Insects/Garbage is an unsanitary condition/pest issue, not HEAT/HOT WATER.\"\n    },\n    {\n      \"row\": 29,\n      \"reason\": \"Highway Flooding is a sewer/roadway drainage issue, not a Dirty Condition.\"\n    },\n    {\n      \"row\": 30,\n      \"reason\": \"Tax Preparer is a consumer/business complaint descriptor, not Illegal Parking.\"\n    },\n    {\n      \"row\": 32,\n      \"reason\": \"Building Foundation is a structural/building issue, not an UNSANITARY CONDITION.\"\n    },\n    {\n      \"row\": 33,\n      \"reason\": \"Technician Unlicensed is a licensing/consumer complaint descriptor, not Noise - Residential.\"\n    },\n    {\n      \"row\": 35,\n      \"reason\": \"Merchandise is a consumer complaint descriptor, not HEAT/HOT WATER.\"\n    }\n  ]\n}",
+    "model_version": "gemini-4-hydrogen",
+    "request_id": "DFMLa7zsH6_n694P1-X4oAc",
+    "usage": {
+      "input_tokens": 1987,
+      "output_tokens": 773,
+      "total_tokens": 5992
+    }
+  },
+  "checksum": "61415bedd9fde4ac5c8a03186b4e9854a08d5193e13a1802b91c0d300ffd548b"
+}

@@ -50,6 +50,10 @@ successes would be evidence that nobody was checking.
 | 8 | The date-format-switch injector placed its switch point by row index rather than by non-null value, so on `closed_date` — empty for still-open requests — it could write a label while changing nothing in the frame. | The type (c) detector tests started failing after the fixture gained open-status rows. | A detector would have been scored as missing a corruption that was never made. |
 | 9 | The client obeyed the server's `retryDelay` literally. For an exhausted **daily** quota that delay is the time until midnight Pacific — 51,765 seconds was observed — so a run appeared to hang for fourteen hours. | Watching a benchmark run produce no output. | Now capped: past a ceiling the call fails and the caller decides. |
 
+| 10 | Implementation C's runner hardcoded FY 2024-25's compiled config and approval file and ignored the `fy` argument it was given. The first human approval would have made the FY 2025-26 benchmark compute 2025-26 facts with 2024-25 compiled rules. | Reading `runner.py` while wiring up the approval gate, after noticing `load_compiled_config(fy)` never used `fy`. | The worst failure shape in the whole project, in the component built to prevent it: a complete, clause-cited, confidently wrong answer with no error raised — the same thing `law_change_report.py` measures at 165 wrong of 210. It was invisible only because `approved: false` made the refusal fire first, so no test could ever reach the bug. Four tests now pin per-year isolation. |
+| 11 | `run_all.py` passed `--live-llm` in **both** branches of `*(["--live-llm"] if live else ["--live-llm"])`, so the default run — the one documented as making no network calls and needing no API key — made live API calls on every invocation. | Counting this session's free-tier calls per model in `common/logs/api_calls.jsonl` and finding 14 on a model I had deliberately called once. | It falsified the repository's single loudest claim, leaked three free-tier calls per run, and would have given any grader without a `GEMINI_API_KEY` an `AuthError` on a stage promised to work without one. The conditional reads as correct at a glance, which is why no one saw it. |
+| 12 | The type (k) LLM sample was seeded with `abs(hash(batch_id))`. Python salts `str` hashing per process, so the "seeded" sample was different on every run. | Investigating why #11's calls never came back as cache hits: same `case_id`, always a miss. | Two silent failures from one line. The sample was never reproducible, in a repository whose entire claim is that one command reproduces every number. And since the cache key covers the prompt and the prompt carries the sampled rows, the (k) stage could never replay — every run spent calls writing cache entries the next run would not use. Fixed with a SHA-256 seed; the pipeline's figures now replay offline exactly. |
+| 13 | The repository's own fix for type (k) was estimated at 0.30 end to end and reported as such. Measured, it is **0.696**. | Implementing the fix and running it, rather than leaving the estimate in place. | The estimate was wrong in the flattering direction for the wrong reason: it multiplied 0.660 classifier recall by 0.450 LLM recall, assuming only LLM-confirmed rows would alert. But the per-batch cap of 40 means most flagged rows are never reviewed, and an unreviewed row keeps its alert — a behaviour the same document describes two sections earlier. The estimate was modelling a pipeline that does not exist. A composed estimate is only as good as your model of your own system. |
 ## The one I was asked to write myself
 
 > **To be written by the candidate.** The assignment asks for one place where
@@ -57,8 +61,20 @@ successes would be evidence that nobody was checking.
 > agent itself, which is exactly the wrong author for this section — so it is
 > left blank deliberately rather than filled in by the thing being assessed.
 >
-> The strongest candidates, in my view, are #2, #7 and #1:
+> The strongest candidates, in my view, are #11, #10, #2 and #1:
 >
+> - **#11 (the `--live-llm` conditional with identical branches)** is the
+>   one I would tell. It is almost funny to look at, it falsified the
+>   headline claim of the whole repository, and it was found by counting
+>   API calls rather than by reading code — the numbers did not add up, and
+>   chasing why led to #12 underneath it.
+> - **#10 (Implementation C's runner ignoring the financial year)** is the
+>   best story about a bug that no test could have caught. The approval gate
+>   refused before the config was ever loaded, so the wrong-year path was
+>   unreachable while the flag was false and would have become reachable the
+>   moment a human approved it — the one moment nobody re-runs the suite
+>   expecting new failures. It was found by reading, not by running: a
+>   function taking `fy` and never using it.
 > - **#2 (the determinism measurement)** is the best story about judgement
 >   rather than debugging: the code worked, the test passed, and the number it
 >   would have published was meaningless. Catching it required asking "could

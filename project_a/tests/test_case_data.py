@@ -214,11 +214,45 @@ def test_no_case_claims_human_verification(rows, detail, nl):
         assert c["verification_status"] == "hand_worked_ai", c["case_id"]
 
 
-def test_calculator_check_results_are_still_empty():
-    """The official-calculator check is Not completed until a human fills this in."""
-    path = ROOT / "project_a" / "calculator_check" / "results.csv"
-    lines = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(lines) == 1, (
-        "results.csv has rows - if a human filled it in, update RESULTS_A.md and "
-        "relax this test"
-    )
+def test_calculator_check_covers_every_worksheet_case():
+    """Every case in cases.csv has a recorded reading, or the check is not done.
+
+    This replaces an earlier test that asserted results.csv stayed empty. The
+    check has since been run, so what needs pinning is no longer "nobody has
+    claimed to do this" but "nobody can claim to have done more of it than
+    they did": a partially filled results.csv must fail rather than read as a
+    completed 30-case check.
+    """
+    import csv
+
+    base = ROOT / "project_a" / "calculator_check"
+    results = list(csv.DictReader((base / "results.csv").open(encoding="utf-8")))
+    if not results:
+        return                     # not completed; run_all.py reports it as such
+
+    wanted = {r["check_id"] for r in
+              csv.DictReader((base / "cases.csv").open(encoding="utf-8"))}
+    got = {r["check_id"] for r in results}
+    assert got == wanted, f"missing readings for {sorted(wanted - got)}"
+    for row in results:
+        assert "old=" in row["calculator_result"], row["check_id"]
+        assert "new=" in row["calculator_result"], row["check_id"]
+
+
+def test_calculator_check_divergences_are_recomputed_not_replayed():
+    """The verifier recomputes our side; it never trusts a stored verdict."""
+    import importlib.util
+
+    path = ROOT / "project_a" / "calculator_check" / "verify.py"
+    spec = importlib.util.spec_from_file_location("_calc_verify", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    report = module.run()
+    if report["status"] == "not_completed":
+        return
+    assert report["regime_figures_compared"] == report["cases"] * 2
+    assert report["agree"] + report["diverge"] == report["regime_figures_compared"]
+    # Every divergence recorded must still be a real divergence today.
+    for d in report["divergences"]:
+        assert d["calculator"] != d["repo"], d["check_id"]

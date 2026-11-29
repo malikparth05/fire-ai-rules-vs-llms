@@ -73,9 +73,14 @@ its citations do not support the line they are attached to.
 
 A's 100% is agreement with `oracle.py`, a separate transcription of the statute
 that reads none of the engine's config and was written first. That is two
-independent readings agreeing — **not** proof that either is right. The
-official-calculator check (§5) is what would break that circularity, and it is
-**Not completed**.
+independent readings agreeing — **not**, on its own, proof that either is
+right. The official-calculator check in §5 is what breaks that circularity, and
+it has now been run: **57 of 60 regime figures match the Income Tax
+Department's own calculator to the rupee**, the three that do not being a
+single s.288B rounding difference in which the statute is on this repo's side.
+A's accuracy is therefore no longer purely self-consistent — with one gap, Rule
+2A's HRA arithmetic, which the official calculator's input shape cannot
+check.
 
 ### Where B's 8 failures went
 
@@ -188,26 +193,36 @@ with optional LLM phrasing, rather than the LLM owning the breakdown.
 
 ## 3. Parser — plain-language input
 
-**Benchmarked.** `gemini-3.5-flash-lite`, 20 of the 50 cases in
-`tests/data/nl_cases.json`, sampled to preserve the extract/clarify and
-English/Hinglish proportions of the full set. Case ids are in
-`results_archive/benchmark_fy2024_25_parser_gemini-3.5-flash-lite.json`, the
-run these figures come from.
+**Benchmarked, re-measured live on 2026-11-29.** `gemini-3.5-flash-lite`, 19 of
+the 50 cases in `tests/data/nl_cases.json`, sampled to preserve the
+extract/clarify and English/Hinglish proportions of the full set. **These
+figures replay from the committed cache**, so `python run_all.py` reproduces
+them with no API key.
 
-**This run does not replay in the current tree.** Making the prompt pack
-year-aware changed the parser's prompt text, and the cache key covers the
-prompt, so a replay today reports `NOT COMPLETED - every parse failed
-(CacheMiss)` rather than 88.57%. That is the cache key doing its job: a changed
-prompt is a different experiment. The figures below are from commit `cf641fa`;
-`run_all.py` lists this as an incomplete experiment on every run.
+| Metric | Result | Previous run |
+|---|---|---|
+| Field extraction accuracy | **85.71%** (35 fields compared) | 88.57% |
+| Correct clarification rate | **100.00%** (11 of 11) | 91.67% |
+| **Wrong-guess rate** | **0.00%** | 8.33% |
+| Unnecessary clarification rate | 12.50% (1 of 8) | 12.50% |
+| Failed parses | **0** | 0 |
 
-| Metric | Result |
-|---|---|
-| Field extraction accuracy | **88.57%** (35 fields compared) |
-| Correct clarification rate | **91.67%** |
-| Wrong-guess rate | **8.33%** |
-| Unnecessary clarification rate | 12.50% |
-| Failed parses | **0** |
+Why there was a previous run at all: making the prompt pack year-aware changed
+the parser's prompt text, and the cache key covers the prompt, so every cached
+response was invalidated — correctly, since a changed prompt is a different
+experiment. Rather than cite a commit nobody will check out, the experiment was
+re-run against the current prompt. The earlier run is still archived at
+`results_archive/benchmark_fy2024_25_parser_gemini-3.5-flash-lite.json`.
+
+**19 cases, not 20**, because one of the day's 20 free-tier calls was spent
+finding out which models still answer — `gemini-3.6-flash` and
+`gemini-3.5-flash` had both started returning 504 since the previous run, which
+is the model-substitution risk in §4 happening again while this was being
+written.
+
+Read the denominators before the rates: 100% correct clarification is **11 of
+11**, not 30 of 30. The remaining 31 descriptions have never been put to a
+model.
 
 Definitions, so the denominators are not in doubt:
 
@@ -225,27 +240,40 @@ description** rather than converting. There is no CTC-to-gross ratio anywhere
 in this repository, by design: CTC includes employer PF and gratuity, which are
 not salary income, and in-hand pay is net of the very tax being computed.
 
-### The two mismatches, which are not the same kind of thing
+### NL-029: the failure that justified the prompt fix, now verified
 
-**NL-004 is counted against the parser and is arguably the parser being
-right.** Given "85,000 rupees a month ... 2,000 a month for health insurance"
-it annualised correctly to Rs 10,20,000, got the age, then asked whether the
-premium ran the whole year. My rubric calls that unnecessary. It changes the
-s.80D figure, so asking is defensible — the rubric may simply be too strict.
-Left as measured rather than reclassified in my favour.
-
-**NL-029 is a real failure, and the instructive one.** Given "45 years old,
-13,00,000 gross, I claim 80D for my parents" the model did **not** invent a
-premium — the prompt guarded against that and the guard held. It silently
-dropped the claim instead, returning a clean extraction that would compute tax
-ignoring a deduction the person had just said they were claiming.
+**Given "45 years old, 13,00,000 gross, I claim 80D for my parents" the model
+used to silently drop the claim.** It did not invent a premium — the prompt
+guarded against that and the guard held. It returned a clean extraction that
+would have computed tax ignoring a deduction the person had just said they
+were claiming.
 
 The deterministic layer cannot catch this. There is no field to validate, only
 an absent one. The prompt said "omit any field the text does not state" and the
 model obeyed exactly. It now also says that a relief the person *says* they are
-claiming, with no figure, is an uncertain field rather than an absent one.
-**Not re-measured** — the 8.33% above stands as the measured number and the fix
-is unverified.
+claiming, with no figure, is an **uncertain** field rather than an absent one.
+
+**That fix is now measured, not asserted.** On the re-run NL-029 asks the
+question, and the wrong-guess rate across all 11 clarify cases is **0.00%**,
+down from 8.33%. This is the one place in the project where a fix was made
+after a measurement and the measurement was then repeated — everywhere else
+that is not true, it says so.
+
+### What moved the other way
+
+**NL-004 now extracts correctly**, having previously asked an unnecessary
+question about whether a monthly health-insurance premium ran the whole year.
+
+**NL-013 now asks one instead**, which is the single unnecessary clarification
+behind the 12.50% — and is why field extraction fell from 88.57% to 85.71%
+even though the parser got strictly better at the thing that matters. A case
+that asks a question contributes no extracted fields.
+
+That trade is the honest shape of the change: the prompt was told to treat a
+stated-but-unquantified relief as uncertain, and it became more willing to ask
+in general. **Asking too often costs a round trip. Guessing costs a wrong tax
+figure.** The rates above are one run of 19 cases on one model, so neither
+movement is large enough to call a trend.
 
 ---
 
@@ -351,31 +379,99 @@ no default, and why `run_all.py` fails loudly rather than defaulting.
 
 ---
 
-## 5. Official calculator check — NOT COMPLETED
+## 5. Official calculator check — DONE
 
-The assignment asks for at least 30 cases checked against the Income Tax
-Department's own calculator. **This has not been done.** No automated process
-in this repository visits the calculator and nothing here claims it has.
+**Benchmarked against a third party, 2026-11-29.** 30 cases, both regimes, run
+through the Income Tax Department's own **Income & Tax Calculator** (Advance
+tab, Income Tax Act 1961, AY 2025-26) at
+`eportal.incometax.gov.in/iec/foservices/#/TaxCalc/calculator`.
 
-`project_a/calculator_check/` holds the worksheet: 30 cases spanning both
-regimes, all three age bands, every slab threshold family, the rebate, each
-deduction cap, HRA, the home-loan cap, surcharge and marginal relief — with the
-inputs to type and the figures this repo expects. `results.csv` has headers
-only. A test asserts it is still empty, so the status cannot drift.
+| | |
+|---|---|
+| Cases | 30 |
+| Regime figures compared | **60** |
+| **Agree to the rupee** | **57 (95%)** |
+| Diverge | 3, all one cause |
 
-This matters more than a missing tick-box. Implementation A's 100% is agreement
-between two readings of the statute **by the same author**. The calculator
-check is the only thing in this plan that would make it independent evidence.
+Re-derive with `python project_a/calculator_check/verify.py`, which recomputes
+this repo's side from `rules_engine` every time rather than replaying a stored
+verdict. Per-case readings are in `project_a/calculator_check/results.csv`.
 
-Two divergences to expect when it is done, both already documented:
+### Why this section exists
 
-1. **Commission in the HRA base.** This repo excludes it, following Fourth
-   Schedule Part A rule 2(h). Published calculators usually include it on the
-   authority of case law. No case in the worksheet uses commission, so it
-   should not bite — see `ASSUMPTIONS.md` 11.2.
-2. **Rounding points.** s.288A on total income and s.288B on the final figure,
-   nothing in between. If the calculator rounds elsewhere, the `+0` / `+10`
-   threshold rows are where it will show.
+Implementation A's 207/207 is agreement with `oracle.py` — a second
+transcription of the statute **by the same author**. That is two readings
+agreeing, not evidence either is right. This check is the only thing in the
+project that breaks the circularity, and it is why §1's 100% can now be read as
+more than self-consistency. 57 of 60 figures matching a third party's
+calculator — across both regimes, all three age bands, every slab threshold,
+the s.87A cliff, rebate marginal relief, all four surcharge bands, surcharge
+marginal relief and the new regime's 25% cap — is independent evidence.
+
+### The three divergences, which are one divergence
+
+| check | case | regime | calculator | this repo | delta |
+|---|---|---|---|---:|---:|
+| CC-12 | RT-005 | old | 13,002 | **13,000** | +2 |
+| CC-15 | RT-019 | old | 64,423 | **64,420** | +3 |
+| CC-15 | RT-019 | new | 23,111 | **23,110** | +1 |
+
+**The official calculator does not apply s.288B.** s.288B rounds the amount
+payable to the nearest multiple of ten rupees. The calculator rounds to the
+rupee and stops. CC-12 on screen, in
+`project_a/calculator_check/CC-12_old_regime_official_calculator.jpg`:
+
+```
+Taxable Income              500,010     both agree
+Tax at Normal Rates          12,502     both agree
+Health & Education Cess         500     both agree (500.08, truncated)
+Total Tax on Income          13,002  <- calculator stops here
+s.288B, nearest Rs 10        13,000  <- this repo
+```
+
+Every input, every intermediate line and the pre-rounding total agree. The gap
+appears only where the unrounded figure is not already a multiple of ten —
+which is why CC-14, three rupees away in the same family, matches exactly.
+
+This was the second of the two divergences predicted in
+`calculator_check/README.md` **before** the check ran. Nothing was changed to
+make the figures agree. On the words of s.288B this repo is right and a
+published government calculator is not, which is a finding worth more than a
+clean 60/60 would have been.
+
+The first predicted divergence — **commission in the HRA base**,
+`ASSUMPTIONS.md` 11.2 — never bit, because no worksheet case uses commission.
+It remains untested.
+
+### What the check does not cover
+
+The Advance Calculator's salary input is *Net Salary Income*: salary after
+exempt allowances, with **no field for an HRA exemption**. On the four HRA
+cases (CC-21, CC-22, CC-23, CC-30) the figure entered therefore already
+contained this repo's own Rule 2A arithmetic. Those rows say so in
+`results.csv`. **Rule 2A itself is still checked only against the oracle.**
+26 of 30 cases are independently checked end to end; four are checked from the
+exemption onwards.
+
+One further observation, recorded because it would matter at a boundary:
+entering self-occupied interest above Rs 2,00,000 made the calculator allow
+**nothing** rather than cap at 2,00,000. No worksheet case exceeds the cap, so
+no figure here was affected.
+
+### Who ran it, and what that is worth
+
+The check was driven by an agent through a browser, not typed by a human, and
+`results.csv` records that. Stated plainly rather than glossed:
+
+- It **is** independent of this repository's reading of the statute. The
+  arithmetic came from the Department's calculator; nothing here could
+  influence it.
+- It is **not** independent of the agent that built the engine. The inputs came
+  from the same worksheet the engine was tested against, so a transcription
+  error in both directions is unlikely but not impossible. The screenshot and
+  the per-case readings exist so the whole thing can be re-typed by hand and
+  disproved.
+- No expected value anywhere in the test suite was changed as a result.
 
 ---
 
@@ -384,7 +480,12 @@ Two divergences to expect when it is done, both already documented:
 1. **Implementation B is sampled, not exhaustive.** 20 of 207 cases, chosen for
    difficulty rather than at random. Its accuracy figure carries a far wider
    error bar than A's, and a 60% answer rate means even that is over 12 cases.
-2. **A's accuracy is self-consistent, not independently verified.** See §5.
+2. **A's accuracy is independently verified on 26 of 30 checked cases, and
+   self-consistent everywhere else.** The official calculator agreed on 57 of
+   60 regime figures (§5), which covers slabs, rebate, surcharge, marginal
+   relief, cess and the deduction caps. The remaining 177 test cases, and
+   Rule 2A, rest on engine-versus-oracle agreement — two readings by the same
+   author.
 3. **Different experiments used different models**, forced by the 20-per-day
    quota. Each table says which. B's two yearly runs are not a controlled
    comparison.
@@ -400,10 +501,16 @@ Two divergences to expect when it is done, both already documented:
    line" is a judgement; `auditability.py` implements an inspectable
    approximation and lists every failure. It is not a measurement of the thing
    it is named after.
-7. **The parser prompt fix is unverified.** The NL-029 failure mode was fixed
-   after measurement; the 8.33% wrong-guess rate is the measured number and the
-   fix has not been re-measured.
-8. **Update times are agent wall clock**, not human engineering effort.
+7. **The parser is measured on 19 of 50 descriptions**, because the free tier
+   allows 20 calls per model per day. 100% correct clarification is 11 of 11
+   clarify cases, not 30 of 30. The other 31 descriptions have never been put
+   to a model.
+8. **HRA is the one part of the engine the official calculator could not
+   check.** Its Advance tab takes salary after exempt allowances and has no HRA
+   field, so on the four HRA cases the figure entered already contained this
+   repo's own Rule 2A result. 26 of 30 cases are independently checked end to
+   end; Rule 2A is still only engine-versus-oracle.
+9. **Update times are agent wall clock**, not human engineering effort.
 
 ---
 
@@ -441,7 +548,7 @@ Two pages. Every choice cites a number measured above.
 
 | # | Component | Choice | Why — measured |
 |---|---|---|---|
-| 1 | Input parser | **LLM** | 88.57% field extraction, 0 failed parses, handles Hinglish and monthly/LPA/CTC forms. No rule set reads "mera package 11 lakh ka hai". It refused every CTC-only and in-hand-only description rather than converting. |
+| 1 | Input parser | **LLM** | 85.71% field extraction, 0 failed parses, **0% wrong guesses** and 100% correct clarification over 11 clarify cases, handling Hinglish and monthly/LPA/CTC forms. No rule set reads "mera package 11 lakh ka hai". It refused every CTC-only and in-hand-only description rather than converting. The rate that governs this choice is the wrong-guess rate, not extraction: a question costs a round trip, a guess costs a wrong tax figure. |
 | 2 | Input validator | **Rule** | Deterministic, instant, free. 16/16 invalid inputs refused with the right code. Spending a token to decide that a negative salary is invalid would be absurd. |
 | 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 100% deterministic over 10 runs, 0.046 ms, $0, 100% clause support. The LLM alternative: 23,438 ms, $26.09 per 1,000, and **35%–100% accuracy depending on which model answers**. |
 | 4 | Explanation | **Rule, LLM optional** | The clause trail already exists and is 100% supported. An LLM may rephrase it for readability; it must never produce a number. B put a paragraph of reasoning into a `label` field — that is what happens when the model owns the breakdown. |

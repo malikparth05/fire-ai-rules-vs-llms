@@ -1,0 +1,54 @@
+{
+  "key": "fb0f571f0c05edc1236149fc3ccdb7569461479f42c936a2b2120381a7effb66",
+  "written_at": "2026-11-29T01:45:17+0530",
+  "request": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "You are a data-quality reviewer for a city's 311 service-request feed. You are given a numbered list of rows and asked about one specific kind of defect. Report only the rows that have that defect. Be conservative: an unusual but plausible row is not a defect. Answer only with the JSON the schema describes.",
+    "prompt": "Each row has a `status` and a `resolution_description` written by the agency. List the rows where the two contradict each other: a status saying the request is still open while the text says the work was done or the case was closed, or a status saying it is closed while the text says an inspection is still to come. Text that merely gives no outcome is not a contradiction.\n\nrow 0: status=Closed | resolution_description=Based on the information provided by the customer, the Taxi and Limousine Commission has determined that a hearing is not necessary or not possible. | closed_date=2023-05-30 11:36:01\nrow 1: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-01 02:55:10\nrow 2: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-01 06:39:03\nrow 3: status=Closed | resolution_description=The Police Department issued a summons in response to the complaint. | closed_date=2023-01-02 12:01:13\nrow 4: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 11:23:45\nrow 5: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 08:44:30\nrow 6: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-02 09:06:50\nrow 7: status=Closed | resolution_description=The Police Department visited the location and no Encampment was found. | closed_date=2023-01-02 12:42:07\nrow 8: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 14:03:58\nrow 9: status=In Progress | resolution_description=NYC Parks determined that this issue is not within its jurisdiction. Please contact the Metropolitan Transportation Authority for assistance at www.mta.info. | closed_date=(empty)\nrow 10: status=Closed | resolution_description=NYC Parks visited the location but could not find the tree condition you reported. | closed_date=2023-01-31 15:52:31\nrow 11: status=Closed | resolution_description=The Department of Environmental Protection investigated this complaint and found there was no sewer back up in the city system at the time of the inspection. | closed_date=2023-01-02 21:05:00\nrow 12: status=Closed | resolution_description=The Department of Consumer Affairs (DCA) received your report. DCA will investigate your request and work with other relevant City agencies to resolve it. If necessary, the City will take enforcement action.   To check the status of your complaint, call 311 with your Service Request Number. | closed_date=2023-01-03 16:05:19\nrow 13: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 23:00:47\nrow 14: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-02 23:10:47\nrow 15: status=Closed | resolution_description=The Police Department reviewed your complaint and provided additional information below. | closed_date=2023-01-03 11:10:17\nrow 16: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-03 06:24:27\nrow 17: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-03 06:34:54\nrow 18: status=Closed | resolution_description=The Department of Transportation inspected this complaint and repaired the problem. | closed_date=2023-01-03 09:40:00\nrow 19: status=Closed | resolution_description=The Police Department responded to the complaint and took action to fix the condition. | closed_date=2023-01-03 11:27:49\nrow 20: status=Closed | resolution_description=The Department of Housing Preservation and Development inspected the following conditions. No violations were issued. The complaint has been closed. | closed_date=2023-01-05 11:07:17\nrow 21: status=Closed | resolution_description=The Police Department responded to the complaint and determined that police action was not necessary. | closed_date=2023-01-03 19:28:21\nrow 22: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-03 19:04:25\nrow 23: status=Closed | resolution_description=The Police Department responded to the complaint and with the information available observed no evidence of the violation at that time. | closed_date=2023-01-04 05:43:54\nrow 24: status=Closed | resolution_description=NYC Parks reviewed this request and will visit the location to investigate the condition.    Under NYC Parksâ Tree Risk Management Program, all trees under the agency's jurisdiction are assessed for risk, and work is prioritized to address the conditions with the highest risk first.    For more in… | closed_date=2023-01-04 06:20:52",
+    "generation_config": {
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "flagged"
+      ],
+      "properties": {
+        "flagged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "reason"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "duplicate_of": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_hashes": {}
+  },
+  "response": {
+    "text": "{\n  \"flagged\": [\n    {\n      \"row\": 9,\n      \"reason\": \"Status is In Progress, but the resolution description states the agency has already determined the issue is not within its jurisdiction and provides contact information for another agency, implying the case is effectively resolved.\"\n    },\n    {\n      \"row\": 12,\n      \"reason\": \"Status is Closed, but the resolution description states the agency will investigate the request and take action if necessary, implying the process is still ongoing.\"\n    },\n    {\n      \"row\": 24,\n      \"reason\": \"Status is Closed, but the resolution description states the agency will visit the location to investigate the condition, implying the work is still to come.\"\n    }\n  ]\n}",
+    "model_version": "gemini-3.1-flash-lite",
+    "request_id": "STYLa__wGoL8694Pqu23yAo",
+    "usage": {
+      "input_tokens": 1618,
+      "output_tokens": 168,
+      "total_tokens": 1786
+    }
+  },
+  "checksum": "b807b2e6ac55d6c0c82007e43c96a0db17353c523dabe1ca245729d5f298f998"
+}
