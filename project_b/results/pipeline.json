@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T06:52:05.392761+00:00",
-  "finished_at_utc": "2026-11-29T06:52:21.444046+00:00",
+  "generated_at_utc": "2026-11-29T10:05:53.710459+00:00",
+  "finished_at_utc": "2026-11-29T10:06:10.070942+00:00",
   "configuration": {
     "batches": 3,
     "batch_size": 10000,
@@ -149,14 +149,14 @@
     "alerts": 6811,
     "llm_calls": 6,
     "llm_rows": 240,
-    "seconds": 3.018172917989432,
+    "seconds": 3.0677312489860924,
     "input_tokens": 14773,
     "output_tokens": 5461,
     "estimated_paid_cost_usd": 0.01188475
   },
   "stages": {
     "1_rules_every_row": {
-      "seconds": 0.9457,
+      "seconds": 0.9469,
       "rows": 31212,
       "alerts": 5007,
       "llm_calls": 0,
@@ -164,10 +164,10 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 33005.36432623806
+      "rows_per_second": 32961.71206686037
     },
     "2_statistics_per_batch": {
-      "seconds": 2.0651,
+      "seconds": 2.1143,
       "rows": 31212,
       "alerts": 1705,
       "llm_calls": 0,
@@ -175,10 +175,10 @@
       "output_tokens": 0,
       "estimated_paid_cost_usd": 0.0,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 15113.795322666301
+      "rows_per_second": 14762.085411703327
     },
     "3_llm_flagged_rows": {
-      "seconds": 0.0074,
+      "seconds": 0.0065,
       "rows": 240,
       "alerts": 170,
       "llm_calls": 6,
@@ -186,14 +186,14 @@
       "output_tokens": 5461,
       "estimated_paid_cost_usd": 0.01188475,
       "actual_spend_usd": 0.0,
-      "rows_per_second": 32541.08454021022
+      "rows_per_second": 37042.75349242035
     }
   },
   "end_to_end": {
     "rows": 31212,
     "alerts": 6811,
     "alerts_per_1000_rows": 218.2173523003973,
-    "seconds_per_million_rows": 96.69911950497988,
+    "seconds_per_million_rows": 98.28691685845484,
     "llm_calls_per_million_rows": 192.23375624759709,
     "llm_rows_reviewed_share": 0.007689350249903883,
     "estimated_paid_llm_cost_per_million_rows_usd": 0.38077502242727157,
