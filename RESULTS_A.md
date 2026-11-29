@@ -546,7 +546,7 @@ The check was driven by an agent through a browser, not typed by a human, and
 
 ## 7. Final design — what I would ship to 100,000 users
 
-Two pages. Every choice cites a number measured above.
+Every choice cites a number measured above.
 
 ### 7.1 The architecture
 
@@ -568,10 +568,10 @@ Two pages. Every choice cites a number measured above.
 |---|---|---|---|
 | 1 | Input parser | **LLM** | **0% wrong guesses**, 100% correct clarification (11 of 11), 85.71% extraction, 0 failed parses. No rule set reads "mera package 11 lakh ka hai" |
 | 2 | Input validator | **Rule** | 16/16 invalid inputs refused with the right code, 0 ms, $0 |
-| 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 57 of 60 against the Department's calculator, 100% deterministic over 10 runs, 0.046 ms, $0. The LLM alternative: 23,438 ms, $26.09/1,000, 35–100% by model |
+| 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 57 of 60 against the Department's calculator, 100% deterministic over 10 runs, 0.046 ms, $0. LLM alternative: 23,438 ms, $26.09/1,000, 35–100% by model |
 | 4 | Explanation | **Rule**, LLM optional | Clause trail 100% supported against B's 94.59%; B used a `label` field as a scratchpad |
 | 5 | Recommendation | **Rule** | A comparison of two integers |
-| 6 | Budget compiler | **LLM, offline, approved** | 12 groups in 8.5 s at 97.58%, the FY 2025-26 amendment right both ways, and **a bug found in the hand-written config**. But 4 of its 5 errors were silent |
+| 6 | Budget compiler | **LLM, offline, approved** | 12 groups in 8.5 s at 97.58%, the FY 2025-26 amendment right both ways, and **a bug found in the hand-written config**. But 4 of 5 errors were silent |
 | 7 | Drift auditor | **LLM, offline** | Not built. Quarterly, so its cost is negligible against the $26.09/1,000 of a request-path call |
 
 ### 7.3 Why the LLM is nowhere in the request path
@@ -580,9 +580,9 @@ Three measured reasons, in order of how much they would hurt:
 
 1. **Model substitution changes the answer.** 100% on `gemini-4-hydrogen`, 35%
    on `gemini-3.1-flash-lite`, same prompt and schema. Mid-build
-   `gemini-3.8-flash` began returning 504 and `gemini-2.5-flash-lite` 404. A
-   request-path LLM makes tax accuracy a function of someone else's
-   deprecation calendar, and the failure is silent.
+   `gemini-3.8-flash` began returning 504 and `gemini-2.5-flash-lite` 404. It
+   makes tax accuracy a function of someone else's deprecation calendar, and
+   the failure is silent.
 2. **Availability.** 60% answer rate under a real quota. A calculator that
    declines two requests in five is not a product.
 3. **Cost and latency.** $26.09 per 1,000 against $0; 23 s against 0.046 ms —
@@ -591,48 +591,43 @@ Three measured reasons, in order of how much they would hurt:
 
 Not on that list: arithmetic. Given a capable model the LLM was rupee-exact on
 the twenty hardest cases in the suite. The objection is engineering, not
-intelligence, which is exactly why the LLM belongs offline — where all three
-objections evaporate.
+intelligence — which is why it belongs offline, where all three evaporate.
 
 ### 7.4 Scaling to 100,000 users
 
 At 0.046 ms the engine does ~21,700 calculations/s on one core, so 100,000
-users is about **5 seconds of single-core CPU**: a pure function, no I/O, no
-state between requests. The only per-request LLM cost is the parser, ~$0.0002
-per parse (ESTIMATED), and filing-season descriptions repeat, so the existing
-cache applies. The component that must be exact is free; the expensive one
-reads English and is the easy one to cache, batch and downgrade.
+users is **5 seconds of single-core CPU** — a pure function, no I/O, no state
+between requests. The only per-request LLM cost is the parser at ~$0.0002
+(ESTIMATED), and filing-season descriptions repeat, so the cache applies. The
+component that must be exact is free; the expensive one reads English, which
+is the easy one to cache, batch and downgrade.
 
 ### 7.5 Staying correct through the next Budget
 
-A change is drafted, tested, reviewed, approved and deployed as follows — each
-step already exists in this repository, not as a proposal:
+Each step below already exists in this repository, not as a proposal:
 
 1. **Draft.** `compile_rules.py --fy <new> --changed-only` has the LLM read the
-   new Finance Act and emit only the groups it moves. FY 2025-26 needed **2 of
-   12**, in 21 s.
-2. **Test first.** The FY's cases are written from the statute *before* the
-   config, by `build_cases.py <fy>`, whose year definitions are a dict entry.
-3. **Review.** `review.py <fy>` produces a diff of every generated value
-   against the current config, with the clause text beside it and the test
-   suite run against the candidate.
+   new Finance Act and emit only the groups it moves — FY 2025-26 needed
+   **2 of 12**, in 21 s.
+2. **Test first.** `build_cases.py <fy>` writes the year's cases from the
+   statute *before* the config; its year definitions are a dict entry.
+3. **Review.** `review.py <fy>` diffs every generated value against the
+   current config, clause text beside it, suite run against the candidate.
 4. **Approve.** A human edits `approval.json`; nothing here can set it, and
-   two attempts by an agent to write it were refused. The tests pin not
-   "never approved" but that an approval names the human, the date, the
-   **one** financial year it covers and the basis it was given on — and that
-   a group accepted with a known defect names it. FY 2024-25 was approved on
-   2026-11-29 on a summary and two defects accepted uncorrected. The gate is
-   per year; `runner.py` enforces it.
+   two agent attempts were refused. The tests pin not "never approved" but
+   that an approval names its human, date, the **one** year it covers and its
+   basis, and that a group accepted with a known defect names it. Per year,
+   enforced by `runner.py`.
 5. **Deploy.** Both years stay live; `run_all.py` runs the full suite for every
    configured year on every commit.
 
 Two hard rules fall out of the measurements:
 
 - **The financial year is a required input with no default.** A stale engine
-  was silently wrong on **165 of 210** cases, mean error Rs 73,217, with zero
-  errors raised. An unconfigured year is refused 20/20. Defaulting the year
-  converts a loud failure into a silent one.
+  was silently wrong on **165 of 210** cases, mean error Rs 73,217, zero errors
+  raised; an unconfigured year is refused 20/20. Defaulting it converts a loud
+  failure into a silent one.
 - **Reusing unchanged rule groups reuses their bugs.** C's FY 2025-26 failures
-  were identical to its FY 2024-25 failures. Component 7 exists for exactly
-  this: the quarterly drift audit re-reads provisions nobody has touched,
-  because the Budget cycle never will.
+  were identical to its FY 2024-25 ones. Component 7 exists for this: a
+  quarterly drift audit re-reads provisions nobody has touched, because the
+  Budget cycle never will.

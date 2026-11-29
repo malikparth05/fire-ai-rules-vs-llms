@@ -183,12 +183,50 @@ def test_second_identical_call_is_served_from_cache(tmp_path):
 
 
 def test_a_cached_hit_reports_itself_as_a_hit_not_a_benchmark(tmp_path):
-    """Latency from a cache hit is 0 and labelled, so it cannot pose as live."""
+    """A replay reports the latency recorded when the entry was written live,
+    and labels it, so it can be read as a replay and never as a fresh timing.
+
+    This test used to assert the latency was 0.0, which was the behaviour
+    before AI_USAGE.md item #15: every cached cell measured zero, so the LLM
+    family had no throughput figure at all - one of the five Task 4 asks. The
+    stale assertion survived because it was also FLAKY. The fake transport
+    returns in well under a hundredth of a millisecond, so the recorded value
+    rounds to 0.00 on a fast run and 0.01 on a slow one, and the suite passed
+    or failed on timing noise rather than on behaviour. Pinning it against the
+    live call's own figure is both correct and deterministic.
+    """
     c = client(tmp_path, ok_transport())
-    c.generate_json(prompt="p", output_schema=SCHEMA)
+    live = c.generate_json(prompt="p", output_schema=SCHEMA)
     hit = c.generate_json(prompt="p", output_schema=SCHEMA)
     assert hit.cache_status == "hit"
+    assert hit.latency_ms == round(live.latency_ms, 2)
+    assert hit.latency_source == "replayed_live"
+    assert live.latency_source != "replayed_live"
+
+
+def test_a_hit_with_no_recorded_latency_reports_none_not_zero(tmp_path):
+    """An entry written before latency was recorded carries no figure.
+
+    It reports 0.0 with latency_source "none", which is the honest shape: the
+    two entries the backfill could not join on request_id carry no latency
+    rather than a zero that would read as a measurement.
+    """
+    c = client(tmp_path, ok_transport())
+    c.generate_json(prompt="p", output_schema=SCHEMA)
+
+    entries = list((tmp_path / "cache").glob("*.json"))
+    assert len(entries) == 1, entries
+    record = json.loads(entries[0].read_text())
+    checksum_before = record["checksum"]
+    record.pop("measured")
+    entries[0].write_text(json.dumps(record))
+
+    hit = c.generate_json(prompt="p", output_schema=SCHEMA)
+    assert hit.cache_status == "hit", "dropping latency must not invalidate the entry"
     assert hit.latency_ms == 0.0
+    assert hit.latency_source == "none"
+    # latency lives BESIDE the response, so removing it moves no checksum
+    assert json.loads(entries[0].read_text())["checksum"] == checksum_before
 
 
 # --- cache key coverage ----------------------------------------------------
