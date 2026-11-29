@@ -32,5 +32,9 @@
       "total_tokens": 16
     }
   },
-  "checksum": "0a72a8bc5a3349ce1a4f8adfdbad124c225bc129cfec84b3273a6dce837558e2"
+  "checksum": "0a72a8bc5a3349ce1a4f8adfdbad124c225bc129cfec84b3273a6dce837558e2",
+  "measured": {
+    "latency_ms": 1573.68,
+    "source": "common/logs/api_calls.jsonl, joined on request_id"
+  }
 }

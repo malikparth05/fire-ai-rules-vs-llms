@@ -175,6 +175,13 @@ class LLMResponse:
     cache_status: str              # "hit" | "live" | "invalid_cache"
     model: str
     model_version: str = ""
+    # Where latency_ms comes from, so a replayed figure is never mistaken for
+    # a fresh one:
+    #   "live"          - the wall clock around this process's own HTTP call
+    #   "replayed_live" - the wall clock measured when this cache entry was
+    #                     written live; the API was not called again
+    #   "none"          - no measurement exists (pre-migration cache entry)
+    latency_source: str = "none"
 
     def as_dict(self) -> dict:
         d = asdict(self)
@@ -281,7 +288,18 @@ class ResponseCache:
                 f"{path.name} checksum mismatch: stored {expected}, computed {actual}")
         return record
 
-    def put(self, key: str, *, request: dict, response: dict) -> None:
+    def put(self, key: str, *, request: dict, response: dict,
+            measured: dict | None = None) -> None:
+        """Write one entry.
+
+        `measured` holds facts about the call rather than about the answer -
+        today just the wall-clock latency. It is deliberately a SIBLING of
+        `response` and not a field inside it, for two reasons: the checksum
+        covers `response` only, so adding a timing field cannot invalidate
+        entries written before this existed, and a replay must reproduce the
+        model's answer byte for byte while being honest that the clock reading
+        is a recording rather than a fresh measurement.
+        """
         record = {
             "key": key,
             "written_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -289,6 +307,8 @@ class ResponseCache:
             "response": response,
             "checksum": _checksum(response),
         }
+        if measured:
+            record["measured"] = measured
         self.path_for(key).write_text(
             json.dumps(record, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
@@ -370,8 +390,17 @@ class GeminiClient:
                     f"to create it; replay mode never calls the API.")
         else:
             self.cache_hits += 1
-            response = self._shape(record["response"], output_schema, key,
-                                   cache_status="hit", case_id=case_id)
+            # A replay reports the latency measured when the entry was written
+            # live. Without this every cached cell has seconds=0 and no LLM
+            # throughput can be reported at all - the brief asks for throughput
+            # per detector, and inventing one would be worse than either.
+            recorded = (record.get("measured") or {}).get("latency_ms")
+            response = self._shape(
+                record["response"], output_schema, key,
+                cache_status="hit", case_id=case_id,
+                latency_ms=float(recorded) if recorded is not None else 0.0,
+                latency_source="replayed_live" if recorded is not None else "none",
+            )
             self._log(case_id, key, "hit", response, 0.0)
             return response
 
@@ -387,10 +416,12 @@ class GeminiClient:
                    "output_schema": output_schema,
                    "source_hashes": source_hashes}
         raw, latency_ms = self._call_with_retries(request, case_id=case_id, key=key)
-        self.cache.put(key, request=request, response=raw)
+        self.cache.put(key, request=request, response=raw,
+                       measured={"latency_ms": round(latency_ms, 2)})
         self.calls_made += 1
         response = self._shape(raw, output_schema, key, cache_status="live",
-                               case_id=case_id, latency_ms=latency_ms)
+                               case_id=case_id, latency_ms=latency_ms,
+                               latency_source="live")
         self._log(case_id, key, "live", response, latency_ms)
         return response
 
@@ -507,8 +538,8 @@ class GeminiClient:
         }
 
     def _shape(self, raw: dict, output_schema: dict | None, key: str, *,
-               cache_status: str, case_id: str, latency_ms: float = 0.0
-               ) -> LLMResponse:
+               cache_status: str, case_id: str, latency_ms: float = 0.0,
+               latency_source: str = "none") -> LLMResponse:
         text = (raw.get("text") or "").strip()
         if not text:
             raise MalformedResponse(
@@ -533,7 +564,8 @@ class GeminiClient:
                         total_tokens=usage.get("total_tokens", 0)),
             latency_ms=latency_ms, request_id=raw.get("request_id", ""),
             cache_status=cache_status, model=self.config.model,
-            model_version=raw.get("model_version", ""))
+            model_version=raw.get("model_version", ""),
+            latency_source=latency_source)
 
     def _log(self, case_id: str, key: str, cache_status: str,
              response: LLMResponse | None, latency_ms: float, *,

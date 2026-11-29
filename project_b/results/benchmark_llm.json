@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T05:46:39.975010+00:00",
-  "finished_at_utc": "2026-11-29T05:46:42.132298+00:00",
+  "generated_at_utc": "2026-11-29T05:54:43.502923+00:00",
+  "finished_at_utc": "2026-11-29T05:54:45.667419+00:00",
   "live": false,
   "dry_run": false,
   "plan": {
@@ -75,12 +75,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 28.712332291267085,
+        "seconds_per_million_rows": 34828.240000000005,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 8.70706,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -132,7 +132,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3473,
             "output_tokens": 575,
-            "latency_ms": 0.0,
+            "latency_ms": 2235.9,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0024793999999999997
           },
@@ -140,7 +141,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3512,
             "output_tokens": 495,
-            "latency_ms": 0.0,
+            "latency_ms": 1931.42,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0022911
           },
@@ -148,7 +150,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3526,
             "output_tokens": 497,
-            "latency_ms": 0.0,
+            "latency_ms": 2322.62,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0023003
           },
@@ -156,7 +159,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3512,
             "output_tokens": 538,
-            "latency_ms": 0.0,
+            "latency_ms": 2217.12,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0023986
           },
@@ -164,7 +168,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3498,
             "output_tokens": 10,
-            "latency_ms": 0.0,
+            "latency_ms": 1376.57,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0010743999999999999
           }
@@ -217,12 +222,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 34.844613928646595,
+        "seconds_per_million_rows": 28698.84,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 7.174709999999999,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -274,7 +279,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 1802,
             "output_tokens": 229,
-            "latency_ms": 0.0,
+            "latency_ms": 1334.62,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0011131000000000001
           },
@@ -282,7 +288,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 1785,
             "output_tokens": 191,
-            "latency_ms": 0.0,
+            "latency_ms": 1764.93,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.001013
           },
@@ -290,7 +297,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 1783,
             "output_tokens": 236,
-            "latency_ms": 0.0,
+            "latency_ms": 2008.12,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0011249
           },
@@ -298,7 +306,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 1774,
             "output_tokens": 358,
-            "latency_ms": 0.0,
+            "latency_ms": 2067.04,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0014272
           },
@@ -306,7 +315,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 1755,
             "output_tokens": 10,
-            "latency_ms": 0.0,
+            "latency_ms": 758.85,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0005514999999999999
           }
@@ -359,12 +369,12 @@
         "clean_row_false_alarm_rate": 0.02,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 38.13969808614995,
+        "seconds_per_million_rows": 26219.4,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 6.55485,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -416,7 +426,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3189,
             "output_tokens": 293,
-            "latency_ms": 0.0,
+            "latency_ms": 1740.5,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0016892
           },
@@ -424,7 +435,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3187,
             "output_tokens": 54,
-            "latency_ms": 0.0,
+            "latency_ms": 1357.51,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0010911
           },
@@ -432,7 +444,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3364,
             "output_tokens": 186,
-            "latency_ms": 0.0,
+            "latency_ms": 1887.81,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0014741999999999997
           },
@@ -440,7 +453,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3311,
             "output_tokens": 326,
-            "latency_ms": 0.0,
+            "latency_ms": 1569.03,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0018082999999999999
           },
@@ -448,7 +462,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3403,
             "output_tokens": 60,
-            "latency_ms": 0.0,
+            "latency_ms": 1610.65,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0011709
           }
@@ -501,12 +516,12 @@
         "clean_row_false_alarm_rate": 0.0,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 31.620073434458547,
+        "seconds_per_million_rows": 31625.479999999996,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 7.906369999999999,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -558,7 +573,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 2995,
             "output_tokens": 321,
-            "latency_ms": 0.0,
+            "latency_ms": 1857.99,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0017009999999999998
           },
@@ -566,7 +582,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3145,
             "output_tokens": 337,
-            "latency_ms": 0.0,
+            "latency_ms": 2076.56,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0017859999999999998
           },
@@ -574,7 +591,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3101,
             "output_tokens": 509,
-            "latency_ms": 0.0,
+            "latency_ms": 2173.45,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0022028
           },
@@ -582,7 +600,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 3072,
             "output_tokens": 327,
-            "latency_ms": 0.0,
+            "latency_ms": 1798.37,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0017391
           },
@@ -590,7 +609,8 @@
             "model": "gemini-3.5-flash-lite",
             "input_tokens": 2964,
             "output_tokens": 10,
-            "latency_ms": 0.0,
+            "latency_ms": 1022.4,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0009141999999999999
           }
@@ -643,12 +663,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 20.164054749441455,
+        "seconds_per_million_rows": 49593.200000000004,
         "mean_explanation_score": 2.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 2.47966,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -670,7 +690,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 295,
             "output_tokens": 42,
-            "latency_ms": 0.0,
+            "latency_ms": 2479.66,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.00013675
           }
@@ -715,12 +736,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 30.372426696148167,
+        "seconds_per_million_rows": 32924.6,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 1.64623,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -742,7 +763,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 1243,
             "output_tokens": 53,
-            "latency_ms": 0.0,
+            "latency_ms": 1646.23,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.00039024999999999997
           }
@@ -787,12 +809,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 2.6583866782926773,
+        "seconds_per_million_rows": 376168.00000000006,
         "mean_explanation_score": null,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 18.808400000000002,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -814,7 +836,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 1610,
             "output_tokens": 48,
-            "latency_ms": 0.0,
+            "latency_ms": 18808.4,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.00047450000000000004
           }
@@ -859,12 +882,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 1.3233769509553857,
+        "seconds_per_million_rows": 755642.6,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 37.782129999999995,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -886,7 +909,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 3295,
             "output_tokens": 299,
-            "latency_ms": 0.0,
+            "latency_ms": 37782.13,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.00127225
           }
@@ -931,12 +955,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 19.94184956666361,
+        "seconds_per_million_rows": 50145.799999999996,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 2.50729,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -958,7 +982,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 3824,
             "output_tokens": 400,
-            "latency_ms": 0.0,
+            "latency_ms": 2507.29,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.001556
           }
@@ -1003,12 +1028,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 39.00703686945125,
+        "seconds_per_million_rows": 25636.4,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 1.28182,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -1030,7 +1055,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 293,
             "output_tokens": 70,
-            "latency_ms": 0.0,
+            "latency_ms": 1281.82,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.00017825
           }
@@ -1075,12 +1101,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 23.072415081976292,
+        "seconds_per_million_rows": 43341.799999999996,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 2.16709,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -1102,7 +1128,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 2938,
             "output_tokens": 312,
-            "latency_ms": 0.0,
+            "latency_ms": 2167.09,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0012025
           }
@@ -1147,12 +1174,12 @@
         "clean_row_false_alarm_rate": null,
         "raw_batch_alarm_rate": null,
         "raw_row_alarm_rate": null,
-        "rows_per_second": null,
-        "seconds_per_million_rows": null,
+        "rows_per_second": 25.472255619179588,
+        "seconds_per_million_rows": 39258.4,
         "mean_explanation_score": 1.0,
         "api_cost_per_million_rows_usd": 0.0
       },
-      "seconds_measured": 0.0,
+      "seconds_measured": 1.96292,
       "variants_exercised": {},
       "notes": [],
       "llm": {
@@ -1174,7 +1201,8 @@
             "model": "gemini-3.1-flash-lite",
             "input_tokens": 2050,
             "output_tokens": 376,
-            "latency_ms": 0.0,
+            "latency_ms": 1962.92,
+            "latency_source": "replayed_live",
             "cache_status": "hit",
             "estimated_paid_cost_usd": 0.0010765
           }

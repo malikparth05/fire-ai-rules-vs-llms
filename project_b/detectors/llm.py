@@ -445,6 +445,10 @@ class LLMDetector:
             "input_tokens": response.usage.input_tokens,
             "output_tokens": response.usage.output_tokens,
             "latency_ms": response.latency_ms,
+            # "live" on a fresh call, "replayed_live" when a cached entry
+            # carries the clock reading taken when it was written. Carried
+            # through so a throughput figure can say which it is.
+            "latency_source": response.latency_source,
             "cache_status": response.cache_status,
             "estimated_paid_cost_usd": llm_client.estimated_paid_cost_usd(
                 response.model,

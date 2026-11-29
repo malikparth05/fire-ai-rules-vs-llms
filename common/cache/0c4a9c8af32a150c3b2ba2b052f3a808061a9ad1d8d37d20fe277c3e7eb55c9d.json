@@ -50,5 +50,9 @@
       "total_tokens": 2019
     }
   },
-  "checksum": "1d3a4f858e3cec2d48980bcd16ddd73c40a0050504be2d74bff803ac56ec468f"
+  "checksum": "1d3a4f858e3cec2d48980bcd16ddd73c40a0050504be2d74bff803ac56ec468f",
+  "measured": {
+    "latency_ms": 2008.12,
+    "source": "common/logs/api_calls.jsonl, joined on request_id"
+  }
 }

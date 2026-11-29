@@ -42,6 +42,52 @@ Without it, the data-dependent stages are skipped with that command printed,
 and the committed artifacts in `project_b/results/` remain the evidence for
 the published figures.
 
+## Asking it a question
+
+There is no web frontend, and the assignment does not ask for one — the
+deliverables are code, tests and one reproducing command. What there is, is a
+way to interrogate the engine in a few seconds, which is what the defence
+interview actually needs:
+
+```bash
+python -m project_a.ask --age 45 --salary 1800000 --80c 150000
+```
+
+```
+  OLD REGIME                          NEW REGIME
+    Total income      1,600,000         Total income      1,725,000
+    Cess                 11,700         Cess                  8,300
+    TAX PAYABLE         304,200         TAX PAYABLE         215,800
+
+  RECOMMENDED: new regime, saving Rs 88,400
+```
+
+No network and no API key for the structured form. Four switches matter:
+
+| | |
+|---|---|
+| `--why` | every line with the clause it comes from, s.15 through s.288B |
+| `--fy 2025-26` | the same facts under the changed law — the number moves to Rs 1,50,800 |
+| `--impl compiled` | answer from the LLM-compiled rules instead of the hand-written ones |
+| `"I'm 45, 18 lakh gross, 1.5L in PPF"` | plain language, which asks a clarifying question rather than guessing |
+
+The comparison switch is the fastest demonstration of why the approval gate
+exists. A 50-year-old with a Rs 50,000 self premium: s.80D caps that at
+Rs 25,000 below sixty, the hand-written rules do, and the compiled config —
+which read `senior_citizen_age` as 18 — allows the whole premium:
+
+```bash
+python -m project_a.ask --age 50 --salary 1200000 --80d-self 50000 --impl rules
+#   TAX PAYABLE  156,000
+python -m project_a.ask --age 50 --salary 1200000 --80d-self 50000 --impl compiled
+#   TAX PAYABLE  148,200     <- Rs 7,800 light, no error raised
+```
+
+Refusals are part of the interface, not failures of it: an unconfigured
+financial year exits 2 rather than defaulting, a negative salary exits 1 with
+the validation code, and a description missing a fact returns the question
+instead of an assumption.
+
 ## Setup
 
 ```bash
