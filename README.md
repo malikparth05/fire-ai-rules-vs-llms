@@ -207,11 +207,18 @@ code.
 
 ## What only a human can do
 
-Listed here because the repository refuses to pretend otherwise:
+**Nothing is outstanding.** All three items that were once on this list have
+been done, and they are recorded here rather than deleted, because what a
+human had to do is part of the argument this repository is making.
 
-1. **The "where the AI was wrong" example in `AI_USAGE.md`** — deliberately
-   left for the candidate to write, with the candidates listed. The table of
-   thirteen above it already satisfies the brief; this section is an extra.
+The "where the AI was wrong" example the brief asks for used to be on this
+list, deliberately left blank with the candidates named. It is now written —
+`AI_USAGE.md`, "The one the brief asks for": `run_all.py` passed `--live-llm`
+in both branches of a conditional, so the default run that this repository
+documents as making no network calls made them on every invocation. It was
+caught by counting the day's free-tier spend, not by reading the line, which
+had survived several readings. The table of sixteen above it already satisfied
+the brief; that section is the one the brief actually asked for.
 
 Approving the LLM-compiled rules used to be on this list. It was done on
 2026-11-29 and Implementation C now answers from the compiled config at 97.58%

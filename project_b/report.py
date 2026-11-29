@@ -1198,12 +1198,17 @@ def _pipeline_section(w, pipeline_report: dict,
 
 
 def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
-    """Section 11: Task 6 — 50 M rows/day across 120 customers. Max two pages."""
+    """Section 11: Task 6 — 50 M rows/day across 120 customers. Max two pages.
+
+    The brief caps this section at two pages, so it is written to that budget:
+    every measured figure stays, and nothing is re-explained that an earlier
+    section already established. A point that needs its evidence restated is a
+    point that belongs in the section holding the evidence.
+    """
     e2e = pipeline_report["end_to_end"]
     stages = pipeline_report["stages"]
     rows_per_day = 50_000_000
     customers = 120
-    per_customer = rows_per_day / customers
 
     seconds_per_day = e2e["seconds_per_million_rows"] * rows_per_day / 1_000_000
     core_hours = seconds_per_day / 3600
@@ -1212,6 +1217,7 @@ def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
         e2e["estimated_paid_llm_cost_per_million_rows_usd"] * rows_per_day / 1_000_000
     )
     alerts_per_day = e2e["alerts_per_1000_rows"] * rows_per_day / 1000
+    per_customer_alerts = alerts_per_day / customers
 
     stage1 = stages.get("1_rules_every_row", {})
     stage2 = stages.get("2_statistics_per_batch", {})
@@ -1223,10 +1229,9 @@ def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
     w("### The projection, from the measured pipeline")
     w("")
     w(
-        f"Everything in this table is the measured laptop figure multiplied out. "
-        f"It is **Estimated**, not measured at scale, and the multiplication is "
-        f"shown so it can be checked: "
-        f"{e2e['seconds_per_million_rows']:.0f} s/million measured over "
+        f"Every row is the measured laptop figure multiplied out. **Estimated**, "
+        f"not measured at scale, and the multiplication is shown so it can be "
+        f"checked: {e2e['seconds_per_million_rows']:.0f} s/million measured over "
         f"{e2e['rows']:,} rows."
     )
     w("")
@@ -1260,98 +1265,88 @@ def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
     )
     w(
         f"| Alerts | {e2e['alerts_per_1000_rows']:.1f} per 1,000 rows "
-        f"| {alerts_per_day:,.0f}/day — {alerts_per_day / customers:,.0f} per customer |"
+        f"| {alerts_per_day:,.0f}/day — {per_customer_alerts:,.0f} per customer |"
     )
     w("")
     w(
-        f"**The compute is not the problem and the LLM bill is not the problem.** "
+        f"**Neither the compute nor the LLM bill is the problem.** "
         f"{core_hours:.1f} core-hours/day is a handful of cheap instances, and the "
-        f"LLM cost lands near ${llm_cost_per_day:,.0f}/day because stage 3 sees "
+        f"LLM lands near ${llm_cost_per_day:,.0f}/day because stage 3 sees "
         f"{e2e['llm_rows_reviewed_share']:.2%} of rows rather than all of them. "
-        f"**The alert volume is the problem**: "
-        f"{alerts_per_day / customers:,.0f} alerts per customer per day is not a "
-        f"data-quality layer, it is a second inbox. Everything below follows from "
-        f"that."
+        f"**The alert volume is the problem**: {per_customer_alerts:,.0f} per "
+        f"customer per day is a second inbox, not a data-quality layer. "
+        f"Everything below follows from that."
     )
     w("")
     w("### What changes at 120 customers with different schemas")
     w("")
     w(
-        "**1. The schema contract has to be learned per customer, not declared.** "
-        "Problem types (a) and (b) are breaches of a contract, and this project "
-        "derives that contract from the clean baseline "
-        "(`project_b/reference/schema_contract.json`). One hand-written contract "
-        "is fine; 120 are not maintainable, and they would rot. At scale the "
-        "contract is inferred from each customer's first N deliveries, versioned, "
-        "and a change requires an explicit accept — the same mechanism that makes "
-        "(a) and (b) detectable also becomes the customer onboarding step. A bug "
-        "found while building this is the warning: `cast_types` returned int64 for "
-        "a batch with no missing values and float64 for one with a gap, so the "
-        "contract itself was unstable and the type-change detector raised a false "
-        "alarm on a difference this project had introduced. At 120 schemas that "
-        "class of bug is a support queue."
+        "**1. Schema contracts are learned per customer, not declared.** Types "
+        "(a) and (b) are contract breaches, and this project derives the contract "
+        "from the clean baseline (`schema_contract.json`). One hand-written "
+        "contract is fine; 120 would rot. At scale it is inferred from each "
+        "customer's first N deliveries, versioned, and changing it needs an "
+        "explicit accept — so the mechanism that detects (a) and (b) is also the "
+        "onboarding step. The warning is a bug found here: `cast_types` returned "
+        "int64 for a batch with no missing values and float64 for one with a gap, "
+        "so the contract itself was unstable and the detector fired on a "
+        "difference this project had introduced. At 120 schemas that is a support "
+        "queue."
     )
     w(
-        "**2. Reference tables become per-tenant artifacts, and their thresholds "
-        "become relative.** The ZIP→borough map and the allowed-pair table are "
-        "properties of this dataset, not of the world. The pair table already "
-        "uses an absolute threshold of 5 rows, and at 120 tenants of wildly "
-        "different volume an absolute count is wrong in both directions — so it "
-        "becomes a frequency (a pair seen in at least x of a tenant's rows). The "
-        "measured cost of getting this wrong is in the table above: the "
-        "allowed-pair rule already raises false alarms on a third of clean "
+        "**2. Reference tables become per-tenant, and their thresholds relative.** "
+        "The ZIP→borough map and the allowed-pair table are properties of this "
+        "dataset, not of the world. The pair table's absolute threshold of 5 rows "
+        "is wrong in both directions across tenants of wildly different volume, "
+        "so it becomes a frequency. The measured cost of getting this wrong is "
+        "already in section 8: that rule raises false alarms on a third of clean "
         "batches because 173 of 922 pairs fell below the threshold."
     )
     w(
-        "**3. Fit the baselines on raw history, never on the cleaned subset.** "
-        "The sharpest measured lesson in this project. The per-agency null "
-        "baseline is fitted on clean data, where the clean definition *requires* "
-        "several columns to be present — so the baseline for those columns is "
-        "zero, and on raw batches any emptiness looks like a spike. Both "
-        "null-spike detectors alarm on nearly every raw batch as a result. At "
-        "scale the baseline is a rolling window of each tenant's own raw "
+        "**3. Fit baselines on raw history, never on the cleaned subset.** The "
+        "sharpest measured lesson here. The per-agency null baseline is fitted on "
+        "clean data, whose definition *requires* several columns to be present — "
+        "so their baseline is zero and any raw emptiness looks like a spike, "
+        "which is why both null-spike detectors alarm on nearly every raw batch. "
+        "At scale the baseline is a rolling window of each tenant's own raw "
         "deliveries, per segment and per column, with the window length recorded "
         "next to the alert."
     )
     w(
         "**4. Stage 1 moves inline; stages 2 and 3 move off the critical path.** "
-        f"Rules at {rules_rps:,.0f} rows/s are cheap enough to run in the ingest "
-        "path, so a broken delivery can be rejected before it reaches a "
-        "dashboard — which is the actual requirement: a CFO must not see a wrong "
-        "number. Statistics are per batch and can lag by minutes. The LLM is "
-        "asynchronous on a queue, because at 20 calls per model per day on the "
-        "free tier — and at any paid rate limit — it cannot be synchronous with "
-        "ingest without becoming the thing that breaks."
+        f"Rules at {rules_rps:,.0f} rows/s can run in the ingest path, so a broken "
+        "delivery is rejected before it reaches a dashboard — the actual "
+        "requirement. Statistics are per batch and can lag by minutes. The LLM "
+        "goes on a queue: at 20 calls per model per day, and at any paid rate "
+        "limit, synchronous review becomes the thing that breaks."
     )
     w(
-        "**5. The LLM budget becomes a product decision, per tenant, enforced in "
+        "**5. The LLM budget becomes a per-tenant product decision, enforced in "
         "code.** The cap of "
         f"{pipeline_report['configuration']['llm_rows_per_type_cap']} rows per "
-        "type per batch is what keeps the bill proportional to the flag rate. At "
-        "scale that becomes a per-tenant daily call budget with an explicit "
-        "policy for what happens when it is exhausted: the queue holds, the "
-        "cheap stages keep running, and the alert says 'not yet reviewed' rather "
-        "than 'clean'. Silently downgrading an unreviewed row to clean is the one "
-        "failure mode that would make the whole layer untrustworthy."
+        "type per batch keeps the bill proportional to the flag rate; at scale it "
+        "becomes a daily call budget with an explicit exhaustion policy — the "
+        "queue holds, the cheap stages keep running, and the alert reads 'not yet "
+        "reviewed' rather than 'clean'. Silently downgrading an unreviewed row to "
+        "clean is the one failure mode that would make the layer untrustworthy."
     )
     w(
         "**6. Alert volume needs aggregation, not better detectors.** "
-        f"{alerts_per_day / customers:,.0f} alerts per customer per day has to "
-        "collapse into incidents: group by (tenant, problem type, column, "
-        "segment) per delivery, report a count and three examples, and page only "
-        "on a change in rate rather than on an occurrence. The per-row evidence "
-        "stays queryable — the explanation score exists so that a drill-down is "
-        "actionable — but the default view is one line per problem per delivery."
+        f"{per_customer_alerts:,.0f} alerts per customer per day has to collapse "
+        "into incidents: group by (tenant, problem type, column, segment) per "
+        "delivery, report a count and three examples, and page on a change in "
+        "rate rather than on an occurrence. The per-row evidence stays queryable "
+        "— that is what the explanation score is for — but the default view is "
+        "one line per problem per delivery."
     )
     w(
         "**7. Near-duplicate detection is the one algorithmic risk.** Blocked "
-        f"TF-IDF similarity runs at {stats_rps:,.0f} rows/s and is O(n²) *inside "
-        "a block*. On this data the blocking key (agency, complaint type, "
-        "address) keeps blocks tiny, but a tenant whose address field is mostly "
-        "empty would collapse into a few enormous blocks and the cost would "
-        "explode. At scale this needs a block-size cap with MinHash/LSH above it, "
-        "and a per-tenant check that the blocking key actually partitions their "
-        "data."
+        f"TF-IDF runs at {stats_rps:,.0f} rows/s and is O(n²) *inside a block*. "
+        "Here the blocking key (agency, complaint type, address) keeps blocks "
+        "tiny, but a tenant whose address field is mostly empty collapses into a "
+        "few enormous blocks and the cost explodes. That needs a block-size cap "
+        "with MinHash/LSH above it, and a per-tenant check that the key actually "
+        "partitions their data."
     )
     w("")
     comparison = (pipeline_report or {}).get("routing_comparison")
@@ -1362,45 +1357,39 @@ def _scale_section(w, pipeline_report: dict, benchmark: dict | None) -> None:
                   - shipped["estimated_paid_llm_cost_per_million_rows_usd"])
         w(
             f"**8. The cheapest LLM saving is the call that is not made, and it "
-            f"needs an A/B to find.** Type (k) was routed to the model because "
-            f"both cheap families measured under 0.7 recall — the most defensible "
-            f"reason in this project to spend a call. Measuring both routings on "
-            f"the same batches showed it changed nothing: identical catch rate, "
-            f"identical false positives, "
+            f"takes an A/B to find.** Type (k) was routed to the model for the "
+            f"most defensible reason available — both cheap families under 0.7 "
+            f"recall. Measuring both routings on the same batches showed it "
+            f"changed nothing: identical catch rate, identical false positives, "
             f"{compared['llm_contribution']['k']['rows_new_to_the_model']} rows "
-            f"the model reached that a cheap stage had not, and "
-            f"{_usd(saving)} per million rows of waste "
-            f"({saving / shipped['estimated_paid_llm_cost_per_million_rows_usd']:.0%} "
-            f"of the whole LLM bill). At 50 M rows/day that one deletion is "
-            f"{_usd(saving * 50)}/day, "
-            f"{_usd(saving * 50 * 365)}/year, for no loss of detection. The "
-            f"lesson generalises past this type: **a hybrid pipeline needs its "
-            f"routing re-measured, not just its detectors.** A per-type arm that "
-            f"can be switched off and re-scored — `--no-compare-routings` is the "
-            f"switch here — is what turns 'the LLM helps' into a number. At 120 "
-            f"tenants this becomes a standing job: re-run each tenant's routing "
-            f"comparison when a detector, threshold or model changes, and delete "
-            f"the stage that stops paying."
+            f"reached that a cheap stage had not, and {_usd(saving)} per million "
+            f"rows of waste — "
+            f"{saving / shipped['estimated_paid_llm_cost_per_million_rows_usd']:.0%} "
+            f"of the whole LLM bill, {_usd(saving * 50)}/day and "
+            f"{_usd(saving * 50 * 365)}/year at 50 M rows/day, for no loss of "
+            f"detection. **A hybrid pipeline needs its routing re-measured, not "
+            f"just its detectors.** At 120 tenants that is a standing job: re-run "
+            f"each tenant's routing comparison when a detector, threshold or "
+            f"model changes, and delete the stage that stops paying."
         )
         w("")
     w("### What I would not change")
     w("")
     w(
-        "- **The rules stay rules.** Nine of twelve problem types are decided by "
-        "a rule at zero API cost, with recall 1.000 on the three that are plain "
-        "facts, and an explanation that names the field and the value. Nothing "
-        "about 50 M rows/day argues for replacing any of them with a model."
+        "- **The rules stay rules.** Nine of twelve types are decided by a rule "
+        "at zero API cost, recall 1.000 on the three that are plain facts, with "
+        "an explanation naming the field and the value. Nothing about 50 M "
+        "rows/day argues for a model there."
     )
     w(
-        "- **Ground truth stays in a separate table.** The injector's discipline "
-        "— labels never in the frame — is what makes it possible to re-measure a "
-        "detector after a threshold change. At 120 tenants that becomes more "
-        "important, not less: a tenant-specific threshold is only safe if it can "
-        "be re-scored against a known corruption set."
+        "- **Ground truth stays in a separate table.** Labels never in the frame "
+        "is what makes re-measuring a detector after a threshold change possible, "
+        "and a tenant-specific threshold is only safe if it can be re-scored "
+        "against a known corruption set."
     )
     w(
         "- **Three false-alarm denominators stay separate.** Clean baseline, raw "
-        "data, and per-row. Collapsing them into one 'precision' number is how a "
+        "data, per-row. Collapsing them into one 'precision' number is how a "
         "data-quality layer ends up trusted for the wrong reason."
     )
     w("")

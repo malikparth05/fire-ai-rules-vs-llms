@@ -2,9 +2,21 @@
 
 Every assumption Project A makes, with the statutory provision it rests on.
 
-**Status of this document: Hand-worked (AI-generated). NOT independently verified.**
-Nothing here has been checked against the Income Tax Department's calculator or by a
-human reviewer. Section 11 lists the points I want reviewed before they are relied on.
+**Status of this document: Hand-worked (AI-generated). Partly verified against a
+third party.** The statutory readings below drive the engine, and the engine has since
+been checked against the Income Tax Department's own calculator: 30 cases, 60 regime
+figures, **57 exact** (RESULTS_A.md §5, 2026-11-29). That covers the slab tables, the
+s.87A cliff and its marginal relief, all four surcharge bands, surcharge marginal
+relief, cess and the deduction caps — so those readings are no longer only
+self-consistent. The three divergences are one cause: the calculator does not apply
+s.288B, where the statute is on this repo's side.
+
+**What that check did not reach**, and so remains unverified: **Rule 2A (section 7)**,
+because the calculator's Advance tab takes salary after exempt allowances and has no
+HRA field, so on the four HRA cases the figure entered already contained this repo's
+own Rule 2A arithmetic; the **commission** question in 11.2, which no worksheet case
+exercises; and everything in section 11 that is a judgement rather than a computation.
+Section 11 lists the points I want reviewed before they are relied on.
 
 Sources are the extracts in `project_a/sources/extracts/`, whose provenance and
 SHA-256 hashes are in `project_a/sources/METADATA.json`. Clause IDs (e.g. `ITA-87A`)
@@ -264,10 +276,12 @@ it out, since the PDF scopes this to "a salaried person in India".
 ### 11.2 "Salary" for HRA excludes commission
 Per Fourth Schedule Part A rule 2(h) I exclude commission from the HRA salary base.
 Most published calculators include commission at a fixed percentage of turnover,
-following *Gestetner Duplicators*. If the official calculator you check in A.9 includes
-commission, my 30-case comparison will diverge on any case with commission — so **no
-test case includes commission**, and the config records the salary base explicitly.
-**Decision needed:** keep the statutory reading, or match the calculator?
+following *Gestetner Duplicators*. This was flagged before the official-calculator
+check as the divergence most likely to bite; it never did, because **no test case
+includes commission** and the config records the salary base explicitly. So the
+30-case comparison in RESULTS_A.md §5 says nothing either way about this reading, and
+it stays untested rather than confirmed. **Decision needed:** keep the statutory
+reading, or match the calculator?
 
 ### 11.3 A retrospective amendment I cannot read
 The consolidated Act's footnote 4 against s.87A's first proviso clause (b) reads:

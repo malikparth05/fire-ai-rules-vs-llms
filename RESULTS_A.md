@@ -551,74 +551,57 @@ Two pages. Every choice cites a number measured above.
 ### 7.1 The architecture
 
 ```
-  user types free text
-          |
-   [1] INPUT PARSER ................................ LLM  (3.5-flash-lite)
-          |   extracts fields, or returns questions
-          |
-   [2] INPUT VALIDATOR ............................. RULE
-          |   types, ranges, required fields, consistency
-          |   refuses -> clarifying question, never a guess
-          |
-   [3] TAX ENGINE .................................. RULE
-          |   config-driven, both regimes, clause on every line
-          |
-   [4] EXPLANATION RENDERER ........................ RULE + optional LLM
-          |   template from the clause trail; LLM only to rephrase,
-          |   never to compute
-          |
-   [5] REGIME RECOMMENDATION ....................... RULE
-          |
-   OFFLINE, not in the request path:
-   [6] BUDGET-CHANGE COMPILER ...................... LLM  (reasoning model)
-   [7] CLAUSE-DRIFT AUDITOR ........................ LLM  (reasoning model)
+  free text -> [1] PARSER ......... LLM   3.5-flash-lite; fields, or a question
+               [2] VALIDATOR ...... RULE  types, ranges, required, consistency
+               [3] TAX ENGINE ..... RULE  config-driven, both regimes, clause/line
+               [4] EXPLANATION .... RULE  template from the clause trail
+                                    +LLM  optional rephrase, never a number
+               [5] RECOMMENDATION . RULE
+  offline, off the request path:
+               [6] BUDGET COMPILER  LLM   human-approved before it ships
+               [7] DRIFT AUDITOR .. LLM   quarterly re-read of the statute
 ```
 
 ### 7.2 Component by component, with the number that decided it
 
-| # | Component | Choice | Why — measured |
+| # | Component | Choice | The number that decided it |
 |---|---|---|---|
-| 1 | Input parser | **LLM** | 85.71% field extraction, 0 failed parses, **0% wrong guesses** and 100% correct clarification over 11 clarify cases, handling Hinglish and monthly/LPA/CTC forms. No rule set reads "mera package 11 lakh ka hai". It refused every CTC-only and in-hand-only description rather than converting. The rate that governs this choice is the wrong-guess rate, not extraction: a question costs a round trip, a guess costs a wrong tax figure. |
-| 2 | Input validator | **Rule** | Deterministic, instant, free. 16/16 invalid inputs refused with the right code. Spending a token to decide that a negative salary is invalid would be absurd. |
-| 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 100% deterministic over 10 runs, 0.046 ms, $0, 100% clause support. The LLM alternative: 23,438 ms, $26.09 per 1,000, and **35%–100% accuracy depending on which model answers**. |
-| 4 | Explanation | **Rule, LLM optional** | The clause trail already exists and is 100% supported. An LLM may rephrase it for readability; it must never produce a number. B put a paragraph of reasoning into a `label` field — that is what happens when the model owns the breakdown. |
-| 5 | Recommendation | **Rule** | A comparison of two integers. |
-| 6 | Budget compiler | **LLM, offline, human-approved** | Compiled 12 rule groups in 8.5 s at 97.58% and got the FY 2025-26 amendment exactly right in both directions. Crucially it **found a bug in the hand-written config** that no test caught. But 4 of its 5 errors were silent, so it gates on human approval and never reaches a user unreviewed. |
-| 7 | Clause-drift auditor | **LLM, offline** | New. Re-reads the statute against the live config on a schedule and raises a diff for review. Cheap because it runs once a quarter, not once a request. |
+| 1 | Input parser | **LLM** | **0% wrong guesses**, 100% correct clarification (11 of 11), 85.71% extraction, 0 failed parses. No rule set reads "mera package 11 lakh ka hai" |
+| 2 | Input validator | **Rule** | 16/16 invalid inputs refused with the right code, 0 ms, $0 |
+| 3 | Tax engine | **Rule** | 207/207 and 210/210 rupee-exact, 57 of 60 against the Department's calculator, 100% deterministic over 10 runs, 0.046 ms, $0. The LLM alternative: 23,438 ms, $26.09/1,000, 35–100% by model |
+| 4 | Explanation | **Rule**, LLM optional | Clause trail 100% supported against B's 94.59%; B used a `label` field as a scratchpad |
+| 5 | Recommendation | **Rule** | A comparison of two integers |
+| 6 | Budget compiler | **LLM, offline, approved** | 12 groups in 8.5 s at 97.58%, the FY 2025-26 amendment right both ways, and **a bug found in the hand-written config**. But 4 of its 5 errors were silent |
+| 7 | Drift auditor | **LLM, offline** | Not built. Quarterly, so its cost is negligible against the $26.09/1,000 of a request-path call |
 
 ### 7.3 Why the LLM is nowhere in the request path
 
 Three measured reasons, in order of how much they would hurt:
 
-1. **Model substitution changes the answer.** 100% on `gemini-4-hydrogen`,
-   35% on `gemini-3.1-flash-lite`, same prompt and schema. During this build
-   `gemini-3.8-flash` began returning 504 on every call and
-   `gemini-2.5-flash-lite` began returning 404. A request-path LLM means your
-   tax accuracy is a function of someone else's deprecation calendar, and the
-   failure is silent.
-2. **Availability.** 60% answer rate under a real quota. A tax calculator that
+1. **Model substitution changes the answer.** 100% on `gemini-4-hydrogen`, 35%
+   on `gemini-3.1-flash-lite`, same prompt and schema. Mid-build
+   `gemini-3.8-flash` began returning 504 and `gemini-2.5-flash-lite` 404. A
+   request-path LLM makes tax accuracy a function of someone else's
+   deprecation calendar, and the failure is silent.
+2. **Availability.** 60% answer rate under a real quota. A calculator that
    declines two requests in five is not a product.
-3. **Cost and latency.** $26.09 per 1,000 against $0; 23 seconds against
-   0.046 ms. At 100,000 users doing one calculation a month that is roughly
-   $31,000 a year to be slower and less reliable.
+3. **Cost and latency.** $26.09 per 1,000 against $0; 23 s against 0.046 ms —
+   about $31,000 a year at 100,000 users calculating monthly, to be slower and
+   less reliable.
 
-Note what is *not* on this list: arithmetic ability. Given a capable model the
-LLM was rupee-exact on the twenty hardest cases in the suite. The argument
-against it is engineering, not intelligence — which is exactly why it belongs
-offline, where those three objections evaporate.
+Not on that list: arithmetic. Given a capable model the LLM was rupee-exact on
+the twenty hardest cases in the suite. The objection is engineering, not
+intelligence, which is exactly why the LLM belongs offline — where all three
+objections evaporate.
 
 ### 7.4 Scaling to 100,000 users
 
-At 0.046 ms per calculation (MEASURED) the engine does ~21,700/s on one core,
-so 100,000 users doing one calculation each is about **5 seconds of
-single-core CPU** on a single small instance. It is a pure function: no I/O, no
+At 0.046 ms the engine does ~21,700 calculations/s on one core, so 100,000
+users is about **5 seconds of single-core CPU**: a pure function, no I/O, no
 state between requests. The only per-request LLM cost is the parser, ~$0.0002
-per parse at flash-lite rates (ESTIMATED), and identical descriptions are
-common in a filing season so the existing on-disk cache applies unchanged.
-
-The expensive component is the one that reads English, and it is also the one
-that is easy to cache, batch and downgrade. The component that must be exact is
-free.
+per parse (ESTIMATED), and filing-season descriptions repeat, so the existing
+cache applies. The component that must be exact is free; the expensive one
+reads English and is the easy one to cache, batch and downgrade.
 
 ### 7.5 Staying correct through the next Budget
 
@@ -633,8 +616,13 @@ step already exists in this repository, not as a proposal:
 3. **Review.** `review.py <fy>` produces a diff of every generated value
    against the current config, with the clause text beside it and the test
    suite run against the candidate.
-4. **Approve.** A human edits `approval.json`. Nothing in the repository can
-   set it, and a test asserts it stays false.
+4. **Approve.** A human edits `approval.json`; nothing here can set it, and
+   two attempts by an agent to write it were refused. The tests pin not
+   "never approved" but that an approval names the human, the date, the
+   **one** financial year it covers and the basis it was given on — and that
+   a group accepted with a known defect names it. FY 2024-25 was approved on
+   2026-11-29 on a summary and two defects accepted uncorrected. The gate is
+   per year; `runner.py` enforces it.
 5. **Deploy.** Both years stay live; `run_all.py` runs the full suite for every
    configured year on every commit.
 
