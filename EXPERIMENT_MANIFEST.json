@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-29T13:06:00.416897+00:00",
-  "finished_at_utc": "2026-11-29T13:11:15.738643+00:00",
+  "generated_at_utc": "2026-11-29T13:24:00.902104+00:00",
+  "finished_at_utc": "2026-11-29T13:29:10.651228+00:00",
   "invocation": {
     "argv": [
       "run_all.py"
@@ -10,30 +10,26 @@
     "network_calls_made": false
   },
   "git": {
-    "commit": "c5db0895283616ab37ee857ce1d1db6058652274",
+    "commit": "a7d99770386b3c074f6329058d31267bf099cb67",
     "branch": "main",
     "dirty": true,
     "dirty_paths": [
-      "SSUMPTIONS.md",
-      "DECISION_MATRIX.md",
-      "EXPERIMENT_MANIFEST.json",
+      "ECISION_MATRIX.md",
       "README.md",
-      "RESULTS_A.md",
       "RESULTS_B.md",
-      "project_a/benchmark.py",
       "project_a/benchmark_results.json",
       "project_a/benchmark_results_2025_26.json",
       "project_a/law_change_results.json",
-      "project_a/llm_compiled/approval.json",
-      "project_a/llm_compiled/approval_2025_26.json",
-      "project_a/llm_compiled/runner.py",
-      "project_a/tests/test_llm_compiled.py",
-      "project_b/profile.py",
       "project_b/reference/reference_tables.json",
       "project_b/report.py",
       "project_b/results/benchmark.json",
       "project_b/results/benchmark_llm.json",
-      "project_b/results/clean_report.json"
+      "project_b/results/clean_report.json",
+      "project_b/results/experiment_pii.json",
+      "project_b/results/injector_self_check.json",
+      "project_b/results/pipeline.json",
+      "project_b/results/profile_raw.json",
+      "requirements.txt"
     ]
   },
   "environment": {
@@ -47,7 +43,7 @@
     "cpus": "8"
   },
   "packages": {
-    "google-genai": "3.6.1",
+    "google-genai": "2.33.0",
     "PyYAML": "6.0.1",
     "pandas": "2.2.2",
     "pyarrow": "16.1.0",
@@ -103,7 +99,7 @@
     "project_a_sources_metadata_sha256": "23dd76d7c10aebc3dd030ef0e144fb625db59588ecd98f4ef0a1205bf1fcdd38",
     "config/fy_2024_25.yaml": "7b8e6448ce6d8eb35309b9cfbd9e7b318862d5d795a0ff0d32e8905ecb6648ff",
     "config/fy_2025_26.yaml": "43fe6d37ea0a4382290983b0ec66f3ddfcdb1e7224ee014b866a252ad6c6795b",
-    "project_b/reference/reference_tables.json": "8edbd258b52c3d9b704b521c10679158f54f3dcc6425d862753fed69bc60d147",
+    "project_b/reference/reference_tables.json": "5bf1c2a275fa6047b5ae605bebdd20b0cbccf8871be78c7cd1c2489be388f5f9",
     "project_b/reference/schema_contract.json": "f7a7304ab8a6753380eded006fd11778cfc9b4ca282818938ebfeef906c631dd",
     "project_b/data/clean/zip_to_borough.json": "3e69c7a5756b9f496a2a94761b1e6c84ecbadf24d61fcaa90e6d8e57aae7eb84"
   },
@@ -118,9 +114,9 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_a/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 0.86,
+      "seconds": 0.8,
       "writes": [],
-      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 43%]\n........................................................................ [ 58%]\n........................................................................ [ 73%]\n........................................................................ [ 87%]\n............................................................             [100%]\n492 passed in 0.62s\n"
+      "output_tail": "........................................................................ [ 14%]\n........................................................................ [ 29%]\n........................................................................ [ 43%]\n........................................................................ [ 58%]\n........................................................................ [ 73%]\n........................................................................ [ 87%]\n............................................................             [100%]\n492 passed in 0.59s\n"
     },
     {
       "id": "B-tests",
@@ -128,9 +124,9 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m pytest project_b/tests -q",
       "status": "passed",
       "reason": "",
-      "seconds": 3.94,
+      "seconds": 3.64,
       "writes": [],
-      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n233 passed, 6 warnings in 3.68s\n"
+      "output_tail": "ing\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\nproject_b/tests/test_llm_detectors.py::test_pipeline_never_downgrades_an_unreviewed_row_to_clean\n  /Users/parthmalik/Desktop/fire ai assignment/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:455: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.\n    opt_res = optimize.minimize(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n233 passed, 6 warnings in 3.32s\n"
     },
     {
       "id": "A-benchmark-2024-25",
@@ -138,7 +134,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2024-25 --sample 10 --llm-model gemini-4-hydrogen --parser-sample 19 --out project_a/benchmark_results.json",
       "status": "passed",
       "reason": "",
-      "seconds": 2.57,
+      "seconds": 2.51,
       "writes": [
         "project_a/benchmark_results.json"
       ],
@@ -150,7 +146,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python project_a/benchmark.py --fy 2025-26 --sample 20 --llm-model gemini-3.1-flash-lite --parser-sample 19 --out project_a/benchmark_results_2025_26.json",
       "status": "passed",
       "reason": "",
-      "seconds": 2.64,
+      "seconds": 2.61,
       "writes": [
         "project_a/benchmark_results_2025_26.json"
       ],
@@ -184,7 +180,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.profile",
       "status": "passed",
       "reason": "",
-      "seconds": 105.02,
+      "seconds": 103.07,
       "writes": [
         "project_b/results/profile_raw.json",
         "project_b/results/profile_raw.md"
@@ -197,7 +193,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.clean",
       "status": "passed",
       "reason": "",
-      "seconds": 114.08,
+      "seconds": 111.75,
       "writes": [
         "project_b/results/clean_report.json",
         "project_b/data/clean/"
@@ -210,7 +206,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.reference",
       "status": "passed",
       "reason": "",
-      "seconds": 3.54,
+      "seconds": 3.42,
       "writes": [
         "project_b/reference/reference_tables.json"
       ],
@@ -234,11 +230,11 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark --batches 3 --batch-size 5000 --rates 0.02,0.20",
       "status": "passed",
       "reason": "",
-      "seconds": 48.41,
+      "seconds": 47.9,
       "writes": [
         "project_b/results/benchmark.json"
       ],
-      "output_tail": "=0.000 raw_alarm=1.000 396,042 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 90,422 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 61,201 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,760 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
+      "output_tail": "=0.000 raw_alarm=1.000 381,958 rows/s\n  (k) stats_ml  resolution_text_classifier   detect=1.000 recall=0.704 prec=0.998 clean_FAR=1.000 raw_alarm=1.000 90,871 rows/s\n  (l) rules     pii_regex                    detect=1.000 recall=1.000 prec=1.000 clean_FAR=0.000 raw_alarm=1.000 60,444 rows/s\n  (l) stats_ml  template_novelty             detect=1.000 recall=0.531 prec=0.946 clean_FAR=1.000 raw_alarm=1.000 10,771 rows/s\n\nWrote /Users/parthmalik/Desktop/fire ai assignment/project_b/results/benchmark.json: 24 of the 36 (problem type x family) cells, each measured at 2 injection rate(s) -> 48 rows\n"
     },
     {
       "id": "B-benchmark-llm",
@@ -246,7 +242,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.benchmark_llm",
       "status": "passed",
       "reason": "",
-      "seconds": 3.63,
+      "seconds": 3.45,
       "writes": [
         "project_b/results/benchmark_llm.json"
       ],
@@ -258,7 +254,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.pipeline --batches 3",
       "status": "passed",
       "reason": "",
-      "seconds": 26.66,
+      "seconds": 26.61,
       "writes": [
         "project_b/results/pipeline.json"
       ],
@@ -270,7 +266,7 @@
       "command": "/Users/parthmalik/Desktop/fire ai assignment/.venv/bin/python -m project_b.experiment_pii --model gemini-3.1-flash-lite",
       "status": "passed",
       "reason": "",
-      "seconds": 1.86,
+      "seconds": 1.87,
       "writes": [
         "project_b/results/experiment_pii.json"
       ],
@@ -286,7 +282,7 @@
       "writes": [
         "RESULTS_B.md"
       ],
-      "output_tail": "Wrote /Users/parthmalik/Desktop/fire ai assignment/RESULTS_B.md (545 lines)\n"
+      "output_tail": "Wrote /Users/parthmalik/Desktop/fire ai assignment/RESULTS_B.md (549 lines)\n"
     },
     {
       "id": "decision-matrix",

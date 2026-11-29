@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:36:07+0530",
+  "generated_at": "2026-11-29T18:54:07+0530",
   "mode": "replay",
   "fy": "2024-25",
   "config": "fy_2024_25.yaml",
@@ -65,9 +65,9 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 0.045,
-        "median": 0.039,
-        "p95": 0.068
+        "mean": 0.041,
+        "median": 0.037,
+        "p95": 0.056
       },
       "determinism": {
         "measured": true,
@@ -115,9 +115,9 @@
       "wrong_case_count": 0,
       "wall_latency_ms": {
         "n": 10,
-        "mean": 0.454,
-        "median": 0.213,
-        "p95": 2.076
+        "mean": 0.409,
+        "median": 0.173,
+        "p95": 1.993
       },
       "api_latency_ms_cached_replay": {
         "n": 3,
@@ -248,9 +248,9 @@
       "wrong_case_count": 5,
       "wall_latency_ms": {
         "n": 207,
-        "mean": 7.603,
-        "median": 7.564,
-        "p95": 7.737
+        "mean": 7.463,
+        "median": 7.405,
+        "p95": 7.72
       },
       "determinism": {
         "measured": true,
